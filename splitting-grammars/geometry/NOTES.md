@@ -512,7 +512,7 @@ one-ended and sits inside a group with a flat, yet its merging is context-free.
 
 ## 7. Transfer to and from the other folders
 
-Read: `../../INDEX.md`, `../../update-orders/NOTES.md`, the head of `../../mba/NOTES.md`.
+Read: `../../INDEX.md`, `../../update-orders/NOTES.md`, the head of `../../bit-arithmetic/NOTES.md`.
 
 **T1. The Hecke–Kiselman word problem by graph [proved here + data] (`hk_transfer.py`).**
 Using their theorem (`w = w'` in `HK_Γ` iff the record trees agree) the Cayley graph can be

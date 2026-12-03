@@ -1,6 +1,6 @@
 # bit-arithmetic/lean
 
-A Lean 4 / Mathlib formalisation of the core results of `../mba/NOTES.md` about polynomial
+A Lean 4 / Mathlib formalisation of the core results of `../NOTES.md` about polynomial
 mixed Boolean-arithmetic (MBA) identities: sections 2 (Theorem A), 3 (the distinct-valuations
 lemma) and 4 (Theorem B, the light test set).
 

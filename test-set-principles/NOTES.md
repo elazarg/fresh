@@ -2,7 +2,7 @@
 
 Question: three results in or near this workspace say "two expressions agree everywhere as soon
 as they agree on a small fixed set of inputs" — the 0–1 principle for comparator networks, the
-`C(r+d,d)` universal points for polynomial MBA (`../mba/NOTES.md` §4, §4c), and the pair test for
+`C(r+d,d)` universal points for polynomial MBA (`../bit-arithmetic/NOTES.md` §4, §4c), and the pair test for
 owned choice (`~/workspace/KFOL`, `overleaf/sections/algebra-tests.tex`). Are they one theorem,
 can the test set be computed, and what else does the theorem give?
 
@@ -203,7 +203,7 @@ killed by `p^{k−j}`, i.e. to a multiple of `p^j`), so `Φ_a` extends to `R^X �
 linear combination of coordinates. ∎
 
 So for a *fixed* width `n` every test set for degree-≤`d` polynomial MBA is automatically a
-spanning set — the "stronger linear-algebra statement" that `../mba/test_mbatool.py` checks is
+spanning set — the "stronger linear-algebra statement" that `../bit-arithmetic/tests/test_mbatool.py` checks is
 equivalent to the test-set property. Over `Z` or `Z_(2)` the equivalence fails (`M = {(u, u+2v,
 u+v)}`, `X` the first two coordinates), and that is exactly the extra requirement in Theorem B′:
 
@@ -253,7 +253,7 @@ report), and for `K = 4` with constants (6575 unary term functions, again KFOL's
 minimal 1-test domains are the 4 singletons plus ambiguous sets with empty intersection, e.g. two
 disjoint pairs **[verified]**.
 
-**3.3 Polynomial MBA [../mba, ../bit-arithmetic/lean].** Case (d) of §1 with Lemma S (fixed width) and
+**3.3 Polynomial MBA [../bit-arithmetic, ../bit-arithmetic/lean].** Case (d) of §1 with Lemma S (fixed width) and
 Proposition B (all widths). Hypothesis needed: the ring is self-injective (bounded degree is
 what makes a *finite* test set possible, not what makes the lemma true). Theorem B (light test set) is a different kind of
 statement — an explicit spanning set, proved by a Möbius/finite-difference triangularity — and is

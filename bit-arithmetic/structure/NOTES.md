@@ -84,7 +84,7 @@ operators `Φ_c = exp(ξ_c) ∘ 2^{deg}`** (`2^{deg}` multiplies the degree-`k` 
 `S_3` permutes the `Φ_c`. This is the digit-closure certificate read as a definition.
 
 **1.4 How the basis is certified [certified].** `core.py` saturates the binomial lattice on a
-sample of points (column method of `../universal.py`, in multi-limb `uint64` arithmetic with the
+sample of points (column method of `../lib/universal.py`, in multi-limb `uint64` arithmetic with the
 loss of precision tracked), obtaining `b_k` unitriangular mod 2 on pivot points `P`. It then
 insists that the sample contain `0`, `P` and all children `c.p` (`p ∈ P`), re-saturating on
 `P ∪ children` until this holds. Then every `b_k` is integral at `0` and at all children of `P`,
@@ -289,7 +289,7 @@ type*, J. Number Theory 158 (2016); cited from its title only, I did not read it
 
 `h_N(d)` = number of new functions of the first `N` digits in degree `d`. Computed exactly from
 the transfer matrices (`Lev_0 = <1>`, `Lev_N = {φ : T_cφ ∈ Lev_{N-1} ∀c}`; no sampling, so the
-caveat of `../levels_certified.py` does not apply):
+caveat of `../experiments/levels_certified.py` does not apply):
 
     $PY levels.py 16 4       # rows N <= 4, 1 s
     $PY levels.py 32 6       # rows N <= 5 complete, row 6 up to degree 32, 20 s
@@ -406,7 +406,7 @@ an `F_2` rank, computed by `gens.py` with exact values of the basis on a certifi
     2 1 1 0 1 0 0 0 1 0 1 0 0 1 0 0 | 2 1 2 1 2 1 1 2 | 1 1 1 4 3 3 1 1
 
 * degrees 1,2,3,5: `a, b`; `ab/2`; `e_3/8`; `e_3(e_2+2)/64` — the elements already in the notes
-  (σ(4) = 0, σ(5) = 1 reproduces the "20 of 21" of `../algtest.py`).
+  (σ(4) = 0, σ(5) = 1 reproduces the "20 of 21" of `../experiments/algtest.py`).
 * **the family `2^k + 1`** (degrees 2, 3, 5, 9, 17; leading monomial `a·b^{2^k}`, exponent
   `k+1`): these are the shifts of the rainbow, `ρ∘shift^{k-1}` (and `u` for `k = 0`).
   **[certified]** for `k ≤ 4`: `gens.py` prints, at degree `2^k+1`, that `ρ∘shift^{k-1}` lies in
