@@ -293,7 +293,8 @@ For a matched bipartite graph, the decay exponent of a two-site occupation proba
 
 ## Reproduction
 
-Run these commands from the directory containing this index. The workspace Python environment supplies NumPy, SymPy, Z3 and the other dependencies. The optional `--extended` on the time-reversal check includes periods 18 through 22.
+`./check.sh` runs all of the commands below together with every other check in the workspace;
+`./build-pdfs.sh` rebuilds the linked PDFs, which are not stored. Run these commands from the directory containing this index. The workspace Python environment supplies NumPy, SymPy, Z3 and the other dependencies. The optional `--extended` on the time-reversal check includes periods 18 through 22.
 
 ```sh
 .venv/bin/python -B complexity/auction-relaxation-gaps/check.py

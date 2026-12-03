@@ -17,3 +17,6 @@ __pycache__/
 *.blg
 # its own git repository, synced with its Overleaf project
 **/crystalline/
+# PDFs are built from their .tex sources by ./build-pdfs.sh. A PDF with no source (a downloaded
+# paper, a figure made by a script) must be added with `git add -f`.
+*.pdf

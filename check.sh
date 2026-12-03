@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Checks for Claude's folders (see README.md).  Every script locates its own imports and data
-# relative to its file, so all commands below are run from the workspace root.
-#   ./check.sh          fast set (about 2.5 minutes)
+# Every check in the workspace (see README.md), grouped by subject folder.  Every script locates
+# its own imports and data relative to its file, so all commands below are run from the root.
+#   ./check.sh          quick set
 #   ./check.sh --slow   also the multi-minute checks
-# Codex's folders have their own check scripts; see RESEARCH.md.
+# A new topic adds its checks under its subject.  Checks need no network and write nothing.
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -25,8 +25,7 @@ lean() {                      # lean <project folder>   (lake must run inside th
   local start=$(date +%s)
   if (cd "$1" && timeout 900 lake build > "$LOG" 2>&1); then report ok "$start" "lake build in $1"; else report FAIL "$start" "lake build in $1"; fi
 }
-
-echo "bit-and-arithmetic expressions"
+echo "programs: equality and order of program steps"
 py 60  programs/bit-arithmetic/tests/test_mbatool.py
 py 120 programs/bit-arithmetic/tests/test_bitserial.py
 py 120 programs/bit-arithmetic/tests/test_xorlin.py
@@ -36,8 +35,6 @@ py 60  programs/bit-arithmetic/lib/universal.py
 py 60  programs/bit-arithmetic/structure/lexgreedy.py 12
 py 60  programs/bit-arithmetic/structure/mba_digit_certificate.py 2 8 --table
 lean   programs/bit-arithmetic/lean
-
-echo "update orders (Hecke-Kiselman)"
 py 120 programs/update-orders/lib/hk_terms.py 4 20
 py 60  programs/update-orders/conjecture/independent_check.py
 py 60  programs/update-orders/conjecture/collide.py
@@ -45,28 +42,24 @@ py 60  programs/update-orders/conjecture/family.py
 py 60  programs/update-orders/conjecture/certify.py
 py 60  programs/update-orders/multitubes/accumulate.py edge
 lean   programs/update-orders/multitubes/lean-sketch
-
-echo "smallest-number constructions"
-py 30  algebra/greedy/nim.py
-
-echo "second wave"
 py 60  programs/compositional-ties/orchestrator_check.py
 py 120 programs/parsimony-algebra/topfree.py 3 4 20000
 py 60  programs/test-set-principles/saturating_widths.py
 py 60  programs/test-set-principles/self_injective.py
 py 60  programs/splitting-grammars/bio-chem/orchestrator_check.py
 py 60  programs/splitting-grammars/bio-chem/testset.py
-py 30  time/near-symmetry/tests/check_fast.py
-
-echo "looped numerals"
-py 60  algebra/looped-numerals/tests/test_looped.py
-py 60  algebra/looped-numerals/experiments/pictures.py 4
-py 120 algebra/looped-numerals/experiments/primes.py 200000
-py 60  algebra/looped-numerals/experiments/census.py 4
-py 60  algebra/looped-numerals/experiments/base_b.py
-py 60  algebra/looped-numerals/experiments/hypersets.py 4
-
-echo "galactic hints"
+py 60  programs/cofixed-points/duals_check.py
+py 60  programs/cofixed-points/dynamics_check.py
+py 60  programs/cofixed-points/feedback_frontier_check.py
+py 60  programs/compositional-ties/checks.py
+py 60  programs/multitubes-algorithms/control/feedback_margins_check.py
+py 60  programs/multitubes-algorithms/quiver/quiver_faults_flint_check.py
+py 60  programs/multitubes-algorithms/storage/check_obstacle_sweep.py
+py 60  programs/multitubes-algorithms/storage/pv_cut_check.py
+py 60  programs/update-orders/weights/check_integer_product_test.py
+py 60  programs/update-orders/weights/check.py
+py 60  programs/cofixed-points/inventory_check.py --check
+echo "complexity"
 py 60  complexity/galactic-hints/tests/test_crossing_identity.py
 py 60  complexity/galactic-hints/experiments/amplification.py
 py 60  complexity/galactic-hints/experiments/crack.py
@@ -82,24 +75,229 @@ py 120 complexity/galactic-hints/followups/memory-over-time/check.py
 py 120 complexity/galactic-hints/followups/price-geometry-six-points/check.py
 py 120 complexity/galactic-hints/followups/locc-spectrum-wires/check.py
 py 120 complexity/galactic-hints/followups/architecture-cuts/check.py
-
-echo "complexity written as what produces it"
 py 60  complexity/complexity-generators/tests/test_laws.py
 py 60  complexity/complexity-generators/experiments/readings.py
 py 60  complexity/complexity-generators/experiments/spectrum.py
 py 60  complexity/complexity-generators/experiments/copies.py
 py 60  complexity/complexity-generators/tools/read.py --selftest
 py 120 complexity/complexity-generators/experiments/maintain_use.py
+py 60  complexity/algorithm-first/equivariant/check.py
+py 60  complexity/algorithm-first/laws/check.py
+py 60  complexity/algorithm-first/laws/check_readout.py
+py 60  complexity/algorithm-first/normalization/check.py
+py 60  complexity/algorithm-first/blur/check.py
+py 60  complexity/algorithm-first/off-contract/check.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser_hidden.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser_equilibrium.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser_modes.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser_readout.py
+py 60  complexity/algorithm-first/off-contract/check_algebra.py
+py 60  complexity/algorithm-first/off-contract/check_fourier.py
+py 60  complexity/algorithm-first/off-contract/check_debiaser_precision.py
+py 60  complexity/algorithm-first/off-contract/check_hull_rules.py
+py 60  complexity/algorithm-first/off-contract/check_greedy.py
+py 60  complexity/algorithm-first/off-contract/check_majority.py
+py 60  complexity/algorithm-first/off-contract/check_kaczmarz.py
+py 60  complexity/algorithm-first/off-contract/check_matching.py
+py 60  complexity/algorithm-first/off-contract/check_pivot_laws.py
+py 60  complexity/algorithm-first/off-contract/check_majority_reset.py
+py 60  complexity/algorithm-first/off-contract/check_pair_edits.py
+py 60  complexity/algorithm-first/off-contract/check_scheduling.py
+py 60  complexity/algorithm-first/off-contract/check_reservoir.py
+py 60  complexity/algorithm-first/off-contract/check_search.py
+py 60  complexity/algorithm-first/off-contract/check_sorting.py
+py 60  complexity/algorithm-first/off-contract/check_sort_orbits.py
+py 60  complexity/algorithm-first/off-contract/check_strings.py
+py 60  complexity/algorithm-first/query-languages/check_partition_volume.py
+py 60  complexity/algorithm-first/query-languages/check_exact_appearances.py
+py 60  complexity/algorithm-first/query-languages/check_partitions.py
+py 60  complexity/algorithm-first/swap/check.py
+py 60  complexity/algorithm-first/swap/check_nearest.py
+py 60  complexity/algorithm-first/transducer-census/check.py
+py 60  complexity/algorithm-first/swap/check_mixed.py
+py 60  complexity/auction-relaxation-gaps/check.py
+py 120 complexity/algorithm-first/query-languages/check_intersecting_bases.py
+py 60  complexity/comparison-profiles/check_profiles.py
+py 60  complexity/complexity-field-test/contest/check_gravity_seats.py
+py 60  complexity/complexity-field-test/contest/check_simple_stones.py
+py 60  complexity/complexity-field-test/primer/check_example.py
+py 60  complexity/complexity-field-test/promise/check.py
+py 60  complexity/complexity-return-budgets/check.py
+py 60  complexity/independent-set-search/check.py
+py 60  complexity/queueing-scheduling/deadlines/check.py
+py 60  complexity/princeton-algorithm-sample/check.py
+py 60  complexity/queueing-scheduling/packing/check.py
+py 60  complexity/queueing-scheduling/packing/check_adaptive.py
+py 60  complexity/queueing-scheduling/packing/check_capacity.py
+py 60  complexity/queueing-scheduling/packing/cache/check.py
+py 60  complexity/queueing-scheduling/packing/headroom/check_decode_budget.py
+py 60  complexity/queueing-scheduling/packing/headroom/check.py
+py 60  complexity/queueing-scheduling/scheduling/check.py
+py 60  complexity/queueing-scheduling/scheduling/check_depth_heavy_tail.py
+py 60  complexity/queueing-scheduling/scheduling/check_optimal_boundary.py
+py 60  complexity/queueing-scheduling/scheduling/check_optimal_dyadic.py
+py 60  complexity/queueing-scheduling/scheduling/check_depth_quantum.py
+py 60  complexity/structural-complexity/check_collisions.py
+py 60  complexity/structural-complexity/check_contexts.py
+py 60  complexity/structural-complexity/check_ordering.py
+py 60  complexity/structural-complexity/check_reservations.py
+py 60  complexity/what-crosses-the-cut/check_aggregation.py
+py 60  complexity/what-crosses-the-cut/check_decoding.py
+py 60  complexity/what-crosses-the-cut/check_probes.py
+py 60  complexity/what-crosses-the-cut/check_degree.py
+py 60  complexity/what-crosses-the-cut/check_wiring.py
+echo "observation: hidden processes"
+py 60  observation/action-macros/action_macros_check.py
+py 60  observation/adic-observers/verify.py
+py 60  observation/action-response/check.py
+py 60  observation/binary-verification/exact_errors_check.py
+py 60  observation/binary-verification/reversible_invariants_check.py
+py 60  observation/binary-verification/verifier_coalitions_check.py
+py 60  observation/causal-diamond-observers/check.py
+py 60  observation/energy-exchange-tomography/check.py
+py 60  observation/drifting-spring-probes/check.py
+py 60  observation/invisible-flips/group_silent_check.py
+py 60  observation/invisible-flips/invisible_flips_check.py
+py 120 observation/hard-core-separators/rarity_independent_check.py
+py 60  observation/markov-observers/erased_arrivals_check.py
+py 60  observation/markov-observers/postselection_check.py
+py 60  observation/markov-observers/switching_check.py
+py 60  observation/masked-nonequilibrium/blind_schedule_decision_check.py
+py 60  observation/markov-observers/switching_filter_check.py
+py 60  observation/masked-nonequilibrium/check.py
+py 60  observation/masked-nonequilibrium/two_block_bound_check.py
+py 60  observation/masked-nonequilibrium/schedule_language_check.py
+py 60  observation/noisy-proofreading/local_correction_check.py
+py 60  observation/noisy-proofreading/proofreader_witness_check.py
+py 60  observation/noisy-proofreading/proofreader_extrema_check.py
+py 60  observation/projection-shadows/additive_shadows_check.py
+py 60  observation/projection-shadows/pair_shadows_check.py
+py 60  observation/reusable-seeds/seed_check.py
+py 60  observation/reusable-seeds/seed_mass_check.py
+py 60  observation/reusable-seeds/seed_trace_check.py
+py 60  observation/rounded-sensor-networks/rounded_degree_check.py
+py 60  observation/rounded-sensor-networks/rounded_faults_check.py
+py 60  observation/rounded-sensor-networks/rounded_laplacian_check.py
+py 120 observation/ring-probes/absence_check.py
+py 60  observation/rounded-sensor-networks/rounded_tree_check.py
+py 60  observation/rounded-sensor-networks/rounded_ports_check.py
+py 60  observation/static-current-probes/check.py
+py 60  observation/tilt-current-audit/check_tilt.py
+py 60  observation/hard-core-separators/rarity_independent_check.py cut
+echo "time: clocks, returns, reversal"
+py 30  time/near-symmetry/tests/check_fast.py
+py 60  time/clock-interleavings/grid_cancellation_check.py
+py 60  time/counting-distances/distance_gap_budget_check.py
+py 60  time/counting-distances/equal_mass_cascade_check.py
+py 60  time/counting-distances/graph_refinement_check.py
+py 60  time/counting-distances/refinement_probes_check.py
+py 60  time/counting-distances/uniform_transients_check.py
+py 60  time/counting-distances/verify.py
+py 60  time/counting-distances/zoom_rigidity_check.py
+py 60  time/counting-distances/scripted_distance_gap_check.py
+py 60  time/cyclic-time-reversal/arrow_check.py
+py 60  time/quitting-game-bounds/quitting_punishment_rate_check.py
+py 60  time/stopping-clocks/quitting_clock_recovery_check.py
+py 60  time/cyclic-time-reversal/arrow_check.py --extended
+echo "algebra: numerals, semigroups, p-adics, curves, lattices"
+py 30  algebra/greedy/nim.py
+py 60  algebra/looped-numerals/tests/test_looped.py
+py 60  algebra/looped-numerals/experiments/pictures.py 4
+py 120 algebra/looped-numerals/experiments/primes.py 200000
+py 60  algebra/looped-numerals/experiments/census.py 4
+py 60  algebra/looped-numerals/experiments/base_b.py
+py 60  algebra/looped-numerals/experiments/hypersets.py 4
+py 60  algebra/arithmetic-spare-slots/check.py
+py 60  algebra/apery-thresholds/check.py
+py 60  algebra/cubic-coincidence-tripods/check.py
+py 60  algebra/graph-masked-minors/rank_r_cliques_check.py
+py 60  algebra/graph-masked-minors/rank_r_paired_minors_check.py
+py 60  algebra/hamming-composition/check.py
+py 60  algebra/lattice-root-rigidity/check.py
+py 60  algebra/looped-numerals/referee/check2b.py
+py 120 algebra/looped-numerals/referee/check2c.py
+py 60  algebra/looped-numerals/referee/check3.py
+py 60  algebra/looped-numerals/referee/check3b.py
+py 60  algebra/looped-numerals/referee/check6.py
+py 60  algebra/looped-numerals/referee/check7.py
+py 60  algebra/ordered-cube-zero/check.py
+py 120 algebra/looped-numerals/referee/check5.py
+py 60  algebra/scalar-artin-schreier/check.py
+py 60  algebra/scalar-artin-schreier/check_base_curves.py
+py 60  algebra/scalar-artin-schreier/check_moving_pole.py
+py 60  algebra/scalar-artin-schreier/check_sparse.py
+py 60  algebra/scalar-artin-schreier/check_parameters.py
+py 60  algebra/scalar-artin-schreier/check_sums.py
+py 60  algebra/subgroup-filters/check.py
+echo "geometry and physics"
+py 60  geometry-physics/collision-averaging/check.py
+py 60  geometry-physics/collision-catalysts/check.py
+py 60  geometry-physics/dyadic-erasure/check.py
+py 60  geometry-physics/folding-cost/centers_check.py
+py 60  geometry-physics/folding-cost/charge_product_check.py
+py 60  geometry-physics/folding-cost/firstfold_check.py
+py 60  geometry-physics/folding-cost/rank_check.py
+py 60  geometry-physics/finite-heisenberg-mixing/check.py
+py 60  geometry-physics/folding-cost/silent_sequences_check.py
+py 60  geometry-physics/hopf-hopping-constraints/check.py
+py 60  geometry-physics/matched-moment-equilibria/check.py
+py 60  geometry-physics/mobile-equilibria/check.py
+py 60  geometry-physics/nested-gauss-cantor/check.py
+py 60  geometry-physics/orthogonal-frame-fields/check.py
+py 60  geometry-physics/periodic-oscillator-blocks/check.py
+py 60  geometry-physics/planar-laminate-depth/check.py
+py 60  geometry-physics/polyharmonic-sign-time/check.py
+py 60  geometry-physics/sine-euler-threshold/check.py
+py 60  geometry-physics/square-circulations/check_mesh.py
+py 60  geometry-physics/square-circulations/check_real.py
+py 60  geometry-physics/square-circulations/check_phase.py
+echo "sources: tool-proposal pilots"
+py 60  sources/tool-proposals/pilots-01/all_knots_check.py
+py 60  sources/tool-proposals/pilots-03/tree_check.py
+py 60  sources/tool-proposals/pilots-04/ash_check.py
+py 60  sources/tool-proposals/pilots-01/shadow_number_check.py
+py 60  sources/tool-proposals/pilots-04/tour_check.py
+py 60  sources/tool-proposals/pilots-04/hinge_check.py
+py 60  sources/tool-proposals/pilots-05/ash_check.py
+py 60  sources/tool-proposals/pilots-06/leaves_check.py
+py 60  sources/tool-proposals/pilots-06/pegs_check.py
+py 60  sources/tool-proposals/pilots-06/pilot_trace_check.py
+py 60  sources/tool-proposals/pilots-06/pivots_check.py
+py 60  sources/tool-proposals/pilots-04/seam_check.py
+py 60  sources/tool-proposals/pilots-08/all_dimensional_pdd_check.py
+py 60  sources/tool-proposals/pilots-08/branch_derivatives_check.py
+py 60  sources/tool-proposals/pilots-08/ink_mixtures_check.py
+py 60  sources/tool-proposals/pilots-08/parity_pdd_check.py
+py 60  sources/tool-proposals/pilots-08/welded_single_sheet_collision_check.py
+py 60  sources/tool-proposals/pilots-08/branch_derivative_truncations_check.py
+py 60  sources/tool-proposals/pilots-09/check_multichains.py
+py 60  sources/tool-proposals/pilots-09/routing_check.py
+py 60  sources/tool-proposals/pilots-09/specimen_check.py
+py 60  sources/tool-proposals/pilots-10/check08.py
+py 60  sources/tool-proposals/pilots-09/four_polytope_check.py
+py 60  sources/tool-proposals/pilots-10/verify.py
+py 60  sources/tool-proposals/pilots-11/arity_nine_check.py
+py 60  sources/tool-proposals/pilots-11/check_fixtures.py
+py 60  sources/tool-proposals/pilots-11/diagonal_signs_check.py
+py 60  sources/tool-proposals/pilots-11/gateway_check.py
+py 60  sources/tool-proposals/pilots-10/check_proposals.py
 
 if [ $SLOW = 1 ]; then
-  echo "slow checks"
-  py 900 algebra/looped-numerals/experiments/census.py 5
+  echo "programs: equality and order of program steps (slow)"
   py 600 programs/bit-arithmetic/tests/test_nested.py
   py 300 programs/parsimony-algebra/verify.py
   py 300 programs/parsimony-algebra/certify.py
   py 600 programs/test-set-principles/orchestrator_check.py
   py 120 programs/splitting-grammars/bio-chem/census.py 4 10
   py 300 programs/splitting-grammars/entanglement/langstates.py
+  py 300 programs/cofixed-points/inventory_check.py
+  py 300 programs/cofixed-points/inventory_check.py --list
+  echo "algebra: numerals, semigroups, p-adics, curves, lattices (slow)"
+  py 900 algebra/looped-numerals/experiments/census.py 5
+  py 300 algebra/looped-numerals/referee/check4.py
+  echo "sources: tool-proposal pilots (slow)"
+  py 300 sources/tool-proposals/pilots-05/midpoint_check.py
 fi
 
 rm -f "$LOG"
