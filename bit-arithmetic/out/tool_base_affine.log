@@ -1,0 +1,12 @@
+psi-affine-2                       expect=all     proved       0.001s automaton                                 | random 200x16 widths ok
+psi-affine-3                       expect=all     proved       0.002s automaton                                 | random 200x16 widths ok
+psi-affine-4                       expect=all     proved       0.011s automaton                                 | random 200x16 widths ok
+psi-affine-5                       expect=all     proved       0.030s automaton                                 | random 200x16 widths ok
+psi-affine-6                       expect=all     proved       0.111s automaton                                 | random 200x16 widths ok
+psi-affine-7                       expect=all     proved       0.522s automaton                                 | random 200x16 widths ok
+psi-affine-8                       expect=all     proved       2.135s automaton                                 | random 200x16 widths ok
+psi-affine-9                       expect=all     proved       6.783s automaton                                 | random 200x16 widths ok
+psi-affine-10                      expect=all     proved      36.315s automaton                                 | random 200x16 widths ok
+psi-affine-11                      expect=all     timeout    150.000s                                           | 
+psi-affine-12                      expect=all     timeout    150.000s                                           | 
+psi-affine-13                      expect=all     timeout    150.000s                                           | 

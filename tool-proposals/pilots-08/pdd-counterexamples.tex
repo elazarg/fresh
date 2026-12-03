@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=250mm,left=19mm,right=19mm,top=18mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{mathtools,amsthm,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{microtype,booktabs,tikz,titlesec}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Counterexamples to completeness of higher-order pointwise distance distributions},pdfauthor={},pdfsubject={Conjecture 3.5 of Widdowson and Kurlin}}
+\urlstyle{same}
+\titleformat{\section}{\large\sffamily\bfseries}{\thesection}{.68em}{}
+\titlespacing*{\section}{0pt}{2ex plus .3ex}{.75ex}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.0ex plus .2ex}{.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\PDD}{PDD}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\begin{document}
+{\noindent\sffamily\bfseries\fontsize{18}{21}\selectfont
+Counterexamples to completeness of higher-order pointwise distance distributions\par}
+\vspace{1.15em}
+\noindent \citet[Conjecture~3.5]{WK} ask whether a periodic point set in $\R^h$ can be reconstructed up to isometry from its higher-order pointwise distance distribution for sufficiently large $k$. The following pairs give a negative answer in every dimension.
+
+\medskip
+\noindent\textbf{Theorem.}\enspace\textit{For each $h\ge1$ there are non-isometric $h$-periodic sets $S,Q\subset\R^h$ with}
+\[
+       \PDD^{(h)}(S;k)=\PDD^{(h)}(Q;k) \qquad\textit{for every } k\ge1 .
+\]
+\textit{Their motifs admit a bijection under which, for each matched pair of points and each $1\le j\le h$, the multisets of rooted isometry classes of $(j+1)$-point subsets agree.}
+
+\medskip
+\noindent Recall the invariant from their Definition~3.1. An $h$-periodic set has the form $S=M+\Lambda$ for a finite motif $M$ in a unit cell of a rank-$h$ lattice $\Lambda$. Fix $p_0\in M$. For every choice of $j$ distinct points $p_1,\dots,p_j$ of $S\setminus\{p_0\}$, form the average
+\[
+ \frac{2}{j(j+1)}\sum_{0\le u<v\le j}|p_u-p_v|.
+\]
+The $k$ smallest averages, counted with multiplicity, form the row of $\PDD^{\{j\}}(S;k)$ at $p_0$. Concatenating the rows of orders $1,\dots,h$ at each $p_0$ gives $\PDD^{(h)}(S;k)$ after equal rows are merged, with weight equal to their fraction of the motif. A nonprimitive unit cell gives the same distribution by their Lemma~3.3.
+
+\section{A pair on the line}
+Let $A=\{0,1,3\}\subset\Z/7\Z$ and $B=\{0,1,3\}\subset\Z/11\Z$. Both sets below have period $154$. Define $S\subset\Z$ by taking the even integers whose residues modulo $7$ lie in $A$ and the odd integers whose residues modulo $11$ lie in $B$. Define $Q$ by replacing $A$ with $-A$.
+
+Multiplication by $111$ modulo $154$ pairs the motifs bijectively. It preserves parity and residues modulo $11$, and negates residues modulo $7$. At a point $p\in S$, the number of neighbors at distance $d\in\Z_{>0}$ is the number of occupied sites among $p-d,p+d$. These sites have the same parity. At the matched point of $Q$, the two membership tests are interchanged if the sites are even and are individually preserved if they are odd. Thus the full distance lists agree.
+
+An isometry from $S$ to $Q$ would be $x\mapsto\pm x+c$ with $c\in\Z$. Each cell has $33$ even sites and $21$ odd sites, so $c$ is even. A translation would take $A$ to $-A$ modulo $7$. A reflection would take $B$ to itself up to translation modulo $11$. The cyclic gap sequences of $A$ and $B$ are $(1,2,4)$ and $(1,2,8)$. Neither is a cyclic shift of its reverse. This rules out both isometries.
+\clearpage
+\section{The construction in dimensions two and higher}
+
+\paragraph{Motifs.}
+Use the rectangular grid with Euclidean sites $(w_1x_1,\ldots,w_hx_h)$, where $w_j=5^{j-1}$ and $x\in\Z^h$. Both sets have the periods $4w_je_j$. Modulo these periods, write $x=b+2a$ with $b,a\in\F_2^h$ represented by bits. All calculations in $a,b$ and the masks $b_i$ are over $\F_2$. Let $I=\{0,1,\ldots,h,\ast\}$ and $\sigma=(1\ 2\ \cdots\ h)$. Each label $i\in I$ specifies the type $b_i$ and the selection form $f_i$ in the table.
+\[
+\begin{array}{ccc}\toprule
+i & b_i & f_i(a)\\ \midrule
+0 & 0 & \sum_j a_j\\
+1\le i\le h & \mathbf{1}+e_i & a_i+a_{\sigma^{-1}(i)}\\
+\ast & \mathbf{1} & \sum_j a_j
+\\ \bottomrule\end{array}
+\]
+For $\eta\in\F_2^I$ keep the residues of type $b_i$ with $f_i(a)=\eta_i$ and repeat periodically. Use $\eta=0$ for $S$ and $\eta=e_0$ for $Q$, where $e_0$ is supported on label $0$. Each type contributes $2^{h-1}$ sites to the common rectangular period cell, which need not be primitive. In dimension two the unscaled motif of $S$ is $\{0,1\}^2\cup\{2,3\}^2$, and $Q$ replaces $(0,0),(2,2)$ by $(2,0),(0,2)$, as shown in Fig.~1. The Euclidean periods are $(4,0)$ and $(0,20)$.
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.51cm]
+\foreach \dx/\name in {0/S,7.5/Q}{
+  \begin{scope}[shift={(\dx,0)}]
+    \foreach \i in {0,...,3} {\foreach \j in {0,...,3} {\draw[black!52,line width=.3pt] (\i,\j) circle[radius=1.45pt];}}
+    \foreach \xx/\yy in {0/1,1/0,1/1,2/3,3/2,3/3}{\fill (\xx,\yy) circle[radius=2.15pt];}
+    \node at (1.5,-1.02) {$\name$};
+  \end{scope}}
+\foreach \xx/\yy in {0/0,2/2}{\fill (\xx,\yy) circle[radius=2.15pt];}
+\foreach \xx/\yy in {0/2,2/0}{\fill (\xx+7.5,\yy) circle[radius=2.15pt];}
+\end{tikzpicture}\par
+\small \textbf{Fig.\ 1}\quad Motifs modulo four, with occupied sites filled. The Euclidean grid spacings are $1$ horizontally and $5$ vertically.
+\end{center}
+
+
+\paragraph{Rooted configurations.}
+In grid coordinates, the isometries $x_j\mapsto(-1)^{r_j}x_j+2t_j$ for bits $r,t$ preserve $b$ and send $a$ to $a+t+b\odot r$ modulo the periods, where $\odot$ is coordinatewise multiplication. They change $\eta_i$ by $\chi_i=f_i(t+b_i\odot r)$. In particular,
+\[
+\chi_0=\sum_j t_j,\qquad \chi_\ast=\sum_j(t_j+r_j),\qquad
+\chi_i=t_i+t_{\sigma^{-1}(i)}+r_{\sigma^{-1}(i)}\quad(1\le i\le h).
+\]
+Thus $\sum_i\chi_i=0$. Fixing a root residue of type $i$ imposes $t=b_i\odot r$. Under this constraint, toggling $r_j$ changes the two selection parities on labels $\{\ast,\sigma(j)\}$ if $b_i[j]=0$, and on $\{0,j\}$ if $b_i[j]=1$. These pairs form a tree on $I\setminus\{i\}$. For $i=0$ or $i=\ast$ it is a star. Otherwise the edges $\{0,j\}$ for $j\ne i$ form a star to which $\{\ast,\sigma(i)\}$ attaches $\ast$. The edge vectors of a tree span the even-sum subspace, since the linear forms annihilating them have equal coefficients at the endpoints of every edge. A map fixing the root residue can therefore prescribe the changes on any $h$ other labels, using the omitted label to make the total even.
+
+For example, when $h=3$ and the root has type $1$, the four other labels form the path
+\[
+  3 \xleftrightarrow{\ r_3\ } 0
+    \xleftrightarrow{\ r_2\ } 2
+    \xleftrightarrow{\ r_1\ } \ast .
+\]
+Each reflection bit changes the parities at the two ends of its edge.
+
+\clearpage
+\paragraph{Equality of the distributions.}
+Match motif points by type. For matched points $p\in S$ and $q\in Q$ of type $i$, a translation by half-periods sends $p$ to $q$ modulo the periods and makes the required parity change on type $i$. For any $J\subset I$ containing $i$ with $|J|\le h+1$, compose with an isometry fixing the residue of $q$ to correct the other parities on $J$. Adding a period translation sends $p$ exactly to $q$. The resulting isometry maps all sites of $S$ of types in $J$ onto those of $Q$ of the same types.
+
+For each $1\le j\le h$, partition the rooted $(j+1)$-point subsets at $p$ by their exact set $J$ of types. The isometry for $J$ gives a bijection on that part, preserving all $\binom{j+1}{2}$ distances and the distinguished point. This proves equality of the multisets of rooted isometry classes. Each bounded range of averages contains only finitely many configurations, since every distance to the root occurs in the sum. Taking the $k$ smallest averages at each order therefore gives identical concatenated rows at $p$ and $q$. Equal motif counts for each type give equal weights, proving $\PDD^{(h)}(S;k)=\PDD^{(h)}(Q;k)$ for every $k$.
+
+\paragraph{Nonisometry.}
+Every period is a difference of grid sites. In either set the periods of length at most $4w_j$ span the first $j$ coordinate axes. They include $4w_ue_u$ for $u\le j$, and any period with a later nonzero coordinate has length at least $5w_j$. An isometry between the sets would conjugate their period groups, so its orthogonal part would preserve these spans and act by coordinate signs. Its displacement also lies in the grid.
+
+Write this displacement as $d+2t$ modulo four in grid coordinates. Together with signs $r$, it acts by
+\[
+ b\longmapsto b+d,\qquad
+ a\longmapsto a+t+b\odot r+b\odot d,
+\]
+where $b\odot d$ is the carry from the low bits. For $h\ge3$ the type set has no nonzero translation symmetry. The image of $0$ forces $d$ to be a type. If $d=\mathbf{1}$, then $\mathbf{1}+e_i$ maps to $e_i$. If $d=\mathbf{1}+e_i$, then $\mathbf{1}$ maps to $e_i$. In both cases $e_i$ is absent. Hence $d=0$, and $\sum_i\chi_i=0$ makes $\sum_i\eta_i$ invariant.
+
+For $h=2$ the types fill $\F_2^2$ and all forms equal $a_1+a_2$. The change in this form is affine in $b$. Every affine function on $\F_2^2$ has sum zero over its four elements in $\F_2$, so $\sum_i\eta_i$ is again invariant. This sum is $0$ for $S$ and $1$ for $Q$.\unskip\nobreak\hspace{.6em plus 1fill}\qedsymbol
+
+\begingroup
+\renewcommand{\refname}{Reference}
+\begin{thebibliography}{1}
+\bibitem[Widdowson and Kurlin(2027)]{WK} Widdowson D, Kurlin V (2027) Higher-order, generically complete, continuous, and polynomial-time invariants of crystalline materials. \textit{Computational and Applied Mathematics} \textbf{46}, article 67. \href{https://doi.org/10.1007/s40314-026-03905-z}{doi:10.1007/s40314-026-03905-z}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

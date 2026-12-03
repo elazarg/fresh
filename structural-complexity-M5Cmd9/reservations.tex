@@ -1,0 +1,128 @@
+\section{Which reads can share a reservation?}
+Consider a banked memory with a finite set $A$ of ports. A record is replicated
+on an eligible set of ports. Before discovering its location we know a family
+$E$ of possible nonempty eligible sets. After all locations are revealed, a
+read consumes one slot on any eligible port. Every record must be read.
+An independent workload $P=(E_1,\ldots,E_m)$ allows every combination of
+locations. The cost is the capacity reserved \emph{before} revelation.
+Slot assignment happens afterwards, without charge in this model. For example,
+a record revealed to be on either $a$ alone or $b$ alone requires a slot
+reserved at each. Another record available at both ports can always use the
+spare slot.
+
+\paragraph{A symbolic description.}
+A record with location family $E$ can be forced into a set $T\subseteq A$
+precisely when $S\subseteq T$ for some $S\in E$. Write $U(E)$ for the
+family of these $T$. It is upward closed and can be recorded by its
+inclusion-minimal members. Thus a symbol $[U]$ records \emph{where a read can
+be trapped}. Every nonempty upward family avoiding $\varnothing$ represents a
+record, by taking its minimal members as eligible sets. Write $P\otimes Q$
+for workloads placed together with independent locations.
+
+\begin{theorem}
+Let $d_P(T)$ count the symbols of $P$ containing $T$. A reservation
+$c=(c_a)_{a\in A}$ of nonnegative integers serves $P$ in every location
+scenario exactly when
+\[
+                 d_P(T)\leq c(T):=\sum_{a\in T}c_a
+                 \qquad (T\subseteq A).
+\]
+Moreover, $d_P=d_Q$ exactly when $P\otimes R$ and $Q\otimes R$ accept the
+same reservations for every independent workload $R$.
+\end{theorem}
+\begin{proof}
+With locations fixed, make a vertex for each slot and join each record to
+all its eligible slots. By \href{https://doi.org/10.1112/jlms/s1-10.37.26}{Hall's
+theorem}, assignment fails precisely when some set of records has fewer
+neighboring slots than records. Taking $T$ to be their union of eligible
+ports gives a violated cut. Conversely, more than $c(T)$ records confined
+to $T$ directly prevent assignment. Independence lets all records that can
+be trapped in any one $T$ be trapped there simultaneously. This proves the
+reservation criterion. Profiles add under $\otimes$, so equal profiles agree
+in every context.
+
+For the converse, exchange $P,Q$ if needed and choose $T$ with
+$d_P(T)<d_Q(T)$. It is nonempty. Let $M$ be the larger workload size.
+Reserve $M$ slots per port inside $T$. Add
+$k=M|T|-d_P(T)$ records each eligible on all of $T$, and reserve $M+k$
+slots at every outside port. The added records contribute only to cuts
+containing $T$. Every nonempty proper subset of $T$ has capacity at least
+$M$, and every cut meeting the outside has capacity at least $M+k$.
+The empty cut is automatic. On $T$ itself, $P$ with the added records fits
+exactly and $Q$ with the added records fails.
+\end{proof}
+
+Even equal-size workloads can agree on every standalone reservation and come
+apart in context. One has a fixed read at $b$ and another pinned to a revealed
+member of $\{a,c\}$. A second has a fixed read at $a$ and another pinned to a
+revealed member of $\{b,c\}$. Both require one slot at each port. Add a read
+eligible on both $a$ and $c$. With one slot per port the first workload
+always fits. In the second, pinning its variable read to $c$ leaves only $b$
+for the added read.
+
+\paragraph{A complete rewrite.}
+Two symbols can be rewritten by
+\[
+ [U]\otimes[V]\ \equiv\ [U\cup V]\otimes[U\cap V].
+\]
+At each cut, the number of memberships on the two sides agrees. The operation
+sorts the two membership bits in descending order, simultaneously at every
+cut. Apply the fixed compare-and-exchange steps of insertion sort to a list
+of symbols. Its output is the nested list whose $j$th family consists of the
+cuts trapping at least $j$ records. This list uniquely determines the profile
+and conversely, including its length $d_P(A)$. The theorem therefore proves
+the rewrite complete for equality in all independent contexts. This is the
+join--meet straightening relation familiar from
+\href{https://doi.org/10.1080/00927872.2017.1321654}{Hibi algebras}.
+Here its generators have a resource interpretation, and a separating workload
+can be recovered from any differing cut.
+
+\paragraph{A first saving that occurs arbitrarily late.}
+Take $p+1$ ports and one record available on all but one, with the missing
+port revealed after reservation. For $n$ independent copies, each complement
+of a singleton needs capacity at least $n$. These constraints suffice since
+every smaller cut traps zero records. If $C$ is total capacity, summing
+gives $pC\geq (p+1)n$. Conversely $C=n+\lceil n/p\rceil$ slots can be
+distributed evenly enough that each port gets at most $C-n$ slots, since
+$(p+1)(C-n)\geq C$. Every complement then has capacity at least $n$.
+Thus batching gives the exact cost $n+\lceil n/p\rceil$.
+
+Select distinct primes $p$ and put $D=\prod_p p$. Give $m_p$ instances of
+the $p+1$ port gadget disjoint private port pools, choosing
+$1\leq m_p<p$ so $m_p(D/p)\equiv-1\pmod p$. The Chinese remainder theorem
+gives $\sum_p m_p/p=L-1/D$ for an integer $L$. For $m=\sum_p m_p$ and
+$r=m+L$, the cost of $n$ copies of the resulting workload is
+\[
+             B(n)=mn+\sum_p m_p\lceil n/p\rceil.
+\]
+For a concrete competing layout with the same $m$ output bits, store $m-L$
+bits directly, and store each of the other $L$ bits as the XOR of two shares.
+Each stored bit or share has its own fixed port. This is possible since
+$1\le L\le m$. Every share must be read, since changing an unread share
+can change its output. With free local XORs the layout therefore costs
+exactly $rn$ reserved slots for $n$ copies. Compare these two layouts.
+For $1\leq n<D$, integrality gives
+$B(n)\geq\lceil rn-n/D\rceil=rn$. At $n=D$ all rounding vanishes and
+$B(D)=rD-1$. Thus the first strict saving is at the product of the primes.
+Taking all primes up to $h$ uses at most $O(h^3)$ ports, while
+$\log D=\sum_{p\leq h}\log p\sim h$ by the prime number theorem.
+
+For $p=2,3,5,7$ the multiplicities are $1,2,2,3$, giving $m=8$ and $r=10$.
+The first saving occurs at $210$ copies, where the shared reservation costs
+$2099$ against $2100$. The underlying causes are independent locations,
+interchangeable ports, and indivisible slots. The practical size of the
+saving also follows from the same expression. Even after all rounding
+vanishes, it is only one unit per $D$ copies.
+
+This tradeoff extends to every workload in the model. Let $\alpha$ minimize
+$\sum_{a\in A}x_a$ subject to $x_a\geq0$ and $x(T)\geq d_P(T)$, allowing
+real capacities. For $n$ independent copies the demand is $nd_P$. Scaling
+an optimal fractional reservation by $n$ and rounding each port upward gives
+\[
+           n\alpha\ \leq\ B_P(n)\ <\ n\alpha+|A|
+           \qquad (|A|>0).
+\]
+For a linear competitor costing $rn$ with $r>\alpha$, a strict saving is
+therefore guaranteed as soon as $n(r-\alpha)\geq|A|$. This bounds the delay
+from port indivisibility in terms of both the number of ports and the
+eventual per-copy saving.

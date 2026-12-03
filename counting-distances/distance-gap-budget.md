@@ -1,0 +1,70 @@
+# A sharp budget for alternating distance gaps
+
+Fix a finite measured ultrametric with positive atom masses normalized to \(\mu(X)=1\) and iterate the witness rule \(Fd(x,y)=\mu\{z:d(x,z)\ne d(y,z)\}\). At a snapshot let \(D\) be the largest distance and \(E\) the largest distinct distance below it, using zero when the only positive distance is \(D\). Write \(G=D-E\), and set \(G=0\) for the one-point space. The readout depends only on the metric.
+
+**Budget theorem.** For any \(0<g\le1\), at most \(O(g^{-1/2})\) pairwise disjoint intervals between odd ticks can each start with gap \(G\) and end with gap at least \(G+g\). The constant is absolute. This permits arbitrary sparsity of the sampled odd ticks. In particular a length-\(L\) alternating two-symbol trace in the odd phase must have separation \(O(L^{-2})\), regardless of its numerical offset or number of points. The [scripted gap construction](scripted-distance-gap.md) achieves order \(L^{-2}\) for all binary words at length \(L\), so the order is sharp for universal programming at this phase.
+
+No restriction is imposed on intermediate times, and downward changes need not obey the same accounting. A second distinct value can disappear even when every pair distance increases by very little. The proof handles that possibility by tracking the masses of the two leading groups rather than assuming a Lipschitz estimate for \(E\).
+
+## Root stages and ties
+
+Use the [equal-mass cascade](equal-mass-cascade.md) on the children of the top ball of the initial ultrametric. At odd tick \(2s+1\), the active blocks at stage \(s\) have cross distances given by the sums of their masses. Internal distances are at most the block mass. Each new stage merges every mass class of size at least two. The active blocks form a coarsening partition of the same total mass one. Each proper ancestor created by a merge has at least twice a descendant's mass.
+
+At a *regular* stage, after removing one block of largest mass \(A\), the remaining blocks have at least two distinct masses. The two largest distinct distances then both come from cross sums: the largest is \(A+B\), with \(B\) the runner-up mass counted with multiplicity, and the next is strictly larger than \(A\) because one may use the largest block and a block lighter than \(B\). In particular \(G\le B\). If \(A,B\) are both individually unique, with \(C\) the third-largest mass, the gap is exactly \(B-C\). This last formula need not hold if either leading value is tied.
+
+The regular stages form an initial interval. If after removing one largest block all remaining masses agree, the next stage has at most two blocks. With two blocks their common cross distance is fixed at one; with all equal blocks merging into a single block the common cross distance has already frozen at twice the shared mass. In either case all interior pairs in the separate pieces lie strictly below that fixed cross distance. Their odd-tick distances are nondecreasing, by the fixed-pair result in [the scripted gap note](scripted-distance-gap.md#why-a-fixed-pair-and-diameter-cannot-replace-the-gap-in-this-class). Thus the gap is nonincreasing after at most one transition following the first nonregular stage. In particular the exceptional configuration \(A>B=C\) with all remaining masses equal need not obey \(G\le B\) at that one stage. At most two of the disjoint upward intervals can touch this boundary or its transition. This also covers initial one- or two-point spaces separately.
+
+Discard the first selected regular interval to ensure \(A\ge g\) everywhere subsequently, since at its high endpoint \(A\ge B\ge G\ge g\). The maximum block mass \(A\) never decreases. Split the remaining stages at a merger of the highest tied mass. Each such merger at least doubles \(A\). There are \(O(1+\log(1/g))\) resulting intervals of stages, called epochs here, and at most one sampled interval touches each highest-mass tie stage.
+
+Within an epoch the two top masses \(A,B\) are nondecreasing. The unique highest block at a transition cannot merge and therefore survives. A runner-up block also survives unless its mass class merges to a larger block, and together with the surviving highest block this keeps the second rank at least \(B\). There can be at most one selected interval per epoch starting before \(B\ge g\), because a high endpoint must have \(B\ge g\). After this threshold, a tied runner-up makes \(A\) or \(B\) grow by a factor at least \(\sqrt2\) in the next step. Indeed its class produces a block of mass at least \(2B\), while the old \(A\) survives. If the latter has mass at least \(\sqrt2 B\), the new second rank is at least \(\sqrt2 B\). Otherwise the new maximum is at least \(2B>\sqrt2 A\). Both ranks are at most one and at least \(g\), so there are \(O(1+\log(1/g))\) such tie stages in each epoch. Intervals touching any of these stages and the other discarded intervals contribute \(O((1+\log(1/g))^2)\) overall.
+
+On every remaining interval both leading masses are unique at every stage. Its \(C\) is nondecreasing. Indeed the two leading blocks survive each transition, and a third block survives or merges to a larger block different from these survivors. Thus a gap rise of at least \(g\) implies a runner-up mass rise of at least \(g\).
+
+## Counting the remaining intervals
+
+Record the runner-up block and its mass at the end of each remaining interval. Keep these records in a list sorted by their time of arrival. At every highest-mass tie merger, remove from the end of the list all records with mass strictly greater than the runner-up after the merger. The list is always spaced by at least \(g\) in increasing mass. At the start of an epoch every retained mass is at most the current runner-up. Within that epoch the runner-up does not decrease. When a new record is added, its runner-up had to increase by at least \(g\) between the two sample times. Disjointness keeps the earlier records before that interval. Removal of a suffix preserves spacing.
+
+A removed record's block lies inside the new leading block. Its surviving ancestor has mass at least the recorded mass, which is strictly greater than the new runner-up. There is only one active block above the new runner-up. This containment holds even if the recorded block stopped being an active block long before the reset. If the successor is still a highest-mass tie, no record can be removed at that step, since its runner-up is the new highest mass. Resets whose successor is already nonregular can be omitted from this bookkeeping, leaving their records in the final list and charging any crossing sample at the boundary.
+
+The following packing estimate bounds the size of any one removed suffix. Suppose a list of blocks with \(g\)-spaced masses at least \(g\) is contained in a region of mass \(P\). At masses in \([b,2b)\), distinct recorded blocks are disjoint because proper nesting doubles mass. There are at most
+\[
+\min(1+b/g,\ P/b)
+\]
+of them. Sum over \(b=g,2g,4g,\ldots\), splitting at \(b=\sqrt{Pg}\), to get at most \(6\sqrt{P/g}\) records. Apply this to each removed suffix with \(P\) the corresponding new leading mass. These masses at least double between removals, so their square roots have bounded sum. Apply the same estimate to the final list with \(P=1\). The total count is \(O(g^{-1/2})\). The discarded logarithmic-square term is also \(O(g^{-1/2})\). This proves the theorem.
+
+The result measures a physical separation \(g\) in probability units. A common additive change to the two symbol values does not avoid it. An arbitrary rescaling multiplies the physical separation and is already covered by changing \(g\). Opposite phases are intentionally excluded from the sparse-read claim: any genuine two-cycle can spell a word by adaptive selection of parity alone. If a scheme claims to program every word at *all consecutive ticks*, the pattern \(0011\) repeated has an alternating odd subsequence and still invokes the bound.
+
+## Uniform total variation and a critical exponent
+
+The same theorem bounds the total variation of the entire odd-phase gap sequence by an absolute constant, independently of the number of atoms. To see this, split adjacent sample intervals by index parity so that each family consists of disjoint intervals. If \(N_+(g)\) counts positive increments of size at least \(g\), then \(N_+(g)\le 2C/\sqrt g\) for an absolute \(C\). All odd gaps lie in \([0,1]\), so their total upward variation is
+\[
+\sum_j(G_{j+1}-G_j)_+=\int_0^1 N_+(g)\,dg\le 4C.
+\]
+The total downward variation is at most this plus one, by telescoping. The argument applies to any subsequence of odd ticks as well.
+
+More generally the sum of the \(p\)-th powers of positive increments is uniformly bounded for every \(p>1/2\), by replacing the integral weight with \(p g^{p-1}\). For \(0<p<1/2\) the [alternating scripted words](scripted-distance-gap.md) make these sums diverge with word length: they have order \(L\) rises of size proportional to \(L^{-2}\). At the endpoint \(p=1/2\), positive variation is also unbounded if different bands of the trace may use different physical step sizes.
+
+### The endpoint requires several physical scales
+
+First, finitely many distinct rational terminal masses can be made to appear at any prescribed stages while all preterminal groups stay below any prescribed positive cutoff. To delay a mass \(m\) until stage \(h\), build a full tree of height \(h\) starting at \(m\). An internal node \(v\) of mass \(m_v\) has \(p_v\) equal-mass children \(m_v/p_v\). Use a fresh prime \(p_v\) at every internal node, avoiding all factors of the terminal numerators and denominators. Choose each root prime large enough to meet the cutoff. Start the cascade with all leaf masses. The prime valuations say that two node masses can agree only if they descend from the same terminal and have exactly the same ancestral prime set. Such nodes are siblings. Accordingly each equal-mass merge is exactly a sibling collection merging into its parent, and a root appears precisely at its chosen stage. This can use very many atoms. It makes no claim about an economical representation.
+
+Now take \(K\) bands indexed by \(s=1,\ldots,K\), with lower edges \(b_s=2^{s-K}/(100K)\). In band \(s\), take an even number \(r_s=2^{K-s+3}\) of increments and use \(r_s+1\) increasing terminal masses. Start at \(a_s b_s\) with rational \(1<a_s<1.01\) and alternate increments \(\epsilon_s,2\epsilon_s\), where \(\epsilon_s=b_s/(100r_s)\). All terminal masses are in \([b_s,1.03b_s]\), and the bands are disjoint and increasing. The total of the terminal masses is bounded by an absolute constant since \(r_s b_s=2/(25K)\). Schedule one terminal at each successive stage in this ascending order, using the tree construction, with every preterminal mass below \(b_1/2\). Include three singleton spectators of masses \(1,b_1/2,3b_1/4\). They never merge.
+
+At an odd tick after two terminals in the current band have appeared, the top two distances are sums of the two largest terminal masses with the fixed leader of mass one. Their gap is the latest increment divided by the total raw mass \(Z\). Thus within band \(s\) there are \(r_s/2\) positive rises of size \(\epsilon_s/Z\). Their square roots sum to
+\[
+\sum_{s=1}^K\frac{r_s}{2}\sqrt{\frac{\epsilon_s}{Z}}
+=\frac{1}{20\sqrt Z}\sum_{s=1}^K\sqrt{r_s b_s}.
+\]
+Since \(Z\) is bounded and \(r_s b_s=2/(25K)\), this grows at least as a positive constant times \(\sqrt K\). The initial metric is simply equilateral. This does not conflict with the \(L^{-2}\) budget for a single fixed gap size. The rises in the endpoint example are spread over many different scales.
+
+## Robustness under mass perturbation
+
+Keep a finite ultrametric and its original ball tree fixed. In an open dense set of positive mass assignments, every original sibling collection has distinct masses, since equalities occur on finitely many proper hyperplanes. Then no mass merges ever occur, and the labelled metric itself repeats with period dividing two from the first tick. In particular arbitrarily small mass perturbations can destroy all long transients in any such realization. This concerns exact hard witness comparisons.
+
+There is also a codimension statement. If a node produces a block at stage \(j\), some constituent was produced at stage \(j-1\), or their equal masses would have merged earlier. Following that ancestry for \(j\) stages gives nested blocks. At every stage, choose one sibling of equal mass to the followed constituent. The \(j\) equalities are independent linear equations on the original atomic masses. Take them in chronological order: the last equality has a nonzero coefficient on its newly included sibling, outside the support of all previous equalities. Induction proves independence. At a solution in the probability simplex, their linear span cannot contain a nonzero constant coefficient vector, since all equations vanish there. Thus they also have codimension \(j\) on that simplex. Since the tree is fixed and finite there are finitely many possible such choices. Mass assignments with a stage-\(j\) merge lie in a finite union of these slices. This specifies the algebraic instability of the engine behind the sharp script.
+
+## Scope and reproduction
+
+The proof uses the earlier cascade, dyadic mass packing, and the intrinsic top-two distinct distance readout. It does not bound periods for arbitrary initial metrics, and the finite total-variation bound concerns one phase. Including both phases permits a permanent oscillation. The literature check identified the usual resolving-neighborhood and ultrametric hierarchy constructions, without establishing publication priority for the quantitative gap bound. [Jannesari and Omoomi](https://arxiv.org/abs/1103.3336) · [Carlsson and Mémoli](https://www.jmlr.org/papers/v11/carlsson10a.html)
+
+Run `python3 -B counting-distances/distance_gap_budget_check.py` for exact comparisons with direct witness iteration and checks of the mass-record argument.

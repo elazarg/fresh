@@ -1,0 +1,33 @@
+# name<TAB>lhs<TAB>rhs<TAB>validated_width<TAB>reference.  Transcribed by hand (from memory of the
+# book; not machine-extracted) from H. S. Warren, Hacker's Delight, 2nd ed., sections 2-1 and 2-2.
+# x == y (equivalence) is written ~(x ^ y).
+HD2-2a	-x	~x + 1		HD 2-2 (a)
+HD2-2b	-x	~(x - 1)		HD 2-2 (b)
+HD2-2c	~x	-x - 1		HD 2-2 (c)
+HD2-2d	-~x	x + 1		HD 2-2 (d)
+HD2-2e	~-x	x - 1		HD 2-2 (e)
+HD2-2f	x + y	x - ~y - 1		HD 2-2 (f)
+HD2-2g	x + y	(x ^ y) + 2*(x & y)		HD 2-2 (g)
+HD2-2h	x + y	(x | y) + (x & y)		HD 2-2 (h)
+HD2-2i	x + y	2*(x | y) - (x ^ y)		HD 2-2 (i)
+HD2-2j	x - y	x + ~y + 1		HD 2-2 (j)
+HD2-2k	x - y	(x ^ y) - 2*(~x & y)		HD 2-2 (k)
+HD2-2l	x - y	(x & ~y) - (~x & y)		HD 2-2 (l)
+HD2-2m	x - y	2*(x & ~y) - (x ^ y)		HD 2-2 (m)
+HD2-2n	x ^ y	(x | y) - (x & y)		HD 2-2 (n)
+HD2-2o	x & ~y	(x | y) - y		HD 2-2 (o)
+HD2-2p	x & ~y	x - (x & y)		HD 2-2 (p)
+HD2-2q	~(x - y)	y - x - 1		HD 2-2 (q)
+HD2-2r	~(x - y)	~x + y		HD 2-2 (r)
+HD2-2s	~(x ^ y)	(x & y) - (x | y) - 1		HD 2-2 (s)
+HD2-2t	~(x ^ y)	(x & y) + ~(x | y)		HD 2-2 (t)
+HD2-2u	x | y	(x & ~y) + y		HD 2-2 (u)
+HD2-2v	x & y	(~x | y) - ~x		HD 2-2 (v)
+HD2-1-dm1	~(x & y)	~x | ~y		HD 2-1 De Morgan
+HD2-1-dm2	~(x | y)	~x & ~y		HD 2-1 De Morgan
+HD2-1-dm3	~(x + 1)	~x - 1		HD 2-1 De Morgan extended
+HD2-1-dm4	~(x - 1)	~x + 1		HD 2-1 De Morgan extended
+HD2-1-dm5	~(x ^ y)	~x ^ y		HD 2-1 De Morgan extended
+HD2-1-dm6	~(~(x ^ y))	~(~x ^ y)		HD 2-1 De Morgan extended (equivalence)
+HD2-1-dm7	~(x + y)	~x - y		HD 2-1 De Morgan extended
+HD2-1-dm8	~(x - y)	~x + y		HD 2-1 De Morgan extended

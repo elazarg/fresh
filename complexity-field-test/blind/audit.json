@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "balance": {
+      "triple_matches": 12,
+      "baseline_forecast_matches": 3
+    },
+    "threshold": {
+      "triple_matches": 12,
+      "baseline_forecast_matches": 4
+    },
+    "brackets": {
+      "triple_matches": 12,
+      "baseline_forecast_matches": 12,
+      "histogram_suffices": 4
+    }
+  },
+  "cases": {
+    "balance": [
+      {
+        "id": "balance-01",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "balance-02",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-03",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-04",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-05",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "balance-06",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "balance-07",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-08",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-09",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-10",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-11",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "balance-12",
+        "locks_match": true,
+        "baseline_match": false
+      }
+    ],
+    "threshold": [
+      {
+        "id": "threshold-01",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "threshold-02",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-03",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "threshold-04",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-05",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "threshold-06",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-07",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-08",
+        "locks_match": true,
+        "baseline_match": true
+      },
+      {
+        "id": "threshold-09",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-10",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-11",
+        "locks_match": true,
+        "baseline_match": false
+      },
+      {
+        "id": "threshold-12",
+        "locks_match": true,
+        "baseline_match": false
+      }
+    ],
+    "brackets": [
+      {
+        "id": "brackets-01",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "(()[",
+          "xp": "(([)",
+          "y": "])",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-02",
+        "locks_match": true,
+        "histogram_suffices": true,
+        "witness": null,
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-03",
+        "locks_match": true,
+        "histogram_suffices": true,
+        "witness": null,
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-04",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "()",
+          "xp": ")(",
+          "y": "().",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-05",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "()",
+          "xp": ")(",
+          "y": ".",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-06",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "()",
+          "xp": ")(",
+          "y": ".",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-07",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "()",
+          "xp": ")(",
+          "y": "(())",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-08",
+        "locks_match": true,
+        "histogram_suffices": true,
+        "witness": null,
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-09",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "()",
+          "xp": ")(",
+          "y": "(())",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-10",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "(()[",
+          "xp": "(([)",
+          "y": "])",
+          "f_xy": true,
+          "f_xpy": false
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-11",
+        "locks_match": true,
+        "histogram_suffices": false,
+        "witness": {
+          "x": "(([",
+          "xp": "([(",
+          "y": ")])",
+          "f_xy": false,
+          "f_xpy": true
+        },
+        "baseline_match": true
+      },
+      {
+        "id": "brackets-12",
+        "locks_match": true,
+        "histogram_suffices": true,
+        "witness": null,
+        "baseline_match": true
+      }
+    ]
+  }
+}

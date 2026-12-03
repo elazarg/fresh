@@ -1,0 +1,157 @@
+presentations <a,b | u=v>, |v|<=|u|<=4, up to a<->b: 240
+verdicts: {'CF': 129, 'nonCF': 45, '?': 66}
+   ?      KB                           36
+   ?      none                         30
+   CF     monadic                      19
+   CF     pushdown (suffix-bounded)    95
+   CF     special                      10
+   CF     tietze(free                  5
+   nonCF  N2!                          29
+   nonCF  N2~                          6
+   nonCF  cross                        4
+   nonCF  nonlin                       6
+
+verdict x growth of balls (right Cayley graph):
+         KBfail   exp      n^1      n^2      
+CF       0        115      5        9        
+nonCF    1        39       2        3        
+?        36       29       1        0        
+
+verdict x ends estimate of right Cayley graph (r=2,3,4), finite monoids excluded:
+         1        2        grows    n/a      
+CF       28       0        101      0        
+nonCF    31       2        11       1        
+?        25       1        4        36       
+
+two-sided cancellative (Adjan: group-embeddable) only:
+   {'CF': 4, 'nonCF': 24, '?': 36}
+   CF ones: [('b', 'a', 'tietze(free monoid on one letter)', 'n^1', '1,1,1'), ('aa', 'b', 'tietze(free monoid on one letter)', 'n^1', '1,1,1'), ('aaa', 'b', 'tietze(free monoid on one letter)', 'n^1', '1,1,1'), ('aaaa', 'b', 'tietze(free monoid on one letter)', 'n^1', '1,1,1')]
+
+CF with one end and infinite (in either the right or the left Cayley graph):
+   a = 1  tietze(free monoid on one letter) right: n^1 ends 1,1,1 indeg 2 | left: n^1 ends 1,1,1 indeg 2
+   b = a  tietze(free monoid on one letter) right: n^1 ends 1,1,1 indeg 2 | left: n^1 ends 1,1,1 indeg 2
+   aa = b  tietze(free monoid on one letter) right: n^1 ends 1,1,1 indeg 2 | left: n^1 ends 1,1,1 indeg 2
+   ab = aa  suffix<=0              right: n^2 ends 4,5,6 indeg 2 | left: n^2 ends 1,1,1 indeg 10
+   ba = aa  rev:suffix<=0          right: n^2 ends 1,1,1 indeg 10 | left: n^2 ends 4,5,6 indeg 2
+   aaa = b  tietze(free monoid on one letter) right: n^1 ends 1,1,1 indeg 2 | left: n^1 ends 1,1,1 indeg 2
+   aaa = ab  suffix<=0              right: n^2~ ends 4,5,6 indeg 2 | left: n^2~ ends 1,1,1 indeg 9
+   aaa = ba  rev:suffix<=0          right: n^2~ ends 1,1,1 indeg 9 | left: n^2~ ends 4,5,6 indeg 2
+   aab = bb  rev:suffix<=1          right: exp 1.618 ends 1,1,1 indeg 5 | left: exp 1.618 ends 5,8,13 indeg 2
+   aab = aaa  suffix<=0              right: exp 1.618 ends 7,12,20 indeg 2 | left: exp 1.618 ends 1,1,1 indeg 34
+   abb = aa  suffix<=1              right: exp 1.618 ends 5,8,13 indeg 2 | left: exp 1.618 ends 1,1,1 indeg 5
+   abb = aaa  suffix<=1              right: exp 1.618 ends 5,8,13 indeg 2 | left: exp 1.618 ends 1,1,1 indeg 5
+   abb = aba  suffix<=0              right: exp 1.618 ends 7,12,20 indeg 2 | left: exp 1.618 ends 1,1,1 indeg 5
+   baa = aaa  rev:suffix<=0          right: exp 1.618 ends 1,1,1 indeg 34 | left: exp 1.618 ends 7,12,20 indeg 2
+   bab = aab  rev:suffix<=0          right: exp 1.618 ends 1,1,1 indeg 5 | left: exp 1.618 ends 7,12,20 indeg 2
+   bba = aaa  rev:suffix<=1          right: exp 1.618 ends 1,1,1 indeg 5 | left: exp 1.618 ends 5,8,13 indeg 2
+   aaaa = b  tietze(free monoid on one letter) right: n^1 ends 1,1,1 indeg 2 | left: n^1 ends 1,1,1 indeg 2
+   aaaa = ab  suffix<=0              right: n^2~ ends 4,5,6 indeg 2 | left: n^2~ ends 1,1,1 indeg 9
+   aaaa = ba  rev:suffix<=0          right: n^2~ ends 1,1,1 indeg 9 | left: n^2~ ends 4,5,6 indeg 2
+   aaaa = aab  suffix<=0              right: exp 1.618~ ends 7,12,20 indeg 2 | left: exp 1.618~ ends 1,1,1 indeg 20
+   aaaa = abb  suffix<=1              right: exp 1.618~ ends 5,8,14 indeg 2 | left: exp 1.618~ ends 1,1,1 indeg 4
+   aaaa = baa  rev:suffix<=0          right: exp 1.618~ ends 1,1,1 indeg 20 | left: exp 1.618~ ends 7,12,20 indeg 2
+   aaaa = bba  rev:suffix<=1          right: exp 1.618~ ends 1,1,1 indeg 4 | left: exp 1.618~ ends 5,8,14 indeg 2
+   aaab = bab  rev:suffix<=1          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 7,13,24 indeg 2
+   aaab = bbb  rev:suffix<=2          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 5,9,16 indeg 2
+   aaab = aaaa  suffix<=0              right: exp 1.839 ends 8,15,28 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 29
+   aaba = abb  suffix<=1              right: exp 1.618~ ends 5,8,14 indeg 2 | left: exp 1.618~ ends 1,1,1 indeg 4
+   aaba = bba  rev:suffix<=0          right: exp 1.618~ ends 1,1,1 indeg 4 | left: exp 1.618~ ends 7,13,23 indeg 2
+   aabb = aaa  suffix<=1              right: exp 1.839 ends 7,13,24 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 7
+   aabb = aba  suffix<=2              right: exp 1.839 ends 5,9,16 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   aabb = bab  rev:suffix<=2          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 5,9,16 indeg 2
+   aabb = bbb  rev:suffix<=1          right: exp 1.839 ends 1,1,1 indeg 7 | left: exp 1.839 ends 7,13,24 indeg 2
+   aabb = aaaa  suffix<=1              right: exp 1.839 ends 7,13,24 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 7
+   aabb = aaba  suffix<=0              right: exp 1.839 ends 8,15,28 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abaa = abb  suffix<=0              right: exp 1.618~ ends 7,13,23 indeg 2 | left: exp 1.618~ ends 1,1,1 indeg 4
+   abaa = bba  rev:suffix<=1          right: exp 1.618~ ends 1,1,1 indeg 4 | left: exp 1.618~ ends 5,8,14 indeg 2
+   abaa = aabb  suffix<=2              right: exp 1.839 ends 5,9,16 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = aaa  suffix<=2              right: exp 1.839 ends 5,9,16 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = aba  suffix<=1              right: exp 1.839 ends 7,13,24 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = aaaa  suffix<=2              right: exp 1.839 ends 5,9,16 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = aaba  suffix<=2              right: exp 1.839 ends 5,9,16 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = abaa  suffix<=1              right: exp 1.839 ends 7,13,24 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   abbb = abba  suffix<=0              right: exp 1.839 ends 8,15,28 indeg 2 | left: exp 1.839 ends 1,1,1 indeg 3
+   baaa = aaaa  rev:suffix<=0          right: exp 1.839 ends 1,1,1 indeg 29 | left: exp 1.839 ends 8,15,28 indeg 2
+   baab = aaab  rev:suffix<=0          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 8,15,28 indeg 2
+   babb = aaab  rev:suffix<=2          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 5,9,16 indeg 2
+   babb = aabb  rev:suffix<=0          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 8,15,28 indeg 2
+   bbaa = aaaa  rev:suffix<=1          right: exp 1.839 ends 1,1,1 indeg 7 | left: exp 1.839 ends 7,13,24 indeg 2
+   bbaa = aaba  rev:suffix<=2          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 5,9,16 indeg 2
+   bbab = aaab  rev:suffix<=1          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 7,13,24 indeg 2
+   bbba = aaaa  rev:suffix<=2          right: exp 1.839 ends 1,1,1 indeg 3 | left: exp 1.839 ends 5,9,16 indeg 2
+
+"context-free shaped" relations  letter = word:
+   {'CF': 24, 'nonCF': 3, '?': 2}
+   b = aba  nonCF  N2! a bb
+   b = aaba  ?  
+   b = abaa  ?  
+   b = abab  nonCF  cross bb abb bb bba 1 1
+   b = abba  nonCF  N2! a bbb
+
+undecided:
+   aba = 1             growth n^1 ends 2,2,2 canc 00
+   aba = ab  KB failed  growth KBfail ends - canc 01
+   aba = ba  KB failed  growth KBfail ends - canc 10
+   baa = abb             growth exp 1.618 ends 1,1,1 canc 11
+   bab = aba  KB failed  growth KBfail ends - canc 11
+   bba = aab             growth exp 1.618 ends 1,1,1 canc 11
+   aaab = ba             growth exp 1.839 ends 1,2,4 canc 11
+   aaab = baa             growth exp 1.839 ends 1,1,1 canc 11
+   aaab = bba             growth exp 1.839 ends 1,1,1 canc 11
+   aaba = b             growth exp 1.618 ends 1,1,1 canc 11
+   aaba = ab  KB failed  growth KBfail ends - canc 01
+   aaba = ba  KB failed  growth KBfail ends - canc 10
+   aaba = bb             growth exp 1.755 ends 1,1,1 canc 11
+   aaba = aab  KB failed  growth KBfail ends - canc 01
+   aaba = baa  KB failed  growth KBfail ends - canc 10
+   aaba = bab             growth exp 1.812 ends 1,1,1 canc 11
+   aaba = bbb             growth exp 1.812 ends 1,1,1 canc 11
+   aabb = ba             growth exp 1.839 ends 1,2,4 canc 11
+   abaa = b             growth exp 1.618 ends 1,1,1 canc 11
+   abaa = ab  KB failed  growth KBfail ends - canc 01
+   abaa = ba  KB failed  growth KBfail ends - canc 10
+   abaa = bb             growth exp 1.755 ends 1,1,1 canc 11
+   abaa = aab  KB failed  growth KBfail ends - canc 01
+   abaa = baa  KB failed  growth KBfail ends - canc 10
+   abaa = bab             growth exp 1.812 ends 1,1,1 canc 11
+   abaa = bbb             growth exp 1.812 ends 1,1,1 canc 11
+   abab = ba  KB failed  growth KBfail ends - canc 11
+   abab = aab  KB failed  growth KBfail ends - canc 00
+   abab = aba  KB failed  growth KBfail ends - canc 01
+   abab = abb  KB failed  growth KBfail ends - canc 00
+   abab = baa  KB failed  growth KBfail ends - canc 11
+   abab = bab  KB failed  growth KBfail ends - canc 10
+   abab = bba  KB failed  growth KBfail ends - canc 11
+   abab = aaba  KB failed  growth KBfail ends - canc 01
+   abab = abaa  KB failed  growth KBfail ends - canc 01
+   abba = 1  KB failed  growth KBfail ends - canc 00
+   abba = ab  KB failed  growth KBfail ends - canc 01
+   abba = ba  KB failed  growth KBfail ends - canc 10
+   abba = aab  KB failed  growth KBfail ends - canc 01
+   abba = abb  KB failed  growth KBfail ends - canc 01
+   abba = baa  KB failed  growth KBfail ends - canc 10
+   abba = bab  KB failed  growth KBfail ends - canc 11
+   abba = bba  KB failed  growth KBfail ends - canc 10
+   abba = aaab             growth exp 1.839 ends 5,9,16 canc 01
+   abba = abab  KB failed  growth KBfail ends - canc 01
+   abbb = ba             growth exp 1.839 ends 1,2,4 canc 11
+   abbb = baa             growth exp 1.839 ends 1,1,1 canc 11
+   abbb = bba             growth exp 1.839 ends 1,1,1 canc 11
+   baaa = aabb             growth exp 1.839 ends 1,1,1 canc 11
+   baaa = abab             growth exp 1.839 ends 1,1,1 canc 11
+   baaa = abba             growth exp 1.839 ends 1,1,1 canc 10
+   baaa = abbb             growth exp 1.839 ends 1,1,1 canc 11
+   baab = aaba  KB failed  growth KBfail ends - canc 11
+   baab = abaa  KB failed  growth KBfail ends - canc 11
+   baab = abab  KB failed  growth KBfail ends - canc 10
+   baab = abba  KB failed  growth KBfail ends - canc 11
+   baba = aaab             growth exp 1.839 ends 1,1,1 canc 11
+   baba = aaba  KB failed  growth KBfail ends - canc 10
+   baba = abaa  KB failed  growth KBfail ends - canc 10
+   baba = abab  KB failed  growth KBfail ends - canc 11
+   babb = aaaa             growth exp 1.839 ends 1,1,1 canc 11
+   babb = abaa             growth exp 1.839 ends 1,1,1 canc 11
+   bbaa = aaab             growth exp 1.839 ends 1,1,1 canc 11
+   bbab = aaaa             growth exp 1.839 ends 1,1,1 canc 11
+   bbab = aaba             growth exp 1.839 ends 1,1,1 canc 11
+   bbba = aaab             growth exp 1.839 ends 1,1,1 canc 11

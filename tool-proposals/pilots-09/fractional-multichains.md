@@ -1,0 +1,72 @@
+# Fractional multichains on convex polytopes
+
+Let $L(P)$ be the face lattice of a convex polytope, including the empty face. In any linear extension, set $Z_{FG}=\mathbf 1_{F\subseteq G}$ and $N=Z-I$. Define $Z^t=\sum_{j\ge 0}\binom tj N^j$ by the finite binomial expansion. At a nonnegative integer $t$ its entries count weak chains $F=F_0\subseteq \cdots\subseteq F_t=G$. At real $t$ the entries are the interval zeta polynomials in Stanley's incidence-algebra convention. The question here concerns simultaneous entrywise nonnegativity. [Stanley, Enumerative Combinatorics, Volume 1, §§3.6 and 3.12](https://math.mit.edu/~rstan/ec/ec1.pdf)
+
+At $t=1/2$ the question has a direct interpretation. Assign nonnegative weights $R_{FG}$ to face inclusions. Require that for every $F\subseteq G$, the total weight $\sum_{F\subseteq H\subseteq G}R_{FH}R_{HG}$ equals one. The diagonal weights must be one. Every strict interval then determines $R_{FG}$ uniquely by induction, so the only candidate is the stated square root.
+
+**Theorem.** For $0<t<1/2$, the polytopes with entrywise nonnegative $Z^t$ are precisely the simplices. For $1/2\le t<1/\sqrt{3}$ they are precisely the joins of points and quadrilaterals. Throughout the second range it suffices to check intervals of rank at most four, or equivalently face figures of dimension at most three. This rank bound is sharp. The triangular prism and its dual enter at $1/\sqrt{3}$. We have not classified the polytopes at that endpoint in arbitrary dimension.
+
+A square in the argument means any combinatorial quadrilateral. A join places its factors in independent affine subspaces and takes their convex hull, attaining dimension $\sum_i(\dim P_i+1)-1$. The same family of joins appears in constructions for disjoint paths in polytope graphs. For example, the join of two quadrilaterals and three points has four disjoint pairs of opposite square vertices. To connect each prescribed pair by a vertex-disjoint path requires four other vertices, while only three remain. [Werner and Wotzlaw, §3](https://arxiv.org/abs/0710.3726)
+
+All weights depend only on the interval between the two faces. Each strict interval is itself the full face lattice of a face figure, including an ordinary face when the lower endpoint is empty. This allows the same sign test to be applied in lower dimension.
+
+## Polygon threshold
+
+For an $n$-gon there are $1,2n,2n$ strict chains of one, two, and three steps from bottom to top. Thus its top entry is
+$$
+t+2n\binom t2+2n\binom t3=t(1-n/3+nt^2/3).
+$$
+For a square it equals $-5/81$ at $t=1/3$ and zero at $1/2$. For every $n\ge 4$ it is negative for $0<t<1/2$. At $t=1/2$ it equals $(4-n)/8$.
+
+Every nonsimplex has a nontriangular polygon interval. Indeed, assume all rank-three intervals are triangles. In dimensions at most two the conclusion is immediate. Inductively, all facets and vertex figures are simplices. In dimension $d\ge 3$, the $d$ neighbors of a vertex are pairwise adjacent, since pairs of vertices in the simplex figure give triangular 2-faces through the vertex. Each of those neighbors has degree $d$, so the clique is a connected component of the graph. The graph of a convex polytope is connected, hence the polytope has $d+1$ vertices and is a simplex.
+
+The simplex face lattice is Boolean, with powers $t^{|G\setminus F|}$ on comparable pairs. A join has the product face lattice. The zeta matrix of a product is a Kronecker product, and its powers factor into the powers of the factors since this holds for integer powers and both sides are polynomial in $t$. In a quadrilateral all proper intervals are Boolean and the full polynomial above is nonnegative for $t\ge 1/2$. This proves both sufficiency statements and the necessity below $1/2$.
+
+## Dimensions two and three
+
+In the range $1/2\le t<1/\sqrt3$, the polygon formula excludes all polygons with five or more edges. Triangles and quadrilaterals pass on every interval.
+
+For a three-polytope with \(E\) edges, the chain counts are \(1,2E+2,6E,4E\), by Euler's formula and the two endpoint and facet incidences at each edge. The top entry is
+\[
+\frac{t^2}{6}(6-E+Et^2).
+\]
+If \(E\ge9\) and \(t^2<1/3\), the factor in parentheses is strictly less than \(6-2E/3\le0\). If \(E\le8\) and \(t^2\ge1/4\), it is nonnegative. A three-polytope has at least four vertices and four facets. Four of either forces a tetrahedron, with six edges. Euler's formula then leaves eight edges and five vertices and facets as the only other case. The vertex graph is \(K_5\) with two disjoint missing edges, since its minimum degree is three. There is exactly one quadrilateral facet, since the five facet sizes sum to sixteen. The quadrilateral's four vertices and the sole other vertex form a square pyramid.
+
+## The four-dimensional step
+
+Fix $1/2\le t<1/\sqrt3$. Assume only that the intervals of rank at most four pass the sign test, and take a four-polytope. Every facet and every vertex figure is a tetrahedron or a square pyramid. Write $n,e,s$ for the numbers of vertices, edges and quadrilateral two-faces. Each square belongs to two facets, and each square pyramid has exactly one square, so there are $2s$ square-pyramidal facets. A vertex that is the apex of such a facet has a square in its vertex figure. A tetrahedral figure has none and a square-pyramidal figure has exactly one. Thus the nonsimple vertices correspond bijectively to the $2s$ apices counted with their facets. These vertices have degree five, and all others have degree four. This proves $e=2n+s$.
+
+Call an edge thick if it lies in four facets. Its direction in the vertex figure of either endpoint has degree four. Thus each nonsimple vertex belongs to precisely one thick edge and a simple vertex to none. The thick edges form a matching of size $s$.
+
+Choose one diagonal in each quadrilateral. In each square-pyramidal facet, cone the two triangles of its base to the apex. This triangulates the boundary with the original vertices and adds exactly \(s\) edges. The chosen diagonals were absent in the original graph. They are distinct because a face containing two opposite vertices of a square and contained in that square must be the whole square. The subdivisions on a common face agree. The result is a triangulation of \(S^3\), so Walkup's lower bound \(f_1\ge4f_0-10\) gives
+\[
+2n+2s\ge4n-10,\qquad s\ge n-5,\qquad 2s\le n.
+\]
+In particular \(n\le10\). [Walkup, The Lower Bound Conjecture for 3- and 4-Manifolds, Theorem 1](https://doi.org/10.1007/BF02392331).
+
+At every nonsimple vertex of a square, the square uses the vertex's unique thick edge, because the edge representing the square in the vertex figure must be lateral. A base edge would place that square in a square-pyramidal facet through its apex, where every two-face through the apex is triangular. It follows that each square has zero, two or four nonsimple vertices and uses respectively zero, one or two thick edges. The two-faces around a thick edge form a cycle of length four in its edge figure. Two consecutive squares there would belong to the same facet, which has at most one square. Thus at most two squares use a thick edge, and when two do, their positions are opposite. Let \(B\) be the graph whose vertices are the squares and whose edges are the thick edges contained in two squares. The graph is simple, since the intersection of two distinct squares is a face and cannot contain two distinct edges. Two squares joined in \(B\) have the same unordered pair of pyramid apices. To see this, take the figure at one endpoint of their shared thick edge. Let its apex be \(x\) and label its base \(a,b,c,d\) cyclically. The two squares correspond to opposite lateral edges \(xa,xc\). The figure triangles adjacent to either lateral edge have \(b,d\) as their third vertices. These two directions are the edges to the two apices of the pyramid facets on the corresponding square. Both apices are nonsimple and outside the square.
+
+A simple vertex belongs to at most one square. Indeed, two squares through it would correspond to opposite edges of its tetrahedral vertex figure, since any two incident edges of the tetrahedron lie in a common triangular facet and no facet of the four-polytope contains two squares. For either square, the two endpoints of the other figure edge give the directions to its two pyramid apices. Hence the two neighbors of the original simple vertex on either square would both be nonsimple. Those neighbors would each have to use a thick edge to the opposite vertex in the square, since neither can use a thick edge to the simple vertex. This would give the opposite vertex two distinct thick edges, which is impossible.
+
+For \(n\ge7\) the lower bound leaves
+\[
+(n,s)\in\{(7,2),(7,3),(8,3),(8,4),(9,4),(10,5)\}.
+\]
+There are at most three simple vertices, so a square cannot have four simple vertices. At most one square can have any simple vertices, since each such square needs two and no simple vertex is shared. Let \(b\in\{0,1\}\) count these squares. The number of square–thick-edge incidences is \(2s-b\) across \(s\) thick edges of capacity two. All thick edges are used at least once. Exactly \(s-b\) are used twice, so \(B\) has \(s\) vertices and \(s-b\) edges. If \(b=0\), its degree is two everywhere. It is then connected for \(3\le s\le5\), since each cycle has at least three vertices, and \(s=2\) is impossible in a simple graph. If \(b=1\), there must be at least two simple vertices and the listed cases force \(s=2\) or \(s=3\). A simple graph on two or three vertices with \(s-1\) edges is connected. In either case \(B\) is connected and the common two nonsimple apices lie outside every square. However, all thick edges are used and each nonsimple vertex has a thick edge, so the squares contain every nonsimple vertex. This contradiction rules out \(n\ge7\).
+
+For \(n=5\) the polytope is a simplex. For \(n=6\) the lower bound gives \(s\ge1\), and the four vertices on a square are simple because each lacks the edge to its opposite. Thus \(2s\le2\), and the square and the remaining two vertices form a join by dimension. This proves the four-dimensional base case using solely the three-dimensional face figures.
+
+
+## Higher dimensions and sharpness
+
+For \(d\ge5\), inductively each proper face and each vertex figure is a join of points and squares. In the figure at a vertex \(v\) of a square \(Q\), the edge representing \(Q\) joins two point factors. If it lay inside a square factor, that factor would lift to a three-face with \(v\) the apex of a square pyramid, so no square of that face would contain \(v\). If it joined a vertex in a square factor \(S\) to another factor, the subface consisting of \(S\) joined to the other endpoint would lift to a proper four-face. That four-face has a square-pyramidal figure at \(v\). Thus it is a square joined to a segment, and \(v\) belongs to the segment, since vertices in the square have tetrahedral figures. Again its square misses \(v\).
+
+Two squares meeting at \(v\) would then yield edges on point factors spanning a simplex of dimension at most three in the figure. It lifts to a proper face containing two squares that share a vertex. In a join of points and quadrilaterals, the only square two-faces are the quadrilateral factors, and different factors have disjoint vertex sets. Hence the squares are vertex-disjoint. If \(u\) outside \(Q\) is adjacent to \(v\in Q\), the edge for \(Q\) and the vertex for \(vu\) span a triangle in the figure. It lifts to a square pyramid on \(Q\) with apex \(u\). It follows that adjacency to any vertex of \(Q\) implies adjacency to all of them for an outside vertex.
+
+For vertices \(x,y\) at distance two via \(v\), the two corresponding directions in the figure at \(v\) are either adjacent or opposite in a square factor. In the first case their figure edge lifts to a square containing \(x,v,y\), where \(x,y\) are opposite. In the second, their square factor lifts to a square pyramid where \(v\) is the apex and \(x,y\) are opposite in the base. There cannot be a geodesic \(x,v,y,z\) of length three, since \(z\) lies outside the square on which \(x,y\) are opposite and is adjacent to \(y\), so is adjacent to \(x\). By connectivity, the only nonedges are the diagonals of the disjoint squares.
+
+If there are \(m\) vertices outside squares and \(r\) squares, a figure at an outside vertex has \(m-1\) point factors and \(r\) square factors. A figure at a square vertex has \(m+2\) point factors and \(r-1\) square factors. To justify the counts, every nonedge of a figure lifts from a square factor to opposite vertices of the base of a square pyramid, hence is a nonedge in the graph of \(P\). Conversely, opposite vertices of a square that are both neighbors of \(v\) cannot be adjacent in the figure unless \(v\) lies in that square. Such an adjacency would lift to a square through all three vertices, and vertex-disjointness forces the original square. When \(v\) lies in a square, its opposite is omitted from the figure and its two remaining square neighbors are adjacent in the figure. In both cases the formula for the dimension of the figure gives \(d=m+3r-1\). This is the maximal affine dimension of the convex hull of the given points and squares, so their homogenized affine spans sum directly and \(P\) is their join.
+
+At \(t=1/\sqrt3\), the triangular prism has nine edges and zero top entry. Its proper intervals are nonnegative because all facets are triangles or squares and all vertex figures are triangles. The dual prism also has nonnegative entries by order reversal. Neither is a join of points and squares because it has nine edges. Rank four is necessary for such a local test. The cube has triangular vertex figures and quadrilateral facets, so every interval of rank at most three has nonnegative entry for \(t\ge1/2\). Its rank-four top entry is \(t^2(2t^2-1)\), strictly negative for \(1/2\le t<1/\sqrt3\).
+
+An independent exact calculation tested all 1,330 four-dimensional combinatorial types on five through eight vertices in Firsching’s catalogue. Only the simplex and the double pyramid over a quadrilateral passed. For each other type a negative entry already occurred on an interval of rank at most four. The classification above has a proof independent of the enumeration. [Firsching’s data](https://firsching.ch/polytopes) · [Census checker](four_polytope_check.py) · [Small examples and polynomial checks](check_multichains.py)

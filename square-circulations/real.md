@@ -1,0 +1,20 @@
+# Recovering a potential with a different error budget in each direction
+
+On the \(n\)-cube, an antisymmetric real edge reading \(A(x,y)=-A(y,x)\) would be explained exactly by a potential \(F\) if \(A(x,y)=F(y)-F(x)\) on all edges. A square compares the two orders of changing two coordinates. Suppose its circulation has absolute value at most \(b_{ij}\ge0\) when those coordinates are \(i,j\). In a binary potential game these edge readings can be unilateral payoff differences. Vanishing square circulation is the classical exact-potential test. [Monderer and Shapley, Theorem 2.4](https://www.math.tau.ac.il/~mansour/sem-game-02-03/monderer-potential-96.pdf)
+
+**Proved.** Every admissible \(A\) has a potential with edge error at most \(e_i\ge0\) in direction \(i\) exactly when
+\[
+ 2\sum_{i\in S} e_i\ \ge\ \sum_{\{i,j\}\subset S} b_{ij}
+ \qquad\text{for every subset of coordinates }S.
+\]
+One linear rule \(A\mapsto F\) works for all \(A\) once the budgets are fixed. With positive direction weights \(c_i\), the least universal \(t\) allowing \(e_i=tc_i\) is therefore half the maximum weighted edge density \(\sum_{\{i,j\}\subset S}b_{ij}/\sum_{i\in S}c_i\) over nonempty \(S\). In the uniform case \(b_{ij}=1,\ c_i=1\), this gives \((n-1)/4\). Dotterrer proved the corresponding sharp cubical filling constant over \(\mathbb Z_2\), with the same extremal loop. The sharp uniform constant and that loop already belong to cubical filling theory. [Dotterrer, Lemmas 3.1 and 5.2](https://arxiv.org/pdf/1202.5788)
+
+For necessity, orient increasing edges positively and set \(A_i(x)=\sum_{j<i}b_{ji}x_j\), where \(x_i=0\). Its squares have the prescribed absolute circulations. From zero to the indicator of \(S\), toggle the coordinates in increasing and then, on a separate path, decreasing order. Their path sums differ by the entire right-hand side. A potential has identical sums on these paths, and the permitted errors account for at most \(2\sum_{i\in S} e_i\). This one field tests every subset simultaneously.
+
+For sufficiency, take a uniform random root and a fixed order of coordinates. Define \(F(x)\) to be the expected sum of \(A\) along the path from the root to \(x\) that toggles the differing bits in that order. For an edge in direction \(i\), append it to the root-to-\(x\) path and commute it left past later toggles, canceling a backtrack if necessary. Each later \(j\) costs at most \(b_{ij}\) and needs a swap only if the root and \(x\) differ at \(j\), an event of probability \(1/2\). The error in direction \(i\) is bounded by \(L_i/2\), where \(L_i=\sum_{j\text{ later than }i}b_{ij}\).
+
+A mixture of orders can achieve average load at most \(2e_i\) in every direction. Indeed, for nonnegative \(c_i\), the minimum of \(\sum_i c_i L_i\) is \(\sum_{i<j}b_{ij}\min(c_i,c_j)\), attained by sorting the \(c_i\) in increasing order. Integrating the assumed subset inequalities on \(S_t=\{i:c_i\ge t\}\) over \(t>0\) bounds this minimum by \(2\sum_i c_i e_i\). If \(2e\) were outside the convex hull of the load vectors plus the nonnegative orthant, separation would give a nonnegative \(c\) violating that bound. Averaging the corresponding path potentials proves the claim. The convex hull here is a weighted graphical zonotope. [Postnikov, Proposition 6.3](https://math.mit.edu/~apost/papers/permutohedron_full.pdf)
+
+For example, even if each of the four directions is allowed error \(1/2\), a triangle of three coordinate pairs with budgets \(2,2,2\) already demands total error 3 on those three directions. Additional unused directions cannot pay that deficit. With budgets 1 on the four edges of a star with four leaves, putting error \(1/2\) on each leaf and zero at the center works.
+
+Run the [exact checker](check_real.py) with the workspace Python. It obtains a feasible mixture from the subset criterion in four examples, checks its averaged path potentials against admissible edge readings, and verifies the triangular obstruction for every nonempty coordinate subset. Replacing real readings by angles permits a full turn of hidden flux. [Sharp circle-valued result on the three-cube](NOTES.md)

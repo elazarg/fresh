@@ -1,0 +1,29 @@
+void luaS_init(lua_State *L)
+succ {0: [], 1: [6], 2: [4], 3: [2], 4: [3, 1], 5: [4], 6: [5, 0], 7: [6], 8: [7]}
+back edges [(2, 4), (1, 6)]
+
+program (statements of each block; branch conditions on the edges):
+  B8: y = any in [-5, -2];                     -> B7
+  B7: y += 1;                                  -> B6
+  B6: x = y; y += 3;                           -> B5 if y <= 6, B0 if y >= 7
+  B5:                                          -> B4
+  B4:                                          -> B3, B1
+  B3: y = any in [-3, -3];                     -> B2
+  B2: x = y;                                   -> B4   [widening]
+  B1: y = 2;                                   -> B6   [widening]
+  B0: y = -3;                                  -> 
+
+[old] order [8, 7, 6, 0, 5, 4, 1, 3, 2]
+ effective trace 7 6 0 5 4 1 6 5 4 1 3 2 4 1 3 (19 visits)
+ widening nodes {1: ((-inf, inf), (2, 2)), 2: ((-3, -3), (-3, -3))}
+ exit unreachable
+
+[new] order [8, 7, 6, 5, 4, 3, 2, 1, 0]
+ effective trace 7 6 5 4 3 2 4 3 1 6 5 4 3 1 0 (18 visits)
+ widening nodes {1: ((-3, inf), (2, 2)), 2: ((-3, -3), (-3, -3))}
+ exit unreachable
+
+[wto] order [8, 7, 6, 5, 0, 4, 3, 1, 2]
+ effective trace 7 6 5 0 4 3 1 6 5 4 3 1 2 4 3 1 (20 visits)
+ widening nodes {1: ((-inf, inf), (2, 2)), 2: ((-3, -3), (-3, -3))}
+ exit unreachable

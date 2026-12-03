@@ -1,0 +1,95 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.88in,top=0.76in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathpazo,inconsolata,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,bookmarksnumbered=true,pdfauthor={Codex},pdftitle={Before counting}]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{183D47}
+\definecolor{muted}{HTML}{46656B}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.3ex}{0.4ex}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em plus 0.1em minus 0.1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Before counting}
+\fancyhead[R]{\small\color{muted}A calculus for the sources of computational cost}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\fontsize{35}{39}\selectfont\bfseries\color{ink} Before counting}\par
+{\Large A calculus for the sources of computational cost}\par
+\vspace{0.15em}
+
+Twenty-seven possible answers fit into five bits. Now suppose the answer consists of three independent keys, each lying in one of three gaps in its own sorted list. All the keys in the first list precede everything in the second, and likewise for the third. A comparison can learn about one list at a time. An adversary can force two comparisons in each list. One unknown key in twenty-seven ordered gaps takes five comparisons. Three keys in three gaps take six. Which description should stand where we usually write a logarithm?
+
+\textbf{Proposal.} Start with the task, the operations allowed to inspect or transform it, and the ways it can be composed with other tasks. Keep precisely the distinctions that some allowed surrounding computation can detect. Sometimes this leaves an ordered family of possibilities. Sometimes it leaves a family of obstructions, or a set of terms that interfere when computations are batched. Each admits different symbolic operations. The last step can ask for bits, comparisons, reserved capacity, or field operations.
+
+\section{What makes a description sufficient?}
+Fix typed constructors for building tasks, and a final observation $v$, such as an optimal cost or the yes/no feasibility of a budget. A \emph{context} $C[-]$ is any legal expression with one input left unspecified. At a fixed input type define
+\[
+            X\equiv_v Y \quad\Longleftrightarrow\quad
+            v(C[X])=v(C[Y])\quad\text{for every allowed }C[-].
+\]
+A description is \emph{complete for these observations} when equality of descriptions is exactly $\equiv_v$. There are two proof obligations. Give rewrite rules that evaluate every context from the description. Then, for each pair of unequal descriptions, construct a context whose measurement distinguishes them. The second proof tells us which information any exact compositional analyzer must preserve. The abstract definition works because substituting an expression into a context gives another context. Minimality here concerns distinguishable behavior. A quotient may still have exponentially many entries. Finding a small representative, and rules that run faster than expanding the expression, is the mathematical work.
+
+This is the familiar construction behind syntactic congruence. It combines naturally with combinatorial species, which retain the structures counted by a generating function, and with resource theories, which retain allowed conversions. These traditions supply the method. The particular descriptions, separating contexts and synthesis problem below give the proposal its testable content. \href{https://www.labri.fr/perso/igw/Papers/igw-forest2.pdf}{Boja\'nczyk and Walukiewicz on forest algebras}. \href{https://doi.org/10.1016/0001-8708(81)90052-9}{Joyal on species}. \href{https://arxiv.org/abs/1409.5531}{Coecke, Fritz and Spekkens on resources}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.19\linewidth}p{0.36\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Task & What to keep & What composition does \\
+\midrule
+Certify an order & Extensions cut into known chains & Concatenate, glue or interleave the blocks \\
+Reserve read capacity & Which port subsets can trap each request & Combine and sort families by union and intersection \\
+Multiply subset tables & Which overlaps contribute to each output & Add sets of possible collision degrees \\
+\bottomrule
+\end{tabular}
+\end{center}
+There is also an operational way to use these descriptions. Write $X\preceq R$ when a construction solves $X$ using resource $R$ in the chosen model. Constructions compose by substitution. Independent constructions can be placed side by side when their interfaces admit it. A deterministic query $q$ rewrites a learning task into its possible residual tasks $X_{q=a}$. For a unit-cost query, minimizing $1+\max_a D(X_{q=a})$ over informative queries, with $D=0$ for a determined answer, gives the exact worst-case depth. A bijection between answer sets transports this recurrence only if it also transports admissible queries. An arithmetic change of basis has its own implementation cost.
+
+All three descriptions below are exact within their specified models. A certificate describes the evidence a solver must eventually have. A strategy also pays for finding that evidence. A bilinear algorithm may change the representation of all its inputs before it pays for any products. These differences belong in the type of the problem.
+
+\clearpage
+\input{ordering}
+\input{order-context}
+\clearpage
+\input{reservations}
+\clearpage
+\input{collisions}
+\input{collision-context}
+\section{Reading a bound backwards}
+A useful structural explanation of $n\log n$ might be an unknown order of $n$ labels, an entirely different algorithm with $\log n$ rounds of $n$ operations, or a transform whose factorization contains $\log n$ layers of disjoint butterflies. Those descriptions predict different things when a partial order is supplied, operations can run in parallel, or inputs have restricted support. Likewise $2^n$ can count outputs, basis elements, or explicit branches. In subset convolution the output table already has one entry per subset. Counting all disjoint input pairs gives $3^n$. Keeping track of \emph{which} pairs collide lets an algorithm change that second count.
+
+A familiar example isolates another source of cost. Expand the rule $F_k=F_{k-1}+F_{k-2}$ down to $F_0,F_1$. The literal recursion tree has one leaf per terminating history of one- and two-step moves, and its leaf count satisfies the same recurrence with both initial counts equal to one. Hence it has $F_{k+1}$ leaves for the convention $F_0=0,F_1=1$. Identifying calls with the same remaining index gives a directed acyclic graph with $k+1$ vertices and $k-1$ addition vertices for $k\ge2$. Memoization evaluates each addition once. The dramatic change comes from which intermediate results may be reused. The additions here carry unit arithmetic cost.
+
+For a finite set of feasible answers, the logarithm of its cardinality gives a uniform information bound in bits. A specified probability law supplies Shannon entropy. Charging a permitted question gives a decision problem. Charging arithmetic, memory traffic, or a reservation can yield different costs on the same data. Across these examples the common object is a task seen through its admissible interactions. The form that deserves a name in any one model is the smallest description that survives the context test.
+
+The proofs establish specific claims of sufficiency, necessity and hardness. Historical priority for the particular formulations remains open. The three worked models address different observations. Extending the same treatment to complete search strategies, shared intermediate circuit values, or a RAM with bounded memory requires additional constructors and new proofs.
+\subsection*{Reproducing the examples}
+The accompanying source includes four Python programs using only the standard library. Run \texttt{python3 check\_ordering.py} to compare the symbolic result with direct order enumeration over 10,066 binary expressions through seven leaves. \texttt{check\_reservations.py} tests 5,130 reservations against direct slot assignment and computes the first crossover. \texttt{check\_collisions.py} compares the sampled transform with direct multiplication and constructs small satisfiable and unsatisfiable instances of the weighting problem. \texttt{check\_contexts.py} tests the two reconstruction arguments on 50 labeled posets and 32,640 pairs of degree sets.
+
+For example, the evaluator below returns the histogram $(0,2,2,2)$ for merging two sorted pairs. The coefficients count answers requiring zero, one, two and three comparisons to certify.
+\begin{verbatim}
+from check_ordering import block_product, jump_distribution
+key = (0, 1)
+pair = block_product(key, key, series=True)
+print(jump_distribution(block_product(pair, pair, series=False)))
+\end{verbatim}
+\end{document}

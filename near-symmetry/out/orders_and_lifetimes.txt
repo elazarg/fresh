@@ -1,0 +1,24 @@
+== two classes, direct leak: n=6, dim K=2, ||R||=1.333, ||L_j|| j=1..8: 3.33e-01 2.22e-01 1.48e-01 9.88e-02 6.58e-02 4.39e-02 2.93e-02 1.95e-02  -> k=1
+  eps=0.02: 1-|l2|=6.579e-03  T(f)=103  T(F_k)=103  guaranteed T(F_k)>=12.5  ||F_k-f||=0.000e+00 (bound 2.740e-02)
+  eps=0.01: 1-|l2|=3.311e-03  T(f)=207  T(F_k)=207  guaranteed T(F_k)>=25  ||F_k-f||=0.000e+00 (bound 1.351e-02)
+  eps=0.005: 1-|l2|=1.661e-03  T(f)=415  T(F_k)=415  guaranteed T(F_k)>=50  ||F_k-f||=0.000e+00 (bound 6.711e-03)
+  eps=0.0025: 1-|l2|=8.319e-04  T(f)=831  T(F_k)=831  guaranteed T(F_k)>=100  ||F_k-f||=0.000e+00 (bound 3.344e-03)
+  fitted slope of log(1-|lambda_2|) vs log(eps): 0.994   (predicted k=1)
+== ladder h=1: n=8, dim K=2, ||R||=4.000, ||L_j|| j=1..8: 9.68e-17 3.33e-01 7.78e-01 1.59e+00 3.20e+00 6.40e+00 1.28e+01 2.56e+01  -> k=2
+  eps=0.08: 1-|l2|=1.797e-03  T(f)=305  T(F_k)=384  guaranteed T(F_k)>=9.77  ||F_k-f||=8.000e-02 (bound 4.706e-01)
+  eps=0.04: 1-|l2|=4.878e-04  T(f)=1265  T(F_k)=1419  guaranteed T(F_k)>=39.1  ||F_k-f||=4.000e-02 (bound 1.905e-01)
+  eps=0.02: 1-|l2|=1.274e-04  T(f)=5135  T(F_k)=5439  guaranteed T(F_k)>=156  ||F_k-f||=2.000e-02 (bound 8.696e-02)
+  eps=0.01: 1-|l2|=3.257e-05  T(f)=20674  T(F_k)=21278  guaranteed T(F_k)>=625  ||F_k-f||=1.000e-02 (bound 4.167e-02)
+  fitted slope of log(1-|lambda_2|) vs log(eps): 1.929   (predicted k=2)
+== ladder h=2: n=10, dim K=2, ||R||=8.000, ||L_j|| j=1..8: 9.08e-17 1.26e-16 2.83e-01 6.61e-01 6.92e-01 1.78e-01 2.05e+00 3.79e+00  -> k=3
+  eps=0.08: 1-|l2|=1.416e-04  T(f)=3776  T(F_k)=4894  guaranteed T(F_k)>=7.63  ||F_k-f||=7.360e-02 (bound 1.778e+00)
+  eps=0.04: 1-|l2|=1.943e-05  T(f)=31571  T(F_k)=35676  guaranteed T(F_k)>=61  ||F_k-f||=3.840e-02 (bound 4.706e-01)
+  eps=0.02: 1-|l2|=2.545e-06  T(f)=256663  T(F_k)=272369  guaranteed T(F_k)>=488  ||F_k-f||=1.960e-02 (bound 1.905e-01)
+  eps=0.01: 1-|l2|=3.256e-07  T(f)=2067177  T(F_k)=2128582  guaranteed T(F_k)>=3.91e+03  ||F_k-f||=9.900e-03 (bound 8.696e-02)
+  fitted slope of log(1-|lambda_2|) vs log(eps): 2.922   (predicted k=3)
+== ladder h=3: n=12, dim K=2, ||R||=12.000, ||L_j|| j=1..8: 8.56e-17 2.31e-16 1.68e-16 3.16e-01 7.36e-01 7.71e-01 7.48e-01 1.92e+00  -> k=4
+  eps=0.16: 1-|l2|=1.492e-04  T(f)=2500  T(F_k)=4644  guaranteed T(F_k)>=0.221  ||F_k-f||=1.385e-01 (bound -2.087e+00)
+  eps=0.08: 1-|l2|=1.131e-05  T(f)=47146  T(F_k)=61309  guaranteed T(F_k)>=3.53  ||F_k-f||=7.411e-02 (bound 2.400e+01)
+  eps=0.04: 1-|l2|=7.769e-07  T(f)=789171  T(F_k)=892180  guaranteed T(F_k)>=56.5  ||F_k-f||=3.846e-02 (bound 9.231e-01)
+  eps=0.02: 1-|l2|=5.090e-08  T(f)=4000001  T(F_k)=4000001  guaranteed T(F_k)>=904  ||F_k-f||=1.961e-02 (bound 3.158e-01)
+  fitted slope of log(1-|lambda_2|) vs log(eps): 3.841   (predicted k=4)

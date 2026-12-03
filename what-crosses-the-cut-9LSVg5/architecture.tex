@@ -1,0 +1,67 @@
+\section{Cut a computation before measuring it}\label{sec:cut}
+
+A cut separates already available data $h\in H$ from whatever may still happen $c\in C$. For a total exact function, write its \emph{continuation table} as $M(h,c)=F(h,c)$. Its row $r_h$ is the remaining task after history $h$. More generally put a set $A(h,c)$ of permitted answers in each cell. A promise excluding a cell imposes no condition on its answer. The message across a one-way cut has carrier $S$. An implementation must exhibit maps
+\[
+             h\ \xrightarrow{e}\ s\in S,\qquad
+             (s,c)\ \xrightarrow{d}\ o,\qquad
+             d(e(h),c)\in A(h,c).
+\]
+Specifying the operations available to $e,d$, the sources of their inputs, and which results can be shared makes this an operational question. A resource bound asserts that such a factorization exists using the stated resources. A lower bound exhibits a constraint that every such factorization must obey. Work, storage, communication, and latency price different parts of this same diagram.
+
+For an exact function with all pairs legal and arbitrary deterministic local computation, the minimum message alphabet is the set of distinct rows. If $r_h\ne r_{h'}$, a separating column forces different messages. Sending the row's name suffices. If the implementation stores any adequate message, the row is a function of that message on the used states. This gives a canonical quotient before taking a logarithm. Deterministic one-way communication, Myhill--Nerode residual languages and ordered decision diagrams are classical instances. \href{https://doi.org/10.1109/TC.1986.1676819}{Bryant on decision diagrams}. \href{https://arxiv.org/abs/1904.08802}{Van Heerdt et al. on automata as algebras}.
+
+At the level of tables there is already a symbolic calculus. Given named input maps $\alpha_i,\beta_i$ and an output operation $\mu$, write
+\[
+    F(h,c)=\mu\big(F_1(\alpha_1(h),\beta_1(c)),\ldots,
+                         F_k(\alpha_k(h),\beta_k(c))\big).
+\]
+Separate projections give independent inputs when every tuple is legal. Using the same projection twice copies an input. A tuple, a sum and a parity are different choices for $\mu$. Substitution composes these expressions. Which maps may be used and what they cost are part of the model. Thus one can ask exactly when replacing each $F_i$ by a smaller description commutes with the allowed wiring.
+
+There is a second elementary rule for acquiring evidence. On a set of admissible worlds $X$, measurements $E$ suffice to determine a target $Q$ precisely when $E(x)=E(x')$ implies $Q(x)=Q(x')$. Combining fixed measurements intersects their indistinguishability relations. An adaptive measurement restricts $X$ to the observed fiber before the next rule is used. When $E$ and $Q$ are linear maps on an ambient space this criterion becomes
+\[
+                   (X-X)\cap\ker E\ \subseteq\ \ker Q.
+\]
+The difference set contains only differences of legal worlds. This one line will have two rather different consequences. For unrestricted hidden vectors it gives the span test of Section~\ref{sec:probes}. For hidden products it retains a rank restriction which permits joint decoding in Section~\ref{sec:decode}.
+
+\subsection*{Local descriptions can build a whole algorithm}
+
+Let independent input positions be the leaves of a fixed binary tree. At a node with leaf set $S$, the past is an assignment to $S$ and the future is an assignment to its complement. An internal gate receives one message from each child. The root supplies the answer. Two familiar machine models have simultaneous sharp solutions at \emph{every} wire.
+
+\begin{proposition}[Exact interfaces on a tree]
+For total inputs and deterministic gates with unrestricted transition tables, the minimum alphabet at each wire is its set of residual rows. A single implementation attains all these minima at once. For a scalar field-valued table, with input symbols represented by basis vectors, every internal gate bilinear, and a linear scalar readout, the corresponding simultaneous minima are the ranks of the cut matrices.
+\end{proposition}
+\begin{proof}
+In the first model, merge two child classes by concatenating representatives and taking the parent's row. Replacing the first representative preserves all answers with the second fixed, and then replacing the second also preserves them. All those intermediate assignments are legal. Thus the gate is well-defined. Any working algorithm induces a sufficient message at every cut, proving necessity.
+
+For the second model, let $E_S$ be the free vector space on assignments to $S$, and let $N_S$ be the kernel of the linear map taking a formal combination of assignments to the same combination of residual rows. Send its class in $E_S/N_S$. Merging disjoint children $S,T$ maps $([u],[v])$ to $[u\otimes v]$. If $u\in N_S$, pairing against every assignment to $T$ and the exterior gives zero, hence $u\otimes v\in N_{S\cup T}$. The same argument applies to the other child. The operation is bilinear on the quotients and the root recovers the answer. For necessity, fixing the exterior makes the remainder of any such circuit a linear functional of the given wire. The cut matrix therefore factors through its wire space, which must have dimension at least the matrix rank.
+\end{proof}
+
+The linear construction is the exact tree tensor factorization behind tensor-train and hierarchical formats. A wire dimension counts field coordinates. The size and cost of a gate must be charged separately when it matters. For example, a table representing an arbitrary function on two $k$-bit messages may itself be exponentially large. \href{https://doi.org/10.1137/090752286}{Oseledets on tensor-train decomposition}. \href{https://arxiv.org/abs/1810.01262}{Falc\'o, Hackbusch and Nouy on tree-based formats}.
+
+\subsection*{Promises and shared information change the answer}
+
+For a relation-valued table, a subset $U$ of histories can send the same message precisely when
+\[
+                    \bigcap_{h\in U} A(h,c)\ne\varnothing
+                          \quad\text{for every }c .
+\]
+Necessity is the decoder condition. Conversely choose a common answer for each column. The minimum alphabet size is therefore the least number of compatible subsets covering all histories. A possibly overlapping cover works because the encoder can choose one containing block for each history. With arbitrary relations, even three pairwise compatible histories can collectively fail, as the permitted sets $\{1,2\},\{2,3\},\{1,3\}$ illustrate on one column. With partial single-valued functions, every conflict has a pairwise witness. The minimum becomes the chromatic number of the graph joining histories that require different answers on a common legal future.
+
+A small example gives a genuine many-copy saving. Take the five vertices of a cycle, let the sender hold a vertex, and let the receiver hold an incident edge and ask which endpoint was held. The conflict graph is the cycle, requiring three messages. For two independent copies, histories are lattice points $(i,j)$ modulo five. They conflict when each coordinate is equal or adjacent and at least one differs. Sending $i+2j\pmod5$ uses five messages and separates every conflict. In a compatible class, the occupied columns across any two cyclically consecutive rows form an independent set in the five-cycle, with no repetitions, hence contain at most two points. Summing over consecutive row pairs gives at most five points per class. Twenty-five histories therefore need five messages. The optimal per-copy rate has already improved from $\log_2 3$ to $\tfrac12\log_2 5$ at two copies when measured in log alphabet size. This is the zero-error side-information setting. \href{https://doi.org/10.1109/TIT.1976.1055607}{Witsenhausen on zero-error side information}.
+
+Promises can also prevent simultaneous minimization across wires. Suppose two separated leaves hold bits $x,y$ promised equal, and a root with no private input must report their value. At either cut alone the opposite input already determines the answer, so the one-sided minimum alphabet is one. A root receiving two constants cannot solve the task. Either leaf can supply the required bit, giving two incomparable optimal resource allocations. This is why the general object must retain joint legality and the wiring under which messages are to be assembled. The replacement-of-representatives proof identifies exactly where independent inputs helped.
+
+The direction of a cut also carries information. To recover $x_i$ when the sender has $x\in\{0,1\}^n$ and the receiver has $i$, the $2^n$ different rows force $n$ bits in one direction. If the receiver may first send $i$, then $\lceil\log_2 n\rceil+1$ bits suffice for the two messages. Counting the two possible answers alone would miss the distinction.
+
+\subsection*{Where entropy and ordinary dynamic programming enter}
+
+Give histories a probability law. It induces a law $p_r$ on residual rows. For total exact tasks with a prefix-free one-way message, these rows can be Huffman-coded. The minimum expected length lies in $[H(p),H(p)+1)$ bits. Indeed the code lengths $\lceil-\log_2 p_r\rceil$ satisfy Kraft's inequality on the positive-probability rows, and the lower bound is the entropy bound for prefix codes. Here the support of the law is the allowed source. Under independent repetitions with the tuple of answers required, per-copy optimal expected length converges to $H(p)$. This identifies a particular structural object whose entropy is being measured. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{Shannon on source coding}.
+
+Changing the allowed error changes the factorizations. For equality of $n$-bit words, deterministic one-way communication needs $n$ bits because every word has a different equality row. With free shared randomness, the sender can send the two parities of its word against two independent uniform binary test vectors. The receiver checks both on its own word. Equal words always pass. A nonzero difference passes both tests with probability $1/4$. Formally, a public-coin protocol allows a distribution over factorizations and measures success on each legal cell. The requirement on outcomes and the allowed machine both belong in the description.
+
+For a different familiar example, suppose a region of a constraint problem meets its exterior on variables $B$. Let its factors $f$ take values in a commutative semiring with operations $\oplus,\otimes$. Keep the function on boundary assignments
+\[
+          Z(b)=\bigoplus_{\text{interior assignments }u}
+                       \ \bigotimes_{f\text{ in the region}} f(b,u).
+\]
+Two regions with disjoint interiors multiply their tables entrywise on compatible boundary assignments. Hiding a boundary variable sums over it. Distributivity proves these rules by expanding both sides. If pinning each boundary assignment is permitted, different tables are distinguished by pinning the differing entry and hiding the boundary. For domains of size $q$, a tree decomposition with bags of size at most $k+1$ costs $O(q^{k+1})$ semiring operations per elementary introduce, forget or join step when local factors cost constant time per table entry. This is the usual bounded-treewidth algorithm. Starting in the semiring of formal polynomials with named choices preserves the derivations. Evaluating the symbols later in a counting, Boolean or min-plus semiring yields different questions about those derivations. \href{https://cba.mit.edu/events/03.11.ASE/docs/Aji.pdf}{Aji and McEliece on the generalized distributive law}. \href{https://www.cs.ucdavis.edu/~green/papers/pods07.pdf}{Green, Karvounarakis and Tannen on provenance}.

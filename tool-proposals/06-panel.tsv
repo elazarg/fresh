@@ -1,0 +1,21 @@
+id	seed	prompt	reader	rank	decision	reason
+N01	aftertaste	change	A	2	fund	Quicksort explains the permanent cuts, but the same fixed tournament must keep enough pivots usable for every permutation.
+N02	twist	open	A	9	reserve	The frozen stretches provide a useful local test, but the quadratic gate has little structure to guide a global connectivity proof.
+N03	carry	change	A	8	reserve	Checking rotations by subtree parity gives a clean start, but the lifting problem may reduce to standard matching normal forms.
+N04	shadow price	open	A	3	investigate	Two-pair prices probe which demands share a cheap cut, giving a concrete test for a higher-order obstruction.
+N05	aftertaste	open	A	6	investigate	The recursion gives explicit polynomials, and summing them by depth creates a concrete route to either reconstruction or a collision.
+N06	twist	change	A	4	investigate	The three-cycle generators reduce the task to finding their transported supports without traversing all extensions.
+N07	carry	open	A	5	investigate	A local exchange can be cheap while a long sequence accumulates spare tokens, making the uniform bound a genuine scheduling question.
+N08	shadow price	change	A	7	reserve	Sparse sumset constructions suggest a lower bound from the first peg move alone, bypassing much of the proposed route geometry.
+N09	hollow	open	A	10	reserve	Perfect covers can obstruct an initial transfer, but that alone gives little leverage on a growing deficit along arbitrary routes.
+N10	hollow	change	A	1	fund	The linear-to-quadratic gap is sharp enough to guide a week, and cyclic trace gives leverage beyond prefix independence.
+N01	aftertaste	change	B	2	fund	Pivot comparisons stay fixed within each surviving block, so competition for splitters gives a concrete route to lower bounds.
+N02	twist	open	B	9	reserve	The braid defect is explicit, but the pitch gives little evidence that long active rows avoid further small orbits.
+N03	carry	change	B	8	reserve	Only rotations with three odd child blocks can change pairs, giving standard rotation normal forms a likely foothold.
+N04	shadow price	open	B	4	investigate	Minimizing over orientations of matched pairs can hide terminal cuts, making size-two quotes a plausible but uncertain certificate for a tree.
+N05	aftertaste	open	B	5	investigate	Summing the subtree clock polynomials by depth creates a concrete reconstruction problem with room for exact collisions.
+N06	twist	change	B	7	reserve	Conjugates of the hexagon cycles already determine the alternating factors, leaving the problem of finding their supports without enumerating extensions.
+N07	carry	open	B	3	investigate	Local binary and ternary carries leave open whether independent conversions can share the same temporary slots.
+N08	shadow price	change	B	10	reserve	A generic sparse layout and its translate may already force a large charge on the first peg move.
+N09	hollow	open	B	6	investigate	Perfect-cover shells give a concrete way to bound how much radius must be freed before the first covering ball can shrink.
+N10	hollow	change	B	1	fund	The gap between a linear cycle construction and quadratic prefix independence gives cyclic trace a precise test.

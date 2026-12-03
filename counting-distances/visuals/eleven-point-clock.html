@@ -1,0 +1,214 @@
+<div id="witness-clock">
+  <h2>The eleven-point clock</h2>
+  <div class="viz-controls clock-tools">
+    <button type="button" class="btn" data-control="back">Previous tick</button>
+    <button type="button" class="btn btn-primary" data-control="next">Next tick</button>
+    <label class="form-label">Observer rule
+      <select class="form-select" data-control="rule">
+        <option value="exact">Exact disagreement</option>
+        <option value="low">Gaussian · σ = 0.01</option>
+        <option value="medium">Gaussian · σ = 0.04</option>
+      </select>
+    </label>
+  </div>
+  <div class="clock-view">
+    <svg class="clock-network" role="img" aria-labelledby="clock-desc">
+      <desc id="clock-desc"></desc>
+      <g data-layer="fill"></g><g data-layer="edges"></g><g data-layer="outline"></g><g data-layer="points"></g>
+    </svg>
+    <div class="clock-key">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="text-small text-muted tabular-nums" data-read="tick"></div>
+        <h2 class="tabular-nums" data-read="count"></h2>
+        <div class="text-small text-muted" data-read="threshold"></div>
+        <div class="text-small triangle-label" data-read="example"></div>
+      </div>
+      <div>
+        <h3>Distances from point 0</h3>
+        <div class="clock-dist tabular-nums" data-read="dist"></div>
+      </div>
+    </div>
+  </div>
+  <details class="clock-detail">
+    <summary class="cursor-interaction">Inspect the 11 observer votes</summary>
+    <div class="viz-controls clock-probe">
+      <label class="form-label">Compare point 0 with
+        <select class="form-select" data-control="pair"></select>
+      </label>
+      <div class="tabular-nums" aria-live="polite" data-read="result"></div>
+    </div>
+    <table class="table table-sm tabular-nums">
+      <thead><tr><th scope="col">Observer</th><th scope="col" class="text-end">To 0</th><th scope="col" class="text-end" data-read="other"></th><th scope="col" class="text-end">Vote</th></tr></thead>
+      <tbody data-read="votes"></tbody>
+    </table>
+  </details>
+</div>
+<style>
+#witness-clock {container-type:inline-size; color:var(--foreground)}
+#witness-clock .clock-tools {margin-top:calc(var(--font-size-base) * .75)}
+#witness-clock .clock-view {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:var(--font-size-base);margin-block:var(--font-size-base)}
+#witness-clock .clock-network {width:100%;height:auto;aspect-ratio:1.12;overflow:visible;display:block}
+#witness-clock .clock-key {display:grid;gap:calc(var(--font-size-base)*1.5)}
+#witness-clock .triangle-label {margin-top:calc(var(--font-size-base)*.3)}
+#witness-clock .clock-dist {display:grid;grid-template-columns:max-content max-content;column-gap:var(--font-size-base);row-gap:calc(var(--font-size-base)*.2);margin-top:calc(var(--font-size-base)*.4)}
+#witness-clock .clock-detail {border-top:1px solid var(--border);padding-top:calc(var(--font-size-base)*.65)}
+#witness-clock summary {width:fit-content}
+#witness-clock .clock-probe {margin-block:var(--font-size-base)}
+#witness-clock .clock-network .chord {stroke:var(--muted-foreground);stroke-width:1.3;opacity:.67}
+#witness-clock .clock-network .marked {stroke:var(--viz-series-1);stroke-width:3;fill:none;pointer-events:none}
+#witness-clock .clock-network .face {fill:var(--viz-series-1);opacity:.12;pointer-events:none}
+#witness-clock .clock-network .point {fill:var(--foreground)}
+#witness-clock .clock-network .vertex-label {fill:var(--foreground);text-anchor:middle;dominant-baseline:central}
+@media(prefers-reduced-motion:no-preference){
+  #witness-clock .clock-network .enter {stroke-dasharray:1;animation:witness-draw .32s ease-out both}
+  @keyframes witness-draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@container (max-width:460px){
+  #witness-clock .clock-view {grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.5)}
+  #witness-clock .clock-network {max-height:295px}
+  #witness-clock .clock-key {display:flex;justify-content:space-around;gap:calc(var(--font-size-base)*.5);flex-wrap:wrap}
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('witness-clock');
+  const control = name => root.querySelector('[data-control="' + name + '"]');
+  const read = name => root.querySelector('[data-read="' + name + '"]');
+  const layer = name => root.querySelector('[data-layer="' + name + '"]');
+  const n = 11;
+  const seed = [0,6,8,8,10,10,10,10,8,8,6];
+  const svg = root.querySelector('.clock-network');
+  const detail = root.querySelector('details');
+  const ruleInput = control('rule');
+  const pairInput = control('pair');
+  for (let i = 1; i < n; i++) pairInput.add(new Option(String(i), String(i)));
+  const sigmas = {low:0.01, medium:0.04};
+  const votesFor = (row, gap, rule) => Array.from({length:n}, (_,z) => {
+    const delta = row[z] - row[(z-gap+n)%n];
+    return rule === 'exact' ? Number(delta !== 0) : -Math.expm1(-delta*delta/(8*sigmas[rule]**2));
+  });
+  function nextDistance(votes, rule) {
+    const sum = votes.reduce((a,b) => a+b, 0);
+    return rule === 'exact' ? sum : Math.sqrt(sum/n);
+  }
+  const rows = {};
+  for (const rule of ['exact','low','medium']) {
+    rows[rule] = [rule === 'exact' ? seed : seed.map(x => Math.sqrt(x/n))];
+    for (let t=0; t<10; t++) {
+      const row = rows[rule][t];
+      const half = [1,2,3,4,5].map(g => nextDistance(votesFor(row,g,rule),rule));
+      rows[rule].push([0,...half,...half.slice().reverse()]);
+    }
+  }
+  let state = {tick:1, rule:'exact', pair:1};
+  let previousEdges = new Set();
+  function restore(snapshot) {
+    const s = snapshot?.modelContent || {};
+    state = {
+      tick:Number.isInteger(s.tick) && s.tick>=0 && s.tick<=10 ? s.tick : 1,
+      rule:['exact','low','medium'].includes(s.rule) ? s.rule : 'exact',
+      pair:Number.isInteger(s.pair) && s.pair>=1 && s.pair<n ? s.pair : 1
+    };
+    detail.open = snapshot?.privateContent?.showVotes === true;
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{...state}, privateContent:{showVotes:detail.open}})?.catch(() => {});
+  }
+  function element(name, attrs, parent) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+    for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    parent.appendChild(el);
+    return el;
+  }
+  function draw(animate=false) {
+    const {tick,rule} = state;
+    const row = rows[rule][tick];
+    const long = (i,j) => rule === 'exact' ? row[(j-i+n)%n]===10 : row[(j-i+n)%n]>.9;
+    const edges = [], triangles = [];
+    for (let i=0;i<n;i++) for (let j=i+1;j<n;j++) if(long(i,j)) {
+      edges.push([i,j]);
+      for (let k=j+1;k<n;k++) if(long(j,k)&&long(i,k)) triangles.push([i,j,k]);
+    }
+    const {width:w,height:h} = svg.getBoundingClientRect();
+    if (!w || !h) return;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const radius = Math.max(10,Math.min(w,h)/2 - 24);
+    const pos = (i, r=radius) => {
+      const angle = -Math.PI/2 + i*2*Math.PI/n;
+      return [w/2 + r*Math.cos(angle), h/2 + r*Math.sin(angle)];
+    };
+    for(const g of svg.querySelectorAll('g[data-layer]')) g.replaceChildren();
+    const chosen = triangles[0];
+    if(chosen) {
+      const points = chosen.map(i=>pos(i).join(',')).join(' ');
+      element('polygon',{points,class:'face'},layer('fill'));
+      element('polygon',{points,class:'marked'},layer('outline'));
+    }
+    const current = new Set();
+    for(const [i,j] of edges) {
+      const [x1,y1]=pos(i), [x2,y2]=pos(j);
+      const id=i+'-'+j;
+      current.add(id);
+      element('line',{x1,y1,x2,y2,pathLength:1,class:'chord'+(animate&&!previousEdges.has(id)?' enter':'')},layer('edges'));
+    }
+    previousEdges=current;
+    for(let i=0;i<n;i++) {
+      const [cx,cy]=pos(i), [x,y]=pos(i,radius+16);
+      element('circle',{cx,cy,r:3.7,class:'point'},layer('points'));
+      element('text',{x,y,class:'vertex-label text-small'},layer('points')).textContent=i;
+    }
+    read('tick').textContent='Tick '+tick+' of 10';
+    read('count').textContent=triangles.length+' '+(triangles.length===1?'triangle':'triangles');
+    read('threshold').textContent=rule==='exact'?'Edges of length 10':'Edges longer than 0.9';
+    read('example').textContent=chosen?'Highlighted points '+chosen.join(', '):'';
+    root.querySelector('#clock-desc').textContent='Tick '+tick+'. '+edges.length+' edges and '+triangles.length+' triangles. '+read('threshold').textContent+'. '+read('example').textContent;
+    // Symmetry makes points equidistant in pairs. Group using the displayed precision.
+    const groups = new Map();
+    for(const distance of row.slice(1).sort((a,b)=>a-b)) {
+      const label=rule==='exact'?String(distance):distance.toFixed(9);
+      groups.set(label,(groups.get(label)||0)+1);
+    }
+    const grid=read('dist');
+    grid.replaceChildren();
+    for(const [value,count] of groups) {
+      const val=document.createElement('span'), num=document.createElement('span');
+      val.textContent=value; num.textContent=count+' points'; num.className='text-muted';
+      grid.append(val,num);
+    }
+  }
+  function inspect() {
+    const {tick,rule,pair} = state, row=rows[rule][tick];
+    const votes=votesFor(row,pair,rule);
+    const fmt=(x,places=9)=>rule==='exact'?String(x):x.toFixed(places);
+    read('other').textContent='To '+pair;
+    read('result').textContent='Next distance '+fmt(nextDistance(votes,rule));
+    const body=read('votes');
+    body.replaceChildren();
+    votes.forEach((vote,z)=>{
+      const tr=body.insertRow();
+      [String(z),fmt(row[z],6),fmt(row[(z-pair+n)%n],6),fmt(vote,5)].forEach((s,index)=>{
+        const td=tr.insertCell();
+        td.textContent=s;
+        if(index) td.className='text-end';
+      });
+    });
+  }
+  function render(animate=false) {
+    ruleInput.value=state.rule; pairInput.value=String(state.pair);
+    control('back').disabled=state.tick===0; control('next').disabled=state.tick===10;
+    draw(animate); inspect();
+  }
+  control('back').onclick=()=>{if(state.tick>0){state.tick--;render(true);save();}};
+  control('next').onclick=()=>{if(state.tick<10){state.tick++;render(true);save();}};
+  ruleInput.onchange=()=>{state.rule=ruleInput.value;render(true);save();};
+  pairInput.onchange=()=>{state.pair=Number(pairInput.value);inspect();save();};
+  // Handle user toggles separately so host restores do not write snapshots back.
+  detail.querySelector('summary').addEventListener('click',()=>setTimeout(save,0));
+  window.addEventListener('openai:set_globals',ev=>{
+    if(ev.detail?.globals && 'widgetState' in ev.detail.globals){restore(ev.detail.globals.widgetState);render();}
+  });
+  restore(window.openai?.widgetState);
+  render();
+  new ResizeObserver(()=>draw()).observe(svg);
+})();
+</script>

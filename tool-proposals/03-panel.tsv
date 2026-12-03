@@ -1,0 +1,21 @@
+id	seed	prompt	reader	rank	decision	reason
+Q10	crease	open	A	1	fund	The star and triangle expose information absent from boundary currents, and the signs of crease normals give a concrete route to recovering tree cuts.
+Q06	inside out	push	A	2	fund	The voltage triples isolate hub relaxation, and the first-order identity makes higher-order cancellation across junctions a sharp question.
+Q04	crease	push	A	3	fund	The four-point examples show the value of simultaneous pairing, and signed sumsets isolate the gap between algebraic representation and feasible folding.
+Q05	inside out	open	A	4	investigate	The six-point example turns pairwise feasibility into an impossible directed circuit, pointing toward a characterization through minimal infeasible subsystems.
+Q01	residue	open	A	5	investigate	The equal-margin antipodal example makes holonomy tangible, and the role of extra points gives a concrete way to probe sharp margin bounds.
+Q03	pause	open	A	6	investigate	The square checks the four-mark coefficient, and paired coincidences offer a focused test of what vertex-deleted spectra retain.
+Q02	residue	push	A	7	investigate	The theta commutator makes the constraint visible, and the bounded-degree question measures how costly the same permutation can become.
+Q09	pause	push	A	8	reserve	The six-cycle shows that a pause can reverse winding, with a quantitative question once path connectivity settles reachability in that example.
+Q08	owe	push	A	9	reserve	The five-person ledger gives a clear fractional obstruction, while the repair question needs a precise model of permitted changes.
+Q07	owe	open	A	10	reserve	The four-event example shows why order matters, and two-chain prefixes paired with bounded stack states already give polynomial search for each fixed bound.
+Q10	crease	open	B	1	fund	The star and triangle show that crease data can distinguish networks with identical boundary currents, and leaf trees give a concrete reconstruction problem.
+Q06	inside out	push	B	2	fund	The quartic coincidence and delayed hub motion make it worth testing whether higher-order interactions can cancel across junctions.
+Q01	residue	open	B	3	fund	The diameter example turns holonomy into a sharp robustness question, and fixed points could change the extremal geometry.
+Q04	crease	push	B	4	investigate	The two four-mark examples expose how folding changes future pairings, and the signed-sumset bound gives a clear benchmark.
+Q05	inside out	open	B	5	investigate	The cyclic inequalities give a genuine three-segment obstruction and suggest a route from coupled difference constraints to realization results.
+Q03	pause	open	B	6	investigate	The square makes the coefficient tangible, and two paired revisits give a specific place to look for information beyond vertex deletions.
+Q02	residue	push	B	7	investigate	The theta commutator makes the residue concrete, and bounded degree gives the walk-length distortion question a focused first case.
+Q09	pause	push	B	8	reserve	The winding example is clean, and the path reduction suggests beginning with how far local recoloring moves must transport winding.
+Q08	owe	push	B	9	reserve	The five-person example motivates fractional feasibility, but the proposed local repair needs a specified move before its cost can be assessed.
+Q07	owe	open	B	10	reserve	The commutator illustrates order dependence, while a grid of chain prefixes with bounded reduced words already yields a fixed-parameter algorithm.

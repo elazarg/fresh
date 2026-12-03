@@ -1,0 +1,12 @@
+baa   = abb   rules baa>abb                      width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+baaa  = aabb  rules baaa>aabb                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+baaa  = abab  rules baaa>abab                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+baaa  = abbb  rules baaa>abbb                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+baba  = aaab  rules aaab>baba                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+babb  = aaaa  rules babb>aaaa babaaaa>aaaaabb    width of (w, nf(w)): L=8:2  L=16:3  L=24:3  L=32:3
+babb  = abaa  rules babb>abaa bababaa>abaaabb    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+bbaa  = aaab  rules bbaa>aaab                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+bbab  = aaaa  rules bbab>aaaa bbaaaaa>aaaabab    width of (w, nf(w)): L=8:3  L=16:3  L=24:3  L=32:3
+bbab  = aaba  rules bbab>aaba bbaaaba>aababab    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+bbba  = aaab  rules bbba>aaab                    width of (w, nf(w)): L=8:2  L=16:2  L=24:2  L=32:2
+ba    = ab    rules ba>ab                        width of (w, nf(w)): L=8:4  L=16:6  L=24:8  L=32:>8

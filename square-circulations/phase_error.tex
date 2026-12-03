@@ -1,0 +1,32 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, x=0.047cm,y=0.053cm, line cap=round]
+\definecolor{ink}{HTML}{1E3551}
+\definecolor{accent}{HTML}{9D442E}
+\node[anchor=west,font=\sffamily\large\bfseries,text=ink] at (-4,112)
+  {Six face readings can hide one full turn};
+\node[anchor=west,text=ink] at (-4,100)
+  {Worst unavoidable error on a cube edge (degrees)};
+\draw[gray!40] (0,30)--(60,30);
+\draw[gray!40] (0,75)--(60,75);
+\draw[densely dashed,gray!60] (60,0)--(60,75);
+\draw[-{Latex[length=2mm]},thin] (0,0)--(190,0);
+\draw[-{Latex[length=2mm]},thin] (0,0)--(0,90);
+\foreach \x in {0,60,120,180}{
+  \draw (\x,0)--(\x,-2) node[below,font=\small]{\x};
+}
+\foreach \y in {30,75}{
+  \draw (0,\y)--(-1.7,\y) node[left,font=\small]{\y};
+}
+\draw[ink,very thick] (0,0)--(60,30);
+\filldraw[fill=white,draw=ink,line width=1pt] (60,30) circle[radius=2.3pt];
+\draw[accent,very thick] (60,75)--(180,75);
+\fill[accent] (60,75) circle[radius=2.4pt];
+\node[anchor=west,font=\small,text=accent] at (65,82) {Six outward discrepancies of $60^\circ$ sum to $360^\circ$};
+\node[anchor=west,font=\small,text=ink] at (67,31) {Open endpoint at $30^\circ$};
+\node[anchor=east,font=\small] at (185,-14) {Largest allowed discrepancy around any face (degrees)};
+\end{tikzpicture}
+\end{document}

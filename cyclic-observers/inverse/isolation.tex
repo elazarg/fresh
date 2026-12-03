@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Isolating one directed-walk observer}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\Large\bfseries Isolating one directed-walk observer}\par
+\emph{Research notes, 25 November 2026}
+
+Let $G$ be a finite directed graph without loops or opposite arrows. A schedule $x$ is a word in its vertices, in chronological order. An observer named by a nonempty directed walk $w=v_1\cdots v_n$ returns one precisely when $v_n\cdots v_1$ is a scattered subsequence of $x$. Write $L(x)$ for the set of walks accepted by $x$. Consecutive vertices must follow an edge, and a walk may revisit its earlier vertices.
+
+\textbf{Theorem.} For every directed walk $w$ there are two schedules with
+\[
+                  L(x_+)\setminus L(x_-)=\{w\},
+                  \qquad L(x_-)\setminus L(x_+)=\varnothing .
+\]
+The smallest achievable value of $\max(|x_-|,|x_+|)$ is $2n-2$ for $n\ge2$, and one for $n=1$. The bound applies to every individual walk, including repeated walks on a graph with branching.
+
+\textbf{Construction.} For a single vertex $a$, use the empty word and $a$. For an edge $a\to b$, take $x_-=ab$ and $x_+=ba$. Both schedules contain the two singleton walks. Only the second contains the desired edge when read backwards, and $b\to a$ is unavailable. To prepend $a$ to an already isolated walk beginning at $b$, append the same two chronological firings $a,b$ to both schedules. For example, on a directed triangle $a\to b\to c\to a$, the repeated walk $abca$ is isolated by
+\[
+                   x_-=cabcab,\qquad x_+=acbcab .
+\]
+The two schedules have six firings each. Every other directed walk gives the same answer on this pair.
+
+To verify the induction, record the walks starting at each root as a finite tree. Each constructed node of type $v$ has one named child slot for each edge $v\to u$. A distinct initial symbol in a slot means its child has never fired by that time. Initially all roots are initial. Firing a vertex replaces its root by a constructed node whose children are the present neighbour trees. Descending along a walk from its final root chooses the latest possible firing at each step, so the constructed positions are precisely the accepted walks. If only the $b$-rooted suffix differs, firing $a$ copies it into slot $b$ at $a$ and creates just the desired new walk difference. Firing $b$ overwrites the old difference with identical children since $b$ reads neither $a$ nor itself. This induction adds two firings per prepended vertex.
+
+\textbf{A consequence for weighted observers.} Choose any distribution $\mu$ on nonempty directed walks and let $D_\mu(x,y)=\mu(L(x)\mathbin{\triangle}L(y))$. On the constructed pair, $D_\mu(x_-,x_+)=\mu(\{w\})$. Thus all observer weights, even on a graph with infinitely many walks, are individually identifiable from the distance function. For a fixed distribution this distance distinguishes every distinct walk profile exactly when every walk has positive weight. The statement concerns this specified family of walk observers.
+
+\newpage
+{\Large\bfseries Why fewer firings cannot isolate the walk}\par
+Give an initial symbol size zero and each constructed term size one plus the sum of its child sizes. Every distinct constructed term present in the final tuple of trees needed a different firing to create it. Counting distinct terms gives a lower bound on the word length even when one firing's result is copied into several places.
+
+Suppose $n\ge2$ and $x_-,x_+$ isolate $w=v_1\cdots v_n$. Since $w$ is their only differing walk, the final forests differ at exactly one constructed position, namely the address $w$ in root $v_1$. The positive forest has a size-one node there, and the negative forest has its initial symbol. Any constructed descendant of the new node would give an additional differing walk. All other slots coincide away from this address.
+
+Let $P_1,\ldots,P_{n-1}$ be the constructed subtrees in the negative forest along that address, and let $Q_1,\ldots,Q_n$ be the corresponding positive subtrees. There are $2n-1$ different typed terms in those two lists together. Within either list, sizes strictly decrease. Across the lists, $|Q_i|=|P_i|+1$ at every shared index. Two different positions of the same vertex type are separated by at least two edges since loops are forbidden. Hence the size difference across such positions within one chain is at least two, too large for the one-node change to make terms equal. The size-one terminal $Q_n$ obeys the same comparison with earlier terms of its type.
+
+Because $v_2\ne v_1$, the entire root tree at $v_2$ agrees between the two schedules. The proper suffix $v_2\cdots v_n$ is accepted there by both. Denote the successive terms along it by $U_2,\ldots,U_n$. If none of these occurs in either earlier list, the negative forest already contains $n-1$ distinct $P$ terms and $n-1$ additional $U$ terms.
+
+Otherwise choose the first $j$ for which $U_j=P_i$ or $U_j=Q_i$. In either case $i\le j$. Indeed, if $i>j$, equality of the subtree lets us splice the path $v_1\cdots v_i$ to $v_{j+1}\cdots v_n$. The resulting directed walk is longer than $w$ and contains $w$ as a scattered subsequence. In the negative forest its presence would imply the presence of $w$. In the positive forest it would give another differing walk, since its presence in the negative forest is impossible.
+
+If $U_j=P_i$, the positive forest contains its own $n$ distinct $Q$ terms, all $n-i$ terms $P_i,\ldots,P_{n-1}$ nested inside the common subtree, and the earlier $j-2$ terms of the $U$ list. The three sets are disjoint by the chain comparisons and the choice of $j$. Their count is $2n-2+j-i$. If $U_j=Q_i$, the negative forest contains its $n-1$ distinct $P$ terms, the $n-i+1$ terms $Q_i,\ldots,Q_n$, and those same $j-2$ additional terms. This gives the same lower bound. In both cases one schedule therefore needs at least $2n-2$ firings. $\square$
+
+\textbf{Scope and checks.} The construction in \texttt{isolate.py} was checked by enumerating accepted subsequences for 1,554 target walks. The lower bound is the argument above. The companion graph-update note connects equality of walk profiles with the Hecke--Kiselman word problem. Formal trees and dependence histories appear in \href{https://hexagonmath.org/2611.00861v1}{Graham's acyclic construction}. Scattered-subword tests occur in \href{https://arxiv.org/abs/1804.10459}{Simon's congruence}. Priority for the isolation and optimal-length statements has not been established.
+\end{document}

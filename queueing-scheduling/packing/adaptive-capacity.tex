@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Capacity of token batching with unknown output lengths}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title{Capacity of token batching with unknown output lengths}
+\author{Working note for review}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A limit on the number of requests in a batch makes prompt lengths relevant even at fixed mean token loads. We give a finite packing program for the supremal stable arrival rate in the single-server, per-batch model of Dai et al. A gated scheduler attains every strictly interior load using only observed prompts and completed output tokens. It has no input giving the arrival rate or the length law. The mean output length suffices even when prompt and output lengths are dependent. We give a finite-cohort clearance bound, a bound with limited resident request count, and an example in which charging persistent cache space changes which workload statistics determine capacity. The results concern stability. Literature priority and expert verification remain open.
+\end{abstract}
+
+\section{The workload information needed for capacity}
+
+In each slot an i.i.d. nonnegative integer number of requests arrives, with finite mean $\lambda>0$. Each request has positive integer prompt and decode lengths $(P,D)$, sampled i.i.d. across requests independently of arrival counts. Initially assume $P\le p_*$ and $D\le d_*$. The prompt length is visible. Each decode step reveals whether the request is finished. Within one batch at most $K$ distinct requests contribute at most $B$ tokens in total. A prompt can contribute any positive number of its remaining tokens. After completing prefill it can decode at most one token per subsequent batch. A batch of $b$ tokens occupies $t(b)$ slots, where $t$ is known, positive, integer and nondecreasing. A request can sit out a batch. For the initial theorem, queued or partially processed requests consume no constrained resource between batches. Batch planning takes zero modeled service time.
+
+A partition $\pi$ of $p$ specifies chunk widths at most $B$, with $n_j(\pi)$ parts of width $j$. A nonempty shape $s=(s_1,\ldots,s_B)$ specifies $s_j$ request positions of width $j$. Its request count is at most $K$ and $b_s=\sum_j js_j\le B$. Write $z_{p\pi}$ for mass assigned to a partition and $x_s$ for batches of that shape per arriving request. Define
+\begin{align}
+ \tau=\min_{x,z\ge0}\quad &\sum_s t(b_s)x_s \label{eq:lp}\\
+ \text{subject to}\quad &\sum_\pi z_{p\pi}=\Prob(P=p),\nonumber\\
+ &\sum_s x_s s_j\ge \ind_{\{j=1\}}\E D+
+                     \sum_{p,\pi} z_{p\pi} n_j(\pi),\qquad 1\le j\le B.\nonumber
+\end{align}
+The LP describes a distribution through its prompt marginal and a single output moment. It omits the identities attached to batch positions and the time at which a request becomes eligible to decode. Establishing that these omissions cost only sublinear time is the main step.
+
+\begin{theorem}\label{thm:cap}
+There is a single causal scheduling rule, specified below using $B,K,t$, that attains positive recurrence at every $\lambda\tau<1$ for every bounded length law in this model. A gated cohort of $n$ fresh i.i.d. requests has expected clearance time at most $n\tau+O(n^{2/3})$. At $\lambda\tau>1$ the number of unfinished requests grows at least linearly almost surely under every policy, even if the lengths are revealed in advance. Thus $1/\tau$ is the supremal stable rate. Behavior at equality can depend on the input.
+\end{theorem}
+
+Here positive recurrence refers to the accessible closed classes. If a slot can have zero arrivals, the empty state is accessible. Constants in the clearance bound may depend on the hardware and the length bounds. A claim about time to first token or inter-token delay requires a separate objective.
+
+\paragraph{Converse.} Price a width-$j$ position at $u_j\ge0$, with $\sum_j s_j u_j\le t(b_s)$ for every shape. Define $H(0)=0$ and $H(p)=\min_{j\le\min(B,p),\,j\ge1}(u_j+H(p-j))$. The LP dual maximizes $\E H(P)+u_1\E D$ over these prices. Indeed, the dual potential for a prompt is bounded by the price of each of its partitions, and $H$ attains their minimum. Each completed request incurred at least $H(P)+u_1D$ time in such charges. Cumulative charges for jobs completed by time $T$ sum to at most $T$ from an empty start. At optimal prices incoming charges have almost sure rate $\lambda\tau$. In overload one may even clip each arriving charge at a finite threshold $L$ such that its mean times $\lambda$ still exceeds one. Every outstanding job carries at most $L$ clipped charge, which proves linear growth of their count.
+
+\paragraph{Auditable examples on one machine.}
+Take $K=2$, $B=8$, $t(b)=1+\lceil b/4\rceil$. For $P=D=1$, every request needs two distinct batches. At most two request appearances occur in at least two slots, giving a rate bound $1/2$, attained as a supremum by working in pairs. At request rate $37/50$, the token-rate point $(37/50,37/50)$ lies strictly inside the outer polygon of Dai et al., Theorem 10. It equals $(3A+7C+15F)/25$ for noncollinear vertices $A=(8/3,0)$, $C=(3/2,1/2)$ and $F=(0,1)$. Thus their section 6.3 universal attainability question has a negative answer.
+
+On that same machine fix $D=3$ and $\E P=3$. For $P=3$ deterministically the LP gives $\tau=4$. For $P=1$ with probability $7/8$ and $P=17$ otherwise it gives $\tau=9/2$. To check the lower bounds use $u_1=1$ and $u_j=(j+1)/4$ for $j=2,\ldots,8$. Each legal singleton or pair costs at least its summed price. In particular $H(3)=1$ and $H(17)=5$, the latter achieved by $7+7+3$ and bounded below since at least three chunks are required. For the first upper bound use one $(1,3)$ and one $(1,1)$ batch per request. For the second, per eight requests use fourteen $(1,1)$, one $(1,3)$ and two $(1,7)$ batches. They cost 36 slots and cover the 24 decodes and all prompt chunks. These are flow certificates; the next section proves the rates are attainable despite precedence.
+
+\section{Constructing a causal schedule}
+
+At a review epoch gate all $n$ waiting jobs in arrival order. Later arrivals wait for the next review. When $n=0$ advance one slot. Set $m=\lceil n^{2/3}\rceil$ for $n\ge1$. Fully serve the first $m$ jobs, one token at a time if necessary. Their total realized output $L$ is now known. Split the rest in arrival order into full blocks of $m$ jobs and a remainder. Prefill the first full block. For each subsequent full block, combine its prompts with the decodes of the previous block as described below. Decode the last full block and serve the remainder. The pilot, initial prefill, final decode and remainder use $O(m)$ expected slots. With no subsequent full blocks simply clear the available jobs.
+
+\paragraph{Planning one pair of blocks.} Given the new block's observed prompts, find a least-duration batch plan to finish those prompts and process $L$ distinguishable, one-token placeholders. The placeholders stand for decode work and have no internal dependencies. Each physical prompt can appear only once per batch. An optimum exists by finite search, with a serial plan as an upper bound. Fix a deterministic tie order. In execution, fill placeholder positions from distinct unfinished requests in the old, already-prefilled block, in input order. Skip positions for which this is impossible. Each real prompt sends the next indicated number of its tokens. After the plan, drain any unfinished old decodes serially. This needs only end-of-output signals. No decision inspects an unfinished output length.
+
+\begin{lemma}\label{lem:pair}
+The expected time to prefill one new block and finish the preceding block's decodes is at most $m\tau+C\sqrt m+C_0$ for constants independent of $m$ and of the block index.
+\end{lemma}
+
+\begin{proof}
+First bound the optimum in the artificial planning problem. In this argument only, give each observed prompt $p$ a random partition drawn from $z_{p\pi}/\Prob(P=p)$ at an LP optimum. Choices are independent across requests conditional on their lengths. Reserve $\lceil m x_s\rceil$ batches of each shape. Their cost is at most $m\tau+\sum_s t(b_s)$. For width $j$, let $X_j$ count all required parts and the $L$ placeholders when $j=1$, and let $S_j$ count reserved positions. By the LP, $S_j\ge\E X_j$. Finite variances of the bounded per-request part counts and the pilot lengths give $\E(X_j-S_j)_+\le\sqrt{\operatorname{Var}(X_j)}=O(\sqrt m)$. The pilot and new block consist of distinct i.i.d. requests. Within-request dependence between $P$ and $D$ is allowed.
+
+Fill each reserved position greedily with a remaining part of the specified width whose request has not yet appeared in that batch. Each placeholder has its own identity. A prompt's parts can be taken in any order: each is a legal chunk of its then remaining prompt. If every width-$j$ position gets filled, at most $(X_j-S_j)_+$ such parts remain. At the first missed position, all remaining parts of that width belong to the at most $K-1$ identities already in the current batch. Together they have at most $K p_*$ remaining parts of that width. Consequently at the end at most $(X_j-S_j)_+ + Kp_*$ remain for any width. Serve leftovers singly. Unused positions can be deleted since duration is nondecreasing, and empty batches can be omitted. Summing over the finitely many widths proves an $m\tau+O(\sqrt m)+O(1)$ upper bound on expected planned time. The actual planner minimizes over all artificial plans, so it inherits the bound without knowing the LP solution or the length law.
+
+Let $W$ be the actual output total of the old block. If every placeholder gets filled, at most $(W-L)_+$ tokens remain. At the first missed placeholder, at most $K-1$ old jobs are unfinished since all remaining candidates have already been selected for that batch. No new request joins this old block. Hence the residual output at the end is bounded by $(W-L)_++K d_*$. The expected positive discrepancy is at most $\sqrt{2m\operatorname{Var}(D)}$, because $W$ and $L$ are totals on disjoint blocks. Serial cleanup costs at most $t(1)$ times the residual. This proves the assertion. Reusing the pilot couples the costs of successive pairs, but expectation of their sum uses no independence between pairs.
+\end{proof}
+
+\paragraph{Clearance and recurrence.} With $C_n$ denoting the actual cohort duration, the startup and drain costs and Lemma~\ref{lem:pair} give
+\[
+ \E C_n\le n\tau+O\!\left(m+n/\sqrt m+n/m\right).
+\]
+The selected $m$ gives the stated $O(n^{2/3})$ excess. At review epochs the next cohort consists of arrivals collected while the old cohort was served. Its request marks can be deferred until the next review because no part of the plan consults those marks or arrivals. Conditional on size $n$, the incoming cohort marks are therefore fresh i.i.d. draws, and $\E[N'\mid N=n]=\lambda\E C_n$ for $n>0$. For any $\lambda\tau<1$ this is at most $(1-\delta)n$ outside a finite set for some $\delta>0$. The count chain has finite expected return times to a finite set by the Foster drift bound. For calendar time, summing the drift up to the hitting time bounds the expected sum of positive cohort sizes during the excursion. Since $\E[C_n\mid n]=O(n+1)$, the expected elapsed slot time in the excursion is finite as well. From a finite set the first step has finite mean, so the same argument bounds return times in slots. With positive probability of zero arrivals an arrival-free finite cohort service reaches empty; on a finite set the success probabilities have a positive minimum. This establishes Theorem~\ref{thm:cap}.
+
+\begin{corollary}\label{cor:integrable}
+For bounded prompts the capacity and the same policy remain valid for any positive integer output length with $\E D<\infty$, allowing infinite variance. The clearance estimate becomes $n\tau+o(n)$.
+\end{corollary}
+\begin{proof}
+For independent integrable lengths, the mean absolute deviation of a block total from $m\E D$ is $o(m)$ by the $L^1$ law of large numbers. This replaces both output-fluctuation bounds in Lemma~\ref{lem:pair}. On a missed placeholder, replace $Kd_*$ by the sum of the largest $\min(K,m)$ output lengths in the old block. Its expectation divided by $m$ is bounded by $KA/m+\E[D\ind_{D>A}]$ for any $A>0$. First let $m$ grow and then $A$ grow. The per-pair error is now $o(m)$, with $O(m)$ expected startup and drain and $m=o(n)$. The recurrence argument only needs conditional mean clearance. The clipped-price converse above already handles unbounded charges.
+\end{proof}
+
+\section{What persistence changes}
+
+A limit on the number of resident requests is an intermediate model. Count a request as resident from its first prompt operation until its last decode completes, including batches it sits out. Waiting prompts live outside the constrained memory.
+
+\begin{corollary}
+With bounded lengths and room for $R\ge2$ resident requests, let $\lambda_R^*$ be the supremal stable rate. For a constant $C$ independent of $R$,
+\[
+ \frac{1}{\tau+C/\sqrt{\lfloor R/2\rfloor}}
+ \ \le\ \lambda_R^*\ \le\ \frac1\tau .
+\]
+\end{corollary}
+\begin{proof}
+Use $m=\min(\lceil n^{2/3}\rceil,\lfloor R/2\rfloor)$. At most the old and new blocks are active simultaneously. The boundary operations can be run serially. With fixed $R$, divide the preceding clearance bound by $n$ and let $n$ grow. Its limiting upper bound is $\tau+C/\sqrt{\lfloor R/2\rfloor}$ with a common constant for all $R$. Apply the same drift criterion at each strictly smaller rate; the price converse is unchanged. The bound gives sufficient headroom and its exponent is not asserted sharp.
+\end{proof}
+
+A physical token cache instead charges a live request for the tokens it has already processed. Consider the following explicit no-eviction, no-recomputation convention. Before a batch, all previously processed tokens of its unfinished selected requests must remain resident for the duration of that batch. Other unfinished requests also retain their tokens. Completed jobs release storage at batch boundaries. Take $M=3K$ cache token positions, $B=K$, and $t(b)=2$ for every productive batch, as in the staircase model with $b_0=B$ and $a=c=1$. All prompts have one token. Each request therefore contributes at most one token per batch throughout its life.
+
+If $D=2$ always, process cohorts of $K$ in three batches. Peak memory, even counting the final token before release, is at most $3K=M$. The supremal stable rate is $K/6=M/18$ by the batch token bound and the fixed-cohort construction. For example, serving the oldest $K$ whenever available has negative drift for backlog at least $K$ over a six-slot service period at every strict interior rate. If fewer than $K$ are waiting, one may serve them immediately in a smaller cohort; this still takes six slots.
+
+Now keep the hardware and prompt law and take $D=M-1$ with probability $1/(M-2)$ and $D=1$ otherwise, for $M>3$. Again $\E D=2$. A request of total length $J=1+D$ needs at least $2\sum_{i=0}^{J-1}i=J(J-1)$ token-slots of cache occupancy during its own productive batches. These charges add across distinct requests sharing a batch. For this law $\E[J(J-1)]=M+3$, so every scheduler must satisfy $\lambda\le M/(M+3)$ for stability. The bound even allows a scheduler to know future lengths. This is the familiar memory--time lower-bound argument specialized to the two workloads. For $M=24$, the deterministic capacity is $4/3$ and the variable-output capacity is at most $8/9$. Along the family, the ratio is at least $(M+3)/18$, which grows without bound. Each comparison uses the same hardware for both workloads. The family increases $K$ and the possible maximum output together with $M$, whereas the previous corollary holds these quantities fixed. The cache-area argument gives only an upper bound. The companion note \emph{Which length information determines finite-cache batching capacity?} computes the exact hidden-output capacity as $11/43$ when completed requests release their storage before surviving updates, or $1/6$ when every new token must be reserved before any release.
+
+\section{How to review the result}
+
+The policy in the proof uses an exact finite planner on visible prompts and a measured placeholder count. Its purpose is to settle which information is sufficient for stable throughput. The accompanying empirical planner uses a residual-prompt flow and a batch-shape flow coupled by width, rounds their paths, and obtains an additive service-time error bounded only by hardware and the maximum prompt length. Its LP size is polynomial in the numerical resource limits. This preserves the sublinear clearance error. Waiting for an entire cohort can still give poor latency. Georgiadis, Paschos, Libman and Tassiulas already show that efficient evacuation in gated epochs yields stability for i.i.d. arrivals (\href{https://arxiv.org/pdf/1211.4660}{Definition 14 and Theorem 15}). The specific steps here evaluate the asymptotic clearance rate by the width LP and build a schedule that attains it without knowing the law. The application-specific claims are the prompt-partition LP for the simultaneous request and token caps, its sufficiency with unknown output law, and the change in sufficient statistics under persistence. The companion finite-cache note gives a safe-state capacity program when memory and batch constraints bind together. Its state enumeration can grow quickly with cache size.
+
+\begin{itemize}
+\item Dai, Deng, Li and Peng, \href{https://arxiv.org/html/2504.07347v3}{\emph{Throughput-Optimal Scheduling Algorithms for LLM Inference and AI Agents}}, especially equations (6) and (31)--(34) and section 6.3. Their token-rate outer bound and our length-dependent program refer to the same per-iteration request cap.
+\item \href{https://www.gsb.stanford.edu/faculty-research/working-papers/capacity-realization-stochastic-batch-processing-networks-using}{\emph{Capacity Realization in Stochastic Batch-Processing Networks Using Discrete-Review Policies}}. Discrete review and the conversion of static processing plans to stable policies are established methods.
+\item Bari, Hegde and de Veciana, \href{https://users.ece.utexas.edu/~gustavo/papers/BHD25j.pdf}{\emph{Optimal Scheduling Algorithms for LLM Inference: Theory and Practice}}, Assumptions 3--4 and Theorem 2. Their model includes GPU tile dimensions, prompt alignment and a memory provisioning condition.
+\item Ao et al., \href{https://arxiv.org/abs/2504.11320v4}{\emph{Optimizing LLM Inference: Fluid-Guided Online Scheduling with Memory Constraints}}. The authors handle GPU-resident KV memory and unknown output lengths through a fluid benchmark and a separate scheduling construction.
+\item Feng, Liu, Yang and Zhang, \href{https://arxiv.org/abs/2607.09248}{\emph{General Non-Clairvoyant KV-Cache Scheduling via Regime-Aware Routing}}. Memory--time area bounds also occur in work on competitive completion time.
+\end{itemize}
+\end{document}

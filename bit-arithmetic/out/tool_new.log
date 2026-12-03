@@ -1,0 +1,114 @@
+goubin01-b2a-cor1.2                expect=all     proved       0.006s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq5                           expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq8                           expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq14                          expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq19                          expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-2                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-3                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-4                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-5                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-6                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-7                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-8                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-9                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-10                      expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-11                      expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-12                      expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-13                      expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-2                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-3                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-4                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-5                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-6                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-7                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-8                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+phi-affine-9                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+psi-affine-2-flipped               expect=false   different    0.002s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+psi-affine-3-flipped               expect=false   different    0.002s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-printed-n2            expect=false   different    0.002s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n2               expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n2                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n2                     expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n2                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n2                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n2                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-step-printed-n3            expect=false   different    0.002s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n3               expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n3                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n3                     expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n3                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n3                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n3                       expect=all     proved       0.004s xor-linear normal form                    | random 200x16 widths ok
+coron17-step-printed-n4            expect=false   different    0.003s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n4               expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n4                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n4                     expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n4                       expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n4                       expect=all     proved       0.005s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n4                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+coron17-step-printed-n5            expect=false   different    0.011s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n5               expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n5                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n5                     expect=all     proved       0.004s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n5                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n5                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n5                       expect=all     proved       0.005s xor-linear normal form                    | random 200x16 widths ok
+coron17-step-printed-n6            expect=false   different    0.012s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n6               expect=all     proved       0.004s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n6                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n6                     expect=all     proved       0.003s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n6                       expect=all     proved       0.003s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n6                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n6                       expect=all     proved       0.008s xor-linear normal form                    | random 200x16 widths ok
+coron17-step-printed-n7            expect=false   different    0.029s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-step-code-n7               expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-simple-n7                  expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-eq8-n7                     expect=all     proved       0.005s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq22-n7                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq23-n7                       expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-eq26-n7                       expect=all     proved       0.008s xor-linear normal form                    | random 200x16 widths ok
+goubin01-alg1                      expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-alg1                          expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+ht16-alg2                          expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+ht16-alg3                          expect=all     proved       0.011s xor-linear normal form                    | random 200x16 widths ok
+coron17-C2                         expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+bcz18-C2                           expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+coron17-C3                         expect=all     proved       0.006s xor-linear normal form                    | random 200x16 widths ok
+bcz18-C3                           expect=all     proved       0.003s xor-linear normal form                    | random 200x16 widths ok
+coron17-C4                         expect=all     proved       0.015s xor-linear normal form                    | random 200x16 widths ok
+bcz18-C4                           expect=all     proved       0.021s xor-linear normal form                    | random 200x16 widths ok
+coron17-C5                         expect=all     proved       0.118s xor-linear normal form                    | random 200x16 widths ok
+bcz18-C5                           expect=all     proved       0.107s xor-linear normal form                    | random 200x16 widths ok
+coron17-C6                         expect=all     timeout     60.000s                                           | 
+bcz18-C6                           expect=all     timeout     60.000s                                           | 
+coron17-C3-printed                 expect=false   different    0.331s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-C4-printed                 expect=false   different    9.284s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+coron17-C5-printed                 expect=false   unknown      0.491s OverflowError('too many digits in intege  | 
+coron17-C6-printed                 expect=false   timeout     60.000s                                           | 
+bcz18-C2-printed                   expect=false   different    0.016s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+bcz18-C3-printed                   expect=false   different    0.080s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+bcz18-C4-printed                   expect=false   different   22.959s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+bcz18-C5-printed                   expect=false   different   34.924s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+bcz18-C6-printed                   expect=false   timeout     60.000s                                           | 
+goubin01-thm2-m1                   expect=upto:2  different    0.002s automaton                                smallest_width=3  | smallest width 3 witness confirmed by instances.evaluate: True; widths 1..2 hold (exhaustive or z3): [True, True]
+goubin01-alg2-m1                   expect=upto:2  different    0.007s automaton                                smallest_width=3  | smallest width 3 witness confirmed by instances.evaluate: True; widths 1..2 hold (exhaustive or z3): [True, True]
+goubin01-thm2-m2                   expect=upto:3  different    0.006s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+goubin01-alg2-m2                   expect=upto:3  different    0.007s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+goubin01-thm2-m3                   expect=upto:4  different    0.009s automaton                                smallest_width=5  | smallest width 5 witness confirmed by instances.evaluate: True; widths 1..4 hold (exhaustive or z3): [True, True, True, True]
+goubin01-alg2-m3                   expect=upto:4  different    0.033s automaton                                smallest_width=5  | smallest width 5 witness confirmed by instances.evaluate: True; widths 1..4 hold (exhaustive or z3): [True, True, True, True]
+goubin01-thm2-m4                   expect=upto:5  different    0.008s automaton                                smallest_width=6  | smallest width 6 witness confirmed by instances.evaluate: True; widths 1..5 hold (exhaustive or z3): [True, True, True, True, True]
+goubin01-alg2-m4                   expect=upto:5  different    0.122s automaton                                smallest_width=6  | smallest width 6 witness confirmed by instances.evaluate: True; widths 1..5 hold (exhaustive or z3): [True, True, True, True, True]
+goubin01-thm2-m7                   expect=upto:8  different    0.131s automaton                                smallest_width=9  | smallest width 9 witness confirmed by instances.evaluate: True; widths 1..8 hold (exhaustive or z3): [True, True, True, True, True, True, True, True]
+goubin01-alg2-m7                   expect=upto:8  timeout     60.000s                                           | 
+cgv14-secand-n2                    expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+cgv14-secand-n3                    expect=all     proved       0.005s xor-linear normal form                    | random 200x16 widths ok
+cgv14-secand-n4                    expect=all     proved       0.001s xor-linear normal form                    | random 200x16 widths ok
+cgv14-secand-n5                    expect=all     proved       0.004s xor-linear normal form                    | random 200x16 widths ok
+cgv14-secand-n6                    expect=all     proved       0.002s xor-linear normal form                    | random 200x16 widths ok
+cgv14-secaddgoubin-n1-m3           expect=upto:4  different    0.007s automaton                                smallest_width=5  | smallest width 5 witness confirmed by instances.evaluate: True; widths 1..4 hold (exhaustive or z3): [True, True, True, True]
+cgv14-secaddgoubin-n2-m1           expect=upto:2  different    0.016s automaton                                smallest_width=3  | smallest width 3 witness confirmed by instances.evaluate: True; widths 1..2 hold (exhaustive or z3): [True, True]
+cgv14-secaddgoubin-n2-m3           expect=upto:4  different    0.664s automaton                                smallest_width=5  | smallest width 5 witness confirmed by instances.evaluate: True; widths 1..4 hold (exhaustive or z3): [True, True, True, True]
+cgv14-secaddgoubin-n3-m2           expect=upto:3  different    2.209s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+cgv14-a2b-n2-m2                    expect=upto:3  different    0.080s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown: {'/mp-mk5hv537', '/mp-1eotlik8', '/mp-6x4kgigv'}
+  warnings.warn(

@@ -1,0 +1,66 @@
+\section{A missing interaction between outputs}\label{sec:decode}
+
+Two lists of real numbers $f(U),g(V)$ are indexed by subsets of $[m]$. We want every disjoint-product coefficient
+\[
+ h(W)=\sum_{U\sqcup V=W} f(U)g(V).
+\]
+A measuring device permits overlaps. Fix positive integer weights $a_i$ and write $a(C)=\sum_{i\in C}a_i$. A probe at a positive rational square $s$ returns the whole array
+\[
+ H_W(s)=\sum_{U\mathbin\triangle V=W}s^{a(U\cap V)}f(U)g(V).
+\]
+The target is $H_W(0)$, with $s^0=1$. The decoder knows the allowed support sets and the marking. Any coefficient on an allowed set may vanish. Probes are its only source of information about coefficient values, including which entries are nonzero. A local decoder chooses and uses probes for its own output in isolation. A joint decoder may use the entire observed array. Fixed probes are chosen before seeing any values. An adaptive deterministic decoder can choose the next probe from the transcript so far. We count probes in the worst case and allow exact computation on the values received.
+
+Suppose the two lists are supported on the empty set and the $m$ singletons. For one product with distinct singleton weights, the exact costs are
+\[
+ \begin{array}{c|ccc}
+  &\text{local}&\text{joint fixed}&\text{joint adaptive}\\ \hline
+  \text{singleton support}&m+1&\min(m+1,4)&\min(m+1,3).
+ \end{array}
+\]
+The extra information is visible in the nonempty outputs. Write the empty set as index $0$, put $a_0=0$, and let the remaining indices name the singletons. One probe reveals every off-diagonal entry of the symmetric matrix
+\[
+ M=\tfrac12(fg^{\mathsf T}+gf^{\mathsf T}).
+\]
+Each unordered pair of distinct indices has its own nonempty symmetric difference, and its contribution is twice the associated entry. The empty output gives one weighted sum of the missing diagonal,
+\[
+ D(s)=\sum_{i=0}^m M_{ii}s^{a_i}.
+\]
+The unknown $D(0)$ is the remaining target. All these entries arise from the same two vectors. Rank records that interaction.
+
+\begin{theorem}
+More generally, let a probe return the sum of $\ell\ge1$ such product arrays from $\ell$ unknown pairs, each with the same allowed indices $0,\ldots,m$, and ask for its entire value at zero. The local, joint fixed and joint adaptive costs, respectively, are
+\[
+ m+1,\qquad \min(m+1,4\ell),\qquad \min(m+1,2\ell+1).
+\]
+\end{theorem}
+
+\begin{proof}
+Order the indices so $0=a_0<a_1<\cdots<a_m$. At the empty output all $m+1$ coefficients of $D$ can vary freely, even with one pair. Take $f_i=1$ and choose $g_i$ independently. Interpolation at $m+1$ distinct positive squares recovers them. We use the following fact throughout. On any $q+1$ prescribed distinct degrees including zero, there is a polynomial with leading coefficient one vanishing at any $q$ prescribed distinct positive squares. Its coefficients alternate in sign and each is nonzero. Indeed any square evaluation submatrix on $q$ monomials is invertible by Descartes' rule of signs, and $q$ positive roots require $q$ changes of sign. For $q=0$ use the constant polynomial one. Applying this fact along a local decoder's all-zero transcript proves the local lower bound. Repeated nodes in a lower-bound argument can be padded to the required number of distinct nodes.
+
+For joint fixed probes, the observed matrix has rank at most $2\ell$. Two compatible matrices differ only on the diagonal, where their difference has rank at most $4\ell$. Thus their diagonal polynomials differ in at most $4\ell$ terms. Any $4\ell$ distinct positive samples distinguish them by the same root bound. The decoder can use the smaller of this bound and interpolation.
+
+For the matching obstruction, put $q=\min(m,4\ell-1)$. Choose the polynomial $P$ above on degrees $a_0,\ldots,a_q$ vanishing at $q$ fixed probes. View its terms as entries of a diagonal matrix. They include at most $2\ell$ coefficients of each sign. A positive coefficient $u$ and a negative coefficient $-v$ can be produced together by one real product,
+\[
+ (\sqrt{u}X_i+\sqrt{v}X_j)(\sqrt{u}X_i-\sqrt{v}X_j)
+     =uX_i^2-vX_j^2 .
+\]
+Here $X_i$ indexes a matrix coordinate. An unpaired diagonal entry takes one product on its own. Thus $P$ uses at most $2\ell$ products. Split them into two lists of at most $\ell$, reversing the sign of the second list, so that the difference of their diagonal polynomials is $P$. Both lists have zero off-diagonals. They agree at every sampled node and have different constants.
+
+For the adaptive upper bound, the case $m=0$ takes one sample. Take an initial probe at $s=1$ for $m\ge1$. With its off-diagonals fixed, the family of compatible diagonals of matrices of rank at most $2\ell$ lies in an algebraic set of dimension at most $2\ell-1$ after taking Zariski closure. Here is the dimension argument. A real symmetric matrix of rank $r>0$ has a nonsingular principal block $B$ of size $r$, since the sum of its principal minors of order $r$ is the product of its nonzero eigenvalues. In that chart the $r$ unknown diagonal entries $x_i$ of $B$ determine every other diagonal entry as $b_j^{\mathsf T}B^{-1}b_j$, with $b_j$ the known column of off-diagonal entries into $B$. The first moment is their sum together with $\sum_i x_i$. Clearing $\det B$ gives a nonzero equation in the chart parameters. Its highest-degree term is $(\sum_i x_i)\prod_i x_i$. Hence each chart image has dimension at most $r-1$. Rank zero adds a point, and the list of ranks and charts is finite.
+
+After each observation, take the real Zariski closure of the remaining feasible diagonals. It has finitely many irreducible components. On each positive-dimensional component choose two different real diagonals. Such points exist since these are closures of real feasible sets. Their moment polynomials differ, as all $a_i$ are distinct. Choose one positive rational square avoiding the finitely many roots for all chosen pairs. The next moment is nonconstant on each positive-dimensional component. Intersecting an irreducible component with any level of a nonconstant polynomial reduces its dimension by at least one. Consequently after at most $2\ell$ total probes the remaining set is finite. One further square separates all distinct remaining diagonals by the same root argument. This gives the claimed upper bound together with local interpolation.
+
+Finally put $q=\min(m,2\ell)$. Run any proposed $q$-probe adaptive decoder on a reference input with diagonal polynomial $-s^{a_q}$ and all off-diagonals zero. Complete the distinct queried nodes to a set of size $q$ and form $P$ with leading coefficient one as before. The alternative $P-s^{a_q}$ has at most $\ell$ terms of either sign after its leading term cancels. It is realizable by $\ell$ products using the displayed factorization, while the reference needs one. Their entire transcripts agree by induction on the probes. Their constants differ by $P(0)\ne0$. This also covers $q=0$ with reference $-1$ and alternative zero.
+\end{proof}
+
+For example, take weights $1,2,3$ and fixed probes $1,4,9$. The diagonal polynomials $s^3-14s^2$ and $36-49s$ each come from a single product by the two-coordinate factorization in the proof. Their difference is $(s-1)(s-4)(s-9)$, so the three entire observations agree. Their desired empty coefficients are $0$ and $36$.
+
+The adaptive construction uses noiseless exact real observations. Real closed field quantifier elimination supplies a decoder in principle. At each stage one may enumerate positive rational squares and test whether every nonempty fiber after the next observation has smaller dimension than the current positive dimension. For a finite remaining set one tests whether the next moment separates its points. These conditions are decidable for the semialgebraic feasible sets with the observed reals as parameters. One singleton-support probe can expose $\binom{m+1}{2}$ off-diagonal numbers, and all later probes repeat those numbers. The proof counts these array-valued calls. Elimination, the cost of processing the output, bit complexity and conditioning require their own cost models. Low-rank completion and algebraic compressed sensing provide the broader setting for these identifiability arguments. \href{https://jmlr.csail.mit.edu/papers/v16/kiraly15a.html}{Kir\'aly, Theran and Tomioka}. \href{https://arxiv.org/abs/2108.13208}{Breiding, Gesmundo, Micha\l ek and Vannieuwenhoven}.
+
+\paragraph{An equally long local polynomial with different joint cost.}
+Allow all subsets and give every element weight one. Then even a joint adaptive decoder needs $m+1$ probes for one product. To see this, use the quotient algebra with $x_i^2=s$. Its subset monomials multiply by the rule defining $H$. Follow the all-zero transcript for $r\le m$ probes $s_j=t_j^2$. Set
+\[
+ f=\prod_{j=1}^r(x_j-t_j),\qquad
+ g=\prod_{j=1}^r(x_j+t_j).
+\]
+These are valid multilinear inputs. Their marked product is the scalar $\prod_{j=1}^r(s-s_j)$. Every sampled output vanishes, while the empty output at zero is nonzero. The argument includes repeated nodes and the empty product. Ordinary interpolation gives the upper bound since every degree is at most $m$. With $a_i=i$ on the singleton example, both devices allow the very same degrees $0,1,\ldots,m$ at the empty output. What distinguishes their joint costs is which latent inputs can realize that polynomial while also matching the other outputs.

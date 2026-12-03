@@ -1,0 +1,21 @@
+SPE outcome set == set rule on 4000 random games (K in 2,3; payoffs in 0..2; <= 7 leaves)
+3 players, leaves = rankings: 6 outcomes, 63 reachable SPE outcome sets (of 63 nonempty sets)
+    observation 'full outcome set': 63 values, syntactic classes 63, composes by itself: True
+    observation 'set of possible first-place players': 7 values, syntactic classes 63, composes by itself: False
+        witness: 2 ~obs~ 3 but after *0 with 4 : [1, 2] vs [2]
+    observation 'set of possible ranks of player 0': 7 values, syntactic classes 63, composes by itself: False
+        witness: 0 ~obs~ 1 but after *1 with 4 : [2] vs [1, 2]
+3 players, leaves = nonempty winner sets (shared wins): 7 outcomes, 121 reachable SPE outcome sets (of 127 nonempty sets)
+    observation 'full outcome set': 121 values, syntactic classes 121, composes by itself: True
+    observation 'set of players who win in some SPE': 7 values, syntactic classes 42, composes by itself: False
+        witness: 3 ~obs~ *2(1,0) but after *0 with 0 : [0, 1] vs [0]
+2 players, leaves = payoff pairs in {0,1,2}^2: 9 outcomes, 352 reachable SPE outcome sets (of 511 nonempty sets)
+    observation 'full outcome set': 352 values, syntactic classes 352, composes by itself: True
+    observation 'set of SPE payoffs of player 0': 7 values, syntactic classes 202, composes by itself: False
+        witness: 0 ~obs~ 1 but after *1 with 3 : [0, 1] vs [0]
+2 players, zero-sum W/D/L: 3 outcomes, 3 reachable SPE outcome sets (of 7 nonempty sets)
+    observation 'full outcome set': 3 values, syntactic classes 3, composes by itself: True
+
+real	0m16.532s
+user	0m15.974s
+sys	0m0.067s

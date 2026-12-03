@@ -1,0 +1,9 @@
+K=2: 7882 trees with <= 5 leaves: SPE = owned-choice value, Nash set = SPE set, THP recursion = profile enumeration, admissible recursion = normal-form brute force; 3580 explicit tremble certificates verified
+K=3: 287013 trees with <= 5 leaves: SPE = owned-choice value, Nash set = SPE set, THP recursion = profile enumeration, admissible recursion = normal-form brute force; 62970 explicit tremble certificates verified
+K=4: 84036 trees with <= 4 leaves: SPE = owned-choice value, Nash set = SPE set, THP recursion = profile enumeration, admissible recursion = normal-form brute force; 547032 explicit tremble certificates verified
+
+real	7m26.715s
+user	6m6.142s
+sys	0m1.184s
+
+[exited with code 0]

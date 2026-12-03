@@ -1,0 +1,82 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What comparison costs remember}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries What comparison costs remember}\par
+{\large A bridge between generators, demands and residual tasks}\par
+
+An order has a generator. Finding the order has a demand. A comparison model specifies what may be learned in one step. The same distinction applies when the requested answer is a function of a generated input. If $x$ is the input and $c$ is a future interaction, the behavior that must cross the intervening cut is the row $c\mapsto F(x,c)$. The generator describes where the worlds came from. The demand determines which distinctions among them matter. The permitted questions determine the cost of making those distinctions.
+
+Section 10 of \emph{Complexity written as what produces it} asks for additive measures of comparison tasks. Here is one family, together with an inverse theorem for inserting independent keys into sorted lists.
+
+\section*{One law for independent comparisons}
+Let $P$ be a finite task with a full-support input distribution, legal binary questions, and a required exact answer. A strategy is a deterministic decision tree $T$, with random depth $L_T$ under that distribution. For $z>1$ define
+\[
+ V_P(z)=\min_T\mathbb E\,z^{L_T},\qquad
+ C_t(P)=\frac{1}{t}\log_2 V_P(2^t),\quad t>0 .
+\]
+Larger $t$ gives more weight to long computations. The limits $t\downarrow0$ and $t\to\infty$ give optimal mean and worst-case depth, respectively. For finite tasks one can discard uninformative queries along a path, leaving finitely many distinct reduced decision trees when questions are identified by their partitions. Thus the limits pass through the minimum. For general tasks different trees can optimize different values of $z$. The exponential objective is classical in coding theory. \href{https://doi.org/10.1016/S0019-9958(65)90332-3}{Campbell}. \href{https://arxiv.org/abs/cs/0605099}{Baer on alphabetic coding with exponential costs}.
+
+\begin{theorem}
+For independent inputs, when each comparison addresses one component and both answers are required,
+\[
+       V_{P\otimes Q}(z)=V_P(z)V_Q(z),\qquad C_t(P\otimes Q)=C_t(P)+C_t(Q).
+\]
+The choice of which component to query next may depend on the entire history.
+\end{theorem}
+\begin{proof}
+On a solved state $V=1$. Otherwise its recurrence is
+$V(P)=z\min_q\sum_b p_bV(P_{q=b})$, omitting empty outcomes. Each joint transcript leaves a product of residual input sets with product conditional law. Induct on the sum of their cardinalities. For a first informative question in $P$, use the induction hypothesis on each child to factor out $V(Q)$. Minimizing over such questions gives $V(P)V(Q)$. Starting in $Q$ gives the same value. Solved components need no queries. Alternatively, sequential optimal trees attain the product directly.
+\end{proof}
+
+\section*{An exact normal form for insertion into ordered gaps}
+One unknown key has a uniformly random rank among $m$ known gaps. A comparison asks whether the gap is at or below a threshold. For a tuple $\mathbf m=(m_1,\ldots,m_k)$ of such tasks, the lists are in known disjoint intervals, their insertions are independent, and all ranks are required.
+
+Set $b_m=\lceil\log_2m\rceil$ and $a_m=2^{b_m}/m-1$. An optimal search uses $b_m$ comparisons, saving one with probability $a_m$. In fact a single tree minimizes all the exponential objectives. Any full binary tree can be given its leaves in gap order and realized with threshold queries. If the deepest leaves are at depth $D$ and some leaf is at depth $d\leq D-2$, collapse a deepest sibling pair and split the shallow leaf. This reduces the sum of $z^{\rm depth}$ by $(2z-1)(z^{D-1}-z^d)>0$. A minimizing tree therefore has adjacent leaf depths. Counting leaves and using the binary-tree Kraft equality gives $2^{b_m}-m$ short leaves. The one-gap case has depth zero.
+
+The symbolic description of an optimal depth for the product is consequently
+\[
+ L=\sum_i b_{m_i}-\sum_i B_i,
+ \qquad B_i\ \text{independent Bernoulli variables with}\ \Pr(B_i=1)=a_{m_i}.
+\]
+This follows from the theorem and from running the balanced local trees. In particular the optimal moment function is the single polynomial
+\[
+                      V_{\mathbf m}(z)=\prod_i f_{m_i}(z),\qquad
+ f_m(z)=z^{b_m}(1-a_m+a_m/z).
+\]
+
+\begin{theorem}
+Two tuples have equal $C_t$ for every $t>0$ exactly when they have the same multiset of odd parts greater than one and the same total exponent of two in their gap counts.
+\end{theorem}
+\begin{proof}
+Doubling $m$ adds one certain comparison, since $f_{2m}(z)=zf_m(z)$. For odd $u>1$, $f_u$ has exactly one nonzero root, $-a_u/(1-a_u)$. Distinct odd $u$ give distinct roots. Indeed matching roots imply $2^{b_u}/u=2^{b_v}/v$, and two odd integers whose ratio is a power of two must coincide. Equality on $z>1$ implies equality of polynomials. The negative roots with multiplicity recover every odd part. After their factors $f_u$ are removed, the remaining monomial is $z^{\sum_i\nu_2(m_i)}$. Conversely these data reconstruct the product.
+\end{proof}
+
+For example, $(6,5)$ and $(3,10)$ are indistinguishable by this entire family of comparison costs. Each has one guaranteed binary level and odd factors three and five. A more stringent test is a pair for which the usual three summaries agree but the profile differs.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Gap counts & Outcomes & Worst & Mean & $\min_T\mathbb E[2^{L_T}]$\\
+\midrule
+$(5,9,27)$ & 1215 & 12 & $1409/135$ & $1931776/1215$\\
+$(3,3,135)$ & 1215 & 12 & $1409/135$ & $1907200/1215$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are additive measurements for the local product, and they classify equality of the optimal moment profiles on this family. Characterizing conversions of comparison tasks would additionally require specifying the reductions and how they transport legal queries and input distributions. The elementary root argument establishes a scoped classification. Historical priority for this interpretation is open.
+
+\section*{A correction term when the demand forgets information}
+The entropy identity in Section 3 of the generators note assumes the tree identifies the hidden case. For a general exact answer $Y$, let $T$ now denote the random leaf transcript of a fixed binary decision tree. For each internal node $v$ write $p_v$ for the probability of reaching it, $s_v$ for its conditional yes probability, and $h$ for binary entropy. Then
+\[
+    \mathbb E L-H(Y)=\sum_v p_v\bigl(1-h(s_v)\bigr)+H(T\mid Y).
+\]
+Indeed $H(T)=\sum_v p_v h(s_v)$ by the entropy chain rule, $\mathbb E L=\sum_v p_v$, and $Y$ is determined by $T$. The first term charges uneven splits. The second counts information acquired that the required answer discards. For parity of $n$ independent fair bits with individual bit probes every split is perfectly balanced. Every correct transcript determines all $n$ bits, since flipping any unread bit changes parity. The answer takes one bit and the conditional transcript entropy is exactly $n-1$. This is how a change of demand can alter the explanation of a cost while leaving the generator untouched.
+\end{document}

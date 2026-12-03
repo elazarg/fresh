@@ -1,0 +1,92 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.91in,top=0.83in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathpazo,inconsolata,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,bookmarksnumbered=true,pdfauthor={Codex},pdftitle={What must cross the cut?}]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{153D45}
+\definecolor{muted}{HTML}{48666A}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.0ex plus 1ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.6ex}{0.4ex}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em plus 0.12em minus 0.1em}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}What must cross the cut?}
+\fancyhead[R]{\small\color{muted}A structural account of computational complexity}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\fontsize{33}{39}\selectfont\bfseries\color{ink} What must cross the cut?}\par
+{\Large Residual behavior, symbolic composition and complexity classes}\par
+\smallskip
+
+An algorithm has read some input and has work left to do. What must it remember? Imagine writing down the answer it would owe for \emph{each possible continuation}. A past can be forgotten if another past can replace it in every legal interaction that remains. More generally the machine can store several partial facts, combine them algebraically, or ask for further observations. Its task is to realize the required behavior using those operations. The continuation table records the required behavior. Its wiring and the resources through which it can be factored determine what an implementation must pay.
+
+For a concrete example, read two bits $a,b$ now and one bit $y$ later. The requested parity is $ab+(a+b)y$ modulo two. The four pasts leave three remaining tasks as shown below.
+\[
+ \begin{array}{c|ccc}
+     \text{past }(a,b) & 00 & 01\text{ or }10 & 11\\ \hline
+     \text{response to future }y & 0 & y & 1
+ \end{array}
+\]
+If many copies share the same future bit and their answers are added modulo two, these three functions generate only four, namely $0,1,y,1+y$. Changing which inputs are shared changes that algebra.
+
+The first note on this question compared tasks by asking whether a surrounding computation could distinguish their costs. This time the table comes from the required \emph{answers}, before a cost is specified. It can give a lower bound and the algorithm attaining it, identify which algebraic relations survive composition, and locate where computing the exact cost is itself hard.
+
+\begin{center}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.69\linewidth}r@{}}
+\toprule
+ & Mathematical question & Page\\
+\midrule
+Interfaces & When can all local minima be realized by one algorithm? & \pageref{sec:cut}\\
+Counting & Why does one extra degree turn Gaussian elimination into projected model counting? & \pageref{sec:degree}\\
+Repetition & Which features of a repeated task generate its exponential base and polynomial degree? & \pageref{sec:agg}\\
+Sharing & How does the minimal description change when inputs are wired together? & \pageref{sec:wiring}\\
+Discovery & What must neighboring tasks exchange to know which paid observations suffice? & \pageref{sec:probes}\\
+Joint decoding & What can several outputs reveal that each individually conceals? & \pageref{sec:decode}\\
+Limits & What changes under scheduling, noncommutative operations or unrestricted programs? & \pageref{sec:limits}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One result gives a particularly sharp test. Given a Boolean polynomial and a fixed stream order, the exact peak memory between inputs is computable in polynomial time at degree two. At degree three, an oracle for the optimal number of bits can compute how many assignments to visible variables have \emph{some} satisfying witness in an arbitrary Boolean formula. The counting class arises because many different histories can induce the same remaining task.
+
+The statements below give their models and proofs. They build on communication complexity, automata, graph width, span programs, sumset theory and algebraic reconstruction. The particular reductions and exact laws are presented as derivations. A search of primary literature gives the cited antecedents and leaves publication priority for these specific formulations open.
+
+\clearpage
+\input{architecture}
+\input{degree}
+\clearpage
+\input{aggregation}
+\input{wiring}
+\input{probes}
+\input{decoding}
+\input{limits}
+\subsection*{Using the accompanying code}
+\texttt{cut\_width.py} implements the exact quadratic formula and the compiler from projected CNF to cubic polynomials. A coefficient mask encodes a set of variables. A list of masks encodes the sum of those squarefree monomials modulo two. The following session computes the triangle's three-row cut and the 79-row projection example from Section~\ref{sec:degree}.
+\begin{verbatim}
+from cut_width import quadratic_profile, compile_projected_cnf
+triangle = quadratic_profile([1, 1], past_edges=[(0, 1)])
+print(triangle.width, triangle.bits)               # 3 2
+f = compile_projected_cnf(1, 1, [(1, 2), (1, -2)])
+width = len({f.residual(h) for h in range(1 << f.past_bits)})
+print(width, f.projected_count_from_width(width))  # 79 1
+\end{verbatim}
+The second calculation enumerates histories only to verify this tiny instance. The compiler produces the polynomial without enumerating them. All checkers use Python's standard library. Run each checker with \texttt{python3}. The files are \texttt{check\_degree.py}, \texttt{check\_aggregation.py}, \texttt{check\_wiring.py}, \texttt{check\_probes.py} and \texttt{check\_decoding.py} in the source directory. They compare finite cases with direct semantics. They include full-stream embeddings, sums with shared and independent futures, the flag gluing tests, and explicit indistinguishable transcripts. The general adaptive real decoder is an existence and query-complexity proof. Its computationally expensive real quantifier elimination is outside the checker.
+\end{document}

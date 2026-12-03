@@ -1,0 +1,1554 @@
+files: 45; functions: 2638; parsed in the supported subset: 942; unchanged by opt: 184; fold instances: 758
+not parsed, by first reason (top 25):
+     637  i1
+     271  signature
+     146  mixed
+      83  instruction call
+      69  poison/undef
+      68  instruction or
+      59  instruction and
+      44  instruction sext
+      42  instruction tail
+      30  unmapped
+      29  instruction zext
+      29  instruction shl
+      27  argument
+      25  non-splat
+      21  instruction shufflevector
+      17  assume
+      17  intrinsic sshl.sat
+      14  intrinsic ushl.sat
+      13  both
+      11  instruction mul
+       9  instruction sdiv
+       7  instruction urem
+       6  xor
+       5  range
+       5  value
+
+re-verified at the width written in the test: 758 of 758 (failures: [])
+instances by fragment: {'U+ring': 27, 'out': 450, 'concrete-constant': 185, 'K': 2, 'U': 56, 'S': 38}
+test widths: {3: 3, 5: 1, 8: 423, 9: 1, 16: 7, 32: 304, 33: 1, 37: 3, 64: 14, 81: 1}
+
+InstCombine/add-min-max.ll:uadd_min_max i32 U+ring lra=True all-h=True fails=[]
+     add(umin(a, b), umax(a, b))  -->  add(a, b)
+InstCombine/add-min-max.ll:uadd_min_max_comm i32 U+ring lra=True all-h=True fails=[]
+     add(umin(a, b), umax(b, a))  -->  add(b, a)
+InstCombine/add-min-max.ll:sadd_min_max i32 out [wrapping +/-] all-h=True fails=[]
+     add(smin(a, b), smax(a, b))  -->  add(a, b)
+InstCombine/add-min-max.ll:sadd_min_max_comm i32 out [wrapping +/-] all-h=True fails=[]
+     add(smin(a, b), smax(b, a))  -->  add(b, a)
+InstCombine/adjust-for-minmax.ll:smax1 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(n, Z), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smin1 i32 out [icmp/select] all-h=True fails=[]
+     sel(slt(n, Z), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:smax2 i32 out [icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'n': 1}} direct={1: True} pow2=False
+     sel(sge(n, ONE), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smin2 i32 out [icmp/select] all-h=True fails=[]
+     sel(sle(n, M1), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:smax3 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(n, M1), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smax3_vec i32x2 out [icmp/select] all-h=True fails=[]
+     sel(sgt(n, M1), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smin3 i32 out [icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'n': 1}} direct={1: True} pow2=False
+     sel(slt(n, ONE), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:smin3_vec i32x2 out [icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'n': 1}} direct={1: True} pow2=False
+     sel(slt(n, ONE), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:umax3 i32 concrete-constant consts=[4, 5]
+     sel(ugt(n, 4), n, 5)  -->  umax(n, 5)
+InstCombine/adjust-for-minmax.ll:umax3_vec i32x2 concrete-constant consts=[4, 5]
+     sel(ugt(n, 4), n, 5)  -->  umax(n, 5)
+InstCombine/adjust-for-minmax.ll:umin3 i32 concrete-constant consts=[6, 7]
+     sel(ult(n, 7), n, 6)  -->  umin(n, 6)
+InstCombine/adjust-for-minmax.ll:umin3_vec i32x2 concrete-constant consts=[6, 7]
+     sel(ult(n, 7), n, 6)  -->  umin(n, 6)
+InstCombine/adjust-for-minmax.ll:smax4 i32 out [icmp/select] all-h=True fails=[]
+     sel(sge(n, Z), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smax4_vec i32x2 out [icmp/select] all-h=True fails=[]
+     sel(sge(n, Z), n, Z)  -->  smax(n, Z)
+InstCombine/adjust-for-minmax.ll:smin4 i32 out [icmp/select] all-h=True fails=[]
+     sel(sle(n, Z), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:smin4_vec i32x2 out [icmp/select] all-h=True fails=[]
+     sel(sle(n, Z), n, Z)  -->  smin(n, Z)
+InstCombine/adjust-for-minmax.ll:umax4 i32 concrete-constant consts=[8]
+     sel(uge(n, 8), n, 8)  -->  umax(n, 8)
+InstCombine/adjust-for-minmax.ll:umax4_vec i32x2 concrete-constant consts=[8]
+     sel(uge(n, 8), n, 8)  -->  umax(n, 8)
+InstCombine/adjust-for-minmax.ll:umin4 i32 concrete-constant consts=[9]
+     sel(ule(n, 9), n, 9)  -->  umin(n, 9)
+InstCombine/adjust-for-minmax.ll:umin4_vec i32x2 concrete-constant consts=[9]
+     sel(ule(n, 9), n, 9)  -->  umin(n, 9)
+InstCombine/commutative-operation-over-minmax.ll:sadd_min_max_assoc i32 out [wrapping +/-] all-h=True fails=[]
+     add(add(z, smin(x, y)), smax(x, y))  -->  add(z, add(x, y))
+InstCombine/commutative-operation-over-minmax.ll:sadd_min_max_assoc2 i32 out [wrapping +/-] all-h=True fails=[]
+     add(smax(x, y), add(smin(x, y), z))  -->  add(add(x, y), z)
+InstCombine/commutative-operation-over-minmax.ll:sadd_min_max_assoc_comm i32 out [wrapping +/-] all-h=True fails=[]
+     add(smax(x, y), add(z, smin(x, y)))  -->  add(z, add(x, y))
+InstCombine/commutative-operation-over-minmax.ll:uadd_min_max_assoc i32 U+ring lra=True all-h=True fails=[]
+     add(add(z, umin(x, y)), umax(x, y))  -->  add(z, add(x, y))
+InstCombine/commutative-operation-over-minmax.ll:sadd_nsw_min_max_assoc i32 out [wrapping +/-; poison flags] all-h=True fails=[]
+     add(addnsw(z, smin(y, x)), smax(x, y))  -->  add(z, add(y, x))
+InstCombine/commutative-operation-over-minmax.ll:sadd_nuw_min_max_assoc i32 out [wrapping +/-; poison flags] all-h=True fails=[]
+     add(addnuw(z, smin(y, x)), smax(x, y))  -->  add(z, add(y, x))
+InstCombine/minmax-fold.ll:test68 i32 concrete-constant consts=[11, 92]
+     sel(slt(92, sel(slt(11, x), 11, x)), 92, sel(slt(11, x), 11, x))  -->  smin(x, 11)
+InstCombine/minmax-fold.ll:test68vec i32x2 concrete-constant consts=[11, 92]
+     sel(slt(92, sel(slt(11, x), 11, x)), 92, sel(slt(11, x), 11, x))  -->  smin(x, 11)
+InstCombine/minmax-fold.ll:test69 i32 concrete-constant consts=[24, 83]
+     sel(ult(83, sel(ult(24, x), 24, x)), 83, sel(ult(24, x), 24, x))  -->  umin(x, 24)
+InstCombine/minmax-fold.ll:test70 i32 concrete-constant consts=[36, 75]
+     sel(slt(sel(slt(x, 75), 75, x), 36), 36, sel(slt(x, 75), 75, x))  -->  smax(x, 75)
+InstCombine/minmax-fold.ll:test71 i32 concrete-constant consts=[47, 68]
+     sel(ult(sel(ult(x, 68), 68, x), 47), 47, sel(ult(x, 68), 68, x))  -->  umax(x, 68)
+InstCombine/minmax-fold.ll:test72 i32 concrete-constant consts=[11, 92]
+     sel(sgt(sel(sgt(x, 92), 92, x), 11), 11, sel(sgt(x, 92), 92, x))  -->  smin(x, 11)
+InstCombine/minmax-fold.ll:test72vec i32x2 concrete-constant consts=[11, 92]
+     sel(sgt(sel(sgt(x, 92), 92, x), 11), 11, sel(sgt(x, 92), 92, x))  -->  smin(x, 11)
+InstCombine/minmax-fold.ll:test73 i32 concrete-constant consts=[24, 83]
+     sel(ugt(sel(ugt(x, 83), 83, x), 24), 24, sel(ugt(x, 83), 83, x))  -->  umin(x, 24)
+InstCombine/minmax-fold.ll:test74 i32 concrete-constant consts=[36, 75]
+     sel(slt(sel(slt(x, 36), 36, x), 75), 75, sel(slt(x, 36), 36, x))  -->  smax(x, 75)
+InstCombine/minmax-fold.ll:test75 i32 concrete-constant consts=[47, 68]
+     sel(ult(sel(ult(x, 47), 47, x), 68), 68, sel(ult(x, 47), 47, x))  -->  umax(x, 68)
+InstCombine/minmax-fold.ll:clamp_signed2 i32 concrete-constant consts=[15, 255]
+     sel(sgt(x, 255), 255, sel(sgt(x, 15), x, 15))  -->  smin(smax(x, 15), 255)
+InstCombine/minmax-fold.ll:clamp_signed4 i32 concrete-constant consts=[15, 255]
+     sel(slt(x, 255), sel(sgt(x, 15), x, 15), 255)  -->  smin(smax(x, 15), 255)
+InstCombine/minmax-fold.ll:clamp_unsigned2 i32 concrete-constant consts=[15, 255]
+     sel(ugt(x, 255), 255, sel(ugt(x, 15), x, 15))  -->  umin(umax(x, 15), 255)
+InstCombine/minmax-fold.ll:clamp_unsigned4 i32 concrete-constant consts=[15, 255]
+     sel(ult(x, 255), sel(ugt(x, 15), x, 15), 255)  -->  umin(umax(x, 15), 255)
+InstCombine/minmax-fold.ll:clamp_check_for_no_infinite_loop2 i32 concrete-constant consts=[-255]
+     sel(slt(i, Z), sel(sgt(i, 4294967041), i, 4294967041), Z)  -->  smin(smax(i, 4294967041), Z)
+InstCombine/minmax-fold.ll:common_factor_smin i32 out [icmp/select] all-h=True fails=[]
+     sel(slt(sel(slt(a, b), a, b), sel(slt(b, c), b, c)), sel(slt(a, b), a, b), sel(slt(b, c), b, c))  -->  smin(smin(b, c), a)
+InstCombine/minmax-fold.ll:common_factor_smax i32x2 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(sgt(a, b), a, b), sel(sgt(c, b), c, b)), sel(sgt(a, b), a, b), sel(sgt(c, b), c, b))  -->  smax(smax(c, b), a)
+InstCombine/minmax-fold.ll:common_factor_umin i32x2 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ult(b, c), b, c), sel(ult(a, b), a, b)), sel(ult(b, c), b, c), sel(ult(a, b), a, b))  -->  umin(umin(a, b), c)
+InstCombine/minmax-fold.ll:common_factor_umax i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(b, c), b, c), sel(ugt(b, a), b, a)), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(b, a), c)
+InstCombine/minmax-fold.ll:common_factor_umax_extra_use_lhs i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(b, c), b, c), sel(ugt(b, a), b, a)), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(b, c), a)
+InstCombine/minmax-fold.ll:common_factor_umax_extra_use_rhs i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(b, c), b, c), sel(ugt(b, a), b, a)), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(b, a), c)
+InstCombine/minmax-fold.ll:common_factor_umax_extra_use_both i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(b, c), b, c), sel(ugt(b, a), b, a)), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(b, c), umax(b, a))
+InstCombine/minmax-fold.ll:add_umin_constant_limit i32 concrete-constant consts=[41, 42]
+     sel(ult(addnuw(x, 41), 42), addnuw(x, 41), 42)  -->  sel(eq(x, Z), 41, 42)
+InstCombine/minmax-fold.ll:add_umin_simplify i32 concrete-constant consts=[42]
+     sel(ult(addnuw(x, 42), 42), addnuw(x, 42), 42)  -->  42
+InstCombine/minmax-fold.ll:add_umin_simplify2 i32 concrete-constant consts=[42, 43]
+     sel(ult(addnuw(x, 43), 42), addnuw(x, 43), 42)  -->  42
+InstCombine/minmax-fold.ll:add_umin_wrong_pred i32 concrete-constant consts=[15, 42]
+     sel(slt(addnuw(x, 15), 42), addnuw(x, 15), 42)  -->  smin(addnuw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_umin_wrong_wrap i32 concrete-constant consts=[15, 42]
+     sel(ult(addnsw(x, 15), 42), addnsw(x, 15), 42)  -->  umin(addnsw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_umax i37 concrete-constant consts=[5, 37, 42]
+     sel(ugt(addnuw(x, 5), 42), addnuw(x, 5), 42)  -->  addnuw(umax(x, 37), 5)
+InstCombine/minmax-fold.ll:add_umax_constant_limit i37 concrete-constant consts=[81, 82]
+     sel(ugt(addnuw(x, 81), 82), addnuw(x, 81), 82)  -->  addnuw(umax(x, ONE), 81)
+InstCombine/minmax-fold.ll:add_umax_simplify i37 concrete-constant consts=[42]
+     sel(ugt(addnuw(x, 42), 42), addnuw(x, 42), 42)  -->  addnuw(x, 42)
+InstCombine/minmax-fold.ll:add_umax_simplify2 i32 concrete-constant consts=[56, 57]
+     sel(ugt(addnuw(x, 57), 56), addnuw(x, 57), 56)  -->  addnuw(x, 57)
+InstCombine/minmax-fold.ll:add_umax_wrong_pred i32 concrete-constant consts=[15, 42]
+     sel(sgt(addnuw(x, 15), 42), addnuw(x, 15), 42)  -->  smax(addnuw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_umax_wrong_wrap i32 concrete-constant consts=[15, 42]
+     sel(ugt(addnsw(x, 15), 42), addnsw(x, 15), 42)  -->  umax(addnsw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_umax_vec i33x2 concrete-constant consts=[5, 235, 240]
+     sel(ugt(addnuw(x, 5), 240), addnuw(x, 5), 240)  -->  addnuw(umax(x, 235), 5)
+InstCombine/minmax-fold.ll:add_smin i32 concrete-constant consts=[15, 27, 42]
+     sel(slt(addnsw(x, 15), 42), addnsw(x, 15), 42)  -->  addnsw(smin(x, 27), 15)
+InstCombine/minmax-fold.ll:add_smin_constant_limit i32 concrete-constant consts=[-3, 2147483643, 2147483646]
+     sel(slt(addnsw(x, 4294967293), 2147483643), addnsw(x, 4294967293), 2147483643)  -->  addnsw(smin(x, 2147483646), 4294967293)
+InstCombine/minmax-fold.ll:add_smin_simplify i32 concrete-constant consts=[-3, 2147483644]
+     sel(slt(addnsw(x, 4294967293), 2147483644), addnsw(x, 4294967293), 2147483644)  -->  addnsw(x, 4294967293)
+InstCombine/minmax-fold.ll:add_smin_simplify2 i32 concrete-constant consts=[-3, 2147483645]
+     sel(slt(addnsw(x, 4294967293), 2147483645), addnsw(x, 4294967293), 2147483645)  -->  addnsw(x, 4294967293)
+InstCombine/minmax-fold.ll:add_smin_wrong_pred i32 concrete-constant consts=[15, 42]
+     sel(ult(addnsw(x, 15), 42), addnsw(x, 15), 42)  -->  umin(addnsw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_smin_wrong_wrap i32 concrete-constant consts=[15, 42]
+     sel(slt(addnuw(x, 15), 42), addnuw(x, 15), 42)  -->  smin(addnuw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_smin_vec i16x2 concrete-constant consts=[15, 225, 240]
+     sel(slt(addnsw(x, 15), 240), addnsw(x, 15), 240)  -->  addnsw(smin(x, 225), 15)
+InstCombine/minmax-fold.ll:add_smax_constant_limit i8 concrete-constant consts=[-2, 125]
+     sel(sgt(addnsw(x, 125), 254), addnsw(x, 125), 254)  -->  addnsw(smax(x, SMIN1), 125)
+InstCombine/minmax-fold.ll:add_smax_simplify i8 concrete-constant consts=[-2, 126]
+     sel(sgt(addnsw(x, 126), 254), addnsw(x, 126), 254)  -->  addnsw(x, 126)
+InstCombine/minmax-fold.ll:add_smax_simplify2 i8 concrete-constant consts=[-2]
+     sel(sgt(addnsw(x, SMAX), 254), addnsw(x, SMAX), 254)  -->  addnsw(x, SMAX)
+InstCombine/minmax-fold.ll:add_smax_wrong_pred i32 concrete-constant consts=[15, 42]
+     sel(ugt(addnsw(x, 15), 42), addnsw(x, 15), 42)  -->  umax(addnsw(x, 15), 42)
+InstCombine/minmax-fold.ll:add_smax_wrong_wrap i32 concrete-constant consts=[15, 42]
+     sel(sgt(addnuw(x, 15), 42), addnuw(x, 15), 42)  -->  smax(addnuw(x, 15), 42)
+InstCombine/minmax-fold.ll:twoway_clamp_gt i32 concrete-constant consts=[13767, 13768]
+     sel(slt(sel(sgt(num, 13767), num, 13767), 13768), sel(sgt(num, 13767), num, 13767), 13768)  -->  umin(smax(num, 13767), 13768)
+InstCombine/minmax-fold.ll:twoway_clamp_gt_nonconst i32 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(slt(sel(sgt(num, k), num, k), add(k, ONE)), sel(sgt(num, k), num, k), add(k, ONE))  -->  smin(smax(num, k), add(k, ONE))
+InstCombine/minmax-fold.ll:test_umax_smax1 i32 out [mixed signed/unsigned; constant ONE] all-h=False fails=[1] cex={1: {'x': 0}} direct={1: True} pow2=False
+     umax(smax(x, Z), ONE)  -->  smax(x, ONE)
+InstCombine/minmax-fold.ll:test_umax_smax2 i32 concrete-constant consts=[10, 20]
+     umax(smax(x, 20), 10)  -->  smax(x, 20)
+InstCombine/minmax-fold.ll:test_smin_umin1 i32 concrete-constant consts=[10, 20]
+     smin(umin(x, 10), 20)  -->  umin(x, 10)
+InstCombine/minmax-fold.ll:test_smin_umin2 i32 concrete-constant consts=[10, 20]
+     smin(umin(x, 20), 10)  -->  umin(x, 10)
+InstCombine/minmax-fold.ll:test_umax_smax3 i32 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(smax(x, Z), M1)  -->  M1
+InstCombine/minmax-fold.ll:test_smin_umin3 i32 concrete-constant consts=[-20, 10]
+     smin(umin(x, 10), 4294967276)  -->  4294967276
+InstCombine/minmax-fold.ll:test_smin_sub1_nsw i32 out [wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(slt(x, w), x, addnsw(w, M1))  -->  smin(x, addnsw(w, M1))
+InstCombine/minmax-fold.ll:test_smax_add1_nsw i32 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'x': 0, 'w': 0}} direct={1: True} pow2=False
+     sel(sgt(x, w), x, addnsw(w, ONE))  -->  smax(x, addnsw(w, ONE))
+InstCombine/minmax-fold.ll:test_umax_add1_nuw i32 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ugt(x, w), x, addnuw(w, ONE))  -->  umax(x, addnuw(w, ONE))
+InstCombine/minmax-fold.ll:test_smin_sub1_nsw_swapped i32 out [wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(sgt(w, x), x, addnsw(w, M1))  -->  smin(x, addnsw(w, M1))
+InstCombine/minmax-fold.ll:test_smax_add1_nsw_swapped i32 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'w': 0, 'x': 0}} direct={1: True} pow2=False
+     sel(slt(w, x), x, addnsw(w, ONE))  -->  smax(x, addnsw(w, ONE))
+InstCombine/minmax-fold.ll:test_umax_add1_nuw_swapped i32 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ult(w, x), x, addnuw(w, ONE))  -->  umax(x, addnuw(w, ONE))
+InstCombine/minmax-fold.ll:test_smin_sub1_nsw_vec i16x2 out [wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(slt(x, w), x, addnsw(w, M1))  -->  smin(x, addnsw(w, M1))
+InstCombine/minmax-fold.ll:test_smax_add1_nsw_vec i16x2 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'x': 0, 'w': 0}} direct={1: True} pow2=False
+     sel(sgt(x, w), x, addnsw(w, ONE))  -->  smax(x, addnsw(w, ONE))
+InstCombine/minmax-fold.ll:test_umax_add1_nuw_vec i16x2 out [wrapping +/-; poison flags; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ugt(x, w), x, addnuw(w, ONE))  -->  umax(x, addnuw(w, ONE))
+InstCombine/minmax-intrinsics.ll:smax_of_nots i8 K 2bit=True all-h=True fails=[]
+     smax(bnot(x), bnot(y))  -->  bnot(smin(x, y))
+InstCombine/minmax-intrinsics.ll:umax_of_nots i8 U n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True all-h=True fails=[]
+     umax(bnot(x), bnot(y))  -->  bnot(umin(y, x))
+InstCombine/minmax-intrinsics.ll:umin_of_nots i8 U n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True all-h=True fails=[]
+     umin(bnot(x), bnot(y))  -->  bnot(umax(x, y))
+InstCombine/minmax-intrinsics.ll:smax_of_not_and_const i8 concrete-constant consts=[-43, 42]
+     smax(bnot(x), 42)  -->  bnot(smin(x, 213))
+InstCombine/minmax-intrinsics.ll:umax_of_not_and_const i8 concrete-constant consts=[-45, 44]
+     umax(bnot(x), 44)  -->  bnot(umin(x, 211))
+InstCombine/minmax-intrinsics.ll:umin_of_not_and_const i8 concrete-constant consts=[-45, 44]
+     umin(211, bnot(x))  -->  bnot(umax(x, 44))
+InstCombine/minmax-intrinsics.ll:umin_of_not_and_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(smax(bnot(y), bnot(z)), bnot(x))  -->  bnot(umax(x, smin(y, z)))
+InstCombine/minmax-intrinsics.ll:smin_of_umax_and_not i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(bnot(x), umax(bnot(y), bnot(z)))  -->  bnot(smax(x, umin(y, z)))
+InstCombine/minmax-intrinsics.ll:umin_of_not_and_const_uses i8 concrete-constant consts=[-45]
+     umin(211, bnot(x))  -->  umin(bnot(x), 211)
+InstCombine/minmax-intrinsics.ll:not_smax_of_nots i8 K 2bit=True all-h=True fails=[]
+     bnot(smax(bnot(x), bnot(y)))  -->  smin(x, y)
+InstCombine/minmax-intrinsics.ll:not_umax_of_not i8 U n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True all-h=True fails=[]
+     bnot(umax(bnot(x), y))  -->  umin(x, bnot(y))
+InstCombine/minmax-intrinsics.ll:not_umin_of_not_constant_op i8 concrete-constant consts=[-43, 42]
+     bnot(umin(bnot(x), 42))  -->  umax(x, 213)
+InstCombine/minmax-intrinsics.ll:smax_negation i8 out [wrapping +/-] all-h=True fails=[]
+     smax(sub(x, y), sub(y, x))  -->  abs(sub(x, y))
+InstCombine/minmax-intrinsics.ll:smax_negation_nsw i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smax(subnsw(x, y), subnsw(y, x))  -->  absp(subnsw(x, y))
+InstCombine/minmax-intrinsics.ll:smax_negation_not_nsw i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smax(subnsw(x, y), subnuw(y, x))  -->  abs(subnsw(x, y))
+InstCombine/minmax-intrinsics.ll:smin_negation i8 out [wrapping +/-] all-h=True fails=[]
+     smin(sub(x, y), sub(y, x))  -->  neg(abs(sub(x, y)))
+InstCombine/minmax-intrinsics.ll:umax_negation i8 out [mixed signed/unsigned; wrapping +/-; poison flags] all-h=True fails=[]
+     umax(subnsw(x, y), subnsw(y, x))  -->  negnsw(absp(subnsw(x, y)))
+InstCombine/minmax-intrinsics.ll:umin_negation i8 out [mixed signed/unsigned; wrapping +/-; poison flags] all-h=True fails=[]
+     umin(negnsw(x), x)  -->  absp(x)
+InstCombine/minmax-intrinsics.ll:smax_negation_uses i8 out [wrapping +/-] all-h=True fails=[]
+     smax(sub(x, y), sub(y, x))  -->  abs(sub(y, x))
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_smax_smin i8 concrete-constant consts=[42, 43]
+     smin(smax(x, 42), 43)  -->  sel(slt(x, 43), 42, 43)
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_smin_smax i8x3 concrete-constant consts=[41, 42]
+     smax(smin(x, 42), 41)  -->  sel(slt(x, 42), 41, 42)
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_umax_umin i8 concrete-constant consts=[42, 43]
+     umin(umax(x, 42), 43)  -->  sel(ult(x, 43), 42, 43)
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_umin_umax i8 concrete-constant consts=[41, 42]
+     umax(umin(x, 42), 41)  -->  sel(ult(x, 42), 41, 42)
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_umax_umin_edge i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umax(x, M1), Z)  -->  Z
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_umin_umax_edge i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umin(x, Z), M1)  -->  M1
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_smax_smin_edge i8 S 2bit=True all-h=True fails=[]
+     smin(smax(x, SMAX), SMIN)  -->  SMIN
+InstCombine/minmax-intrinsics.ll:clamp_two_vals_smin_smax_edge i8 S 2bit=True all-h=True fails=[]
+     smax(smin(x, SMIN), SMAX)  -->  SMAX
+InstCombine/minmax-intrinsics.ll:umin_non_zero_idiom1 i8 out [icmp/select; constant ONE] all-h=True fails=[]
+     umin(a, ONE)  -->  zext(ne(a, Z))
+InstCombine/minmax-intrinsics.ll:umin_non_zero_idiom2 i8 out [icmp/select; constant ONE] all-h=True fails=[]
+     umin(ONE, a)  -->  zext(ne(a, Z))
+InstCombine/minmax-intrinsics.ll:umin_non_zero_idiom3 i8x3 out [icmp/select; constant ONE] all-h=True fails=[]
+     umin(a, ONE)  -->  zext(ne(a, Z))
+InstCombine/minmax-intrinsics.ll:smax i8 S 2bit=True all-h=True fails=[]
+     smax(smax(x, y), smax(x, z))  -->  smax(smax(x, z), y)
+InstCombine/minmax-intrinsics.ll:smin i8x3 S 2bit=True all-h=True fails=[]
+     smin(smin(y, x), smin(x, z))  -->  smin(smin(x, z), y)
+InstCombine/minmax-intrinsics.ll:umax i8 U n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umax(x, y), umax(z, x))  -->  umax(umax(x, y), z)
+InstCombine/minmax-intrinsics.ll:umin i8 U n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umin(y, x), umin(z, x))  -->  umin(umin(z, x), y)
+InstCombine/minmax-intrinsics.ll:neg_neg_nsw_smax i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smax(negnsw(x), negnsw(y))  -->  negnsw(smin(x, y))
+InstCombine/minmax-intrinsics.ll:neg_neg_nsw_smin i8x3 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smin(negnsw(x), negnsw(y))  -->  negnsw(smax(x, y))
+InstCombine/minmax-intrinsics.ll:neg_neg_nsw_smax_use0 i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smax(negnsw(x), negnsw(y))  -->  negnsw(smin(x, y))
+InstCombine/minmax-intrinsics.ll:neg_neg_nsw_smin_use1 i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     smin(negnsw(x), negnsw(y))  -->  negnsw(smax(x, y))
+InstCombine/minmax-intrinsics.ll:freeToInvertSub i8 U+ring lra=True all-h=True fails=[]
+     sub(bnot(z), umax(bnot(x), bnot(y)))  -->  sub(umin(x, y), z)
+InstCombine/minmax-intrinsics.ll:freeToInvert i8 out [mixed signed/unsigned] all-h=True fails=[]
+     bnot(smin(umax(bnot(x), bnot(y)), bnot(z)))  -->  smax(z, umin(x, y))
+InstCombine/minmax-intrinsics.ll:freeToInvert_use1 i8 out [mixed signed/unsigned] all-h=True fails=[]
+     bnot(smin(umax(bnot(x), bnot(y)), bnot(z)))  -->  smax(z, bnot(umax(bnot(x), bnot(y))))
+InstCombine/minmax-intrinsics.ll:freeToInvert_two_minmax_ops i8 out [mixed signed/unsigned] all-h=True fails=[]
+     bnot(smin(umax(bnot(x), bnot(y)), smax(bnot(w), bnot(z))))  -->  smax(umin(x, y), smin(w, z))
+InstCombine/minmax-intrinsics.ll:sub_not_min_max i8 out [wrapping +/-] all-h=True fails=[]
+     sub(bnot(r), smin(smin(bnot(r), bnot(g)), bnot(b)))  -->  sub(smax(smax(r, g), b), r)
+InstCombine/minmax-intrinsics.ll:sub_not_min_max_uses1 i8 out [wrapping +/-] all-h=True fails=[]
+     sub(bnot(r), smin(smin(bnot(r), bnot(g)), bnot(b)))  -->  sub(smax(smax(r, g), b), r)
+InstCombine/minmax-intrinsics.ll:smax_offset i8 concrete-constant consts=[-124, 3]
+     smax(addnsw(x, 3), 132)  -->  addnsw(smax(x, SMIN1), 3)
+InstCombine/minmax-intrinsics.ll:smax_offset_limit i8 concrete-constant consts=[-125, 3]
+     smax(addnsw(x, 3), 131)  -->  addnsw(x, 3)
+InstCombine/minmax-intrinsics.ll:smax_offset_overflow i8 concrete-constant consts=[-126, 3]
+     smax(addnsw(x, 3), 130)  -->  addnsw(x, 3)
+InstCombine/minmax-intrinsics.ll:smin_offset_limit i8 concrete-constant consts=[-3, 125]
+     smin(addnsw(x, 125), 253)  -->  253
+InstCombine/minmax-intrinsics.ll:smin_offset_overflow i8 concrete-constant consts=[-3, 126]
+     smin(addnsw(x, 126), 253)  -->  253
+InstCombine/minmax-intrinsics.ll:umax_offset_limit i8 concrete-constant consts=[3]
+     umax(addnuw(x, 3), 3)  -->  addnuw(x, 3)
+InstCombine/minmax-intrinsics.ll:umax_offset_overflow i8 concrete-constant consts=[2, 3]
+     umax(addnuw(x, 3), 2)  -->  addnuw(x, 3)
+InstCombine/minmax-intrinsics.ll:umin_offset i8 concrete-constant consts=[-5, -4, 251, 252]
+     umin(addnuw(x, 251), 252)  -->  sel(eq(x, Z), 251, 252)
+InstCombine/minmax-intrinsics.ll:umin_offset_limit i8 concrete-constant consts=[-4, 252]
+     umin(addnuw(x, 252), 252)  -->  252
+InstCombine/minmax-intrinsics.ll:umin_offset_overflow i8 concrete-constant consts=[-4, 252, 253]
+     umin(addnuw(x, 253), 252)  -->  252
+InstCombine/minmax-intrinsics.ll:umin_offset_may_wrap i8 concrete-constant consts=[-5, -4, 251, 252]
+     umin(addnsw(x, 251), 252)  -->  umin(addnsw(x, 251), 252)
+InstCombine/minmax-intrinsics.ll:umin_offset_uses i8 concrete-constant consts=[-5, -4, 251, 252]
+     umin(addnuw(x, 251), 252)  -->  umin(addnuw(x, 251), 252)
+InstCombine/minmax-intrinsics.ll:smin_smin_reassoc_constants i8 concrete-constant consts=[-3, 97]
+     smin(253, smin(x, 97))  -->  smin(x, 253)
+InstCombine/minmax-intrinsics.ll:umin_umin_reassoc_constants i8 concrete-constant consts=[42, 140]
+     umin(umin(140, x), 42)  -->  umin(x, 42)
+InstCombine/minmax-intrinsics.ll:smax_smax_reassoc_constant_sink i8 concrete-constant consts=[42]
+     smax(smax(x, 42), y)  -->  smax(smax(x, y), 42)
+InstCombine/minmax-intrinsics.ll:umax_umax_reassoc_constant_sink i8 concrete-constant consts=[42]
+     umax(umax(x, 42), y)  -->  umax(umax(x, y), 42)
+InstCombine/minmax-intrinsics.ll:smax_smax_smax_reassoc_constants i8 concrete-constant consts=[42, 126]
+     smax(smax(y, smax(x, 42)), 126)  -->  smax(smax(x, y), 126)
+InstCombine/minmax-intrinsics.ll:smax_smax_smax_reassoc_constants_swap i8 concrete-constant consts=[42, 126]
+     smax(smax(smax(x, 42), y), 126)  -->  smax(smax(x, y), 126)
+InstCombine/minmax-intrinsics.ll:smin_smin_smin_reassoc_constants i8 concrete-constant consts=[42, 126]
+     smin(smin(y, smin(x, 42)), 126)  -->  smin(smin(x, y), 42)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(a, c), sel(slt(a, b), a, b), sel(slt(b, c), b, c))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(a, c), sel(slt(a, b), a, b), sel(slt(c, b), c, b))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(c, a), sel(slt(b, c), b, c), sel(slt(a, b), a, b))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(c, a), sel(slt(b, c), b, c), sel(slt(b, a), b, a))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(c, a), sel(slt(a, b), a, b), sel(slt(b, c), b, c))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(c, a), sel(slt(a, b), a, b), sel(slt(c, b), c, b))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(a, c), sel(slt(b, c), b, c), sel(slt(a, b), a, b))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(a, c), sel(slt(b, c), b, c), sel(slt(b, a), b, a))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(a, c), sel(slt(a, b), a, b), sel(slt(b, c), b, c))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(a, c), sel(slt(a, b), a, b), sel(slt(c, b), c, b))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(c, a), sel(slt(b, c), b, c), sel(slt(a, b), a, b))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(c, a), sel(slt(b, c), b, c), sel(slt(b, a), b, a))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(c, a), sel(slt(a, b), a, b), sel(slt(b, c), b, c))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(c, a), sel(slt(a, b), a, b), sel(slt(c, b), c, b))  -->  smin(smin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(a, c), sel(slt(b, c), b, c), sel(slt(a, b), a, b))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smin_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(a, c), sel(slt(b, c), b, c), sel(slt(b, a), b, a))  -->  smin(smin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(a, c), sel(sgt(a, b), a, b), sel(sgt(b, c), b, c))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(a, c), sel(sgt(a, b), a, b), sel(sgt(c, b), c, b))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(c, a), sel(sgt(b, c), b, c), sel(sgt(a, b), a, b))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(c, a), sel(sgt(b, c), b, c), sel(sgt(b, a), b, a))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(c, a), sel(sgt(a, b), a, b), sel(sgt(b, c), b, c))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(c, a), sel(sgt(a, b), a, b), sel(sgt(c, b), c, b))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(a, c), sel(sgt(b, c), b, c), sel(sgt(a, b), a, b))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(a, c), sel(sgt(b, c), b, c), sel(sgt(b, a), b, a))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(a, c), sel(sgt(a, b), a, b), sel(sgt(b, c), b, c))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(a, c), sel(sgt(a, b), a, b), sel(sgt(c, b), c, b))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(c, a), sel(sgt(b, c), b, c), sel(sgt(a, b), a, b))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(c, a), sel(sgt(b, c), b, c), sel(sgt(b, a), b, a))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(c, a), sel(sgt(a, b), a, b), sel(sgt(b, c), b, c))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(c, a), sel(sgt(a, b), a, b), sel(sgt(c, b), c, b))  -->  smax(smax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(a, c), sel(sgt(b, c), b, c), sel(sgt(a, b), a, b))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:smax_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(a, c), sel(sgt(b, c), b, c), sel(sgt(b, a), b, a))  -->  smax(smax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(a, c), sel(ult(a, b), a, b), sel(ult(b, c), b, c))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(a, c), sel(ult(a, b), a, b), sel(ult(c, b), c, b))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(c, a), sel(ult(b, c), b, c), sel(ult(a, b), a, b))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(c, a), sel(ult(b, c), b, c), sel(ult(b, a), b, a))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(c, a), sel(ult(a, b), a, b), sel(ult(b, c), b, c))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(c, a), sel(ult(a, b), a, b), sel(ult(c, b), c, b))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(a, c), sel(ult(b, c), b, c), sel(ult(a, b), a, b))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(a, c), sel(ult(b, c), b, c), sel(ult(b, a), b, a))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(a, c), sel(ult(a, b), a, b), sel(ult(b, c), b, c))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(a, c), sel(ult(a, b), a, b), sel(ult(c, b), c, b))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(c, a), sel(ult(b, c), b, c), sel(ult(a, b), a, b))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(c, a), sel(ult(b, c), b, c), sel(ult(b, a), b, a))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(c, a), sel(ult(a, b), a, b), sel(ult(b, c), b, c))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(c, a), sel(ult(a, b), a, b), sel(ult(c, b), c, b))  -->  umin(umin(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(a, c), sel(ult(b, c), b, c), sel(ult(a, b), a, b))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umin_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(a, c), sel(ult(b, c), b, c), sel(ult(b, a), b, a))  -->  umin(umin(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(a, c), sel(ugt(a, b), a, b), sel(ugt(b, c), b, c))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(a, c), sel(ugt(a, b), a, b), sel(ugt(c, b), c, b))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(c, a), sel(ugt(b, c), b, c), sel(ugt(a, b), a, b))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(c, a), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(c, a), sel(ugt(a, b), a, b), sel(ugt(b, c), b, c))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(c, a), sel(ugt(a, b), a, b), sel(ugt(c, b), c, b))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(a, c), sel(ugt(b, c), b, c), sel(ugt(a, b), a, b))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(a, c), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(a, c), sel(ugt(a, b), a, b), sel(ugt(b, c), b, c))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(a, c), sel(ugt(a, b), a, b), sel(ugt(c, b), c, b))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(c, a), sel(ugt(b, c), b, c), sel(ugt(a, b), a, b))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(c, a), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(c, a), sel(ugt(a, b), a, b), sel(ugt(b, c), b, c))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(c, a), sel(ugt(a, b), a, b), sel(ugt(c, b), c, b))  -->  umax(umax(c, a), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(a, c), sel(ugt(b, c), b, c), sel(ugt(a, b), a, b))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:umax_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(a, c), sel(ugt(b, c), b, c), sel(ugt(b, a), b, a))  -->  umax(umax(a, c), b)
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(z, x), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(z, x), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, z), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, z), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, z), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, z), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(z, x), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(z, x), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(z, x), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(z, x), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, z), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, z), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, z), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, z), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(slt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smax(smax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(z, x), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smin_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(z, x), sel(slt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(slt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smax(smax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(z, x), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(z, x), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, z), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, z), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, z), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, z), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(z, x), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(slt(z, x), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(z, x), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(z, x), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, z), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, z), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, z), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, z), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(sgt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(smin(smin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(z, x), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_smax_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(sle(z, x), sel(sgt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(sgt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(smin(smin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(z, x), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(z, x), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, z), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, z), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, z), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, z), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(z, x), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(z, x), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(z, x), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(z, x), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, z), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, z), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, z), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, z), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ult(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umax(umax(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(z, x), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umin_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(z, x), sel(ult(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ult(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umax(umax(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_bc i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(z, x), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_cb i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(z, x), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ab i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, z), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ba i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, z), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_bc_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, z), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_cb_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, z), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ab_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(z, x), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ba_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ult(z, x), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_bc_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(z, x), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_cb_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(z, x), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ab_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, z), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ba_eq_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, z), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_bc_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, z), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_ab_cb_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, z), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)), sel(ugt(bnot(z), bnot(y)), bnot(z), bnot(y)))  -->  bnot(umin(umin(x, z), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ab_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(z, x), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(x), bnot(y)), bnot(x), bnot(y)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax-2.ll:notted_umax_bc_ba_eq_swap_pred i32x4 out [icmp/select] all-h=True fails=[]
+     sel(ule(z, x), sel(ugt(bnot(y), bnot(z)), bnot(y), bnot(z)), sel(ugt(bnot(y), bnot(x)), bnot(y), bnot(x)))  -->  bnot(umin(umin(z, x), y))
+InstCombine/minmax-of-minmax.ll:smax_of_smax_smin_commute0 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(slt(y, x), x, y), sel(slt(x, y), x, y)), sel(slt(y, x), x, y), sel(slt(x, y), x, y))  -->  smax(y, x)
+InstCombine/minmax-of-minmax.ll:smax_of_smax_smin_commute1 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(sgt(x, y), x, y), sel(sgt(x, y), y, x)), sel(sgt(x, y), x, y), sel(sgt(x, y), y, x))  -->  smax(x, y)
+InstCombine/minmax-of-minmax.ll:smax_of_smax_smin_commute2 i32 out [icmp/select] all-h=True fails=[]
+     sel(slt(sel(slt(x, y), x, y), sel(slt(y, x), x, y)), sel(slt(y, x), x, y), sel(slt(x, y), x, y))  -->  smax(y, x)
+InstCombine/minmax-of-minmax.ll:smax_of_smax_smin_commute3 i32x2 out [icmp/select] all-h=True fails=[]
+     sel(slt(sel(sgt(x, y), y, x), sel(sgt(x, y), x, y)), sel(sgt(x, y), x, y), sel(sgt(x, y), y, x))  -->  smax(x, y)
+InstCombine/minmax-of-minmax.ll:smin_of_smin_smax_commute0 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(sgt(x, y), x, y), sel(sgt(y, x), x, y)), sel(sgt(y, x), x, y), sel(sgt(x, y), x, y))  -->  smin(y, x)
+InstCombine/minmax-of-minmax.ll:smin_of_smin_smax_commute1 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(slt(x, y), y, x), sel(slt(x, y), x, y)), sel(slt(x, y), x, y), sel(slt(x, y), y, x))  -->  smin(x, y)
+InstCombine/minmax-of-minmax.ll:smin_of_smin_smax_commute2 i32x2 out [icmp/select] all-h=True fails=[]
+     sel(slt(sel(slt(x, y), x, y), sel(sgt(x, y), x, y)), sel(slt(x, y), x, y), sel(sgt(x, y), x, y))  -->  smin(x, y)
+InstCombine/minmax-of-minmax.ll:smin_of_smin_smax_commute3 i32 out [icmp/select] all-h=True fails=[]
+     sel(slt(sel(sgt(y, x), x, y), sel(slt(x, y), y, x)), sel(sgt(y, x), x, y), sel(slt(x, y), y, x))  -->  smin(y, x)
+InstCombine/minmax-of-minmax.ll:umax_of_umax_umin_commute0 i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ult(y, x), x, y), sel(ult(x, y), x, y)), sel(ult(y, x), x, y), sel(ult(x, y), x, y))  -->  umax(y, x)
+InstCombine/minmax-of-minmax.ll:umax_of_umax_umin_commute1 i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(x, y), x, y), sel(ugt(x, y), y, x)), sel(ugt(x, y), x, y), sel(ugt(x, y), y, x))  -->  umax(x, y)
+InstCombine/minmax-of-minmax.ll:umax_of_umax_umin_commute2 i32 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ult(x, y), x, y), sel(ult(y, x), x, y)), sel(ult(y, x), x, y), sel(ult(x, y), x, y))  -->  umax(y, x)
+InstCombine/minmax-of-minmax.ll:umax_of_umax_umin_commute3 i32x2 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ugt(x, y), y, x), sel(ugt(x, y), x, y)), sel(ugt(x, y), x, y), sel(ugt(x, y), y, x))  -->  umax(x, y)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_commute0 i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(x, y), x, y), sel(ugt(y, x), x, y)), sel(ugt(y, x), x, y), sel(ugt(x, y), x, y))  -->  umin(y, x)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_commute1 i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ult(x, y), y, x), sel(ult(x, y), x, y)), sel(ult(x, y), x, y), sel(ult(x, y), y, x))  -->  umin(x, y)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_commute2 i32x2 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ult(x, y), x, y), sel(ugt(x, y), x, y)), sel(ult(x, y), x, y), sel(ugt(x, y), x, y))  -->  umin(x, y)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_commute3 i32 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ugt(y, x), x, y), sel(ult(x, y), y, x)), sel(ugt(y, x), x, y), sel(ult(x, y), y, x))  -->  umin(y, x)
+InstCombine/minmax-of-minmax.ll:umin_of_smin_umax_wrong_pattern i32 out [icmp/select] all-h=True fails=[]
+     sel(ugt(sel(ugt(x, y), x, y), sel(sgt(y, x), x, y)), sel(sgt(y, x), x, y), sel(ugt(x, y), x, y))  -->  smin(y, x)
+InstCombine/minmax-of-minmax.ll:smin_of_umin_umax_wrong_pattern2 i32 out [icmp/select] all-h=True fails=[]
+     sel(sgt(sel(ult(x, y), y, x), sel(ult(x, y), x, y)), sel(ult(x, y), x, y), sel(ult(x, y), y, x))  -->  smin(x, y)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_wrong_operand i32x2 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ult(x, z), x, z), sel(ugt(x, y), x, y)), sel(ult(x, z), x, z), sel(ugt(x, y), x, y))  -->  umin(x, z)
+InstCombine/minmax-of-minmax.ll:umin_of_umin_umax_wrong_operand2 i32 out [icmp/select] all-h=True fails=[]
+     sel(ult(sel(ugt(y, x), x, y), sel(ult(x, z), z, x)), sel(ugt(y, x), x, y), sel(ult(x, z), z, x))  -->  umin(y, x)
+InstCombine/sadd_sat.ll:sadd_satv4i4 i32x4 concrete-constant consts=[-16, 15]
+     sel(sgt(sel(slt(add(a, b), 15), add(a, b), 15), 4294967280), sel(slt(add(a, b), 15), add(a, b), 15), 4294967280)  -->  smin(smax(add(a, b), 4294967280), 15)
+InstCombine/sadd_sat.ll:ssub_satv4i4 i32x4 concrete-constant consts=[-16, 15]
+     sel(sgt(sel(slt(sub(a, b), 15), sub(a, b), 15), 4294967280), sel(slt(sub(a, b), 15), sub(a, b), 15), 4294967280)  -->  smin(smax(sub(a, b), 4294967280), 15)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_canonical i8 concrete-constant consts=[10]
+     uadds(10, a)  -->  uadds(a, 10)
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_canonical i8 concrete-constant consts=[-10]
+     sadds(246, a)  -->  sadds(a, 246)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_combine i8 concrete-constant consts=[10, 20, 30]
+     uadds(uadds(a, 10), 20)  -->  uadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_vector_uadd_combine i8x2 concrete-constant consts=[10, 20, 30]
+     uadds(uadds(a, 10), 20)  -->  uadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_overflow i8 concrete-constant consts=[100, 200]
+     uadds(uadds(a, 100), 200)  -->  M1
+InstCombine/saturating-add-sub.ll:test_vector_uadd_overflow i8x2 concrete-constant consts=[100, 200]
+     uadds(uadds(a, 100), 200)  -->  M1
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_both_positive i8 concrete-constant consts=[10, 20, 30]
+     sadds(sadds(a, 10), 20)  -->  sadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_vector_sadd_both_positive i8x2 concrete-constant consts=[10, 20, 30]
+     sadds(sadds(a, 10), 20)  -->  sadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_both_negative i8 concrete-constant consts=[-30, -20, -10]
+     sadds(sadds(a, 246), 236)  -->  sadds(a, 226)
+InstCombine/saturating-add-sub.ll:test_vector_sadd_both_negative i8x2 concrete-constant consts=[-30, -20, -10]
+     sadds(sadds(a, 246), 236)  -->  sadds(a, 226)
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_always_overflows_low i8 concrete-constant consts=[-120, -10]
+     sadds(sel(slt(a, 136), a, 136), 246)  -->  SMIN
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_always_overflows_high i8 concrete-constant consts=[10, 120]
+     sadds(sel(sgt(a, 120), a, 120), 10)  -->  SMAX
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_sub_nuw_lost_no_ov i8 concrete-constant consts=[-10, 9, 10]
+     uadds(subnuw(a, 10), 9)  -->  uadds(add(a, 246), 9)
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_canonical i8 concrete-constant consts=[-10, 10]
+     ssubs(a, 10)  -->  sadds(a, 246)
+InstCombine/saturating-add-sub.ll:test_vector_ssub_canonical i8x2 concrete-constant consts=[-10, 10]
+     ssubs(a, 10)  -->  sadds(a, 246)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_combine i8 concrete-constant consts=[10, 20, 30]
+     usubs(usubs(a, 10), 20)  -->  usubs(a, 30)
+InstCombine/saturating-add-sub.ll:test_simplify_decrement i8 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(eq(a, Z), Z, sub(a, ONE))  -->  usubs(a, ONE)
+InstCombine/saturating-add-sub.ll:test_simplify_decrement_ne i8 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ne(a, Z), add(a, M1), Z)  -->  usubs(a, ONE)
+InstCombine/saturating-add-sub.ll:test_simplify_decrement_vec i8x2 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(eq(a, Z), Z, sub(a, ONE))  -->  usubs(a, ONE)
+InstCombine/saturating-add-sub.ll:test_invalid_simplify_sub2 i8 concrete-constant consts=[-2, 2]
+     sel(eq(a, Z), Z, sub(a, 2))  -->  sel(eq(a, Z), Z, add(a, 254))
+InstCombine/saturating-add-sub.ll:test_invalid_simplify_eq2 i8 concrete-constant consts=[2]
+     sel(eq(a, 2), Z, sub(a, ONE))  -->  sel(eq(a, 2), Z, add(a, M1))
+InstCombine/saturating-add-sub.ll:test_invalid_simplify_select_1 i8 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(eq(a, Z), ONE, sub(a, ONE))  -->  sel(eq(a, Z), ONE, add(a, M1))
+InstCombine/saturating-add-sub.ll:test_invalid_simplify_other i8 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(eq(a, Z), Z, sub(b, ONE))  -->  sel(eq(a, Z), Z, add(b, M1))
+InstCombine/saturating-add-sub.ll:test_vector_usub_combine i8x2 concrete-constant consts=[10, 20, 30]
+     usubs(usubs(a, 10), 20)  -->  usubs(a, 30)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_overflow i8 concrete-constant consts=[100, 200]
+     usubs(usubs(a, 100), 200)  -->  Z
+InstCombine/saturating-add-sub.ll:test_vector_usub_overflow i8x2 concrete-constant consts=[100, 200]
+     usubs(usubs(a, 100), 200)  -->  Z
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_both_positive i8 concrete-constant consts=[-30, 10, 20]
+     ssubs(ssubs(a, 10), 20)  -->  sadds(a, 226)
+InstCombine/saturating-add-sub.ll:test_vector_ssub_both_positive i8x2 concrete-constant consts=[-30, 10, 20]
+     ssubs(ssubs(a, 10), 20)  -->  sadds(a, 226)
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_both_negative i8 concrete-constant consts=[-20, -10, 30]
+     ssubs(ssubs(a, 246), 236)  -->  sadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_vector_ssub_both_negative i8x2 concrete-constant consts=[-20, -10, 30]
+     ssubs(ssubs(a, 246), 236)  -->  sadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_different_sign i8 concrete-constant consts=[-20, -10, 10, 20]
+     ssubs(ssubs(a, 10), 236)  -->  sadds(sadds(a, 246), 20)
+InstCombine/saturating-add-sub.ll:test_scalar_sadd_ssub i8 concrete-constant consts=[-20, 10, 30]
+     ssubs(sadds(10, a), 236)  -->  sadds(a, 30)
+InstCombine/saturating-add-sub.ll:test_vector_sadd_ssub i8x2 concrete-constant consts=[-30, -10, 20]
+     ssubs(sadds(246, a), 20)  -->  sadds(a, 226)
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_overflow i8 concrete-constant consts=[-100, 100]
+     ssubs(ssubs(a, 100), 100)  -->  sadds(sadds(a, 156), 156)
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_always_overflows_low i8 concrete-constant consts=[-10, 120]
+     ssubs(246, sel(sgt(a, 120), a, 120))  -->  SMIN
+InstCombine/saturating-add-sub.ll:test_scalar_ssub_always_overflows_high i8 concrete-constant consts=[-120, 10]
+     ssubs(10, sel(slt(a, 136), a, 136))  -->  SMAX
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add_nuw_no_ov i8 concrete-constant consts=[9, 10]
+     usubs(addnuw(a, 10), 9)  -->  add(a, ONE)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add_nuw_eq i8 concrete-constant consts=[10]
+     usubs(addnuw(a, 10), 10)  -->  a
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add_nuw_inferred i8 concrete-constant consts=[9, 10]
+     add(usubs(a, 10), 9)  -->  addnuw(usubs(a, 10), 9)
+InstCombine/saturating-add-sub.ll:test_vector_usub_add_nuw_no_ov i8x2 concrete-constant consts=[9, 10]
+     usubs(addnuw(a, 10), 9)  -->  add(a, ONE)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add i8 U+ring lra=True all-h=True fails=[]
+     add(usubs(a, b), b)  -->  umax(a, b)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add_commuted i8 U+ring lra=True all-h=True fails=[]
+     add(b, usubs(a, b))  -->  umax(a, b)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_add_const i8 concrete-constant consts=[42]
+     add(usubs(a, 42), 42)  -->  umax(a, 42)
+InstCombine/saturating-add-sub.ll:test_scalar_usub_sub i8 U+ring lra=True all-h=True fails=[]
+     sub(a, usubs(a, b))  -->  umin(a, b)
+InstCombine/saturating-add-sub.ll:test_vector_usub_sub i8x2 U+ring lra=True all-h=True fails=[]
+     sub(a, usubs(a, b))  -->  umin(a, b)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_sub_const i8 concrete-constant consts=[-43, 42]
+     sub(uadds(a, 42), 42)  -->  umin(a, 213)
+InstCombine/saturating-add-sub.ll:test_vector_uadd_sub_const i8x2 concrete-constant consts=[-43, 42]
+     sub(uadds(a, 42), 42)  -->  umin(a, 213)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_sub_const_mismatch i8 concrete-constant consts=[-43, 42, 43]
+     sub(uadds(a, 42), 43)  -->  add(uadds(a, 42), 213)
+InstCombine/saturating-add-sub.ll:test_scalar_uadd_sub_const_multiuse i8 concrete-constant consts=[-42, 42]
+     sub(uadds(a, 42), 42)  -->  add(uadds(a, 42), 214)
+InstCombine/saturating-add-sub.ll:uadd_sat i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(bnot(x), y), M1, add(y, x))  -->  uadds(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped i32 concrete-constant consts=[-11, 9]
+     sel(ugt(x, 4294967285), M1, add(x, 9))  -->  uadds(x, 9)
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped2 i32 concrete-constant consts=[-10, 9]
+     sel(ugt(x, 4294967286), M1, add(x, 9))  -->  uadds(x, 9)
+InstCombine/saturating-add-sub.ll:uadd_sat_negative_one i32 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(eq(x, M1), M1, add(x, ONE))  -->  uadds(x, ONE)
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped4_vector i8x2 concrete-constant consts=[-10, 9]
+     sel(ult(x, 246), add(x, 9), M1)  -->  uadds(x, 9)
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped_wrong_bounds i32 concrete-constant consts=[-13, -12, 9]
+     sel(uge(x, 4294967284), M1, add(x, 9))  -->  sel(ugt(x, 4294967283), M1, add(x, 9))
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped_wrong_bounds4 i32 concrete-constant consts=[-9, -8, 9]
+     sel(uge(x, 4294967288), M1, add(x, 9))  -->  sel(ugt(x, 4294967287), M1, add(x, 9))
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped_wrong_bounds6 i32 concrete-constant consts=[-12, -11, 9]
+     sel(ule(x, 4294967284), add(x, 9), M1)  -->  sel(ult(x, 4294967285), add(x, 9), M1)
+InstCombine/saturating-add-sub.ll:uadd_sat_flipped_wrong_bounds7 i32 concrete-constant consts=[-12, -11, 9]
+     sel(ule(x, 4294967284), add(x, 9), M1)  -->  sel(ult(x, 4294967285), add(x, 9), M1)
+InstCombine/saturating-add-sub.ll:uadd_sat_nonstrict i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ule(bnot(x), y), M1, add(y, x))  -->  uadds(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_commute_select_ugt i32x2 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(bnot(x), y), add(y, x), M1)  -->  uadds(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_not i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(x, y), M1, add(bnot(x), y))  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_nonstrict i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ule(x, y), M1, add(bnot(x), y))  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_ugt i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(y, x), M1, add(bnot(x), y))  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_uge i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(y, x), M1, add(bnot(x), y))  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_commute_select i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(y, x), add(bnot(x), y), M1)  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_commute_select_nonstrict i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ule(y, x), add(bnot(x), y), M1)  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_commute_select_ugt_commute_add i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(x, y), add(bnot(x), y), M1)  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_not_commute_select_uge_commute_add i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(x, y), add(bnot(x), y), M1)  -->  uadds(y, bnot(x))
+InstCombine/saturating-add-sub.ll:uadd_sat_constant i32 concrete-constant consts=[-43, 42]
+     sel(ugt(x, 4294967253), M1, add(x, 42))  -->  uadds(x, 42)
+InstCombine/saturating-add-sub.ll:uadd_sat_constant_commute i32 concrete-constant consts=[-43, 42]
+     sel(ult(x, 4294967253), add(x, 42), M1)  -->  uadds(x, 42)
+InstCombine/saturating-add-sub.ll:uadd_sat_canon i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(add(x, y), x), M1, add(x, y))  -->  uadds(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_canon_y i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(add(x, y), y), M1, add(x, y))  -->  uadds(y, x)
+InstCombine/saturating-add-sub.ll:uadd_sat_canon_nuw i32 out [wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(ult(addnuw(x, y), x), M1, addnuw(x, y))  -->  addnuw(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_canon_y_nuw i32 out [wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(ult(addnuw(x, y), y), M1, addnuw(x, y))  -->  addnuw(x, y)
+InstCombine/saturating-add-sub.ll:uadd_sat_constant_vec i32x4 concrete-constant consts=[-43, 42]
+     sel(ugt(x, 4294967253), M1, add(x, 42))  -->  uadds(x, 42)
+InstCombine/saturating-add-sub.ll:uadd_sat_constant_vec_commute i32x4 concrete-constant consts=[-43, 42]
+     sel(ult(x, 4294967253), add(x, 42), M1)  -->  uadds(x, 42)
+InstCombine/saturating-add-sub.ll:unsigned_sat_constant_using_min i32 concrete-constant consts=[-43, 42]
+     add(sel(ult(x, 42), x, 42), 4294967253)  -->  uadds(x, 4294967253)
+InstCombine/saturating-add-sub.ll:unsigned_sat_constant_using_min_splat i32x2 concrete-constant consts=[-15, 14]
+     add(sel(ult(x, 14), x, 14), 4294967281)  -->  uadds(x, 4294967281)
+InstCombine/saturating-add-sub.ll:unsigned_sat_constant_using_min_wrong_constant i32 concrete-constant consts=[-42, 42]
+     add(sel(ult(x, 42), x, 42), 4294967254)  -->  addnsw(umin(x, 42), 4294967254)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(add(x, y), y), M1, add(x, y))  -->  uadds(y, x)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add_nonstrict i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ule(add(x, y), y), M1, add(x, y))  -->  sel(ugt(add(x, y), y), add(x, y), M1)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add_swapped_select i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(add(x, y), y), add(x, y), M1)  -->  uadds(y, x)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add_swapped_cmp i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(y, add(x, y)), M1, add(x, y))  -->  uadds(y, x)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add_swapped_cmp_nonstrict i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(y, add(x, y)), M1, add(x, y))  -->  sel(ult(y, add(x, y)), add(x, y), M1)
+InstCombine/saturating-add-sub.ll:uadd_sat_via_add_swapped_cmp_nonstric i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ule(y, add(x, y)), add(x, y), M1)  -->  uadds(y, x)
+InstCombine/saturating-add-sub.ll:fold_add_umax_to_usub i8 concrete-constant consts=[-10, 10]
+     add(umax(a, 10), 246)  -->  usubs(a, 10)
+InstCombine/saturating-add-sub.ll:sadd_sat_uge_int_max i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), SMAX, add(x, y))  -->  sel(eq(x, SMAX), SMAX, add(x, y))
+InstCombine/saturating-add-sub.ll:sadd_sat_ugt_int_max i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sgt(x, SMAX), SMAX, add(x, y))  -->  add(x, y)
+InstCombine/saturating-add-sub.ll:sadd_sat_eq_int_max i8 out [signed saturation; wrapping +/-; icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'x': 0}} direct={1: True} pow2=False
+     sel(eq(x, SMAX), SMAX, add(x, ONE))  -->  sadds(x, ONE)
+InstCombine/saturating-add-sub.ll:sadd_sat_constant i8 concrete-constant consts=[10, 118]
+     sel(sge(x, 118), SMAX, add(x, 10))  -->  sadds(x, 10)
+InstCombine/saturating-add-sub.ll:sadd_sat_negative_no_fold i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), SMAX, add(x, y))  -->  sel(eq(x, SMAX), SMAX, add(x, y))
+InstCombine/saturating-add-sub.ll:sadd_sat_wrong_predicate i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(slt(x, SMAX), SMAX, add(x, y))  -->  sel(eq(x, SMAX), add(y, SMAX), SMAX)
+InstCombine/saturating-add-sub.ll:sadd_sat_wrong_constant i8 concrete-constant consts=[125, 126]
+     sel(sge(x, 126), SMAX, add(x, y))  -->  sel(sgt(x, 125), SMAX, add(x, y))
+InstCombine/saturating-add-sub.ll:sadd_sat_vector i8x2 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), SMAX, add(x, y))  -->  sel(eq(x, SMAX), SMAX, add(x, y))
+InstCombine/saturating-add-sub.ll:sadd_sat_int_max_minus_x_nonstrict i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sle(sub(SMAX, x), y), SMAX, add(x, y))  -->  sel(sgt(sub(SMAX, x), y), add(x, y), SMAX)
+InstCombine/saturating-add-sub.ll:sadd_sat_int_max_minus_x_commuted_nonstrict i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(y, sub(SMAX, x)), SMAX, add(x, y))  -->  sel(slt(y, sub(SMAX, x)), add(x, y), SMAX)
+InstCombine/saturating-add-sub.ll:sadd_sat_commuted_select i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), add(x, y), SMAX)  -->  sel(eq(x, SMAX), add(y, SMAX), SMAX)
+InstCombine/saturating-add-sub.ll:sadd_sat_commuted_add i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), SMAX, add(y, x))  -->  sel(eq(x, SMAX), SMAX, add(y, x))
+InstCombine/saturating-add-sub.ll:sadd_sat_commuted_both i8 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(sge(x, SMAX), add(y, x), SMAX)  -->  sel(eq(x, SMAX), add(y, SMAX), SMAX)
+InstCombine/saturating-add-sub.ll:sadd_sat_int_max_minus_x_nsw_slt i8 out [signed saturation; wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(slt(subnsw(SMAX, x), y), SMAX, add(x, y))  -->  sadds(x, y)
+InstCombine/saturating-add-sub.ll:sadd_sat_int_max_minus_x_nsw_sge_commuted i8 out [signed saturation; wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(sge(y, subnsw(SMAX, x)), SMAX, add(x, y))  -->  sadds(x, y)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant i8 concrete-constant consts=[-119, -10]
+     sel(sle(x, 137), SMIN, add(x, 246))  -->  sadds(x, 246)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_slt i8 concrete-constant consts=[-118, -10]
+     sel(slt(x, 138), SMIN, add(x, 246))  -->  sadds(x, 246)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_commuted_select i8 concrete-constant consts=[-118, -10]
+     sel(sge(x, 138), add(x, 246), SMIN)  -->  sadds(x, 246)
+InstCombine/saturating-add-sub.ll:sadd_sat_eq_int_min i8 out [signed saturation; wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(eq(x, SMIN), SMIN, add(x, M1))  -->  sadds(x, M1)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_vector i8x2 concrete-constant consts=[-119, -10]
+     sel(sle(x, 137), SMIN, add(x, 246))  -->  sadds(x, 246)
+InstCombine/saturating-add-sub.ll:sadd_sat_int_min_minus_x_nsw i8 out [signed saturation; wrapping +/-; poison flags; icmp/select] all-h=True fails=[]
+     sel(sgt(subnsw(SMIN, x), y), SMIN, add(x, y))  -->  sadds(x, y)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_wrong_sat_value i8 concrete-constant consts=[-119, -118, -10]
+     sel(sle(x, 137), SMIN1, add(x, 246))  -->  sel(slt(x, 138), SMIN1, add(x, 246))
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_boundary i8 concrete-constant consts=[-118, -10]
+     sel(sle(x, 138), SMIN, add(x, 246))  -->  sadds(x, 246)
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_constant_wrong_threshold i8 concrete-constant consts=[-117, -116, -10]
+     sel(sle(x, 139), SMIN, add(x, 246))  -->  sel(slt(x, 140), SMIN, add(x, 246))
+InstCombine/saturating-add-sub.ll:sadd_sat_neg_pattern_positive_constant i8 concrete-constant consts=[-119, -118, 10]
+     sel(sle(x, 137), SMIN, add(x, 10))  -->  sel(slt(x, 138), SMIN, add(x, 10))
+InstCombine/saturating-add-sub.ll:fold_icmpeq_to_ssub_sat i8 out [signed saturation; wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(eq(a, SMIN), SMAX, neg(a))  -->  ssubs(Z, a)
+InstCombine/saturating-add-sub.ll:fold_icmpne_to_ssub_sat i8 out [signed saturation; wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ne(a, SMIN), neg(a), SMAX)  -->  ssubs(Z, a)
+InstCombine/saturating-add-sub.ll:fold_icmpeq_to_ssub_sat_vec i8x4 out [signed saturation; wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(eq(a, SMIN), SMAX, neg(a))  -->  ssubs(Z, a)
+InstCombine/saturating-add-sub.ll:fold_icmpne_to_ssub_sat_vec i8x4 out [signed saturation; wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ne(a, SMIN), neg(a), SMAX)  -->  ssubs(Z, a)
+InstCombine/select-min-max.ll:smax_smin i32 out [icmp/select; constant ONE] all-h=False fails=[1] cex={1: {'x': 0}} direct={1: True} pow2=False
+     sel(slt(x, ONE), smax(x, Z), ONE)  -->  zext(sgt(x, Z))
+InstCombine/select-min-max.ll:smin_smax i32 concrete-constant consts=[-2]
+     sel(sgt(x, 4294967294), smin(x, M1), 4294967294)  -->  sel(slt(x, M1), 4294967294, M1)
+InstCombine/select-min-max.ll:umax_umin i8 out [icmp/select; signed constant in unsigned term] all-h=True fails=[]
+     sel(ult(x, SMIN1), umax(x, SMIN), SMIN1)  -->  sel(ult(x, SMIN1), SMIN, SMIN1)
+InstCombine/select-min-max.ll:umin_umax i8 concrete-constant consts=[126]
+     sel(ugt(x, 126), umin(x, SMAX), 126)  -->  sel(ult(x, SMAX), 126, SMAX)
+InstCombine/select-min-max.ll:sel_umin_constant i8 concrete-constant consts=[16]
+     sel(sgt(x, M1), umin(x, 16), 16)  -->  umin(x, 16)
+InstCombine/select-min-max.ll:sel_umin_non_constant i8 concrete-constant consts=[16]
+     sel(sgt(x, M1), umin(x, 16), y)  -->  sel(slt(x, Z), y, umin(x, 16))
+InstCombine/sub-minmax.ll:max_na_b_minux_na i32 out [wrapping +/-; icmp/select; neg with bitwise not] all-h=True fails=[]
+     sub(sel(ult(bnot(A), B), bnot(A), B), bnot(A))  -->  neg(usubs(bnot(A), B))
+InstCombine/sub-minmax.ll:na_minus_max_na_b i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ult(bnot(A), B), bnot(A), B))  -->  usubs(bnot(A), B)
+InstCombine/sub-minmax.ll:sub_umin i5 U+ring lra=True all-h=True fails=[]
+     sub(a, umin(a, b))  -->  usubs(a, b)
+InstCombine/sub-minmax.ll:sub_umin_commute_vec i8x2 U+ring lra=True all-h=True fails=[]
+     sub(b, umin(b, a))  -->  usubs(b, a)
+InstCombine/sub-minmax.ll:max_b_na_minus_na i32 out [wrapping +/-; icmp/select; neg with bitwise not] all-h=True fails=[]
+     sub(sel(ugt(bnot(A), B), B, bnot(A)), bnot(A))  -->  neg(usubs(bnot(A), B))
+InstCombine/sub-minmax.ll:na_minus_max_b_na i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ugt(bnot(A), B), B, bnot(A)))  -->  usubs(bnot(A), B)
+InstCombine/sub-minmax.ll:max_na_bi_minux_na i32 out [wrapping +/-; icmp/select; neg with bitwise not] all-h=True fails=[]
+     sub(sel(ult(bnot(A), bnot(Bi)), bnot(A), bnot(Bi)), bnot(A))  -->  neg(usubs(Bi, A))
+InstCombine/sub-minmax.ll:na_minus_max_na_bi i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ult(bnot(A), bnot(Bi)), bnot(A), bnot(Bi)))  -->  usubs(Bi, A)
+InstCombine/sub-minmax.ll:max_bi_na_minus_na i32 out [wrapping +/-; icmp/select; neg with bitwise not] all-h=True fails=[]
+     sub(sel(ugt(bnot(A), bnot(Bi)), bnot(Bi), bnot(A)), bnot(A))  -->  neg(usubs(Bi, A))
+InstCombine/sub-minmax.ll:na_minus_max_bi_na i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ugt(bnot(A), bnot(Bi)), bnot(Bi), bnot(A)))  -->  usubs(Bi, A)
+InstCombine/sub-minmax.ll:max_na_bi_minux_na_use i32 concrete-constant consts=[-32, 31]
+     sub(sel(ult(bnot(A), 31), bnot(A), 31), bnot(A))  -->  sub(A, umax(A, 4294967264))
+InstCombine/sub-minmax.ll:na_minus_max_na_bi_use i32 concrete-constant consts=[-32, 31]
+     sub(bnot(A), sel(ult(bnot(A), 31), bnot(A), 31))  -->  sub(umax(A, 4294967264), A)
+InstCombine/sub-minmax.ll:max_bi_na_minus_na_use i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(sel(ult(bnot(Bi), bnot(A)), bnot(Bi), bnot(A)), bnot(A))  -->  sub(A, umax(Bi, A))
+InstCombine/sub-minmax.ll:na_minus_max_bi_na_use i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ult(bnot(Bi), bnot(A)), bnot(Bi), bnot(A)))  -->  sub(umax(Bi, A), A)
+InstCombine/sub-minmax.ll:max_na_bi_minux_na_use2 i32 concrete-constant consts=[31]
+     sub(sel(ult(bnot(A), 31), bnot(A), 31), bnot(A))  -->  sub(umin(bnot(A), 31), bnot(A))
+InstCombine/sub-minmax.ll:na_minus_max_na_bi_use2 i32 concrete-constant consts=[31]
+     sub(bnot(A), sel(ult(bnot(A), 31), bnot(A), 31))  -->  sub(bnot(A), umin(bnot(A), 31))
+InstCombine/sub-minmax.ll:max_bi_na_minus_na_use2 i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(sel(ult(bnot(Bi), bnot(A)), bnot(Bi), bnot(A)), bnot(A))  -->  sub(A, umax(Bi, A))
+InstCombine/sub-minmax.ll:na_minus_max_bi_na_use2 i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sub(bnot(A), sel(ult(bnot(Bi), bnot(A)), bnot(Bi), bnot(A)))  -->  sub(umax(Bi, A), A)
+InstCombine/sub-minmax.ll:umin_not_sub i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y))  -->  bnot(umax(x, y))
+InstCombine/sub-minmax.ll:umin_not_sub_rev i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(bnot(x), bnot(y)), bnot(x), bnot(y))  -->  bnot(umax(x, y))
+InstCombine/sub-minmax.ll:umin_not_sub_intrinsic_commute0 i8 U+ring lra=True all-h=True fails=[]
+     sub(bnot(x), umin(bnot(x), bnot(y)))  -->  sub(umax(x, y), x)
+InstCombine/sub-minmax.ll:umax_not_sub_intrinsic_commute1 i8 U+ring lra=True all-h=True fails=[]
+     sub(bnot(x), umax(bnot(y), bnot(x)))  -->  sub(umin(x, y), x)
+InstCombine/sub-minmax.ll:smin_not_sub_intrinsic_commute2 i8 out [wrapping +/-] all-h=True fails=[]
+     sub(smin(bnot(x), bnot(y)), bnot(x))  -->  sub(x, smax(x, y))
+InstCombine/sub-minmax.ll:smax_not_sub_intrinsic_commute3 i8 out [wrapping +/-] all-h=True fails=[]
+     sub(smax(bnot(y), bnot(x)), bnot(x))  -->  sub(x, smin(x, y))
+InstCombine/sub-minmax.ll:umax_sub_op0 i8 U+ring lra=True all-h=True fails=[]
+     sub(umax(y, x), y)  -->  usubs(x, y)
+InstCombine/sub-minmax.ll:umax_sub_op0_vec_commute i8x2 U+ring lra=True all-h=True fails=[]
+     sub(umax(x, y), y)  -->  usubs(x, y)
+InstCombine/sub-minmax.ll:umax_sub_op1 i8 U+ring lra=True all-h=True fails=[]
+     sub(y, umax(x, y))  -->  neg(usubs(x, y))
+InstCombine/sub-minmax.ll:umax_sub_op1_vec_commute i8x2 U+ring lra=True all-h=True fails=[]
+     sub(y, umax(y, x))  -->  neg(usubs(x, y))
+InstCombine/sub-minmax.ll:umin_sub_op1 i8 U+ring lra=True all-h=True fails=[]
+     sub(y, umin(y, x))  -->  usubs(y, x)
+InstCombine/sub-minmax.ll:umin_sub_op1_commute i8 U+ring lra=True all-h=True fails=[]
+     sub(y, umin(x, y))  -->  usubs(y, x)
+InstCombine/sub-minmax.ll:umin_sub_op0 i8 U+ring lra=True all-h=True fails=[]
+     sub(umin(y, x), y)  -->  neg(usubs(y, x))
+InstCombine/sub-minmax.ll:umin_sub_op0_commute i8 U+ring lra=True all-h=True fails=[]
+     sub(umin(x, y), y)  -->  neg(usubs(y, x))
+InstCombine/sub-minmax.ll:diff_add_smin i8 out [wrapping +/-] all-h=True fails=[]
+     sub(add(x, y), smin(x, y))  -->  smax(x, y)
+InstCombine/sub-minmax.ll:diff_add_smax i8 out [wrapping +/-] all-h=True fails=[]
+     sub(add(x, y), smax(y, x))  -->  smin(y, x)
+InstCombine/sub-minmax.ll:diff_add_umin i8 U+ring lra=True all-h=True fails=[]
+     sub(add(x, y), umin(x, y))  -->  umax(x, y)
+InstCombine/sub-minmax.ll:diff_add_umax i8 U+ring lra=True all-h=True fails=[]
+     sub(add(x, y), umax(y, x))  -->  umin(y, x)
+InstCombine/sub-minmax.ll:diff_add_smin_use i8 out [wrapping +/-] all-h=True fails=[]
+     sub(add(x, y), smin(x, y))  -->  smax(x, y)
+InstCombine/sub-minmax.ll:diff_add_use_smax i8 out [wrapping +/-] all-h=True fails=[]
+     sub(add(x, y), smax(y, x))  -->  smin(y, x)
+InstCombine/sub-minmax.ll:sub_add_umin i8 U+ring lra=True all-h=True fails=[]
+     sub(add(x, y), umin(y, z))  -->  add(x, usubs(y, z))
+InstCombine/sub-minmax.ll:sub_add_umin_commute_umin i8 U+ring lra=True all-h=True fails=[]
+     sub(add(x, y), umin(z, y))  -->  add(x, usubs(y, z))
+InstCombine/sub-minmax.ll:sub_add_umin_commute_add i8 U+ring lra=True all-h=True fails=[]
+     sub(add(y, x), umin(y, z))  -->  add(x, usubs(y, z))
+InstCombine/sub-minmax.ll:sub_add_umin_commute_add_umin i8 U+ring lra=True all-h=True fails=[]
+     sub(add(y, x), umin(z, y))  -->  add(x, usubs(y, z))
+InstCombine/sub-minmax.ll:sub_add_umin_vec i8x2 U+ring lra=True all-h=True fails=[]
+     sub(add(x, y), umin(y, z))  -->  add(x, usubs(y, z))
+InstCombine/sub-minmax.ll:sub_smax0_sub_nsw_use i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     sub(x, smax(subnsw(x, y), Z))  -->  smin(x, y)
+InstCombine/sub-minmax.ll:sub_smin0_sub_nsw_use i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     sub(x, smin(subnsw(x, y), Z))  -->  smax(x, y)
+InstCombine/sub-minmax.ll:sub_smin0_sub_nsw i8x2 out [wrapping +/-; poison flags] all-h=True fails=[]
+     sub(x, smin(subnsw(x, y), Z))  -->  smax(x, y)
+InstCombine/sub-minmax.ll:sub_max_min_nsw i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnsw(smax(a, b), smin(a, b))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_nuw i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnuw(smax(a, b), smin(a, b))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_nsw_commute i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnsw(smax(a, b), smin(b, a))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_nuw_commute i8 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnuw(smax(a, b), smin(b, a))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_vec_nsw i8x2 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnsw(smax(a, b), smin(a, b))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_vec_nuw i8x2 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnuw(smax(a, b), smin(a, b))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_vec_nsw_commute i8x2 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnsw(smax(a, b), smin(b, a))  -->  absp(subnsw(a, b))
+InstCombine/sub-minmax.ll:sub_max_min_vec_nuw_commute i8x2 out [wrapping +/-; poison flags] all-h=True fails=[]
+     subnuw(smax(a, b), smin(b, a))  -->  absp(subnsw(a, b))
+InstCombine/truncating-saturate.ll:testi32i32i8 i32 concrete-constant consts=[-128, 127, 128, 256]
+     sel(ult(add(add, 128), 256), add, sel(sgt(add, M1), 127, 4294967168))  -->  smin(smax(add, 4294967168), 127)
+InstCombine/truncating-saturate.ll:C0zero i8 concrete-constant consts=[-10, 10]
+     sel(ult(add(X, 10), Z), X, sel(slt(X, 246), y, z))  -->  sel(slt(X, 246), y, z)
+InstCombine/truncating-saturate.ll:C0zeroV i8x2 concrete-constant consts=[-10, 10]
+     sel(ult(add(X, 10), Z), X, sel(slt(X, 246), y, z))  -->  sel(slt(X, 246), y, z)
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2 i32 concrete-constant consts=[14, 50, 64]
+     usubs(subnuw(64, a), 14)  -->  usubs(50, a)
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2_produce_0 i32 concrete-constant consts=[14]
+     usubs(subnuw(14, a), 14)  -->  Z
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2_produce_0_too i32 concrete-constant consts=[12, 14]
+     usubs(subnuw(12, a), 14)  -->  Z
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2_splat i16x2 concrete-constant consts=[14, 50, 64]
+     usubs(subnuw(64, a), 14)  -->  usubs(50, a)
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2_splat_produce_0 i16x2 concrete-constant consts=[14]
+     usubs(subnuw(14, a), 14)  -->  Z
+InstCombine/unsigned_saturated_sub.ll:usub_sat_C1_C2_splat_produce_0_too i16x2 concrete-constant consts=[12, 14]
+     usubs(subnuw(12, a), 14)  -->  Z
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_uge i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_uge_extrause1 i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_uge_extrause2 i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_uge_extrause3 i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(uge(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_vec i32x4 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(a, b), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(b, a), sub(a, b), Z)  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_sel_swapped i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(b, a), Z, sub(a, b))  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_sel_swapped i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(a, b), Z, sub(a, b))  -->  usubs(a, b)
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ugt i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(a, b), sub(b, a), Z)  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ult i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(b, a), sub(b, a), Z)  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ugt_sel_swapped i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(b, a), Z, sub(b, a))  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ugt_sel_swapped_extrause1 i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(b, a), Z, sub(b, a))  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ugt_sel_swapped_extrause2 i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(b, a), Z, sub(b, a))  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:neg_max_sub_ult_sel_swapped i64 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(a, b), Z, sub(b, a))  -->  neg(usubs(a, b))
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c1 i32 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ugt(a, ONE), add(a, M1), Z)  -->  usubs(a, ONE)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c01 i32 out [wrapping +/-; icmp/select; constant ONE] all-h=True fails=[]
+     sel(ugt(a, Z), add(a, M1), Z)  -->  usubs(a, ONE)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c10 i32 concrete-constant consts=[-10, 10]
+     sel(ugt(a, 10), add(a, 4294967286), Z)  -->  usubs(a, 10)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c910 i32 concrete-constant consts=[-10, 9, 10]
+     sel(ugt(a, 9), add(a, 4294967286), Z)  -->  usubs(a, 10)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c0 i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ugt(a, M1), add(a, Z), Z)  -->  Z
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_cmiss i32 concrete-constant consts=[-2, 2]
+     sel(ugt(a, ONE), add(a, 4294967294), Z)  -->  usubs(a, 2)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c2 i32 concrete-constant consts=[-2, 2]
+     sel(ult(a, 2), add(a, 4294967294), Z)  -->  negnsw(usubs(2, a))
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c2_oneuseicmp i32 concrete-constant consts=[-2, 2]
+     sel(ult(a, 2), add(a, 4294967294), Z)  -->  negnsw(usubs(2, a))
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c2_oneusesub i32 concrete-constant consts=[-2, 2]
+     sel(ult(a, 2), add(a, 4294967294), Z)  -->  negnsw(usubs(2, a))
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c32 i32 concrete-constant consts=[-2, 2, 3]
+     sel(ult(a, 3), add(a, 4294967294), Z)  -->  addnsw(umin(a, 2), 4294967294)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ugt_c32 i32 concrete-constant consts=[-2, 2, 3]
+     sel(ugt(3, a), add(a, 4294967294), Z)  -->  addnsw(umin(a, 2), 4294967294)
+InstCombine/unsigned_saturated_sub.ll:max_sub_uge_c32 i32 concrete-constant consts=[-2, 2]
+     sel(uge(2, a), add(a, 4294967294), Z)  -->  addnsw(umin(a, 2), 4294967294)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c12 i32 concrete-constant consts=[-2]
+     sel(ult(a, ONE), add(a, 4294967294), Z)  -->  sel(eq(a, Z), 4294967294, Z)
+InstCombine/unsigned_saturated_sub.ll:max_sub_ult_c0 i32 out [wrapping +/-; icmp/select] all-h=True fails=[]
+     sel(ult(a, Z), add(a, M1), Z)  -->  Z
+InstSimplify/maxmin.ll:smax_min_limit i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, SMIN), x, SMIN)  -->  x
+InstSimplify/maxmin.ll:smin_max_limit i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, SMAX), x, SMAX)  -->  x
+InstSimplify/maxmin.ll:umax_min_limit i8x2 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, Z), x, Z)  -->  x
+InstSimplify/maxmin.ll:umin_max_limit i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, M1), x, M1)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_sameval i81 S 2bit=True all-h=True fails=[]
+     smax(x, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_sameval i3 S 2bit=True all-h=True fails=[]
+     smin(x, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_sameval i8x2 U n=1 L=3 q=2 w_W=3 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_sameval i8x2 U n=1 L=3 q=2 w_W=3 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_maxval i8 S 2bit=True all-h=True fails=[]
+     smax(x, SMAX)  -->  SMAX
+InstSimplify/maxmin_intrinsics.ll:smax_maxval_commute i8x2 S 2bit=True all-h=True fails=[]
+     smax(SMAX, x)  -->  SMAX
+InstSimplify/maxmin_intrinsics.ll:smin_minval i8 S 2bit=True all-h=True fails=[]
+     smin(SMIN, x)  -->  SMIN
+InstSimplify/maxmin_intrinsics.ll:smin_minval_commute i8x2 S 2bit=True all-h=True fails=[]
+     smin(x, SMIN)  -->  SMIN
+InstSimplify/maxmin_intrinsics.ll:umax_maxval i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, M1)  -->  M1
+InstSimplify/maxmin_intrinsics.ll:umax_maxval_commute i8x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umax(M1, x)  -->  M1
+InstSimplify/maxmin_intrinsics.ll:umin_minval i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umin(Z, x)  -->  Z
+InstSimplify/maxmin_intrinsics.ll:umin_minval_commute i8x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, Z)  -->  Z
+InstSimplify/maxmin_intrinsics.ll:smax_minval i8 S 2bit=True all-h=True fails=[]
+     smax(x, SMIN)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_minval_commute i8x2 S 2bit=True all-h=True fails=[]
+     smax(SMIN, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_maxval i8 S 2bit=True all-h=True fails=[]
+     smin(SMAX, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_maxval_commute i8x2 S 2bit=True all-h=True fails=[]
+     smin(x, SMAX)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_minval i8 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, Z)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_minval_commute i8x2 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     umax(Z, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_maxval i8 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     umin(M1, x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_maxval_commute i8x2 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, M1)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_umax i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, umax(x, y))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_commute1 i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_commute2 i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umax(x, y), x)  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_commute3 i8x2 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umax(y, x), x)  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umin i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, umin(x, y))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_commute1 i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_commute2 i8x2 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umin(x, y), x)  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_commute3 i8 U n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umin(y, x), x)  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smax i8 S 2bit=True all-h=True fails=[]
+     smax(x, smax(x, y))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_commute1 i8x2 S 2bit=True all-h=True fails=[]
+     smax(x, smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_commute2 i8 S 2bit=True all-h=True fails=[]
+     smax(smax(x, y), x)  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_commute3 i8 S 2bit=True all-h=True fails=[]
+     smax(smax(y, x), x)  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smin i8x2 S 2bit=True all-h=True fails=[]
+     smin(x, smin(x, y))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_commute1 i8 S 2bit=True all-h=True fails=[]
+     smin(x, smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_commute2 i8 S 2bit=True all-h=True fails=[]
+     smin(smin(x, y), x)  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_commute3 i8 S 2bit=True all-h=True fails=[]
+     smin(smin(y, x), x)  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umin i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, umax(x, y))  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_umin_commute1 i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(x, umax(y, x))  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_umin_commute2 i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umax(x, y), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_umin_commute3 i8x2 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umax(y, x), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_umax i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, umin(x, y))  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_umax_commute1 i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(x, umin(y, x))  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_umax_commute2 i8x2 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umin(x, y), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umin_umax_commute3 i8 U n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umin(y, x), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_smin i8 S 2bit=True all-h=True fails=[]
+     smin(x, smax(x, y))  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_smin_commute1 i8x2 S 2bit=True all-h=True fails=[]
+     smin(x, smax(y, x))  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_smin_commute2 i8 S 2bit=True all-h=True fails=[]
+     smin(smax(x, y), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smax_smin_commute3 i8 S 2bit=True all-h=True fails=[]
+     smin(smax(y, x), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_smax i8x2 S 2bit=True all-h=True fails=[]
+     smax(x, smin(x, y))  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_smax_commute1 i8 S 2bit=True all-h=True fails=[]
+     smax(x, smin(y, x))  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_smax_commute2 i8 S 2bit=True all-h=True fails=[]
+     smax(smin(x, y), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:smin_smax_commute3 i8 S 2bit=True all-h=True fails=[]
+     smax(smin(y, x), x)  -->  x
+InstSimplify/maxmin_intrinsics.ll:umax_umax_constants i8 concrete-constant consts=[7, 9]
+     umax(7, umax(x, 9))  -->  umax(x, 9)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_constants_commute1 i8 concrete-constant consts=[7]
+     umax(7, umax(SMIN, x))  -->  umax(SMIN, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_constants_commute2 i8 concrete-constant consts=[-56, 200]
+     umax(umax(x, 200), SMAX)  -->  umax(x, 200)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_constants_commute3 i8x2 concrete-constant consts=[-2, 254]
+     umax(umax(254, x), SMIN)  -->  umax(254, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_constants i8 concrete-constant consts=[7, 9]
+     umin(9, umin(x, 7))  -->  umin(x, 7)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_constants_commute1 i8 concrete-constant consts=[7]
+     umin(SMIN, umin(7, x))  -->  umin(7, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_constants_commute3 i8 concrete-constant consts=[254]
+     umin(umin(SMIN, x), 254)  -->  umin(SMIN, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_constants i8 concrete-constant consts=[7, 9]
+     smax(7, smax(x, 9))  -->  smax(x, 9)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_constants_commute1 i8x2 concrete-constant consts=[7]
+     smax(SMIN1, smax(7, x))  -->  smax(7, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_constants_commute2 i8 out [] all-h=True fails=[]
+     smax(smax(x, Z), M1)  -->  smax(x, Z)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_constants_commute3 i8 out [] all-h=False fails=[1] cex={1: {'x': 1}} direct={1: True} pow2=False
+     smax(smax(M1, x), SMIN1)  -->  smax(M1, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_constants_commute1 i8 concrete-constant consts=[7]
+     smin(7, smin(SMIN1, x))  -->  smin(SMIN1, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_constants_commute2 i8 out [] all-h=True fails=[]
+     smin(smin(x, M1), Z)  -->  smin(x, M1)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_constants_commute3 i8 out [] all-h=False fails=[1] cex={1: {'x': 0}} direct={1: True} pow2=False
+     smin(smin(SMIN1, x), M1)  -->  smin(SMIN1, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_smax i8 S 2bit=True all-h=True fails=[]
+     smax(smax(x, y), smax(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_smin i8 S 2bit=True all-h=True fails=[]
+     smax(smax(x, y), smin(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(smax(x, y), umax(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smax_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(smax(x, y), umin(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_smin_smax i8 S 2bit=True all-h=True fails=[]
+     smax(smin(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smin_smin i8 S 2bit=True all-h=True fails=[]
+     smax(smin(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smin_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(smin(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_smin_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(smin(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_umax_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(umax(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_umax_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(umax(x, y), smin(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smax_umin_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(umin(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smax_umin_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smax(umin(x, y), smin(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smax_smax i8 S 2bit=True all-h=True fails=[]
+     smin(smax(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smax_smin i8 S 2bit=True all-h=True fails=[]
+     smin(smax(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smax_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(smax(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smax_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(smax(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_smax i8 S 2bit=True all-h=True fails=[]
+     smin(smin(x, y), smax(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_smin i8 S 2bit=True all-h=True fails=[]
+     smin(smin(x, y), smin(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(smin(x, y), umax(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_smin_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(smin(x, y), umin(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_umax_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(umax(x, y), smax(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_umax_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(umax(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:smin_umin_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(umin(x, y), smax(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:smin_umin_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     smin(umin(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_smax_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(smax(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_smax_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(smax(x, y), umin(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_smin_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(smin(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_smin_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(smin(x, y), umin(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(umax(x, y), smax(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(umax(x, y), smin(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_umax i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umax(x, y), umax(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umax_umin i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umax(x, y), umin(y, x))  -->  umax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_umin_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(umin(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umin_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umax(umin(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umin_umax i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umin(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umax_umin_umin i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umax(umin(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_smax_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(smax(x, y), umax(y, x))  -->  smax(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_smax_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(smax(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_smin_umax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(smin(x, y), umax(y, x))  -->  smin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_smin_umin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(smin(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umax_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(umax(x, y), smax(y, x))  -->  smax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umax_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(umax(x, y), smin(y, x))  -->  smin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umax_umax i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umax(x, y), umax(y, x))  -->  umax(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umax_umin i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umax(x, y), umin(y, x))  -->  umin(y, x)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_smax i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(umin(x, y), smax(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_smin i8 out [mixed signed/unsigned] all-h=True fails=[]
+     umin(umin(x, y), smin(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_umax i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umin(x, y), umax(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umin_umin_umin i8 U n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True all-h=True fails=[]
+     umin(umin(x, y), umin(y, x))  -->  umin(x, y)
+InstSimplify/maxmin_intrinsics.ll:umax_add_nuw_1 i8 out [wrapping +/-; poison flags; constant ONE] all-h=True fails=[]
+     umax(addnuw(x, ONE), x)  -->  addnuw(x, ONE)
+InstSimplify/maxmin_intrinsics.ll:umax_add_nuw_2 i8 concrete-constant consts=[42]
+     umax(addnuw(x, 42), 42)  -->  addnuw(x, 42)
+InstSimplify/saturating-add-sub.ll:uadd_scalar_0 i8 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:uadd_vector_0 i8x2 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:uadd_scalar_0_commute i3 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(Z, a)  -->  a
+InstSimplify/saturating-add-sub.ll:uadd_scalar_maxval i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(a, M1)  -->  M1
+InstSimplify/saturating-add-sub.ll:uadd_vector_maxval i9x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(a, M1)  -->  M1
+InstSimplify/saturating-add-sub.ll:uadd_scalar_maxval_commute i3 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(M1, a)  -->  M1
+InstSimplify/saturating-add-sub.ll:uadd_vector_maxval_commute i8x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     uadds(M1, a)  -->  M1
+InstSimplify/saturating-add-sub.ll:sadd_scalar_0 i8 out [signed saturation] all-h=True fails=[]
+     sadds(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:sadd_scalar_0_commute i8 out [signed saturation] all-h=True fails=[]
+     sadds(Z, a)  -->  a
+InstSimplify/saturating-add-sub.ll:sadd_vector_0_commute i8x2 out [signed saturation] all-h=True fails=[]
+     sadds(Z, a)  -->  a
+InstSimplify/saturating-add-sub.ll:usub_scalar_0 i8 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:usub_vector_0 i8x2 U n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:usub_scalar_0_commute i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(Z, a)  -->  Z
+InstSimplify/saturating-add-sub.ll:usub_vector_0_commute i8x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(Z, a)  -->  Z
+InstSimplify/saturating-add-sub.ll:usub_scalar_maxval i8 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, M1)  -->  Z
+InstSimplify/saturating-add-sub.ll:usub_vector_maxval i8x2 U n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, M1)  -->  Z
+InstSimplify/saturating-add-sub.ll:usub_scalar_same i8 U n=1 L=2 q=2 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, a)  -->  Z
+InstSimplify/saturating-add-sub.ll:usub_vector_same i8x2 U n=1 L=2 q=2 w_W=2 exh@w_W=True lra=True all-h=True fails=[]
+     usubs(a, a)  -->  Z
+InstSimplify/saturating-add-sub.ll:ssub_scalar_0 i8 out [signed saturation] all-h=True fails=[]
+     ssubs(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:ssub_vector_0 i8x2 out [signed saturation] all-h=True fails=[]
+     ssubs(a, Z)  -->  a
+InstSimplify/saturating-add-sub.ll:ssub_scalar_same i8 out [signed saturation] all-h=True fails=[]
+     ssubs(a, a)  -->  Z
+InstSimplify/saturating-add-sub.ll:ssub_vector_same i8x2 out [signed saturation] all-h=True fails=[]
+     ssubs(a, a)  -->  Z
+InstSimplify/select-maxmin.ll:slt_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, y), x, smin(x, y))  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:sle_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, y), x, smin(y, x))  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:sgt_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, y), x, smin(x, y))  -->  x
+InstSimplify/select-maxmin.ll:sge_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, y), x, smin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:eq_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), x, smin(x, y))  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:ne_xy_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), x, smin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:slt_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(y, x), x, smin(x, y))  -->  x
+InstSimplify/select-maxmin.ll:sle_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(y, x), x, smin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:sgt_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(y, x), x, smin(x, y))  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:sge_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(y, x), x, smin(y, x))  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:eq_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), x, smin(x, y))  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:ne_yx_smin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), x, smin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:slt_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, y), smin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:sle_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, y), smin(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:sgt_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, y), smin(x, y), x)  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:sge_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, y), smin(y, x), x)  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:eq_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), smin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_xy_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), smin(y, x), x)  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:slt_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(y, x), smin(x, y), x)  -->  smin(x, y)
+InstSimplify/select-maxmin.ll:sle_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(y, x), smin(y, x), x)  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:sgt_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(y, x), smin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:sge_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(y, x), smin(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:eq_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), smin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_yx_smin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), smin(y, x), x)  -->  smin(y, x)
+InstSimplify/select-maxmin.ll:slt_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, y), x, smax(x, y))  -->  x
+InstSimplify/select-maxmin.ll:sle_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, y), x, smax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:sgt_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, y), x, smax(x, y))  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:sge_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, y), x, smax(y, x))  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:eq_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), x, smax(x, y))  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:ne_xy_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), x, smax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:slt_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(y, x), x, smax(x, y))  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:sle_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(y, x), x, smax(y, x))  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:sgt_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(y, x), x, smax(x, y))  -->  x
+InstSimplify/select-maxmin.ll:sge_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(y, x), x, smax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:eq_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), x, smax(x, y))  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:ne_yx_smax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), x, smax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:slt_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(x, y), smax(x, y), x)  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:sle_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(x, y), smax(y, x), x)  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:sgt_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(x, y), smax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:sge_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(x, y), smax(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:eq_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), smax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_xy_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), smax(y, x), x)  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:slt_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(slt(y, x), smax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:sle_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sle(y, x), smax(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:sgt_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sgt(y, x), smax(x, y), x)  -->  smax(x, y)
+InstSimplify/select-maxmin.ll:sge_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(sge(y, x), smax(y, x), x)  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:eq_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), smax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_yx_smax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), smax(y, x), x)  -->  smax(y, x)
+InstSimplify/select-maxmin.ll:ult_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, y), x, umin(x, y))  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:ule_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, y), x, umin(y, x))  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:ugt_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, y), x, umin(x, y))  -->  x
+InstSimplify/select-maxmin.ll:uge_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, y), x, umin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:eq_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), x, umin(x, y))  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:ne_xy_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), x, umin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ult_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(y, x), x, umin(x, y))  -->  x
+InstSimplify/select-maxmin.ll:ule_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(y, x), x, umin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ugt_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(y, x), x, umin(x, y))  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:uge_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(y, x), x, umin(y, x))  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:eq_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), x, umin(x, y))  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:ne_yx_umin_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), x, umin(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ult_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, y), umin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ule_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, y), umin(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:ugt_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, y), umin(x, y), x)  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:uge_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, y), umin(y, x), x)  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:eq_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), umin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_xy_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), umin(y, x), x)  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:ult_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(y, x), umin(x, y), x)  -->  umin(x, y)
+InstSimplify/select-maxmin.ll:ule_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(y, x), umin(y, x), x)  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:ugt_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(y, x), umin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:uge_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(y, x), umin(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:eq_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), umin(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_yx_umin_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), umin(y, x), x)  -->  umin(y, x)
+InstSimplify/select-maxmin.ll:ult_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, y), x, umax(x, y))  -->  x
+InstSimplify/select-maxmin.ll:ule_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, y), x, umax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ugt_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, y), x, umax(x, y))  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:uge_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, y), x, umax(y, x))  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:eq_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), x, umax(x, y))  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:ne_xy_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), x, umax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ult_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(y, x), x, umax(x, y))  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:ule_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(y, x), x, umax(y, x))  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:ugt_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(y, x), x, umax(x, y))  -->  x
+InstSimplify/select-maxmin.ll:uge_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(y, x), x, umax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:eq_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), x, umax(x, y))  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:ne_yx_umax_fval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), x, umax(y, x))  -->  x
+InstSimplify/select-maxmin.ll:ult_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(x, y), umax(x, y), x)  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:ule_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(x, y), umax(y, x), x)  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:ugt_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(x, y), umax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:uge_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(x, y), umax(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:eq_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, y), umax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_xy_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(x, y), umax(y, x), x)  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:ult_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ult(y, x), umax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ule_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ule(y, x), umax(y, x), x)  -->  x
+InstSimplify/select-maxmin.ll:ugt_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ugt(y, x), umax(x, y), x)  -->  umax(x, y)
+InstSimplify/select-maxmin.ll:uge_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(uge(y, x), umax(y, x), x)  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:eq_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(y, x), umax(x, y), x)  -->  x
+InstSimplify/select-maxmin.ll:ne_yx_umax_tval i8 out [icmp/select] all-h=True fails=[]
+     sel(ne(y, x), umax(y, x), x)  -->  umax(y, x)
+InstSimplify/select-maxmin.ll:select_umin_with_icmp_zero i8 out [icmp/select] all-h=True fails=[]
+     sel(eq(x, Z), umin(x, y), Z)  -->  Z
+
+generic instances: 573; valid at every width (symbolic-width LIA): 562; failing at some width: 11
+U-fragment instances: 56; test width >= Theorem W bound w_W (so a proof at the test width alone implies every width): 56; w_W distribution: {1: 14, 2: 11, 3: 2, 4: 3, 5: 16, 6: 8, 8: 2}
+S/K-fragment instances: 40; test width >= 2 (Theorem O.3: one width >= 2 decides all widths >= 2): 40
+instances failing only at width 1 (generalised constants coincide at 1 bit): 11; of these proved valid at every width >= 2 (symbolic h >= 2): 11
+time 184 s

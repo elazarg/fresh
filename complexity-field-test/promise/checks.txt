@@ -1,0 +1,8 @@
+Ternary example local widths [1, 2, 2, 2] width-two transition tables rejected: 512
+m = 2 best second width for each first cap: [2, 2, 2, 2]
+m = 3 best second width for each first cap: [3, 3, 3, 3, 3, 3, 3, 2]
+m = 4 best second width for each first cap: [4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2]
+Binary m = 2 legal words: 8 cut widths: [1, 1, 1, 1, 2, 2, 2]
+Binary m = 3 legal words: 36 cut widths: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2]
+Binary m = 4 legal words: 128 cut widths: [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2]
+Binary m = 5 legal words: 400 cut widths: [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]

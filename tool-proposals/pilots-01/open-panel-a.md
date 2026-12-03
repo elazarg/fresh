@@ -1,0 +1,24 @@
+# Funding decisions
+
+**Fund R09, Knots With No Shadows.** Erasing all three coordinate projections while preserving a knotted cycle would make topology visible in a natural class of minimal signed arrays. The cube construction has the stated line balances and the three crossings at the origin. There is a sharp simplification: balanced subsets are exactly unions of connected components of the segment graph, since including one endpoint of any occupied line forces the other. Thus the proposed test is to realize a knot inside an embedded connected signed axis-matching graph. Alternating-box generation does not settle this because the box decomposition can add or cancel marks and alter the graph. The main doubt is that the seed has no embedded repair in hand, and the connection to existing orthogonal knot diagrams could make the embedding part routine.
+
+**Fund R08, Forgetting in a Circle.** The triangle calculation checks out, and six corners already give a genuine rotation. In order, use the pair partitions `01|23|45 → 02|14|35 → 03|15|24 → 04|13|25 → 01|23|45`. In block coordinates the resulting matrix is `[[5,6,5],[5,5,6],[6,5,5]]/16`. On sum-zero vectors it acts as `(a,b,c) ↦ (b,c,a)/16`, so its angle is 120 degrees up to orientation. Equal block sizes make this an ordinary Euclidean rotation on contrasts after rescaling. I'd fund the study of what angles and attenuation factors these partition walks realize. The caveat is concrete: the example comes from a symmetric overlap matrix, and the broader story may reduce to familiar products of projections and permutations.
+
+**Wild card R03, Can a mean forget its brackets?** The four distinct weights give exactly the three isolated pair-pair shapes claimed. Doubling creates legal mixed-size branches that the original rotation graph cannot see. For instance the triple `1,1,7` has mean 3 and admits an integer-mean pair underneath it. This gives the stabilization question substance beyond the disconnected starting graph. The doubt is whether repeated doubling simply produces enough local rearrangements to give an elementary universal argument, or whether a residue invariant settles the question just as quickly.
+
+## All ten
+
+| Proposal | Decision |
+|---|---|
+| R06 | Pass. The diamond and fixed antichain check. Iterating the incomparable slice of a multiset order is a coherent operation, but the examples give little purchase on nontrivial cycles. |
+| R05 | Pass. Both initial gap lists and their descendants check. Multiplicity and size alone retain some structure, but no evidence yet that the balanced aperiodic collision question is hard or that the tree can recover a compelling statistic. |
+| R01 | Pass. Both products check and the headline question already has a five-bead witness. With `a=00001` and `b=00011`, `(a*a)*b` is empty as a set of outputs, while `a*(a*b)` contains `00011`. This is a good consequence of taking the coefficient-one support of the orbit convolution. Its first surprise is easy to exhaust. |
+| R09 | Fund. The minimality condition becomes connectedness, which gives the knot question a precise geometric target. |
+| R10 | Pass. All three iterates check, including the resulting fixed class modulo rotation. Close to R05. Both use the per-letter cyclic gap lists, but R05 recurses on them separately while R10 places the waits back onto the same circle and merges equal waits across letters. |
+| R04 | Pass. The two plays check. A nonmiddle move keeps both median points, so all removals at a given mirror can be organized around that mirror's middle-pair removal. This is an inviting exchange-graph problem with weaker evidence of a distinctive structure. |
+| R08 | Fund. An explicit sequence of four projections is enough to see the phenomenon in the requested setting. |
+| R02 | Pass. Both surgeries check with empty circles counted. Interrogating two letters already recovers whether their chords cross, from one versus three resulting circles. The remaining question is whether the lengths distinguish representations of the same interlacement graph. The proposal needs a candidate twin or a reason to expect one. |
+| R03 | Wild card. Doubling preserves the original valid trees and opens new arithmetic possibilities inside the rotation graph. |
+| R07 | Pass, close. The two orders check. Exhaustive enumeration through seven cards found no deck with an order-dependent nominee set and no order-dependent two-nominee set. This supports the proposed local test, though rank deletion still needs an argument that relates intermediate decks to the original one. |
+
+R03 and R04 both ask about connectivity under local moves, but the former changes the ambient instance by copying leaves. R01 and R02 both lose information by passing to cyclic observations, but their operations and questions differ.

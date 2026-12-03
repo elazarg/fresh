@@ -1,0 +1,44 @@
+\documentclass[border=12pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\renewcommand*{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{203244}
+\definecolor{teal}{HTML}{18796D}
+\definecolor{rust}{HTML}{B34F35}
+\definecolor{patch}{HTML}{F3D88E}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily,text=ink]
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},
+  width=7.3cm,height=5.2cm,axis lines=left,axis line style={draw=ink!75},
+  tick label style={font=\footnotesize},label style={font=\small},
+  title style={font=\normalsize\bfseries},grid=major,grid style={ink!9}]
+  \nextgroupplot[title={Which tick comparisons are active?},
+    xlabel={Elapsed ticks},ylabel={North ticks minus east ticks},
+    xmin=0,xmax=256,ymin=-21,ymax=21,xtick={0,64,128,192,256},ytick={-16,0,16}]
+  \path[fill=patch,draw=patch!60!black] (axis cs:96,-5) rectangle (axis cs:160,5);
+  \node[font=\scriptsize] at (axis cs:128,0) {358 pairs};
+  \addplot[teal,very thick,no marks] coordinates {(0,0)(64,0)(80,16)(176,16)(192,0)(256,0)};
+  \addplot[rust,thick,dashed,no marks] coordinates {(0,0)(64,0)(80,-16)(176,-16)(192,0)(256,0)};
+  \nextgroupplot[title={When do the dial readings cancel?},
+    xlabel={Angle per active pair (milliradians)},ylabel={Centered mean},
+    xmin=0,xmax=30,ymin=-.46,ymax=1.06,xtick={0,5,10,15,20,25,30},ytick={-.4,0,.4,.8,1}]
+  \draw[ink!65] (axis cs:0,0)--(axis cs:30,0);
+  % Values from the exact 128-by-128 histogram in grid_cancellation_check.py.
+  \addplot[teal,very thick,smooth,no marks] coordinates {
+   (0,1)(1,.99163)(2,.96672)(3,.92591)(4,.87022)(5,.80106)(6,.72016)
+   (7,.62954)(8,.53144)(9,.42827)(10,.32255)(11,.21681)(12,.11356)
+   (13,.01520)(14,-.07606)(15,-.15822)(16,-.22956)(17,-.28869)
+   (18,-.33459)(19,-.36662)(20,-.38451)(21,-.38842)(22,-.37885)
+   (23,-.35672)(24,-.32322)(25,-.27988)(26,-.22843)(27,-.17081)
+   (28,-.10908)(29,-.04537)(30,.01822)};
+  \fill[rust] (axis cs:13.160663,0) circle (2.2pt);
+  \node[anchor=west,font=\scriptsize,text=rust] at (axis cs:14,.09) {13.16 mrad};
+\end{groupplot}
+\node[anchor=north west,align=left,text width=15.2cm,font=\small]
+  at ([yshift=-1.15cm]group c1r1.south west)
+  {The two displayed schedules have 128 ticks of each kind and are sampled every two ticks. One passes above the entire patch and the other below it.\\[2pt]
+   The curve averages all schedules. Transposition makes the centered mean real, so crossing zero gives exact cancellation.};
+\end{tikzpicture}
+\end{document}

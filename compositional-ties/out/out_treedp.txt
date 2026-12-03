@@ -1,0 +1,103 @@
+max independent set, weights (1,): DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors    4, observations 3, syntactic classes   3, tie set composes: True
+   clamp 3: clamped slack vectors    5, observations 3, syntactic classes   3, tie set composes: True
+   clamp 4: clamped slack vectors    6, observations 3, syntactic classes   3, tie set composes: True
+   clamp 6: clamped slack vectors    8, observations 3, syntactic classes   3, tie set composes: True
+   classes (observation # id : smallest witness term):
+     ['in']#0                 v1
+     ['in', 'out']#1          g(v1,v1)
+     ['out']#2                g(g(v1,v1),v1)
+   graft table (rows host, columns new child):
+      ['in']#0 | ['in', 'out']#1  ['in']#0  ['in']#0
+      ['in', 'out']#1 | ['out']#2  ['in', 'out']#1  ['in', 'out']#1
+      ['out']#2 | ['out']#2  ['out']#2  ['out']#2
+max matching (root Unmatched/Matched): DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors    3, observations 3, syntactic classes   3, tie set composes: True
+   clamp 3: clamped slack vectors    3, observations 3, syntactic classes   3, tie set composes: True
+   clamp 4: clamped slack vectors    3, observations 3, syntactic classes   3, tie set composes: True
+   clamp 6: clamped slack vectors    3, observations 3, syntactic classes   3, tie set composes: True
+   classes (observation # id : smallest witness term):
+     ['U']#0                  v
+     ['M']#1                  g(v,v)
+     ['M', 'U']#2             g(v,g(v,v))
+   graft table (rows host, columns new child):
+      ['U']#0 | ['M']#1  ['M', 'U']#2  ['M']#1
+      ['M']#1 | ['M']#1  ['M']#1  ['M']#1
+      ['M', 'U']#2 | ['M']#1  ['M', 'U']#2  ['M']#1
+min dominating set: DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors   14, observations 3, syntactic classes   5, tie set composes: False
+   clamp 3: clamped slack vectors   20, observations 3, syntactic classes   5, tie set composes: False
+   clamp 4: clamped slack vectors   27, observations 3, syntactic classes   5, tie set composes: False
+   clamp 6: clamped slack vectors   44, observations 3, syntactic classes   5, tie set composes: False
+   classes (observation # id : smallest witness term):
+     ['D']#0                  v
+     ['C', 'D']#1             g(v,v)
+     ['D']#2                  g(g(v,v),v)
+     ['C']#3                  g(v,g(v,v))
+     ['C', 'D']#4             g(v,g(v,g(v,v)))
+   graft table (rows host, columns new child):
+      ['D']#0 | ['C', 'D']#1  ['C']#3  ['C']#3  ['C', 'D']#4  ['C', 'D']#1
+      ['C', 'D']#1 | ['D']#2  ['C', 'D']#1  ['C', 'D']#1  ['C', 'D']#1  ['D']#2
+      ['D']#2 | ['D']#2  ['D']#2  ['D']#2  ['D']#2  ['D']#2
+      ['C']#3 | ['C', 'D']#1  ['C']#3  ['C']#3  ['C']#3  ['C', 'D']#1
+      ['C', 'D']#4 | ['C', 'D']#1  ['C']#3  ['C']#3  ['C', 'D']#4  ['C', 'D']#1
+min independent dominating set: DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors   19, observations 3, syntactic classes   7, tie set composes: False
+   clamp 3: clamped slack vectors   30, observations 3, syntactic classes   9, tie set composes: False
+   clamp 4: clamped slack vectors   43, observations 3, syntactic classes  11, tie set composes: False
+   clamp 6: clamped slack vectors   75, observations 3, syntactic classes  15, tie set composes: False
+   classes (observation # id : smallest witness term):
+     ['D']#0                  v
+     ['C', 'D']#1             g(v,v)
+     ['D']#2                  g(g(v,v),v)
+     ['C']#3                  g(v,g(v,v))
+     ['D']#4                  g(g(g(v,v),v),v)
+     ['C']#5                  g(v,g(g(v,v),v))
+     ['C', 'D']#6             g(v,g(v,g(v,v)))
+     ['D']#7                  g(g(g(g(v,v),v),v),v)
+     ['C']#8                  g(v,g(g(g(v,v),v),v))
+     ['C']#9                  g(g(v,g(g(v,v),v)),g(g(g(v,v),v),v))
+     ['D']#10                 g(g(g(g(g(v,v),v),v),v),v)
+     ['C']#11                 g(g(v,g(g(v,v),v)),g(g(g(g(v,v),v),v),v))
+max independent set, weights (1, 2): DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors    5, observations 3, syntactic classes   4, tie set composes: False
+   clamp 3: clamped slack vectors    6, observations 3, syntactic classes   4, tie set composes: False
+   clamp 4: clamped slack vectors    7, observations 3, syntactic classes   4, tie set composes: False
+   clamp 6: clamped slack vectors    9, observations 3, syntactic classes   4, tie set composes: False
+   classes (observation # id : smallest witness term):
+     ['in']#0                 v1
+     ['in']#1                 v2
+     ['in', 'out']#2          g(v1,v1)
+     ['out']#3                g(v1,v2)
+   graft table (rows host, columns new child):
+      ['in']#0 | ['in', 'out']#2  ['out']#3  ['in']#0  ['in']#0
+      ['in']#1 | ['in']#0  ['in', 'out']#2  ['in']#1  ['in']#1
+      ['in', 'out']#2 | ['out']#3  ['out']#3  ['in', 'out']#2  ['in', 'out']#2
+      ['out']#3 | ['out']#3  ['out']#3  ['out']#3  ['out']#3
+max independent set, weights (2, 3): DP validated against exhaustive search on 300 random trees (<= 9 vertices)
+   clamp 2: clamped slack vectors    3, observations 3, syntactic classes   3, tie set composes: True
+   clamp 3: clamped slack vectors    7, observations 3, syntactic classes   5, tie set composes: False
+   clamp 4: clamped slack vectors    8, observations 3, syntactic classes   5, tie set composes: False
+   clamp 6: clamped slack vectors   10, observations 3, syntactic classes   5, tie set composes: False
+   classes (observation # id : smallest witness term):
+     ['in']#0                 v2
+     ['in']#1                 v3
+     ['in', 'out']#2          g(v2,v2)
+     ['in']#3                 g(v3,v2)
+     ['out']#4                g(v2,v3)
+   graft table (rows host, columns new child):
+      ['in']#0 | ['in', 'out']#2  ['out']#4  ['in']#0  ['in']#3  ['in']#0
+      ['in']#1 | ['in']#3  ['in', 'out']#2  ['in']#1  ['in']#0  ['in']#1
+      ['in', 'out']#2 | ['out']#4  ['out']#4  ['in', 'out']#2  ['out']#4  ['in', 'out']#2
+      ['in']#3 | ['out']#4  ['out']#4  ['in']#3  ['in', 'out']#2  ['in']#3
+      ['out']#4 | ['out']#4  ['out']#4  ['out']#4  ['out']#4  ['out']#4
+unit parsimony, multifurcating, k=2:
+   clamp 2: clamped slack vectors    7, observations 3, syntactic classes   7, tie set composes: False
+   clamp 4: clamped slack vectors   11, observations 3, syntactic classes  11, tie set composes: False
+   clamp 8: clamped slack vectors   19, observations 3, syntactic classes  19, tie set composes: False
+   clamp 16: clamped slack vectors   35, observations 3, syntactic classes  35, tie set composes: False
+   (index grows with the clamp: a star with m leaves 0 and n leaves 1 is a majority vote; the syntactic congruence is infinite)
+
+real	0m1.148s
+user	0m0.687s
+sys	0m0.008s

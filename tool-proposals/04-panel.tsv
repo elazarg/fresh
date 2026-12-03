@@ -1,0 +1,21 @@
+id	seed	prompt	reader	rank	decision	reason
+J07	return	open	A	1	fund	The triangle shows that the two BEST encodings can agree or diverge, and a joint realizability criterion would explain what couples them.
+J08	seam	open	A	2	fund	The six-sign example makes coverage tangible, and a universal bound would reveal structure beyond the set-cover formulation.
+J06	hinge	open	A	3	fund	The star makes the dependence of move legality on earlier reflections concrete, giving a manageable test for how integral orbits split.
+J10	latitude	open	A	4	investigate	The two paths exhibit a minimal incompatibility, and the flow criterion gives a way to look for obstructions beyond forced comparison cycles.
+J09	return	erase	A	5	investigate	The six-step exchange gives the covering-space picture arithmetic content, and the ratio reduction makes shortest lengths approachable.
+J05	latitude	erase	A	6	investigate	The rock-paper-scissors example shows that position can exclude a name, making universal survivor lists an appealing inverse problem.
+J04	ash	erase	A	7	investigate	The triangle and leaf expose order dependence in elimination, though counting permutations rules out the linear-size universal construction as the survivor set grows.
+J02	hinge	erase	A	8	reserve	The path illustrates the dual routes cleanly, and the most promising payoff would be a graph-side obstruction to their independence.
+J03	ash	open	A	9	reserve	The pentagon shows repeated distance damage, but the bounded-degree question depends heavily on the particular scoring rule.
+J01	seam	erase	A	10	reserve	The example exposes a mixed-dimensional boundary, but the proposed payoff beyond constrained subspace arrangements is less concrete.
+J10	latitude	open	B	4	investigate	The two paths make a clean obstruction, and the flow characterization gives a concrete way to hunt for larger minimal comparison conflicts.
+J09	return	erase	B	5	investigate	The exchange modulo seven gives the cover construction arithmetic bite, and the ratio reduction makes the distribution of shortest exchanges approachable.
+J08	seam	open	B	1	fund	The alternating hexagon makes coverage tangible, and the noncrossing matching oracle gives a foothold on whether geometry forces a universal bound.
+J07	return	open	B	3	fund	The triangle shows that overlap can vary, and the gap between the two separate BEST encodings makes joint realizability a sharp next problem.
+J06	hinge	open	B	2	fund	The star exposes how one move changes another's integrality, making its orbit splits a concrete test of what the real reflection group predicts.
+J05	latitude	erase	B	7	investigate	The rock-paper-scissors example cleanly separates dominance from survivability, and the shortest universal word is a natural inverse problem for parenthesization.
+J04	ash	erase	B	6	investigate	The four-vertex example makes the order dependence convincing, and the forced-pivot formulation gives traction on reachability even though counting orders rules out linear-size universality.
+J03	ash	open	B	9	reserve	The pentagon establishes repeated damage, but it gives little traction on why optimal orders might spend several initial moves earning nothing.
+J02	hinge	erase	B	10	reserve	The looped path illustrates dual geodesics, but the example gives little indication of which graph features govern their intersections in the concept lattice.
+J01	seam	erase	B	8	reserve	The plane-line example makes the sign constraints tangible, but a week would first need to pin down relative openness across strata of different dimensions.

@@ -1,0 +1,393 @@
+
+====================================================================================================
+0. Sanity: sizes of free algebras against known values
+====================================================================================================
+  chain2(min,max): |Clo_n| for n = 1.. : [1, 4, 18, 166]   expected [1, 4, 18, 166]   OK
+  Kleene3: |Clo_n| for n = 1.. : [4, 82]   expected [4, 82]   OK
+  Luk3 (MV-chain, cap 2): |Clo_n| for n = 1.. : [12, 3888]   expected [12, 3888]   OK
+  2-element Boolean algebra: |Clo_n| for n = 1.. : [4, 16, 256]   expected [4, 16, 256]   OK
+
+====================================================================================================
+1. Lattice-based algebras and majority algebras (uniform answer exact by Theorem CD)
+====================================================================================================
+
+chain2(min,max)   (2 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.1s]
+  arity 2: |Clo_n| =     4; essential {0,1}; minimal 2-test domains: {0,1}   [0.1s]
+  arity 3: |Clo_n| =    18; essential {0,1}; minimal 3-test domains: {0,1}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 2; minimal uniform test domains: {0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+chain3(min,max)   (3 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     4; essential {}; minimal 2-test domains: {0,1}, {0,2}, {1,2}   [0.1s]
+  arity 3: |Clo_n| =    18; essential {}; minimal 3-test domains: {0,1}, {0,2}, {1,2}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 3; minimal uniform test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+chain5(min,max)   (5 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.1s]
+  arity 2: |Clo_n| =     4; essential {}; minimal 2-test domains: {0,1}, {0,2}, {0,3}, {0,4}, ... (10 in all)   [0.1s]
+  arity 3: |Clo_n| =    18; essential {}; minimal 3-test domains: {0,1}, {0,2}, {0,3}, {0,4}, ... (10 in all)   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 5; minimal uniform test domains: {0,1}, {0,2}, {0,3}, {0,4}, ... (10 in all)   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+Kleene3   (3 elements)
+  arity 1: |Clo_n| =     4; essential {0,2}; minimal 1-test domains: {0,2}   [0.1s]
+  arity 2: |Clo_n| =    82; essential {0,1,2}; minimal 2-test domains: {0,1,2}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 3; minimal uniform test domains: {0,1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+Kleene4   (4 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {0,2}, {0,3}, {1,2}, {1,3}   [0.1s]
+  arity 2: |Clo_n| =    82; essential {0,3}; minimal 2-test domains: {0,1,3}, {0,2,3}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 4; minimal uniform test domains: {0,1,3}, {0,2,3}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+Kleene6   (6 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {0,3}, {0,4}, {0,5}, {1,3}, ... (9 in all)   [0.0s]
+  arity 2: |Clo_n| =    82; essential {}; minimal 2-test domains: {0,1,5}, {0,2,4}, {0,2,5}, {0,3,4}, ... (10 in all)   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 6; minimal uniform test domains: {0,1,5}, {0,2,4}, {0,2,5}, {0,3,4}, ... (10 in all)   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+Luk3 (MV-chain, cap 2)   (3 elements)
+  arity 1: |Clo_n| =    12; essential {0,1,2}; minimal 1-test domains: {0,1,2}   [0.0s]
+  arity 2: |Clo_n| =  3888; essential {0,1,2}; minimal 2-test domains: {0,1,2}   [1.7s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 3; minimal uniform test domains: {0,1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+Luk4 (MV-chain, cap 3)   (4 elements)
+  arity 1: |Clo_n| =    64; essential {0,1,2,3}; minimal 1-test domains: {0,1,2,3}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 4; minimal uniform test domains: {0,1,2,3}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+
+sat1(+sat,min,max)   (2 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     4; essential {0,1}; minimal 2-test domains: {0,1}   [0.0s]
+  arity 3: |Clo_n| =    18; essential {0,1}; minimal 3-test domains: {0,1}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 2; minimal uniform test domains: {0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+sat2(+sat,min,max)   (3 elements)
+  arity 1: |Clo_n| =     2; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =    18; essential {0,1,2}; minimal 2-test domains: {0,1,2}   [0.0s]
+  arity 3: |Clo_n| =   978; essential {0,1,2}; minimal 3-test domains: {0,1,2}   [0.8s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 3; minimal uniform test domains: {0,1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+sat3(+sat,min,max)   (4 elements)
+  arity 1: |Clo_n| =     3; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =    68; essential {0,1,2,3}; minimal 2-test domains: {0,1,2,3}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 4; minimal uniform test domains: {0,1,2,3}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+sat4(+sat,min,max)   (5 elements)
+  arity 1: |Clo_n| =     4; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =   275; essential {0,1,2,3,4}; minimal 2-test domains: {0,1,2,3,4}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 5 of 5; minimal uniform test domains: {0,1,2,3,4}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+sat5(+sat,min,max)   (6 elements)
+  arity 1: |Clo_n| =     5; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =  1166; essential {0,1,2,3,4,5}; minimal 2-test domains: {0,1,2,3,4,5}   [1.0s]
+  UNIFORM (exact, Theorem CD): minimum size 6 of 6; minimal uniform test domains: {0,1,2,3,4,5}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+sat3(+sat,min,max,-sat)   (4 elements)
+  arity 1: |Clo_n| =    32; essential {1,2,3}; minimal 1-test domains: {1,2,3}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 4; minimal uniform test domains: {0,1,2,3}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+
+2-element majority   (2 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     2; essential {0,1}; minimal 2-test domains: {0,1}   [0.0s]
+  arity 3: |Clo_n| =     4; essential {0,1}; minimal 3-test domains: {0,1}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 2; minimal uniform test domains: {0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+      Lemma I (arity 2, |Clo| = 2) agrees with Theorem CD: True
+
+3-chain median   (3 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     2; essential {}; minimal 2-test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+  arity 3: |Clo_n| =     4; essential {}; minimal 3-test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 3; minimal uniform test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+      Lemma I (arity 3, |Clo| = 4) agrees with Theorem CD: True
+
+3-element dual discriminator   (3 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     2; essential {}; minimal 2-test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+  arity 3: |Clo_n| =     6; essential {0,1,2}; minimal 3-test domains: {0,1,2}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 3; minimal uniform test domains: {0,1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+      Lemma I (arity 3, |Clo| = 6) agrees with Theorem CD: True
+
+3-element majority (else first)   (3 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     2; essential {}; minimal 2-test domains: {0,1}, {0,2}, {1,2}   [0.0s]
+  arity 3: |Clo_n| =     6; essential {0,1,2}; minimal 3-test domains: {0,1,2}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 3; minimal uniform test domains: {0,1,2}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+      Lemma I (arity 3, |Clo| = 6) agrees with Theorem CD: True
+
+int2(min,max,neg[sat])   (4 elements)
+  arity 1: |Clo_n| =     6; essential {-2,1}; minimal 1-test domains: {-2,1}   [0.0s]
+  arity 2: |Clo_n| =   156; essential {-2,0,1}; minimal 2-test domains: {-2,0,1}   [0.0s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 4; minimal uniform test domains: {-2,0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+int3(min,max,neg[sat])   (8 elements)
+  arity 1: |Clo_n| =     6; essential {-4}; minimal 1-test domains: {-4,1}, {-4,2}, {-4,3}   [0.0s]
+  arity 2: |Clo_n| =   156; essential {-4}; minimal 2-test domains: {-4,-2,3}, {-4,-1,2}, {-4,-1,3}, {-4,0,1}, ... (9 in all)   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 8; minimal uniform test domains: {-4,-2,3}, {-4,-1,2}, {-4,-1,3}, {-4,0,1}, ... (9 in all)   [0.3s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      candidate {-4,0,3} is a 1-test domain (brute force): True
+      candidate {-4,0,3} is a 2-test domain (brute force): True
+
+int4(min,max,neg[sat])   (16 elements)
+  arity 1: |Clo_n| =     6; essential {-8}; minimal 1-test domains: {-8,1}, {-8,2}, {-8,3}, {-8,4}, ... (7 in all)   [0.1s]
+  arity 2: |Clo_n| =   156; essential {-8}; minimal 2-test domains: {-8,-6,7}, {-8,-5,6}, {-8,-5,7}, {-8,-4,5}, ... (49 in all)   [0.5s]
+  UNIFORM: Theorem CD search skipped (more than 9 elements); see the candidates below and NOTES.md
+      candidate {-8,0,7} is a 1-test domain (brute force): True
+      candidate {-8,0,7} is a 2-test domain (brute force): True
+
+int2(min,max,neg[wrap])   (4 elements)
+  arity 1: |Clo_n| =     4; essential {-1,1}; minimal 1-test domains: {-1,1}   [0.0s]
+  arity 2: |Clo_n| =  2050; essential {-2,-1,0,1}; minimal 2-test domains: {-2,-1,0,1}   [1.5s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 4; minimal uniform test domains: {-2,-1,0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+int3(min,max,neg[wrap])   (8 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {-3,1}, {-3,2}, {-3,3}, {-2,1}, ... (9 in all)   [0.0s]
+  arity 2: |Clo_n| =  2050; essential {-4}; minimal 2-test domains: {-4,-3,-2,3}, {-4,-3,-1,2}, {-4,-3,-1,3}, {-4,-3,0,1}, ... (19 in all)   [3.9s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 8; minimal uniform test domains: {-4,-3,-2,3}, {-4,-3,-1,2}, {-4,-3,-1,3}, {-4,-3,0,1}, ... (19 in all)   [0.4s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      candidate {-4,-3,0,3} is a 1-test domain (brute force): True
+      candidate {-4,-3,0,3} is a 2-test domain (brute force): True
+
+int4(min,max,neg[wrap])   (16 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {-7,1}, {-7,2}, {-7,3}, {-7,4}, ... (49 in all)   [0.2s]
+  arity 2: |Clo_n| =  2050; essential {-8}; minimal 2-test domains: {-8,-7,-6,7}, {-8,-7,-5,6}, {-8,-7,-5,7}, {-8,-7,-4,5}, ... (231 in all)   [20.8s]
+  UNIFORM: Theorem CD search skipped (more than 9 elements); see the candidates below and NOTES.md
+      candidate {-8,-7,0,7} is a 1-test domain (brute force): True
+      candidate {-8,-7,0,7} is a 2-test domain (brute force): True
+
+int3(min,max,neg[wrap],abs)   (8 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {-3,1}, {-3,2}, {-3,3}, {-2,1}, ... (9 in all)   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 8; minimal uniform test domains: {-4,-3,-2,3}, {-4,-3,-1,2}, {-4,-3,-1,3}, {-4,-3,0,1}, ... (19 in all)   [0.7s]
+      Theorem CD at arity 1 agrees with brute force: True
+
+int3(min,max,neg[sat],consts[-4, -3, -2, -1, 0, 1, 2, 3])   (8 elements)
+  arity 1: |Clo_n| =    91; essential {-4,0,3}; minimal 1-test domains: {-4,0,3}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 3 of 8; minimal uniform test domains: {-4,0,3}   [0.1s]
+      Theorem CD at arity 1 agrees with brute force: True
+
+int3(min,max,neg[wrap],consts[-4, -3, -2, -1, 0, 1, 2, 3])   (8 elements)
+  arity 1: |Clo_n| =   617; essential {-4,-3,0,3}; minimal 1-test domains: {-4,-3,0,3}   [0.2s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 8; minimal uniform test domains: {-4,-3,0,3}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+
+intervals[-1,1](min,max,neg)   (6 elements)
+  arity 1: |Clo_n| =     4; essential {}; minimal 1-test domains: {[-1,-1],[0,1]}, {[-1,-1],[1,1]}, {[-1,0],[0,1]}, {[-1,0],[1,1]}   [0.0s]
+  arity 2: |Clo_n| =   166; essential {[-1,1],[0,0]}; minimal 2-test domains: {[-1,-1],[-1,1],[0,0],[0,1]}, {[-1,-1],[-1,1],[0,0],[1,1]}, {[-1,0],[-1,1],[0,0],[0,1]}, {[-1,0],[-1,1],[0,0],[1,1]}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 4 of 6; minimal uniform test domains: {[-1,-1],[-1,1],[0,0],[0,1]}, {[-1,-1],[-1,1],[0,0],[1,1]}, {[-1,0],[-1,1],[0,0],[0,1]}, {[-1,0],[-1,1],[0,0],[1,1]}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+
+intervals[-1,1](min,max,neg,hull)   (6 elements)
+  arity 1: |Clo_n| =     9; essential {}; minimal 1-test domains: {[-1,-1],[0,1]}, {[-1,-1],[1,1]}, {[-1,0],[0,1]}, {[-1,0],[1,1]}   [0.0s]
+  arity 2: Clo_n too large (> 6000 functions or > 60s)
+  UNIFORM (exact, Theorem CD): minimum size 4 of 6; minimal uniform test domains: {[-1,-1],[-1,1],[0,0],[0,1]}, {[-1,-1],[-1,1],[0,0],[1,1]}, {[-1,0],[-1,1],[0,0],[0,1]}, {[-1,0],[-1,1],[0,0],[1,1]}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      candidate {[-1,-1],[-1,1],[0,0],[1,1]} is a 1-test domain (brute force): True
+
+intervals[-2,2](min,max,neg,hull)   (15 elements)
+  arity 1: |Clo_n| =     9; essential {}; minimal 1-test domains: {[-2,-2],[-1,2]}, {[-2,-2],[0,1]}, {[-2,-2],[0,2]}, {[-2,-2],[1,1]}, ... (36 in all)   [0.2s]
+  arity 2: Clo_n too large (> 6000 functions or > 60s)
+  UNIFORM: Theorem CD search skipped (more than 9 elements); see the candidates below and NOTES.md
+      candidate {[-2,-2],[-2,2],[0,0],[2,2]} is a 1-test domain (brute force): True
+
+2-element Boolean algebra   (2 elements)
+  arity 1: |Clo_n| =     4; essential {0,1}; minimal 1-test domains: {0,1}   [0.0s]
+  arity 2: |Clo_n| =    16; essential {0,1}; minimal 2-test domains: {0,1}   [0.1s]
+  arity 3: |Clo_n| =   256; essential {0,1}; minimal 3-test domains: {0,1}   [0.1s]
+  UNIFORM (exact, Theorem CD): minimum size 2 of 2; minimal uniform test domains: {0,1}   [0.0s]
+      Theorem CD at arity 1 agrees with brute force: True
+      Theorem CD at arity 2 agrees with brute force: True
+      Theorem CD at arity 3 agrees with brute force: True
+
+intervals[-1,1](min,max,neg,hull)+all constants: minimal uniform test domains (Theorem CD): {[-1,-1],[-1,1],[0,0],[1,1]}
+
+====================================================================================================
+2. Min-plus (truncated tropical semiring): not lattice-based
+====================================================================================================
+
+minplus2(min,+sat)   (3 elements)
+  arity 1: |Clo_n| =     2; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =    14; essential {0,1,2}; minimal 2-test domains: {0,1,2}   [0.0s]
+  arity 3: |Clo_n| =   272; essential {0,1,2}; minimal 3-test domains: {0,1,2}   [0.1s]
+  UNIFORM (exact, Lemma I at arity 3, |Clo| = 272): minimal uniform test domains: {0,1,2}
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: []
+
+minplus3(min,+sat)   (4 elements)
+  arity 1: |Clo_n| =     3; essential {1}; minimal 1-test domains: {1}   [0.1s]
+  arity 2: |Clo_n| =    34; essential {0,1,3}; minimal 2-test domains: {0,1,3}   [0.1s]
+  arity 3: |Clo_n| =  3223; essential {0,1,3}; minimal 3-test domains: {0,1,3}   [8.0s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: []
+
+minplus4(min,+sat)   (5 elements)
+  arity 1: |Clo_n| =     4; essential {1}; minimal 1-test domains: {1}   [0.1s]
+  arity 2: |Clo_n| =    73; essential {0,1,2,4}; minimal 2-test domains: {0,1,2,4}   [0.1s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [2]
+
+minplus5(min,+sat)   (6 elements)
+  arity 1: |Clo_n| =     5; essential {1}; minimal 1-test domains: {1}   [0.1s]
+  arity 2: |Clo_n| =   146; essential {0,1,2,5}; minimal 2-test domains: {0,1,2,5}   [0.1s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [2]
+
+minplus6(min,+sat)   (7 elements)
+  arity 1: |Clo_n| =     6; essential {1}; minimal 1-test domains: {1}   [0.1s]
+  arity 2: |Clo_n| =   278; essential {0,1,2,3,6}; minimal 2-test domains: {0,1,2,3,6}   [0.1s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [3]
+
+minplus7(min,+sat)   (8 elements)
+  arity 1: |Clo_n| =     7; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =   515; essential {0,1,2,3,7}; minimal 2-test domains: {0,1,2,3,7}   [0.3s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [3]
+
+minplus8(min,+sat)   (9 elements)
+  arity 1: |Clo_n| =     8; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =   938; essential {0,1,2,3,4,8}; minimal 2-test domains: {0,1,2,3,4,8}   [1.2s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [3, 4]
+
+minplus9(min,+sat)   (10 elements)
+  arity 1: |Clo_n| =     9; essential {1}; minimal 1-test domains: {1}   [0.0s]
+  arity 2: |Clo_n| =  1666; essential {0,1,2,3,4,9}; minimal 2-test domains: {0,1,2,3,4,9}   [3.0s]
+  Proposition M (essential by the explicit pair of terms): values v with 2v <= m <= 4v-3: [3, 4]
+
+====================================================================================================
+3. Owned choice (KFOL) and Fitch parsimony: not lattice-based
+====================================================================================================
+
+KFOL K=3   (7 elements)
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.1s]
+  arity 2: |Clo_n| =    20; essential {a,b,c}; minimal 2-test domains: {a,b,ab,c}, {a,b,c,ac}, {a,b,c,bc}   [0.1s]
+
+KFOL K=3 +consts   (7 elements)
+  arity 1: |Clo_n| =   131; essential {a,b,ab,c,ac,bc}; minimal 1-test domains: {a,b,ab,c,ac,bc}   [0.1s]
+
+KFOL K=3 +perms   (7 elements)
+  arity 1: |Clo_n| =   430; essential {a,b,ab,c,ac,bc}; minimal 1-test domains: {a,b,ab,c,ac,bc}   [0.2s]
+
+KFOL K=3 +perms +consts   (7 elements)
+  arity 1: |Clo_n| =   751; essential {a,b,ab,c,ac,bc}; minimal 1-test domains: {a,b,ab,c,ac,bc}   [0.4s]
+
+KFOL K=4 +consts   (15 elements)
+  arity 1: |Clo_n| =  6575; essential {a,b,c,d}; minimal 1-test domains: {a,b,ab,c,d,cd}, {a,b,c,ac,d,bd}, {a,b,c,bc,d,ad}, {a,b,ab,c,ac,bc,d}, ... (26 in all)   [37.8s]
+
+KFOL K=4 +perms +consts   (15 elements)
+  arity 1: Clo_n too large (> 12000 functions or > 150s)
+
+KFOL K=3 +consts
+  arity 2, terms of size <= 2:    23 functions; essential {}; minimal test domains: {a,b,c}, {a,b,ac,bc}, {a,ab,c,bc}, ... (4 in all)
+  arity 2, terms of size <= 3:   120 functions; essential {a,b,ab,c,ac,bc}; minimal test domains: {a,b,ab,c,ac,bc}
+  arity 2, terms of size <= 4:   660 functions; essential {a,b,ab,c,ac,bc}; minimal test domains: {a,b,ab,c,ac,bc}
+
+KFOL K=3 +perms +consts
+  arity 2, terms of size <= 2:    27 functions; essential {}; minimal test domains: {a,b,c}, {a,b,ac,bc}, {a,ab,c,bc}, ... (4 in all)
+  arity 2, terms of size <= 3:   182 functions; essential {a,b,ab,c,ac,bc}; minimal test domains: {a,b,ab,c,ac,bc}
+  arity 2, terms of size <= 4:  1387 functions; essential {a,b,ab,c,ac,bc}; minimal test domains: {a,b,ab,c,ac,bc}
+
+KFOL K=3 +consts: the 3 views are congruences with trivial intersection; D = {a,b,ab,c,ac,bc} meets every class of every view: True  => uniform test domain (Lemma T)
+
+KFOL K=4 +consts: the 4 views are congruences with trivial intersection; D = {a,b,ab,c,d,cd} meets every class of every view: True  => uniform test domain (Lemma T)
+
+KFOL K=4 +consts: the 4 views are congruences with trivial intersection; D = {a,b,ab,c,ac,d} meets every class of every view: False  (Lemma T does not apply)
+
+Fitch K=3   (7 elements)   [studied elsewhere; here only as a test of the tool]
+  arity 1: |Clo_n| =     1; essential {}; minimal 1-test domains: {}   [0.0s]
+  arity 2: |Clo_n| =     5; essential {}; minimal 2-test domains: {a,b,ab}, {a,b,ac}, {a,b,bc}, {a,b,abc}, ... (21 in all)   [0.0s]
+  arity 3: |Clo_n| =  4968; essential {a,b,ab,c,ac,bc}; minimal 3-test domains: {a,b,ab,c,ac,bc}   [37.5s]
+
+====================================================================================================
+4. Minimum test sets of POINTS (not of the form D^n): Theorem CD in point form
+====================================================================================================
+  chain2, n=2: 4 term functions on 4 points; essential points 2; minimum test set 2 (optimal: True); chain-cover number tau(n,k) = 2
+  chain2, n=3: 18 term functions on 8 points; essential points 6; minimum test set 6 (optimal: True); chain-cover number tau(n,k) = 6
+  chain3, n=3: 18 term functions on 27 points; essential points 0; minimum test set 3 (optimal: True); chain-cover number tau(n,k) = 3
+  chain2, n=4: 166 term functions on 16 points; essential points 14; minimum test set 14 (optimal: True); chain-cover number tau(n,k) = 14
+  chain3, n=4: 166 term functions on 81 points; essential points 0; minimum test set 7 (optimal: True); chain-cover number tau(n,k) = 7
+  chain4, n=4: 166 term functions on 256 points; essential points 0; minimum test set 6 (optimal: True); chain-cover number tau(n,k) = 6
+  2-element Boolean algebra, n=3: 256 term functions on 8 points; essential points 8; minimum test set 8 (optimal: True)
+  Luk3 (MV-chain, cap 2), n=1: 12 term functions on 3 points; essential points 3; minimum test set 3 (optimal: True)
+  Luk3 (MV-chain, cap 2), n=2: 3888 term functions on 9 points; essential points 9; minimum test set 9 (optimal: True)
+  Kleene3, n=2: 82 term functions on 9 points; essential points 8; minimum test set 8 (optimal: True)
+  2-element majority, n=3: 4 term functions on 8 points; essential points 0; minimum test set 3 (optimal: True)
+  sat2(+sat,min,max), n=2: 18 term functions on 9 points; essential points 5; minimum test set 5 (optimal: True)
+  minplus3(min,+sat), n=2: 34 term functions on 16 points; essential points 5; minimum test set 5 (optimal: True)
+
+====================================================================================================
+5. Summary of uniform test domains (exact values)
+====================================================================================================
+  chain2(min,max)                                         |A| =   2   minimum uniform test domain: 2
+  chain3(min,max)                                         |A| =   3   minimum uniform test domain: 2
+  chain5(min,max)                                         |A| =   5   minimum uniform test domain: 2
+  Kleene3                                                 |A| =   3   minimum uniform test domain: 3
+  Kleene4                                                 |A| =   4   minimum uniform test domain: 3
+  Kleene6                                                 |A| =   6   minimum uniform test domain: 3
+  Luk3 (MV-chain, cap 2)                                  |A| =   3   minimum uniform test domain: 3
+  Luk4 (MV-chain, cap 3)                                  |A| =   4   minimum uniform test domain: 4
+  sat1(+sat,min,max)                                      |A| =   2   minimum uniform test domain: 2
+  sat2(+sat,min,max)                                      |A| =   3   minimum uniform test domain: 3
+  sat3(+sat,min,max)                                      |A| =   4   minimum uniform test domain: 4
+  sat4(+sat,min,max)                                      |A| =   5   minimum uniform test domain: 5
+  sat5(+sat,min,max)                                      |A| =   6   minimum uniform test domain: 6
+  sat3(+sat,min,max,-sat)                                 |A| =   4   minimum uniform test domain: 4
+  2-element majority                                      |A| =   2   minimum uniform test domain: 2
+  3-chain median                                          |A| =   3   minimum uniform test domain: 2
+  3-element dual discriminator                            |A| =   3   minimum uniform test domain: 3
+  3-element majority (else first)                         |A| =   3   minimum uniform test domain: 3
+  int2(min,max,neg[sat])                                  |A| =   4   minimum uniform test domain: 3
+  int3(min,max,neg[sat])                                  |A| =   8   minimum uniform test domain: 3
+  int4(min,max,neg[sat])                                  |A| =  16   minimum uniform test domain: None
+  int2(min,max,neg[wrap])                                 |A| =   4   minimum uniform test domain: 4
+  int3(min,max,neg[wrap])                                 |A| =   8   minimum uniform test domain: 4
+  int4(min,max,neg[wrap])                                 |A| =  16   minimum uniform test domain: None
+  int3(min,max,neg[wrap],abs)                             |A| =   8   minimum uniform test domain: 4
+  int3(min,max,neg[sat],consts[-4, -3, -2, -1, 0, 1, 2, 3]) |A| =   8   minimum uniform test domain: 3
+  int3(min,max,neg[wrap],consts[-4, -3, -2, -1, 0, 1, 2, 3]) |A| =   8   minimum uniform test domain: 4
+  intervals[-1,1](min,max,neg)                            |A| =   6   minimum uniform test domain: 4
+  intervals[-1,1](min,max,neg,hull)                       |A| =   6   minimum uniform test domain: 4
+  intervals[-2,2](min,max,neg,hull)                       |A| =  15   minimum uniform test domain: None
+  2-element Boolean algebra                               |A| =   2   minimum uniform test domain: 2
+
+hash collisions met (resolved by exact comparison of rows): 0

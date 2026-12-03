@@ -1,0 +1,186 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Selective acceleration for deadlines with hidden output lengths}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Selective acceleration for deadlines with hidden output lengths}
+\author{Working note for review}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+With a hard allowance of fast steps per request, a causal scheduler can achieve the same deadline successes as a length oracle on every input. With a budget on the mean use of fast service, matching a fixed success probability can instead require unboundedly more fast work than an oracle. Allowing an extra $\eta$ miss probability gives matching order $1/\eta$ upper and lower bounds. We give the exact empirical mean-work frontier for two speeds. On a separate 27.3-million-request Azure conversation trace, ordinary serial decoding alone makes a 30-second p99 infeasible for every fleet size in the fitted service model. A finite schedule meets it with one dual-A100 decode worker and ordinary workers under published single- and dual-A100 timing fits. Under mandatory full-cache transfers, the smallest viable link class among 100, 200 and 400 Gbit/s is 200 for conversation and 400 for coding. Keeping each cache local meets the coding target with 80 ordinary GPUs and zero interworker KV transfers. At 96 ordinary GPUs at most 81 misses on 14.3 million requests could be recovered even with unlimited ordinary capacity. A synchronized cohort illustrates how a fixed-weight rate--distortion calculation quantifies the advance information needed to allocate fast slots.
+\end{abstract}
+
+\section*{A hard allowance on each request}
+A request has known prompt time $a$ and hidden nonnegative integer output work $D$. One decode step takes time $s$ or $f$, with $0<f<s$. The scheduler learns whether the request is finished at step boundaries. Every request eventually completes. The cost is the number of fast steps. Let $H=d-a$ be the time remaining before the deadline, and optionally charge $v\ge0$ for entering fast service. The single-request statements presume service is available when requested. Future work lengths are the only hidden per-request information. Write $\Delta=s-f$.
+
+\begin{theorem}
+For each integer allowance $B\ge0$ there is a causal policy using at most $B$ fast steps per request that meets the deadline for every length for which any such policy could meet it, even with foresight.
+\end{theorem}
+\begin{proof}
+For $H<0$ the prompt alone misses. Otherwise, the least fast work needed for a known length $k$ is zero if $ks\le H$. In the other case it is
+\[
+ h(k)=\left\lceil(ks+v-H)/\Delta\right\rceil
+\]
+if this does not exceed $k$, and infinity otherwise. Each fast step saves $\Delta$ and one contiguous block suffices to pay just one entry cost. The largest coverable length is
+\[
+ K=\max\!\left(\lfloor H/s\rfloor,\,
+ \min\bigl(\lfloor(H-v)/f\rfloor,\lfloor(H-v+B\Delta)/s\rfloor\bigr)\right).
+\]
+Run $K-h(K)$ slow steps followed by up to $h(K)$ fast steps. Stop on completion. If the job survives $K$, finish at ordinary speed. The $K$th step ends by the deadline and so does each shorter prefix. Lengths greater than $K$ are infeasible under the allowance. A return transfer after the fast block cannot affect any success through $K$.
+\end{proof}
+
+The argument also works for known, step-dependent profiles or a finite hardware state graph. If deadline and resource feasibility are preserved on stopping at an earlier prefix, follow a feasible action path for the longest attainable prefix. No terminal cleanup that can invalidate an earlier success is permitted in this generalization. Shared queues can interrupt the chosen path and require a separate availability proof.
+
+\newpage
+\section*{Mean cost at a fixed success probability}
+\begin{theorem}
+Suppose a clairvoyant policy on $N$ requests has $M$ misses and spends $F$ fast steps in total. The hard-cap policy has at most $M+\lfloor F/(B+1)\rfloor$ misses and spends at most $NB$ fast steps. In the corresponding probability model, if an oracle misses with probability $q$ and spends mean cost $C$, for $\eta>0$ an allowance $B=\lfloor C/\eta\rfloor$ gives miss probability at most $q+\eta$ and mean cost at most $C/\eta$.
+\end{theorem}
+\begin{proof}
+Any additional miss was an oracle success that required at least $B+1$ fast steps. Charge those steps to that request. The same counting inequality in expectation gives $q+C/(B+1)$, including $C=0$. The choice of cap uses the scalar oracle budget or a supplied upper bound on it.
+\end{proof}
+
+\begin{theorem}
+At $q=0.01$, even a randomized causal scheduler knowing the entire length law has no uniform cost ratio at the oracle's exact miss target. With extra miss probability $\eta$, a factor of order $1/\eta$ is necessary along a sequence $\eta\downarrow0$. These conclusions hold even when every supported length is individually feasible.
+\end{theorem}
+\begin{proof}
+There is one observable class. Use $s=1$, $f=1/2$, $v=a=0$, $d=n$, $n\ge2$. The lengths $n,n+1,2n$ have probabilities $1-q-\delta,\delta,q$, where $\delta=q/n$. A clairvoyant scheduler spends two fast steps on length $n+1$ and none elsewhere, for mean cost $2\delta$ and miss probability $q$. This is optimal because it rescues exactly the missing mass with the cheapest possible successes. Fix the random seed of any causal scheduler on a hypothetical surviving request. All three lengths share its first $n$ decisions. Let $u,w$ be its success probabilities on $n+1,2n$ respectively, over seeds. Success on $n+1$ requires at least one fast step in the first $n$. Success on $2n$ requires all $n$ of the first $n$ steps to be fast. Consequently its mean cost $A$ satisfies $A\ge u$ and $A\ge nw$. Success probability at least $1-q-\eta$ requires
+\[
+  \delta-\eta\le\delta u+qw\le(\delta+q/n)A.
+\]
+For $\eta=0$ this gives $A\ge1/2$ while $2\delta\to0$. Taking $\eta=\delta/2$ gives $A\ge1/4$ and ratio at least $1/(16\eta)$. An independent history on earlier i.i.d. requests serves only as additional randomness. If a fixed hardware/deadline scale is desired, allow intrinsic misses: lengths $2,3,5$, deadline 2, probabilities $1-q-\delta,\delta,q$, yield exact-target cost at least one for any causal policy and $2\delta$ for the oracle.
+\end{proof}
+
+\paragraph{Bounded length and intrinsic misses.}
+Let $M$ bound the length, $p$ be the all-ordinary miss probability and $u$ be the minimum achievable miss probability using fast service from the start when entering is free. For $p>\epsilon>u$, the oracle spends at least $p-\epsilon$ fast steps in expectation. Choosing the all-fast policy with probability $(p-\epsilon)/(p-u)$ and otherwise running ordinary attains the target, with competitive ratio at most $M/(p-u)\le M/(\epsilon-u)$. Thus $M/\epsilon$ holds when every supported length is fast-feasible. The fixed-scale example above exhausts the entire allowance with intrinsic misses.
+
+\paragraph{Exact expected-cost frontier.}
+For a known conditional law in one observable class, a deterministic policy can be followed on the path that survives until the deadline. Let $k$ be the last timely step. Every shorter output succeeds and every longer output misses. The terminal block of $h(k)$ fast steps minimizes fast work simultaneously for every possible stopping length among policies covering $k$. Indeed any such policy must spend at least $h(k)$ by step $k$, and only $k-j$ slots remain after step $j\le k$. The least expected cost for this coverage is therefore
+\[
+ C(k)=\sum_{j=k-h(k)+1}^{k}\Prob(D\ge j),\qquad S(k)=\Prob(D\le k).
+\]
+Include the ordinary baseline at zero cost. For a finite length law, the support lengths above the baseline suffice. A fixed random seed specifies a deterministic policy, and randomizing between thresholds attains the lower convex hull of $(S(k),C(k))$. Combine observable classes by taking hull edges in order of marginal cost per expected timely completion, weighted by class probabilities. At most one edge needs partial use. This is an expected constraint under that law. A fitted deterministic hard cap has a separate pathwise certificate.
+
+\newpage
+\section*{A different Azure workload and a finite fast tier}
+The held-out 2024 conversation release has $27{,}303{,}999$ requests. The model uses the measured-fit CodeLlama-34B timing of Dai et al. for ordinary batches, $t(b)=11.28+35.47\lceil b/128\rceil$ ms, up to 1,024 tokens and 32 requests. The last prefill pass emits the first output token. Individual prompt time is $a=11.28\lceil P/1024\rceil+35.47\lceil P/128\rceil$ ms. Even immediate service gives 438,886 misses and a 33.58756 s isolated p99 against the 30 s target. The week allows 273,039 misses. No ordinary fleet can achieve the target under these serial execution rules.
+
+Dai et al.'s Figure 6(a) fits tensor parallelism of degree two on A100s as $7.24+18.03\lceil b/128\rceil$ ms, giving $f=25.27$ ms for decode-only batches of up to 32. With immediate access and free switching the smallest per-request cap is 168. Cap 167 forces 273,054 misses, whereas 168 gives 272,239 using 82,204,837 fast steps (2.881\% of decode work). The least clairvoyant total is 12,567,819. Under i.i.d. sampling from the empirical law with only the 128-token prompt-block count visible, the exact minimum expected total for the same expected success count is $65{,}470{,}936{,}780/811$, approximately 80.73 million. Time-correlated forecasts or exact prompt length could supply further information. Under an idealized exact twofold speedup, the corresponding minimum cap is 154.
+
+A finite construction keeps prompt processing on ordinary workers. Decode-only workers have globally aligned steps, 32 slots and 65,536 KV tokens each. At arrival, reserve $P+2048$ ordinary KV tokens and one slot until completion. Ordinary workers process their ready slots each ordinary tick. A fast admission reserves a fast slot and space for the attained prefix plus the scheduled fast block. If admission fails, the request continues at ordinary speed. Each stage handoff takes 50 ms, can overlap other transfers, and retains source storage until copying finishes. A return to ordinary service waits for its next tick. The cap rule uses the actual slack after prompt waiting and handoff. Elapsed times are checked with integer microseconds. No output is dropped.
+
+On the first date alone the isolated calculation at the dual-A100 speed chooses cap 328. Keeping this cap on the next six dates, 48 ordinary prompt workers, 38 ordinary decode workers and one fast worker complete all 24,823,330 requests, missing 179,459 (0.723\%). All-ordinary serial processing misses at least 378,697, exceeding the allowance of 248,233. Thus the minimum number of fast workers is exactly one in this heterogeneous model, with sufficiently many ordinary workers. The ordinary count is a sufficient construction. At two GPUs per fast worker, these counts give a sufficient 88 A100s. The 48-worker choice and handoff sensitivity were exploratory. Published kernel fits and overlapping transfers require validation on an engine. A separate tick-by-tick implementation checks the compressed event replay on small instances.
+
+\paragraph{Positioning and data.}
+\href{https://polaris.imag.fr/jonatha.anselmi/single-task-energy-opt.pdf}{Anselmi and Gaujal} derive increasing optimal speed profiles for one task of unknown size under a hard deadline and expected energy cost. PACE already uses increasing speed for jobs of unknown size and workload quantiles for soft deadlines. Scordino and Bini analyze stochastic discrete-speed assignments. Azar et al. study competitive speed scaling for flow-time plus energy. Here the loss is a fixed miss probability and the resource is the count of premium steps. Establishing priority for the sharp additive-slack bound requires further literature review. Data credit for the 2024 release belongs to Stojkovic, Zhang, Goiri, Torrellas and Choukse (\emph{DynamoLLM}, HPCA 2025). The 2023 trace is from Patel et al. (\emph{Splitwise}, ISCA 2024).
+\smallskip
+
+\noindent\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2004/07/pace.pdf}{Lorch and Smith, PACE}
+\quad\href{https://www.cs.utsa.edu/~dzhu/conference/parc05/papers/03-parc05-100.pdf}{Scordino and Bini}
+\quad\href{https://www.microsoft.com/en-us/research/publication/speed-scaling-non-clairvoyant-model/}{Azar et al.}
+\quad\href{https://arxiv.org/html/2504.07347v3\#S2.SS3}{Ordinary timing fit}
+\quad\href{https://arxiv.org/abs/2408.00741}{DynamoLLM}
+\quad\href{https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md}{Azure release}
+\newpage
+\section*{Finite fast capacity and the value of a predictor}
+A synchronized cohort of $n$ requests has a common relative deadline of two time units. Each ordinary step takes two units, each fast step one, and each request can execute at most one step at a time. Ordinary service is immediately available. There are $k$ independent fast slots. A uniformly random subset $L$ of size $m$ requires two steps. All other requests require one. A completed step reveals whether another is needed. Every request can finish on time individually.
+
+\begin{theorem}
+With no signal about $L$ at time zero, the smallest expected number of misses over all causal, randomized policies is $m(1-k/n)$ for $0\le k\le n$. With a signal $Y$ at time zero, choose the $k$ largest posterior probabilities $p_i(Y)=\Prob(i\in L\mid Y)$. The exact minimum is $m-\E[\sum_{i\text{ chosen}}p_i(Y)]$.
+\end{theorem}
+\begin{proof}
+Each two-step request must run fast throughout both units, hence must start fast at time zero. At most $k$ requests can do so. All others can immediately complete one ordinary step. For any initial set $A$ of size $k$, keeping its surviving members on the fast slots attains exactly $m-|L\cap A|$ misses. Conditional expectation makes the top-$k$ choices optimal. Without a signal every posterior equals $m/n$.
+\end{proof}
+An oracle with $m$ slots meets all deadlines. For $n=2m$ and $k=m$, the causal optimum misses one quarter of all requests in expectation. More generally fix an integer augmentation $a\ge1$, take $k=am$ and $n=2am$. The minimum expected miss fraction is $1/(4a)$. Thus a uniform guarantee of at most one extra percentage point requires at least 25-fold augmentation on this family. At $k=am$ this worst case is attained within the cohort model: $x(1-ax)$ over $x=m/n\le 1/a$ is at most $1/(4a)$. This is an expected fraction on synchronized cohorts. Population-wide traffic and other arrival patterns require separate analysis.
+
+\paragraph{An exact information requirement.}
+For desired mean successes on long requests $u$, the minimum mutual information, in bits per cohort, between $L$ and any signal permitting this target is
+\[
+ \min_{w:\sum_j j w_j\ge u} D_{\rm KL}(w\Vert\pi)/\log 2,
+ \qquad
+ \pi_j={\binom{k}{j}\binom{n-k}{m-j}}/{\binom{n}{m}} .
+\]
+Here $w$ ranges over probabilities on $\max(0,m+k-n)\le j\le\min(m,k)$. Under the product of the marginals of $L$ and any selected $k$-set $A$, $J=|L\cap A|$ has the hypergeometric law $\pi$. Applying data processing to the actual joint law gives $I(L;Y)\ge I(L;A)\ge D_{\rm KL}(w\Vert\pi)$ in nats. Conversely, draw $J$ with law $w$ independently of uniform $L$, and select $J$ members of $L$ and $k-J$ members of its complement uniformly. Taking $Y=A$ makes $A$ uniform by symmetry, and the likelihood ratio of the joint law against the product law is $w_J/\pi_J$. Both inequalities become equalities. This identifies the ideal information requirement. A real predictor achieves the target precisely when its top-$k$ selections give the needed expected overlap.
+
+The scalar calculation uses $w_j\propto\pi_j e^{\theta j}$ in the interior, with $\theta$ chosen to attain $u$ when the constraint binds. For $n=100$, $m=10$, at most one expected miss requires 33.146 bits with ten slots, 18.990 bits with twenty, and zero with ninety. With $m=k$, $d$ misses have Hamming distance $2d$ and multiplicity $\binom{m}{d}\binom{n-m}{d}$. The ten-slot value directly evaluates the fixed-weight formula of \href{https://doi.org/10.1109/TIT.2012.2201335}{Weidmann and Vetterli (2012)} at mean Hamming distance two. Information must be available before allocation and informative about the choices. For example, observing $L$ up to a cyclic rotation of the 100 labels conveys at least $\log_2\binom{100}{10}-\log_2 100>37.33$ bits. Rotational symmetry leaves every label with conditional inclusion probability $0.1$, giving nine expected misses with ten slots. Related stochastic makespan work studies hidden job types and scarce fast machines. See \href{https://arxiv.org/abs/2208.13702}{Configuration Balancing for Stochastic Requests}.
+
+\newpage
+\section*{Choosing a shared-link class from the trace}
+Consider a disaggregated service in which every request requiring decode must move its full, private prompt cache across a common network bottleneck. Uncompressed BF16 CodeLlama-34B uses $2\cdot48\cdot8\cdot128\cdot2=196{,}608$ bytes per context token. All rates below are decimal payload GB/s. The target allows 248,233 misses on the 24,823,330 requests of May 13--18.
+
+\paragraph{Necessary capacity.}
+Assign requests to bins by arrival time and give each bin the entire link. Even with instantaneous compute, each timely request $i$ needing a transfer must send $b_i=196{,}608 P_i$ bytes between arrival $r_i$ and deadline $r_i+30$ seconds. In each bin the total bytes of the timely set must fit in rate times the span from its first arrival to its last deadline. Sorting the required payloads from smallest to largest bounds the maximum possible number of timely requests. The bin memberships are disjoint, so their forced losses add even when their service windows overlap. Choose the strongest of seven partitions with widths $30\cdot 4^j$ seconds, $0\le j\le6$. At 12.5 GB/s this forces 1,764,104 misses. At 17.2 GB/s it forces 256,393. The bound allows arbitrary overlap, early streaming, preemption, future knowledge and unlimited compute.
+
+If complete prompt and decode stages must run in sequence around the transfer, use earliest copy start $r_i+a_i$ and latest copy end $r_i+30-fD_i$. First charge the 9,015 individually impossible requests, then apply the counting argument to the others. At 17.3 GB/s, 239,745 more misses are unavoidable. A separate implementation reproduces the 248,760 total.
+
+\paragraph{Sufficient capacity.}
+Place every full prefill, premium entry and premium return transfer on one FIFO link. Each copy occupies it for $100\,\mu$s plus its bytes divided by the payload rate, rounded upward to a microsecond. Prompt workers can use two cache buffers, retain each source until copying finishes, and execute one prompt at a time. Every worker respects the 65,536-token cache cap. At each admission, reserve an ordinary decode position and select a free prompt worker. Among waiting requests use either arrival order or shortest known prompt, with arrival order breaking ties. The cap of 328 fast steps and the one-pair policy are fixed. Link backlog and admission denial enter actual completion times. No outputs are discarded.
+
+\begin{center}
+\begin{tabular}{rllrr}
+\toprule
+GB/s & Admission & Oldest override & Misses & Worst latency (s)\\
+\midrule
+25 & Arrival order & --- & 1,095,413 & 96.34\\
+25 & Shortest prompt & --- & 208,227 & 9,503.89\\
+25 & Shortest prompt & 600 s & 239,584 & 658.65\\
+24 & Shortest prompt & --- & 237,220 & 13,982.88\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 24 GB/s the construction uses 48 prompt GPUs, 36 ordinary decode GPUs and one dual-GPU decoder. It moves 26,132,842 caches. The longest transfer, including waiting, takes 1.726 s. Raising fixed setup to $250\,\mu$s in this run gives 248,409 misses, 176 over budget. The 600-second override selects the oldest waiting request when its age reaches that threshold and resources are available. It gives a trace maximum, with 171,196 misses among the 2,175,191 prompts of at least 4,096 tokens. Results concern an aggregate deadline. The admission rules and sensitivity settings were explored on these six dates.
+
+Among ideal 100, 200 and 400 Gbit/s links, the first viable class in this model is 200, provided it can deliver 24 GB/s of application payload with the specified setup and concurrent compute timings. The 100 Gbit/s class is impossible even at line rate. Colocated execution, shared prefix caches and compression change the mandatory byte count. A100 measurements of concurrent transfers, tensor-parallel redistribution and kernels remain outstanding. \href{https://huggingface.co/codellama/CodeLlama-34b-hf/blob/main/config.json}{Model configuration}\quad
+\href{https://arxiv.org/html/2504.07347v3\#S2.SS3}{Measured compute profiles}
+
+\newpage
+\section*{Cross-workload provisioning decision}
+The six evaluation dates on Microsoft's 2024 coding trace are May 11--16, comprising 14,313,551 arrivals. With a 1\% budget, 143,135 may miss. At 25 GB/s the pure-byte bound already forces 312,596 missed deadlines, giving the oracle free compute, free setup and full foresight. At 28.4 GB/s it still forces 143,624. The smaller bin width for both displayed coding certificates can be read directly from the verifier output.
+
+A causal schedule meets the target at 40 GB/s with 32,851 misses (0.230\%). Its 96 ordinary prompt workers and 53 ordinary decode workers never use fast service. New jobs enter in arrival order when both an ordinary decode reservation and a prompt worker are available. All 11,997,377 transfers share the link. It charges $100\,\mu$s of setup per copy and retains two source buffers. The longest end-to-end latency is 239.55 seconds. The coding data exceed the conversation's declared 2,048-step output limit on 1,215 requests. All are included by reserving against a declared limit of 8,192 steps. The largest observed output uses 4,999 post-prefill steps.
+
+\begin{center}
+\begin{tabular}{lrrll}
+\toprule
+Workload & Requests & Miss budget & Link class with full transfers & Fast decode workers\\
+\midrule
+Conversation & 24,823,330 & 248,233 & 200 Gbit/s & 1 necessary and sufficient\\
+Coding & 14,313,551 & 143,135 & 400 Gbit/s & 0 sufficient\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison gives each configuration enough ordinary compute. At line rates the three candidate links carry at most 12.5, 25 and 50 GB/s. The positive constructions require sustained payload of 24 and 40 GB/s respectively under simultaneous compute and at the specified setup cost. The conversation lower bound on the number of fast workers also uses the serial ordinary decode timing, independently of link capacity. The pure bandwidth lower bounds use only mandatory bytes, arrivals and deadlines. They continue to hold if the transfer can stream during compute. Allowing an architecture to keep a request on its prompt worker for all subsequent decoding removes its mandatory crossing and changes this problem.
+
+\paragraph{Checks and scope.} A separate Python implementation reproduces the key full-trace communication lower bounds by summing the least expensive admissible transfers. Short fixture traces are also replayed one decode step at a time to check the event-compressed schedule, cache counts, slot limits, FIFO transfer waits, admission order and aging. The week-long upper bounds are computed by the compressed replay. Both the data and the hardware timing fits come from published sources. Local experiments used trace simulation on a CPU. The fixed rates, source buffering and admission settings are exploratory. The comparison provides a reproducible capacity decision within a specified execution model and explicit calibration targets for hardware.
+\newpage
+\section*{What changes when transfers are optional?}
+On the same six coding dates, let each worker keep every admitted request for both prefill and decode. All workers draw from one FIFO queue. Each batch first advances every decode-ready resident by one step. Then it fills available space from outstanding prompt chunks, admitting the next request when its full prompt and declared 8,192 output steps fit. Use a token budget of 128 for mixed batches and 1,024 for pure prefill. Retain the 32-position and 65,536-token limits. End-of-sequence is the only output-length signal. Colocation and joint batching have a systems antecedent in \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2023/09/sarathi_preprint-6507c9fc0ce1b.pdf}{Sarathi}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & Misses & Worst latency (s) & Interworker KV copies\\
+\midrule
+Prior 149 GPUs, 40 GB/s & 32,851 & 239.555 & 11,997,377\\
+80 GPUs, local & 33,207 & 244.835 & 0\\
+96 GPUs, local & 32,773 & 236.571 & 0\\
+96 GPUs, local, every batch 20\% slower & 48,187 & 291.880 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A streaming ledger independently checks legality, duration, release, completion and cache ownership for all 297,430,380 batches in the 80-GPU schedule and both 96-GPU schedules (316,779,050 and 297,787,134 batches). The three prompt-length groups have populations 3,912,089, 7,766,384 and 2,635,078, with cut points at 1,024 and 4,096 tokens. The 80-GPU nominal miss counts are 8,097, 17,821 and 7,289. At 96 GPUs with all batch times raised by 20\%, they are 11,155, 25,048 and 11,984. All three groups therefore satisfy the deadline target in both configurations. The policy and worker counts were explored on these dates. These are CPU simulations under a fitted timing law.
+
+\paragraph{How much can an oracle still improve?}
+Give each request exclusive access to an ordinary GPU at release. The minimum isolated response time in milliseconds is
+\[
+ 11.28\lceil P/1024\rceil+35.47\lceil P/128\rceil+46.75D .
+\]
+Prompt chunks execute sequentially for this request. Each must fit in a batch, the total rounded block count is at least $\lceil P/128\rceil$, and each of the $D$ decode steps needs a later batch. Full-sized prompt chunks followed by a possible remainder attain the bound. With unlimited ordinary GPUs, 32,692 requests still miss. The longest isolated response is 235.957160 s. At nominal timing the 96-GPU schedule is within 81 requests of the smallest miss count over all ordinary fleets. Starting from its worst response of 236.570997 s, the largest possible improvement is 0.613837 s. Its extra misses split 4, 45 and 32 over the three groups.
+
+\paragraph{Bounds for optional routing.}
+At 25 GB/s the full-transfer certificate forces at least 312,596 requests to miss or to bypass some of the mandated bytes. At a budget of 143,135 misses, at least 169,461 on-time requests must use such a bypass. The same window argument also bounds prompt compute independently of placement. Each ordinary GPU can execute at most 1,024 tokens per 295.04 milliseconds, as $b/t(b)$ is maximized at the largest multiple of 128. Expressing that rate in the byte certificate's units gives less than 27.978 GB/s for 41 GPUs. Even 28.4 GB/s forces 143,624 misses. This brackets the minimum ordinary GPU count between 42 and 80 at the nominal timing, whether the requirement is aggregate p99 or p99 in each of the three groups. The compute bound assumes private prompt work, with no reuse across requests. Network control traffic and actual accelerator measurements are outside the replay.
+\end{document}

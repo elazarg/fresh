@@ -1,0 +1,1 @@
+{"lhs": "(a * (a * (a | ~((1 | -a)))))", "rhs": "(a * (a * (a | -((a | ~1)))))", "names": ["a"], "verdict": "different", "method": "automaton", "width": 9, "inputs": {"a": 504}, "tool_seconds": 0.003680274006910622, "confirmed": true, "smallest_width": 9, "smallest_inputs": {"a": 504}, "smallest_confirmed": true, "valid_at_synthesis_width": true, "size": 22}

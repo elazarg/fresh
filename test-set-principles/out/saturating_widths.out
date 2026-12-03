@@ -1,0 +1,44 @@
+
+== 1 variable(s), caps [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 31, 63, 127], terms of size <= 11: 1691 functions (level sizes [3, 2, 5, 9, 22, 35, 74, 131, 233, 414, 763])
+(W1) identities valid at cap m but failing at a divisor of m: 0 violations
+(W2) valid at m, failing at d, with m > d*L/2: 0 violations; largest observed m/(d*L/2) over m > d: 0.500 at (m,d,L) = (3, 2, 6)
+     smallest identity valid at cap 3, false at cap 2 (L=6): 0 = sub(add(x,x),max(bnot(x),add(x,sub(x,bnot(x)))))   [re-evaluated: True]
+     smallest identity valid at cap 4, false at cap 3 (L=6): 0 = sub(add(x,add(x,x)),max(bnot(x),add(x,x)))   [re-evaluated: True]
+     smallest identity valid at cap 5, false at cap 2 (L=11): min(bnot(x),sub(x,bnot(add(x,sub(x,bnot(x)))))) = sub(add(x,x),bnot(sub(add(x,x),max(x,bnot(x)))))   [re-evaluated: True]
+     smallest identity valid at cap 5, false at cap 3 (L=9): 0 = sub(add(x,add(x,x)),max(bnot(x),add(x,add(x,sub(x,bnot(add(x,x)))))))   [re-evaluated: True]
+     smallest identity valid at cap 7, false at cap 2 (L=15): min(bnot(x),sub(x,bnot(add(x,sub(x,bnot(add(x,sub(x,bnot(x))))))))) = sub(add(x,x),bnot(sub(add(x,x),bnot(sub(add(x,x),max(x,bnot(x)))))))   [re-evaluated: True]
+     smallest identity valid at cap 7, false at cap 3 (L=13): sub(x,bnot(add(x,sub(add(x,x),bnot(add(x,x)))))) = sub(x,bnot(add(x,add(x,sub(x,bnot(add(x,add(x,x))))))))   [re-evaluated: True]
+(W3) oracle cap 127 > q^n*L/2 = 121: equality at cap 127 <=> identity at every width (Theorem W)
+     distinct functions on [0,1] (all-width classes): 1691 of 1691 enumerated joint functions
+     smallest false identity valid at widths []: total size 2:  x = 0   [re-evaluated: True]
+     smallest false identity valid at widths [1]: total size 3:  x = add(x,x)   [re-evaluated: True]
+     smallest false identity valid at widths [1, 2]: total size 6:  0 = min(x,bnot(add(x,add(x,x))))   [re-evaluated: True]
+     smallest false identity valid at widths [1, 2, 3]: total size 10:  0 = min(x,bnot(add(x,add(x,add(x,add(x,add(x,add(x,x))))))))   [re-evaluated: True]
+     smallest false identity valid at widths [1, 2, 3, 4]: total size 12:  0 = min(sub(x,bnot(add(x,x))),bnot(add(x,sub(add(x,x),bnot(add(x,x))))))   [re-evaluated: True]
+     smallest false identity valid at widths [1, 2, 3, 4, 5]: total size 21:  min(x,bnot(add(x,add(x,add(x,add(x,add(x,add(x,add(x,x))))))))) = min(x,bnot(add(x,add(x,add(x,add(x,add(x,add(x,add(x,add(x,x))))))))))   [re-evaluated: True]
+     false identities (both sides of size <= 11) valid at all widths [1, 2, 3, 4, 5, 6]: none
+
+== 2 variable(s), caps [1, 2, 3, 4, 5, 6, 7, 15, 31, 127], terms of size <= 5: 1475 functions (level sizes [4, 9, 42, 229, 1191])
+(W1) identities valid at cap m but failing at a divisor of m: 0 violations
+(W2) valid at m, failing at d, with m > d*L/2: 0 violations; largest observed m/(d*L/2) over m > d: 0.429 at (m,d,L) = (3, 2, 7)
+     smallest identity valid at cap 3, false at cap 2 (L=7): min(bnot(x),sub(x,bnot(x))) = sub(add(x,x),max(x,bnot(x)))   [re-evaluated: True]
+     smallest identity valid at cap 4, false at cap 3 (L=7): sub(x,bnot(add(x,x))) = sub(x,bnot(add(x,add(x,x))))   [re-evaluated: True]
+(W3) oracle cap 127 > q^n*L/2 = 125: equality at cap 127 <=> identity at every width (Theorem W)
+     distinct functions on [0,1] (all-width classes): 1475 of 1475 enumerated joint functions
+     smallest false identity valid at widths []: total size 2:  x = y   [re-evaluated: True]
+     smallest false identity valid at widths [1]: total size 3:  x = add(x,x)   [re-evaluated: True]
+     smallest false identity valid at widths [1, 2]: total size 6:  0 = min(x,sub(add(y,y),add(x,y)))   [re-evaluated: True]
+     false identities (both sides of size <= 5) valid at all widths [1, 2, 3]: none
+     false identities (both sides of size <= 5) valid at all widths [1, 2, 3, 4]: none
+     false identities (both sides of size <= 5) valid at all widths [1, 2, 3, 4, 5]: none
+
+== (W4) an identity valid at widths 1 and 3 only
+T(x) = bnot(7 * (sub(x,bnot(2x)) + sub(bnot(2x),x)))   (42 occurrences of x)
+T = 0 valid at width: {1: True, 2: False, 3: True, 4: False, 5: False, 6: False, 7: False, 8: False, 9: False, 10: False}
+caps m <= 199 at which T = 0 holds: [1, 2, 4, 5, 7]
+
+hash collisions met (resolved by exact comparison of rows): 0
+
+real	0m5.755s
+user	0m3.934s
+sys	0m1.730s

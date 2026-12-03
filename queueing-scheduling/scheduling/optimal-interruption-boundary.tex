@@ -1,0 +1,138 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={When is it optimal never to interrupt a job?}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\title{When is it optimal never to interrupt a job?}
+\author{Working proof for independent review}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a single-server Poisson queue with known job sizes and a fixed pause penalty, we derive the exact penalty at which nonpreemptive shortest-job-first minimizes stationary mean response over causal schedulers. Below the boundary a policy making at most one interruption per busy period strictly improves on every nonpreemptive policy. For job sizes bounded above and bounded away from zero, any positive pause cost makes uninterrupted shortest-job-first exactly optimal at all sufficiently high loads. Allowing arbitrarily small or arbitrarily large jobs changes this conclusion. The proof prices the useful work delayed by each pause against the delay saved by releasing the running job's commitment.
+\end{abstract}
+
+\paragraph{Model.} A unit-speed server receives Poisson arrivals of rate $\lambda>0$ with independent, identically distributed positive job sizes $S$ of finite mean. The size is known at arrival, $\rho=\lambda\E S<1$, and all jobs must eventually finish. Relinquishing an unfinished job blocks the entire server for deterministic $v>0$. Work is retained, and resumption and dispatch after completion are free. Decisions may depend causally on the complete history, may randomize, and may include idling when free. We compare proper stationary regimes by mean response, equivalently $\E N/\lambda$ with $N$ the population. Nonpreemptive shortest-job-first (SJF) selects the shortest available job whenever it becomes free and runs it to completion.
+
+Put $\rho_x=\lambda\E[S\ind_{S\le x}]$ and, for $y>0$, define
+\[
+ d\gamma(x)=\frac{dx}{x^2(1-\rho_x)},\qquad D(y)=\int_y^\infty d\gamma(x).
+\]
+Write $a,b$ for the essential infimum and supremum of $S$. On a finite upper endpoint $D(b)=1/[b(1-\rho)]$. Allow $D(0)=\infty$.
+
+\begin{theorem}
+If $b<\infty$, SJF is globally optimal exactly for
+\[
+       v\ge v_* = b\left(1-\frac{D(b)}{D(a)}\right).
+\]
+This includes $v_*=0$ for deterministic sizes and $v_*=b$ if $a=0$. At or above the boundary, a positive stationary interruption rate strictly increases mean response. Below the boundary some causal policy strictly beats every nonpreemptive policy. If $b=\infty$, SJF is strictly improvable for every finite $v$.
+\end{theorem}
+
+\paragraph{Consequence for load.} Fix a nonconstant law on $[a,b]$ with $0<a<b<\infty$. Write $D(a)=D(b)+I$ with $I=\int_a^b d\gamma(x)$. The ratio $I/D(b)$ is the integral of $b(1-\rho)/[x^2(1-\rho_x)]$ over $[a,b]$. Its integrand strictly decreases with $\lambda$ for $x<b$. As $\rho\uparrow1$, it tends to zero almost everywhere and is dominated by $b/x^2$. Thus $v_*$ decreases from $b-a$ at zero load to zero at full load. For every fixed positive interruption cost, SJF is exactly optimal on an interval of loads ending at one. When $a=0$ the threshold stays at $b$ for every load.
+
+\paragraph{A workload identity.}
+For each cutoff $x$, let $W_x$ be the remaining useful work of jobs whose \emph{original} size is at most $x$. Let $O$ indicate an idle or blocked server and $L_x$ a server doing useful work on a job originally larger than $x$. Define $A_x=\lambda\E[S^2\ind_{S\le x}]/2$ and $B_x=\lambda\E[S^2\ind_{S>x}]/2$. Stationary quadratic workload balance gives
+\begin{equation}
+ (1-\rho_x)\E W_x=A_x+\E[W_x O]+\E[W_x L_x].\tag{1}
+\end{equation}
+At arrivals the quadratic function $w^2/2$ increases by $wS+S^2/2$ for an eligible size; Poisson compensation uses the pre-arrival workload. Its continuous decrease comes only from useful service to eligible jobs. For a finite-mean competitor, $\E W_x\le x\E N$. To avoid any assumption on $\E W_x^2$, first use $\int_0^w\min(t,M)dt$ and pass to the limit by dominated convergence. Competitors of infinite mean cannot improve on a finite-mean construction.
+
+Let $\mathcal S(f)$ and $\mathcal P(f)$ denote expected sums of marks $f$ over useful service starts (including restorations) and pause commitments, respectively, per unit calendar time. At each such epoch $s$ and $r$ denote the selected or departing incumbent's original size and current remaining work. Workloads at the epoch include an arrival triggering the decision. Then
+\begin{equation}
+ \E[W_x L_x]=\rho_x B_x
+  +\mathcal S(\ind_{s>x}rW_x)-\mathcal P(\ind_{s>x}rW_x).\tag{2}
+\end{equation}
+To verify it, over each uninterrupted segment of an oversized job integrate the product of its residual with $W_x$ by parts. The segment's workload integral equals initial $rW_x$ minus terminal $rW_x$ plus the sum of arriving eligible work times the residual seen. At completion the terminal term vanishes. Count an arrival at a decision before applying the start or pause jump. The residual seen by arrivals uses the left limit. Poisson compensation gives the arrival term $\rho_x B_x$ since each oversized job contributes $s^2/2$ to the time integral of its residual during its own useful service, across all segments. Stationarity permits transferring each segment's integrals to its start: partition the two time coordinates into unit intervals, translate each pair to place its other coordinate in $[0,1)$, and sum the nonnegative terms. The same identity transfers each job's lifetime integrals to its arrival. For bounded sizes the negative pause term is finite, since $W_x$ at a pause remains in the system throughout its $v$ blocking units and $r\le b$. Equation (2) then gives finiteness of the positive start term. For unbounded sizes we only apply (2) to nonpreemptive policies and to a policy whose single trigger has bounded size and workload.
+
+Let $Z$ be the sum, over jobs currently waiting or blocked, of the fraction of their own service already attained. Pathwise, $N=\int_0^\infty W_x\,dx/x^2$ plus the sum of the attained fractions of all present jobs. The job in useful service contributes $\rho/2$ in expectation because a size-$s$ job integrates its attained fraction to $s/2$ during service. For SJF, $Z=0$, idle time occurs only when empty, and every start term in (2) vanishes. Consequently its mean population is
+\begin{equation}
+ L_0=\rho/2+\int_0^\infty(A_x+\rho_x B_x)\,d\gamma(x).\tag{3}
+\end{equation}
+With $\E S^2<\infty$ this is finite: $1/(1-\rho_x)\le1/(1-\rho)$, $\int A_x\,dx/x^2=\lambda\E S/2$ and $\int\rho_x\,dx/x^2=\lambda$. Existence of an integrable stationary SJF population also follows from the ordinary work-conserving busy cycle: its length and count both have finite second moments under $\E S^2<\infty$ (condition on the root service and its Poisson offspring, expand the square, and use $\rho<1$). Their product dominates the cycle population integral. Equations (1)--(2) with no pauses also prove that SJF minimizes mean over all nonpreemptive policies, allowing idling.
+
+\paragraph{Cost of a pause.} Subtract (3) from the general population identity. During any pause, the jobs already present retain all their residual work. Fresh arrivals add expected workload integral $\rho_x v^2/2$. Write $O_{\rm idle}$ for idle time exclusive of overhead. The exact excess is
+\begin{align}
+ \E N-L_0={}&\E Z+\int\E[W_x O_{\rm idle}]\,d\gamma(x)
+ +\int\mathcal S(\ind_{s>x}rW_x)\,d\gamma(x)\notag\\
+ &+\mathcal P\left(\int (v-r\ind_{s>x})W_x\,d\gamma(x)+C_v\right),
+ \qquad C_v=\tfrac12 v^2\int\rho_x\,d\gamma(x)>0.\tag{4}
+\end{align}
+The Poisson increments during a pause are fresh after commitment, including when an arrival triggered it. For bounded $b$, the integrated negative term is finite: $\int W_xd\gamma(x)\le N/(1-\rho)$ and the population cannot decrease during a pause. This argument also handles $a=0$.
+
+At a pause, a present job of original size $y$ and remaining work $w$ contributes
+\begin{equation}
+ w\left[vD(y)-r\big(D(y)-D(s)\big)_+\right].\tag{5}
+\end{equation}
+For $y<s$ this is nonnegative whenever $v\ge s[1-D(s)/D(y)]$, since $r\le s$. The latter bound increases with $s$ and decreases with $y$. Its supremum over supported pairs is $v_*$ for bounded $b$. All other terms in (4) are nonnegative, and a positive pause rate incurs the strictly positive $C_v$. This proves sufficiency at every queue length.
+
+\paragraph{Necessity and a strict improvement.}
+Suppose there are positive finite support points $y<s$ with $v<s[1-D(s)/D(y)]$. By continuity of $D$ on $(0,\infty)$ choose disjoint bounded neighborhoods of $y,s$, each of positive probability, and a small $\delta>0$. If an upper-neighborhood job has received at most $\delta$ service, its residual $r$ satisfies
+\[
+ vD(y')-r[D(y')-D(s')]<-\kappa
+\]
+uniformly for lower-neighborhood sizes $y'$ and upper-neighborhood sizes $s'$, for some $\kappa>0$. The neighborhoods stay away from zero. Decrease $\delta$ further so $\delta/[\inf(s')(1-\rho)]<\kappa/2$ and $\delta<\inf(s')$. In each busy period start with SJF. Interrupt once if the root is in the upper neighborhood and its first $n$ subsequent arrivals are all in the lower neighborhood and occur by time $\delta$. This has positive probability for every fixed $n$. After the pause use nonpreemptive priority by original size and give the suspended root precedence in a size tie. All start terms in (4) are zero. This busy cycle has finite mean and finite expected population integral if $\E S^2<\infty$. A virtual ordinary busy cycle with an extra $v$ units at its root dominates both its count and length, by charging the only possible pause to that root.
+
+At a trigger let $w$ be the total work of the $n$ waiting jobs. Their contribution to (5) is at most $-\kappa w$. The root contributes $v r D(s')$, uniformly bounded. The only job with positive attained fraction that waits is the root. Its expected time from pause to resumption is at most $(v+w)/(1-\rho)$: a busy period with this initial work and all subsequent arrivals covers the pause and clearing of all possible competitors. Its attained fraction is at most $\delta/\inf(s')$. Thus the entire expected excess per trigger in (4) is at most $-\kappa w/2$ plus a constant independent of $n$. Choose a finite $n$ large enough for strict negativity. Triggers have positive stationary intensity by regeneration, so mean response strictly decreases. This argument includes continuous laws and endpoints without atoms.
+
+For bounded $b$ every $v<v_*$ admits such a pair, by approaching the essential endpoints. For unbounded $b$, fix a finite positive lower support point and let $s$ tend to infinity through the support. Then $D(s)\le1/[s(1-\rho)]$ and $s[1-D(s)/D(y)]$ is unbounded. The same construction works when $\E S^2<\infty$. If $\E S^2=\infty$, every nonpreemptive policy has infinite mean from the residual service seen at a Poisson arrival. A finite-mean competitor is the load-tuned quantum rule: pick $q>\rho v/(1-\rho)$, serve the latest original arrival at dispatch and reconsider after every $q$ service units or completion. Interrupt only when a newer job waits. Charge at most $B(S)=S+v\lfloor S/q\rfloor$ to each job, so $\lambda\E B<1$. A tagged arrival waits at most $q+v$ before it or a newer job gets a dispatch, after which only those jobs run until it completes. Its expected response is bounded by $(q+v+\E B)/(1-\lambda\E B)$ via the ordinary busy period with these enlarged work marks. This completes necessity.
+
+\paragraph{A certified interval below the boundary.}
+For bounded $b$ let $k(v)=\sup_{y\in{\rm supp}(S),\,y>0} y[(b-v)D(y)-bD(b)]_+$ and $T_0=L_0/\lambda$. Each contribution in (5) is at least $-k(v)$ since $w\le y$, $r\le s\le b$ and $D(s)\ge D(b)$. Equation (4) implies $L_0-\E N\le k(v)\mathcal P(N)$. All jobs present at commitment remain throughout that pause, giving $v\mathcal P(N)\le\E N$. Thus the infimum over all admissible policies satisfies
+\[
+       \frac{T_0}{1+k(v)/v}\ \le\ \mathrm{OPT}(v)\ \le\ T_0 .
+\]
+An independently available bound is $\mathrm{OPT}(v)\ge\E S$. The certificate becomes exact at the boundary. For $0<v<v_*$, $k(v)\le (v_*-v)/(1-\rho)$ by (5) at $v_*$ and $yD(y)\le1/(1-\rho)$.
+
+\paragraph{Random blocking times.}
+Suppose each pause lasts a fresh independent time $V$, hidden when the decision is made, with $v=\E V>0$ and $\E V^2<\infty$. The same boundary and near-boundary interval hold with $v=\E V$. Conditional on the state at a pause, its expected initial-work contribution in (4) is unchanged, and $C_v$ becomes $(\E V^2/2)\int\rho_x\,d\gamma(x)$. In the strict improvement proof the suspension bound averages to $(v+w)/(1-\rho)$ and the dominating busy cycle receives the single independent candidate mark $V$ at its root. For the unbounded-size, infinite-service-variance case the finite-mean comparator for random overhead is the depth policy in the companion note. If $\E V^2=\infty$ and $\E S^2<\infty$, SJF is optimal for every such penalty law: positive pause intensity gives arrivals infinite expected residual blocking time, whereas the best nonpreemptive mean is finite. Restoring a suspended job is free throughout this result.
+
+\paragraph{Two-size example.}
+At sizes $a,b$ with rates $\lambda_a,\lambda_b$, write $\rho_a=\lambda_a a$. The boundary simplifies to
+\[
+ v_*=\frac{b(b-a)(1-\rho)}{a(1-\rho_a)+(b-a)(1-\rho)}.
+\]
+With sizes 1 and 4 equally likely and total rate $1/4$, it is $9/4$; the minimum mean response above and at the boundary is $397/84$ by (3). If instead $v=1$ and the equal size mix is fixed, uninterrupted SJF is optimal exactly at loads $10/11\le\rho<1$.
+
+For a lower-cost example keep the total rate $1/4$ and take $v=1/2$. Interrupt only if the busy-period root has size 4 and its first subsequent arrival is short and occurs before time 1. Resume the root once short work drains. Given such a trigger at time $t$, (4) gives expected excess per trigger $-71/56+(20/21)t$. To check this directly, put $d_1=6/7$, $d_2=2/3$, $r=4-t$, and note the initial short work is one. Terms (5) plus waiting of the root give
+\[
+ v(d_1+d_2)-r d_1+v d_2 r+C_v+
+ \frac{t}{4}\frac{v+1}{1-1/8},\qquad
+ C_v=\tfrac{v^2}2(d_1/8+5d_2/8).
+\]
+Here $(v+1)/(1-1/8)$ is the exact expected delay until resumption. The trigger probability per busy period is $p=(1-e^{-1/4})/4$, with $\E[t\mid\mathrm{trigger}]=4-1/(e^{1/4}-1)$. The mean cycle duration is $c=4+(5/2+pv)/(1-5/8)$ by work balance. Add $p\E[-71/56+20t/21\mid\mathrm{trigger}]/(\lambda c)$ to $397/84$ to obtain $4.709478$ (rounded), versus $4.726190$ for SJF. This is a feasible upper bound on the optimum below the boundary.
+
+\paragraph{Bounds for the infinite-variance example.}
+Return to $\Pr(S=2^i)=p_i=2/3^{i+1}$, $i\ge0$, $\lambda=3/8$ and $v=1$. A rigorous interval for the known-size optimum is
+\[
+       3.8726025 < \mathrm{OPT} < 5.5509290.
+\]
+For the lower bound allow free preemption. Its SRPT mean is
+\[
+ \frac12\int_0^\infty\frac{\E[\min(S,x)^2]}{x^2(1-\rho_x)}\,dx .
+\]
+Equivalently, for any finite-mean competitor apply quadratic balance to the work of jobs with \emph{remaining} work at most $x$. A new arrival of size at most $x$ adds its size. Each larger job eventually crosses $x$ and adds $x$ to the cutoff workload. Each crossing increases its quadratic potential by at least $x^2/2$. This yields $\E W_x^{\rm rem}\ge\lambda\E[\min(S,x)^2]/[2(1-\rho_x)]$. Integration with $dx/x^2$ counts each job once, as in the \href{https://ziv.codes/notes/WINE/}{work integral number equality}. SRPT with free switches attains equality, since a crossing occurs with no other eligible work present and the eligible set has absolute priority. Only the inequality is needed. Use the integral over $[0,2^{88}]$ for a finite lower bound.
+
+The upper policy uses original-size priority and FIFO within each size. Jobs of size at most eight run in one segment. Larger jobs checkpoint after every four service units except at completion, paying one unit at every checkpoint even if the same job resumes. The dispatcher chooses the next segment at the end of each checkpoint. A voluntary pause may return to its former job. This is a conservative implementation of the pause-only model. Such fixed checkpoints have a prior analysis in \href{https://ziv.codes/scully_how_2021/scully_how_2021.pdf}{Scully and Harchol-Balter, Section 5}. We use size information in selecting the exceptions and dispatch priority. Write $B_i$ for total time charged to a size-$2^i$ job, $f_i$ for its final segment length and $K_i$ for the sum of squared segment lengths including checkpoint time. For $s=2^i\le8$, these are $(s,s,s^2)$; above eight they are $(5s/4-1,4,25s/4-9)$. Thus $\E B=169/81$ and the effective load is $169/216<1$.
+
+Let $r_i=\lambda\sum_{j\le i} p_jB_j$, $r_{-1}=0$. At release the tagged job must wait for the effective workload of older jobs of classes $\le i$ and the remaining current lower-priority segment, if any. Their combined mean is
+\[
+ U_i=\frac{\lambda(\sum_{j\le i}p_j B_j^2+\sum_{j>i}p_j K_j)}
+                {2(1-r_i)} .
+\]
+Indeed (1) with effective work applies, and the time integral of residual lower-priority segment lengths is $\lambda\sum_{j>i}p_jK_j/2$. All such segments start with zero eligible work. To justify finite mean prefix work even with unbounded sizes, compare it with an ordinary queue containing only the same eligible arrivals: during each positive prefix-work excursion the only extra blockage is the initial lower-priority segment of at most eight units. The prefix work is at most the ordinary prefix workload plus eight. Its service marks are bounded at fixed $i$.
+
+Until the tagged job starts its final segment, all arrivals of higher priority overtake it and it performs $B_i-f_i$ effective work. After that start it runs uninterrupted for $f_i$. This gives
+\[
+ T_i=f_i+\frac{U_i+B_i-f_i}{1-r_{i-1}} .
+\]
+The corresponding busy period with higher-priority input gives integrability. For the numerical enclosure sum $p_i T_i$ through $i=87$ exactly. With $\sigma=1-\lambda\E B$, one has $T_i\le C\,2^i$, where
+\[
+ C=5/4+\big[\lambda(25/8+8\E B)/(2\sigma)+5/4\big]/\sigma.
+\]
+Here $B_i\le5\cdot 2^i/4$, $\sum_{j\le i}p_j B_j^2\le(25/8)2^i$, and $K_j\le8 B_j$. All omitted response terms sum to at most $2C(2/3)^{88}$. The resulting policy mean is $5.55092889$ (rounded), within a factor $1.4334$ of the best causal policy. The $9.91858762$ benchmark uses a size-blind rule. The exact optimum on this unbounded workload remains unknown.
+
+\paragraph{Scope and antecedents.}
+\href{https://ziv.codes/scully_open_2019/scully_open_2019.pdf}{Scully (2019)} poses the general optimization problem. \href{https://www.numdam.org/article/RO_1976__10_1_107_0.pdf}{O'Donovan (1976)} uses a workload conservation law at each size cutoff to recover earlier priority mean-delay formulas. \href{https://doi.org/10.1016/j.ejor.2011.09.029}{Hyyti\"a et al.} derive relative values for SPT and other fixed disciplines. \href{https://arxiv.org/abs/2605.01522}{Ramakrishna, Peng and Scully (2026)} analyze preemptive class priorities with overhead. Here (2)--(5) account for the actual pause and dispatch decisions of a competing policy. Below the boundary the optimal state-dependent rule remains unresolved. The proof and the priority of the exact boundary await external review.
+\end{document}

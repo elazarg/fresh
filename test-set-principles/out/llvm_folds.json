@@ -1,0 +1,5325 @@
+[
+ {
+  "id": "simp.umax.satpoint",
+  "src": "InstructionSimplify.cpp:7199",
+  "lhs": "umax(x, M1)",
+  "rhs": "M1",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 1,
+  "q": 1,
+  "wW": 1,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.identity",
+  "src": "InstructionSimplify.cpp:7205",
+  "lhs": "umax(x, Z)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 2,
+  "q": 1,
+  "wW": 2,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.satpoint",
+  "src": "InstructionSimplify.cpp:7199",
+  "lhs": "umin(x, Z)",
+  "rhs": "Z",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 1,
+  "q": 1,
+  "wW": 1,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.identity",
+  "src": "InstructionSimplify.cpp:7205",
+  "lhs": "umin(x, M1)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 2,
+  "q": 1,
+  "wW": 2,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.satpoint",
+  "src": "InstructionSimplify.cpp:7199",
+  "lhs": "smax(x, SMAX)",
+  "rhs": "SMAX",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.identity",
+  "src": "InstructionSimplify.cpp:7205",
+  "lhs": "smax(x, SMIN)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.satpoint",
+  "src": "InstructionSimplify.cpp:7199",
+  "lhs": "smin(x, SMIN)",
+  "rhs": "SMIN",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.identity",
+  "src": "InstructionSimplify.cpp:7205",
+  "lhs": "smin(x, SMAX)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.nestedconst",
+  "src": "InstructionSimplify.cpp:7211",
+  "lhs": "umax(umax(x, C0), C1)",
+  "rhs": "umax(x, C0)",
+  "pre": "uge(C0, C1)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.nestedconst",
+  "src": "InstructionSimplify.cpp:7211",
+  "lhs": "umin(umin(x, C0), C1)",
+  "rhs": "umin(x, C0)",
+  "pre": "ule(C0, C1)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.nestedconst",
+  "src": "InstructionSimplify.cpp:7211",
+  "lhs": "smax(smax(x, C0), C1)",
+  "rhs": "smax(x, C0)",
+  "pre": "sge(C0, C1)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.nestedconst",
+  "src": "InstructionSimplify.cpp:7211",
+  "lhs": "smin(smin(x, C0), C1)",
+  "rhs": "smin(x, C0)",
+  "pre": "sle(C0, C1)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared.same",
+  "src": "InstructionSimplify.cpp:6861",
+  "lhs": "umax(umax(x, y), x)",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 5,
+  "q": 3,
+  "wW": 5,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared.inv",
+  "src": "InstructionSimplify.cpp:6864",
+  "lhs": "umax(umin(x, y), x)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 3,
+  "wW": 5,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.same.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umax(x, y), umax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.inv.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umin(x, y), umax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.same.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umax(x, y), umin(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.inv.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umin(x, y), umin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.same.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umax(x, y), smax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.inv.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umin(x, y), smax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.same.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umax(x, y), smin(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umax.shared2.inv.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umax(umin(x, y), smin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared.same",
+  "src": "InstructionSimplify.cpp:6861",
+  "lhs": "umin(umin(x, y), x)",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 5,
+  "q": 3,
+  "wW": 5,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared.inv",
+  "src": "InstructionSimplify.cpp:6864",
+  "lhs": "umin(umax(x, y), x)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 3,
+  "wW": 5,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.same.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umin(x, y), umax(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.inv.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umax(x, y), umax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.same.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umin(x, y), umin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.inv.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umax(x, y), umin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 6,
+  "q": 4,
+  "wW": 6,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.same.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umin(x, y), smax(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.inv.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umax(x, y), smax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.same.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umin(x, y), smin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.umin.shared2.inv.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "umin(umax(x, y), smin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared.same",
+  "src": "InstructionSimplify.cpp:6861",
+  "lhs": "smax(smax(x, y), x)",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared.inv",
+  "src": "InstructionSimplify.cpp:6864",
+  "lhs": "smax(smin(x, y), x)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.same.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smax(x, y), umax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.inv.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smin(x, y), umax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.same.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smax(x, y), umin(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.inv.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smin(x, y), umin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.same.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smax(x, y), smax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.inv.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smin(x, y), smax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.same.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smax(x, y), smin(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smax.shared2.inv.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smax(smin(x, y), smin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared.same",
+  "src": "InstructionSimplify.cpp:6861",
+  "lhs": "smin(smin(x, y), x)",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared.inv",
+  "src": "InstructionSimplify.cpp:6864",
+  "lhs": "smin(smax(x, y), x)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.same.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smin(x, y), umax(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.inv.umax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smax(x, y), umax(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.same.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smin(x, y), umin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.inv.umin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smax(x, y), umin(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.same.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smin(x, y), smax(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.inv.smax",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smax(x, y), smax(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.same.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smin(x, y), smin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.smin.shared2.inv.smin",
+  "src": "InstructionSimplify.cpp:6859",
+  "lhs": "smin(smax(x, y), smin(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.uadds.max",
+  "src": "InstructionSimplify.cpp:7303",
+  "lhs": "uadds(x, M1)",
+  "rhs": "M1",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 1,
+  "q": 1,
+  "wW": 1,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.uadds.zero",
+  "src": "InstructionSimplify.cpp:7314",
+  "lhs": "uadds(x, Z)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 2,
+  "q": 1,
+  "wW": 2,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.sadds.zero",
+  "src": "InstructionSimplify.cpp:7314",
+  "lhs": "sadds(x, Z)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.usubs.zero_lhs",
+  "src": "InstructionSimplify.cpp:7324",
+  "lhs": "usubs(Z, x)",
+  "rhs": "Z",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 1,
+  "q": 1,
+  "wW": 1,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.usubs.max_rhs",
+  "src": "InstructionSimplify.cpp:7324",
+  "lhs": "usubs(x, M1)",
+  "rhs": "Z",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 1,
+  "q": 1,
+  "wW": 1,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.usubs.self",
+  "src": "InstructionSimplify.cpp:7329",
+  "lhs": "usubs(x, x)",
+  "rhs": "Z",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 2,
+  "q": 2,
+  "wW": 2,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.ssubs.self",
+  "src": "InstructionSimplify.cpp:7329",
+  "lhs": "ssubs(x, x)",
+  "rhs": "Z",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.usubs.zero",
+  "src": "InstructionSimplify.cpp:7333",
+  "lhs": "usubs(x, Z)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 1,
+  "L": 2,
+  "q": 1,
+  "wW": 2,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "simp.ssubs.zero",
+  "src": "InstructionSimplify.cpp:7333",
+  "lhs": "ssubs(x, Z)",
+  "rhs": "x",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.usubs.nuwsub",
+  "src": "InstCombineCalls.cpp:3003",
+  "lhs": "usubs(subnuw(C, a), C1)",
+  "rhs": "usubs(usubs(C, C1), a)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.usubs.nuwsub/subst",
+  "src": "InstCombineCalls.cpp:3003",
+  "lhs": "usubs(usubs(C, umin(a, C)), C1)",
+  "rhs": "usubs(usubs(C, C1), umin(a, C))",
+  "pre": "",
+  "note": "precondition a <= C (nuw) eliminated by a := umin(a, C)",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 8,
+  "q": 4,
+  "wW": 9,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.ssubs.to_sadds",
+  "src": "InstCombineCalls.cpp:3018",
+  "lhs": "ssubs(x, C)",
+  "rhs": "sadds(x, neg(C))",
+  "pre": "ne(C, SMIN)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.ssubs.to_sadds/noprec",
+  "src": "InstCombineCalls.cpp:3018",
+  "lhs": "ssubs(x, C)",
+  "rhs": "sadds(x, neg(C))",
+  "pre": "",
+  "note": "control: without the C != MIN guard",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 0,
+   "C": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 16777215,
+   "C": 16777216,
+   "h__": 16777216
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 0,
+    "C": 1
+   },
+   "2": {
+    "x": 0,
+    "C": 2
+   },
+   "3": {
+    "x": 0,
+    "C": 4
+   },
+   "4": {
+    "x": 4,
+    "C": 8
+   },
+   "5": {
+    "x": 25,
+    "C": 16
+   },
+   "6": {
+    "x": 4,
+    "C": 32
+   },
+   "7": {
+    "x": 125,
+    "C": 64
+   },
+   "8": {
+    "x": 247,
+    "C": 128
+   },
+   "9": {
+    "x": 511,
+    "C": 256
+   },
+   "10": {
+    "x": 1021,
+    "C": 512
+   },
+   "11": {
+    "x": 2045,
+    "C": 1024
+   },
+   "12": {
+    "x": 4095,
+    "C": 2048
+   },
+   "13": {
+    "x": 8191,
+    "C": 4096
+   },
+   "14": {
+    "x": 16375,
+    "C": 8192
+   },
+   "15": {
+    "x": 28671,
+    "C": 16384
+   },
+   "16": {
+    "x": 65503,
+    "C": 32768
+   },
+   "24": {
+    "x": 12582911,
+    "C": 8388608
+   },
+   "32": {
+    "x": 4294967295,
+    "C": 2147483648
+   },
+   "48": {
+    "x": 281474976710654,
+    "C": 140737488355328
+   },
+   "64": {
+    "x": 18446744069414583295,
+    "C": 9223372036854775808
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@25": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "calls.uadds.combine",
+  "src": "InstCombineCalls.cpp:3027",
+  "lhs": "uadds(uadds(x, C2), C)",
+  "rhs": "uadds(x, uadds(C, C2))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.usubs.combine",
+  "src": "InstCombineCalls.cpp:3028",
+  "lhs": "usubs(usubs(x, C2), C)",
+  "rhs": "usubs(x, uadds(C, C2))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.sadds.combine",
+  "src": "InstCombineCalls.cpp:3027",
+  "lhs": "sadds(sadds(x, C2), C)",
+  "rhs": "sadds(x, add(C, C2))",
+  "pre": "lor(land(land(sge(C, Z), sge(C2, Z)), sge(add(C, C2), Z)), land(land(slt(C, Z), slt(C2, Z)), slt(add(C, C2), Z)))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.ssubs.combine",
+  "src": "InstCombineCalls.cpp:3028",
+  "lhs": "ssubs(ssubs(x, C2), C)",
+  "rhs": "ssubs(x, add(C, C2))",
+  "pre": "lor(land(land(sge(C, Z), sge(C2, Z)), sge(add(C, C2), Z)), land(land(slt(C, Z), slt(C2, Z)), slt(add(C, C2), Z)))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.sadds.combine/mixedsign",
+  "src": "InstCombineCalls.cpp:3044",
+  "lhs": "sadds(sadds(x, C2), C)",
+  "rhs": "sadds(x, sadds(C, C2))",
+  "pre": "",
+  "note": "control: the case LLVM refuses (different signs), with the saturated constant",
+  "frag": "out",
+  "reasons": [
+   "signed saturation"
+  ],
+  "n": 3,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 2,
+   "C2": 2,
+   "C": 5,
+   "h__": 3
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 4194303,
+   "C2": 4194303,
+   "C": 4194304,
+   "h__": 4194304
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "2": {
+    "x": 3,
+    "C2": 2,
+    "C": 1
+   },
+   "3": {
+    "x": 2,
+    "C2": 4,
+    "C": 7
+   },
+   "4": {
+    "x": 12,
+    "C2": 3,
+    "C": 6
+   },
+   "5": {
+    "x": 13,
+    "C2": 3,
+    "C": 16
+   },
+   "6": {
+    "x": 37,
+    "C2": 39,
+    "C": 14
+   },
+   "7": {
+    "x": 13,
+    "C2": 91,
+    "C": 79
+   },
+   "8": {
+    "x": 152,
+    "C2": 151,
+    "C": 55
+   },
+   "9": {
+    "x": 327,
+    "C2": 329,
+    "C": 251
+   },
+   "10": {
+    "x": 91,
+    "C2": 767,
+    "C": 551
+   },
+   "11": {
+    "x": 1655,
+    "C2": 1201,
+    "C": 993
+   },
+   "12": {
+    "x": 1471,
+    "C2": 1503,
+    "C": 2816
+   },
+   "13": {
+    "x": 5154,
+    "C2": 4862,
+    "C": 2987
+   },
+   "14": {
+    "x": 3741,
+    "C2": 8942,
+    "C": 11706
+   },
+   "15": {
+    "x": 13656,
+    "C2": 22015,
+    "C": 17765
+   },
+   "16": {
+    "x": 31998,
+    "C2": 9609,
+    "C": 32768
+   },
+   "24": {
+    "x": 4666779,
+    "C2": 12435383,
+    "C": 12290863
+   },
+   "32": {
+    "x": 2153822866,
+    "C2": 3556467161,
+    "C": 716318774
+   },
+   "48": {
+    "x": 109265015171259,
+    "C2": 175913058593686,
+    "C": 191868434220943
+   },
+   "64": {
+    "x": 2870421970406413697,
+    "C2": 11371844828420831744,
+    "C": 16004230163453326015
+   }
+  },
+  "direct_confirms": {
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@23": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.clamp_canon",
+  "src": "InstCombineCalls.cpp:2331",
+  "lhs": "smax(smin(x, A), B)",
+  "rhs": "smin(smax(x, B), A)",
+  "pre": "sgt(A, B)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.clamp_canon",
+  "src": "InstCombineCalls.cpp:2332",
+  "lhs": "umax(umin(x, A), B)",
+  "rhs": "umin(umax(x, B), A)",
+  "pre": "ugt(A, B)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.clamp_canon/subst",
+  "src": "InstCombineCalls.cpp:2332",
+  "lhs": "umax(umin(x, A), umin(B, A))",
+  "rhs": "umin(umax(x, umin(B, A)), A)",
+  "pre": "",
+  "note": "precondition B <= A eliminated by B := umin(B, A) (covers B < A)",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 8,
+  "q": 4,
+  "wW": 9,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.clamp_canon/subst",
+  "src": "InstCombineCalls.cpp:2331",
+  "lhs": "smax(smin(x, A), smin(B, A))",
+  "rhs": "smin(smax(x, smin(B, A)), A)",
+  "pre": "",
+  "note": "precondition B <= A eliminated by B := smin(B, A)",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.negnsw",
+  "src": "InstCombineCalls.cpp:2384",
+  "lhs": "smax(negnsw(x), negnsw(y))",
+  "rhs": "negnsw(smin(x, y))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.negnsw",
+  "src": "InstCombineCalls.cpp:2385",
+  "lhs": "smin(negnsw(x), negnsw(y))",
+  "rhs": "negnsw(smax(x, y))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.negnsw/subst",
+  "src": "InstCombineCalls.cpp:2384",
+  "lhs": "smax(neg(smax(x, SMIN1)), neg(smax(y, SMIN1)))",
+  "rhs": "neg(smin(smax(x, SMIN1), smax(y, SMIN1)))",
+  "pre": "",
+  "note": "nsw (x, y != MIN) eliminated by x := smax(x, MIN+1)",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.neg/nonsw",
+  "src": "InstCombineCalls.cpp:2384",
+  "lhs": "smax(neg(x), neg(y))",
+  "rhs": "neg(smin(x, y))",
+  "pre": "",
+  "note": "control: without nsw",
+  "frag": "S",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": false,
+  "w1": false,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 0,
+   "y": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 9,
+   "y": 8,
+   "h__": 8
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 1,
+    "y": 0
+   },
+   "2": {
+    "x": 2,
+    "y": 1
+   },
+   "3": {
+    "x": 3,
+    "y": 4
+   },
+   "4": {
+    "x": 8,
+    "y": 7
+   },
+   "5": {
+    "x": 15,
+    "y": 16
+   },
+   "6": {
+    "x": 32,
+    "y": 31
+   },
+   "7": {
+    "x": 64,
+    "y": 95
+   },
+   "8": {
+    "x": 128,
+    "y": 206
+   },
+   "9": {
+    "x": 256,
+    "y": 408
+   },
+   "10": {
+    "x": 512,
+    "y": 511
+   },
+   "11": {
+    "x": 1024,
+    "y": 1023
+   },
+   "12": {
+    "x": 2048,
+    "y": 2751
+   },
+   "13": {
+    "x": 4095,
+    "y": 4096
+   },
+   "14": {
+    "x": 8192,
+    "y": 1535
+   },
+   "15": {
+    "x": 16335,
+    "y": 16384
+   },
+   "16": {
+    "x": 54087,
+    "y": 32768
+   },
+   "24": {
+    "x": 8388608,
+    "y": 3399679
+   },
+   "32": {
+    "x": 2149580799,
+    "y": 2147483648
+   },
+   "48": {
+    "x": 140737488355328,
+    "y": 163071318294527
+   },
+   "64": {
+    "x": 9223372036854774783,
+    "y": 9223372036854775808
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@4": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.not_not",
+  "src": "InstCombineCalls.cpp:2441",
+  "lhs": "umax(bnot(a), bnot(y))",
+  "rhs": "bnot(umin(a, y))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 2,
+  "wW": 4,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.not_const",
+  "src": "InstCombineCalls.cpp:2442",
+  "lhs": "umax(bnot(a), C)",
+  "rhs": "bnot(umin(a, bnot(C)))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 2,
+  "wW": 4,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.not_tree",
+  "src": "InstCombineCalls.cpp:2443",
+  "lhs": "umax(bnot(a), umax(bnot(y), bnot(z)))",
+  "rhs": "bnot(umin(a, umin(y, z)))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.not_not",
+  "src": "InstCombineCalls.cpp:2441",
+  "lhs": "umin(bnot(a), bnot(y))",
+  "rhs": "bnot(umax(a, y))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 2,
+  "wW": 4,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.not_const",
+  "src": "InstCombineCalls.cpp:2442",
+  "lhs": "umin(bnot(a), C)",
+  "rhs": "bnot(umax(a, bnot(C)))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 2,
+  "L": 4,
+  "q": 2,
+  "wW": 4,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.not_tree",
+  "src": "InstCombineCalls.cpp:2443",
+  "lhs": "umin(bnot(a), umin(bnot(y), bnot(z)))",
+  "rhs": "bnot(umax(a, umax(y, z)))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.not_not",
+  "src": "InstCombineCalls.cpp:2441",
+  "lhs": "smax(bnot(a), bnot(y))",
+  "rhs": "bnot(smin(a, y))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.not_const",
+  "src": "InstCombineCalls.cpp:2442",
+  "lhs": "smax(bnot(a), C)",
+  "rhs": "bnot(smin(a, bnot(C)))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.not_tree",
+  "src": "InstCombineCalls.cpp:2443",
+  "lhs": "smax(bnot(a), smax(bnot(y), bnot(z)))",
+  "rhs": "bnot(smin(a, smin(y, z)))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.not_not",
+  "src": "InstCombineCalls.cpp:2441",
+  "lhs": "smin(bnot(a), bnot(y))",
+  "rhs": "bnot(smax(a, y))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.not_const",
+  "src": "InstCombineCalls.cpp:2442",
+  "lhs": "smin(bnot(a), C)",
+  "rhs": "bnot(smax(a, bnot(C)))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 2,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.not_tree",
+  "src": "InstCombineCalls.cpp:2443",
+  "lhs": "smin(bnot(a), smin(bnot(y), bnot(z)))",
+  "rhs": "bnot(smax(a, smax(y, z)))",
+  "pre": "",
+  "note": "",
+  "frag": "K",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.negabs",
+  "src": "InstCombineCalls.cpp:2470",
+  "lhs": "smax(x, neg(x))",
+  "rhs": "abs(x)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.negabs",
+  "src": "InstCombineCalls.cpp:2471",
+  "lhs": "smin(x, neg(x))",
+  "rhs": "neg(abs(x))",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.negabs",
+  "src": "InstCombineCalls.cpp:2472",
+  "lhs": "umax(x, neg(x))",
+  "rhs": "neg(abs(x))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned",
+   "wrapping +/-"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.negabs",
+  "src": "InstCombineCalls.cpp:2473",
+  "lhs": "umin(x, neg(x))",
+  "rhs": "abs(x)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned",
+   "wrapping +/-"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.negabs.nsw",
+  "src": "InstCombineCalls.cpp:2470",
+  "lhs": "smax(x, negnsw(x))",
+  "rhs": "absp(x)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.negabs.nsw",
+  "src": "InstCombineCalls.cpp:2471",
+  "lhs": "smin(x, negnsw(x))",
+  "rhs": "negnsw(absp(x))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.negabs.nsw",
+  "src": "InstCombineCalls.cpp:2472",
+  "lhs": "umax(x, negnsw(x))",
+  "rhs": "negnsw(absp(x))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.negabs.nsw",
+  "src": "InstCombineCalls.cpp:2473",
+  "lhs": "umin(x, negnsw(x))",
+  "rhs": "absp(x)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.abs.neg",
+  "src": "InstCombineCalls.cpp:2186",
+  "lhs": "abs(neg(x))",
+  "rhs": "abs(x)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 1,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.abs.negnsw",
+  "src": "InstCombineCalls.cpp:2186",
+  "lhs": "abs(negnsw(x))",
+  "rhs": "absp(x)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.absp.neg",
+  "src": "InstCombineCalls.cpp:2186",
+  "lhs": "absp(neg(x))",
+  "rhs": "absp(x)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.one",
+  "src": "InstCombineCalls.cpp:2243",
+  "lhs": "umin(x, ONE)",
+  "rhs": "zext(ne(x, Z))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.clamp_two",
+  "src": "InstCombineCalls.cpp:1395",
+  "lhs": "smax(smin(x, add(C, ONE)), C)",
+  "rhs": "sel(sgt(x, C), add(C, ONE), C)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.clamp_two",
+  "src": "InstCombineCalls.cpp:1395",
+  "lhs": "umax(umin(x, add(C, ONE)), C)",
+  "rhs": "sel(ugt(x, C), add(C, ONE), C)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.clamp_two",
+  "src": "InstCombineCalls.cpp:1396",
+  "lhs": "smin(smax(x, C), add(C, ONE))",
+  "rhs": "sel(slt(x, add(C, ONE)), C, add(C, ONE))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.clamp_two",
+  "src": "InstCombineCalls.cpp:1396",
+  "lhs": "umin(umax(x, C), add(C, ONE))",
+  "rhs": "sel(ult(x, add(C, ONE)), C, add(C, ONE))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.reassoc_const",
+  "src": "InstCombineCalls.cpp:1419",
+  "lhs": "umax(umax(x, C0), C1)",
+  "rhs": "umax(x, umax(C0, C1))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.reassoc_operand",
+  "src": "InstCombineCalls.cpp:1459",
+  "lhs": "umax(umax(x, C), y)",
+  "rhs": "umax(umax(x, y), C)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.reassoc_const",
+  "src": "InstCombineCalls.cpp:1419",
+  "lhs": "umin(umin(x, C0), C1)",
+  "rhs": "umin(x, umin(C0, C1))",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.reassoc_operand",
+  "src": "InstCombineCalls.cpp:1459",
+  "lhs": "umin(umin(x, C), y)",
+  "rhs": "umin(umin(x, y), C)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 6,
+  "q": 3,
+  "wW": 7,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.reassoc_const",
+  "src": "InstCombineCalls.cpp:1419",
+  "lhs": "smax(smax(x, C0), C1)",
+  "rhs": "smax(x, smax(C0, C1))",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.reassoc_operand",
+  "src": "InstCombineCalls.cpp:1459",
+  "lhs": "smax(smax(x, C), y)",
+  "rhs": "smax(smax(x, y), C)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.reassoc_const",
+  "src": "InstCombineCalls.cpp:1419",
+  "lhs": "smin(smin(x, C0), C1)",
+  "rhs": "smin(x, smin(C0, C1))",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.reassoc_operand",
+  "src": "InstCombineCalls.cpp:1459",
+  "lhs": "smin(smin(x, C), y)",
+  "rhs": "smin(smin(x, y), C)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax_smax.reassoc_const",
+  "src": "InstCombineCalls.cpp:1421",
+  "lhs": "umax(smax(x, C0), C1)",
+  "rhs": "smax(x, umax(C0, C1))",
+  "pre": "land(sge(C0, Z), sge(C1, Z))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "mixed signed/unsigned"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin_umin.reassoc_const",
+  "src": "InstCombineCalls.cpp:1422",
+  "lhs": "smin(umin(x, C0), C1)",
+  "rhs": "umin(x, smin(C0, C1))",
+  "pre": "land(sge(C0, Z), sge(C1, Z))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "mixed signed/unsigned"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax_smax.reassoc_const/noprec",
+  "src": "InstCombineCalls.cpp:1421",
+  "lhs": "umax(smax(x, C0), C1)",
+  "rhs": "smax(x, umax(C0, C1))",
+  "pre": "",
+  "note": "control: without the non-negativity guard",
+  "frag": "out",
+  "reasons": [
+   "mixed signed/unsigned"
+  ],
+  "n": 3,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 3,
+   "C0": 1,
+   "C1": 2,
+   "h__": 2
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 18014398509481985,
+   "C0": 18014398509481983,
+   "C1": 18014398509481984,
+   "h__": 18014398509481984
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 0,
+    "C0": 1,
+    "C1": 1
+   },
+   "2": {
+    "x": 0,
+    "C0": 3,
+    "C1": 1
+   },
+   "3": {
+    "x": 0,
+    "C0": 3,
+    "C1": 7
+   },
+   "4": {
+    "x": 0,
+    "C0": 12,
+    "C1": 7
+   },
+   "5": {
+    "x": 8,
+    "C0": 24,
+    "C1": 15
+   },
+   "6": {
+    "x": 0,
+    "C0": 31,
+    "C1": 63
+   },
+   "7": {
+    "x": 0,
+    "C0": 96,
+    "C1": 63
+   },
+   "8": {
+    "x": 32,
+    "C0": 231,
+    "C1": 159
+   },
+   "9": {
+    "x": 64,
+    "C0": 384,
+    "C1": 191
+   },
+   "10": {
+    "x": 202,
+    "C0": 406,
+    "C1": 613
+   },
+   "11": {
+    "x": 448,
+    "C0": 1215,
+    "C1": 1215
+   },
+   "12": {
+    "x": 1024,
+    "C0": 3071,
+    "C1": 3071
+   },
+   "13": {
+    "x": 6144,
+    "C0": 2303,
+    "C1": 6143
+   },
+   "14": {
+    "x": 2864,
+    "C0": 9440,
+    "C1": 13775
+   },
+   "15": {
+    "x": 0,
+    "C0": 24704,
+    "C1": 32767
+   },
+   "16": {
+    "x": 25409,
+    "C0": 26004,
+    "C1": 59799
+   },
+   "24": {
+    "x": 28,
+    "C0": 8388624,
+    "C1": 8388605
+   },
+   "32": {
+    "x": 0,
+    "C0": 3592863744,
+    "C1": 4294967295
+   },
+   "48": {
+    "x": 233041873295397,
+    "C0": 4380867100543,
+    "C1": 219876757532467
+   },
+   "64": {
+    "x": 2323927752069480622,
+    "C0": 6792986236010266669,
+    "C1": 15907581447184282559
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@55": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.factorize1",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umax(umax(a, b), umax(c, a))",
+  "rhs": "umax(umax(c, a), b)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.factorize2",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umax(umax(a, b), umax(a, d))",
+  "rhs": "umax(umax(a, d), b)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.factorize3",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umax(umax(a, b), umax(c, b))",
+  "rhs": "umax(umax(c, b), a)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.factorize4",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umax(umax(a, b), umax(b, d))",
+  "rhs": "umax(umax(b, d), a)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.factorize1",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umin(umin(a, b), umin(c, a))",
+  "rhs": "umin(umin(c, a), b)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.factorize2",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umin(umin(a, b), umin(a, d))",
+  "rhs": "umin(umin(a, d), b)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.factorize3",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umin(umin(a, b), umin(c, b))",
+  "rhs": "umin(umin(c, b), a)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.factorize4",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "umin(umin(a, b), umin(b, d))",
+  "rhs": "umin(umin(b, d), a)",
+  "pre": "",
+  "note": "",
+  "frag": "U",
+  "reasons": [],
+  "n": 3,
+  "L": 7,
+  "q": 4,
+  "wW": 8,
+  "thm_exh": true,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.factorize1",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smax(smax(a, b), smax(c, a))",
+  "rhs": "smax(smax(c, a), b)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.factorize2",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smax(smax(a, b), smax(a, d))",
+  "rhs": "smax(smax(a, d), b)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.factorize3",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smax(smax(a, b), smax(c, b))",
+  "rhs": "smax(smax(c, b), a)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.factorize4",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smax(smax(a, b), smax(b, d))",
+  "rhs": "smax(smax(b, d), a)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.factorize1",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smin(smin(a, b), smin(c, a))",
+  "rhs": "smin(smin(c, a), b)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.factorize2",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smin(smin(a, b), smin(a, d))",
+  "rhs": "smin(smin(a, d), b)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.factorize3",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smin(smin(a, b), smin(c, b))",
+  "rhs": "smin(smin(c, b), a)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.factorize4",
+  "src": "InstCombineCalls.cpp:1490",
+  "lhs": "smin(smin(a, b), smin(b, d))",
+  "rhs": "smin(smin(b, d), a)",
+  "pre": "",
+  "note": "",
+  "frag": "S",
+  "reasons": [],
+  "n": 3,
+  "thm_2bit": true,
+  "w1": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.move_add",
+  "src": "InstCombineCalls.cpp:1293",
+  "lhs": "umax(addnuw(x, C0), C1)",
+  "rhs": "addnuw(umax(x, sub(C1, C0)), C0)",
+  "pre": "uge(C1, C0)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.distrib_add",
+  "src": "InstCombineCalls.cpp:1830",
+  "lhs": "umax(addnuw(a, b), addnuw(a, d))",
+  "rhs": "addnuw(a, umax(b, d))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.distrib_sub",
+  "src": "InstCombineCalls.cpp:1843",
+  "lhs": "umax(subnuw(a, b), subnuw(c, b))",
+  "rhs": "subnuw(umax(a, c), b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.move_add",
+  "src": "InstCombineCalls.cpp:1293",
+  "lhs": "umin(addnuw(x, C0), C1)",
+  "rhs": "addnuw(umin(x, sub(C1, C0)), C0)",
+  "pre": "uge(C1, C0)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.distrib_add",
+  "src": "InstCombineCalls.cpp:1830",
+  "lhs": "umin(addnuw(a, b), addnuw(a, d))",
+  "rhs": "addnuw(a, umin(b, d))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umin.distrib_sub",
+  "src": "InstCombineCalls.cpp:1843",
+  "lhs": "umin(subnuw(a, b), subnuw(c, b))",
+  "rhs": "subnuw(umin(a, c), b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.move_add",
+  "src": "InstCombineCalls.cpp:1293",
+  "lhs": "smax(addnsw(x, C0), C1)",
+  "rhs": "addnsw(smax(x, sub(C1, C0)), C0)",
+  "pre": "lnot(lor(land(land(sge(C1, Z), slt(C0, Z)), slt(sub(C1, C0), Z)), land(land(slt(C1, Z), sge(C0, Z)), sge(sub(C1, C0), Z))))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.distrib_add",
+  "src": "InstCombineCalls.cpp:1830",
+  "lhs": "smax(addnsw(a, b), addnsw(a, d))",
+  "rhs": "addnsw(a, smax(b, d))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smax.distrib_sub",
+  "src": "InstCombineCalls.cpp:1843",
+  "lhs": "smax(subnsw(a, b), subnsw(c, b))",
+  "rhs": "subnsw(smax(a, c), b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.move_add",
+  "src": "InstCombineCalls.cpp:1293",
+  "lhs": "smin(addnsw(x, C0), C1)",
+  "rhs": "addnsw(smin(x, sub(C1, C0)), C0)",
+  "pre": "lnot(lor(land(land(sge(C1, Z), slt(C0, Z)), slt(sub(C1, C0), Z)), land(land(slt(C1, Z), sge(C0, Z)), sge(sub(C1, C0), Z))))",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.distrib_add",
+  "src": "InstCombineCalls.cpp:1830",
+  "lhs": "smin(addnsw(a, b), addnsw(a, d))",
+  "rhs": "addnsw(a, smin(b, d))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.smin.distrib_sub",
+  "src": "InstCombineCalls.cpp:1843",
+  "lhs": "smin(subnsw(a, b), subnsw(c, b))",
+  "rhs": "subnsw(smin(a, c), b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 3,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "calls.umax.distrib_add/noflag",
+  "src": "InstCombineCalls.cpp:1830",
+  "lhs": "umax(add(a, b), add(a, d))",
+  "rhs": "add(a, umax(b, d))",
+  "pre": "",
+  "note": "control: without nuw",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-"
+  ],
+  "n": 3,
+  "lia_all_h": false,
+  "lia_cex": {
+   "a": 1,
+   "b": 1,
+   "d": 0,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "a": 1,
+   "b": 274877906943,
+   "d": 0,
+   "h__": 137438953472
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "a": 1,
+    "b": 1,
+    "d": 0
+   },
+   "2": {
+    "a": 3,
+    "b": 2,
+    "d": 0
+   },
+   "3": {
+    "a": 4,
+    "b": 4,
+    "d": 3
+   },
+   "4": {
+    "a": 8,
+    "b": 7,
+    "d": 8
+   },
+   "5": {
+    "a": 16,
+    "b": 15,
+    "d": 16
+   },
+   "6": {
+    "a": 32,
+    "b": 48,
+    "d": 15
+   },
+   "7": {
+    "a": 60,
+    "b": 59,
+    "d": 68
+   },
+   "8": {
+    "a": 149,
+    "b": 59,
+    "d": 152
+   },
+   "9": {
+    "a": 235,
+    "b": 320,
+    "d": 191
+   },
+   "10": {
+    "a": 732,
+    "b": 239,
+    "d": 544
+   },
+   "11": {
+    "a": 192,
+    "b": 1888,
+    "d": 1439
+   },
+   "12": {
+    "a": 2048,
+    "b": 2047,
+    "d": 2048
+   },
+   "13": {
+    "a": 3456,
+    "b": 2047,
+    "d": 5120
+   },
+   "14": {
+    "a": 12288,
+    "b": 12288,
+    "d": 4095
+   },
+   "15": {
+    "a": 15872,
+    "b": 16896,
+    "d": 15871
+   },
+   "16": {
+    "a": 32768,
+    "b": 32768,
+    "d": 32767
+   },
+   "24": {
+    "a": 8391423,
+    "b": 8385503,
+    "d": 8389632
+   },
+   "32": {
+    "a": 2032696692,
+    "b": 2146959359,
+    "d": 4162322432
+   },
+   "48": {
+    "a": 193455849873152,
+    "b": 70368475742207,
+    "d": 175924007998976
+   },
+   "64": {
+    "a": 4294514058239553942,
+    "b": 15716796339918471168,
+    "d": 6842089335836114943
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@38": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "addsub.umax_minus_C",
+  "src": "InstCombineAddSub.cpp:986",
+  "lhs": "add(umax(x, C), neg(C))",
+  "rhs": "usubs(x, C)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.uadds_minus_C",
+  "src": "InstCombineAddSub.cpp:991",
+  "lhs": "add(uadds(x, C), neg(C))",
+  "rhs": "umin(x, bnot(C))",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.to_uadds",
+  "src": "InstCombineAddSub.cpp:1258",
+  "lhs": "add(umin(x, bnot(y)), y)",
+  "rhs": "uadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.usubs_plus",
+  "src": "InstCombineAddSub.cpp:1983",
+  "lhs": "add(usubs(a, b), b)",
+  "rhs": "umax(a, b)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_umax",
+  "src": "InstCombineAddSub.cpp:2380",
+  "lhs": "sub(add(x, y), umax(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_umin",
+  "src": "InstCombineAddSub.cpp:2380",
+  "lhs": "sub(add(x, y), umin(x, y))",
+  "rhs": "umax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_smax",
+  "src": "InstCombineAddSub.cpp:2380",
+  "lhs": "sub(add(x, y), smax(x, y))",
+  "rhs": "smin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_smin",
+  "src": "InstCombineAddSub.cpp:2380",
+  "lhs": "sub(add(x, y), smin(x, y))",
+  "rhs": "smax(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_umin_yz",
+  "src": "InstCombineAddSub.cpp:2391",
+  "lhs": "sub(add(x, y), umin(y, z))",
+  "rhs": "add(x, usubs(y, z))",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 3,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sum_minus_umin_zy",
+  "src": "InstCombineAddSub.cpp:2392",
+  "lhs": "sub(add(x, z), umin(y, z))",
+  "rhs": "add(x, usubs(z, y))",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 3,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sub_smin_nsw",
+  "src": "InstCombineAddSub.cpp:2405",
+  "lhs": "sub(a, smin(subnsw(a, z), Z))",
+  "rhs": "smax(a, z)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.sub_smax_nsw",
+  "src": "InstCombineAddSub.cpp:2406",
+  "lhs": "sub(a, smax(subnsw(a, z), Z))",
+  "rhs": "smin(a, z)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "poison flags"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.x_minus_usubs",
+  "src": "InstCombineAddSub.cpp:3019",
+  "lhs": "sub(x, usubs(x, y))",
+  "rhs": "umin(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.umax_minus",
+  "src": "InstCombineAddSub.cpp:3025",
+  "lhs": "sub(umax(x, y), y)",
+  "rhs": "usubs(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.minus_umin",
+  "src": "InstCombineAddSub.cpp:3032",
+  "lhs": "sub(a, umin(x, a))",
+  "rhs": "usubs(a, x)",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.minus_umax",
+  "src": "InstCombineAddSub.cpp:3037",
+  "lhs": "sub(a, umax(x, a))",
+  "rhs": "neg(usubs(x, a))",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "addsub.umin_minus",
+  "src": "InstCombineAddSub.cpp:3043",
+  "lhs": "sub(umin(x, b), b)",
+  "rhs": "neg(usubs(b, x))",
+  "pre": "",
+  "note": "",
+  "frag": "U+ring",
+  "reasons": [],
+  "n": 2,
+  "thm_lra": true,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.usubs",
+  "src": "InstCombineSelect.cpp:1192",
+  "lhs": "sel(ugt(a, b), sub(a, b), Z)",
+  "rhs": "usubs(a, b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.usubs.neg",
+  "src": "InstCombineSelect.cpp:1193",
+  "lhs": "sel(ugt(a, b), sub(b, a), Z)",
+  "rhs": "neg(usubs(a, b))",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.usubs.uge",
+  "src": "InstCombineSelect.cpp:1192",
+  "lhs": "sel(uge(a, b), sub(a, b), Z)",
+  "rhs": "usubs(a, b)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.usubs.one",
+  "src": "InstCombineSelect.cpp:1171",
+  "lhs": "sel(ne(a, Z), add(a, M1), Z)",
+  "rhs": "usubs(a, ONE)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.ssubs.negmin",
+  "src": "InstCombineSelect.cpp:1234",
+  "lhs": "sel(eq(a, SMIN), SMAX, sub(Z, a))",
+  "rhs": "ssubs(Z, a)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.one",
+  "src": "InstCombineSelect.cpp:1283",
+  "lhs": "sel(eq(a, M1), M1, add(a, ONE))",
+  "rhs": "uadds(a, ONE)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.ugt_notC",
+  "src": "InstCombineSelect.cpp:1296",
+  "lhs": "sel(ugt(x, bnot(C)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.uge_notC",
+  "src": "InstCombineSelect.cpp:1297",
+  "lhs": "sel(uge(x, bnot(C)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.ugt_notC_m1",
+  "src": "InstCombineSelect.cpp:1307",
+  "lhs": "sel(ugt(x, sub(bnot(C), ONE)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "ne(C, M1)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.ugt_notC_m1/noprec",
+  "src": "InstCombineSelect.cpp:1303",
+  "lhs": "sel(ugt(x, sub(bnot(C), ONE)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "",
+  "note": "control: C = -1 is excluded in the code ('Negative one does not work here')",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 1,
+   "C": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 1,
+   "C": 18014398509481983,
+   "h__": 9007199254740992
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 1,
+    "C": 1
+   },
+   "2": {
+    "x": 3,
+    "C": 3
+   },
+   "3": {
+    "x": 1,
+    "C": 7
+   },
+   "4": {
+    "x": 1,
+    "C": 15
+   },
+   "5": {
+    "x": 2,
+    "C": 31
+   },
+   "6": {
+    "x": 34,
+    "C": 63
+   },
+   "7": {
+    "x": 41,
+    "C": 127
+   },
+   "8": {
+    "x": 168,
+    "C": 255
+   },
+   "9": {
+    "x": 128,
+    "C": 511
+   },
+   "10": {
+    "x": 1,
+    "C": 1023
+   },
+   "11": {
+    "x": 1023,
+    "C": 2047
+   },
+   "12": {
+    "x": 2148,
+    "C": 4095
+   },
+   "13": {
+    "x": 4800,
+    "C": 8191
+   },
+   "14": {
+    "x": 3,
+    "C": 16383
+   },
+   "15": {
+    "x": 8,
+    "C": 32767
+   },
+   "16": {
+    "x": 57819,
+    "C": 65535
+   },
+   "24": {
+    "x": 1,
+    "C": 16777215
+   },
+   "32": {
+    "x": 3,
+    "C": 4294967295
+   },
+   "48": {
+    "x": 173722837188608,
+    "C": 281474976710655
+   },
+   "64": {
+    "x": 550829555712,
+    "C": 18446744073709551615
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@54": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.uge_negC",
+  "src": "InstCombineSelect.cpp:1317",
+  "lhs": "sel(uge(x, neg(C)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "ne(C, Z)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.uge_negC/noprec",
+  "src": "InstCombineSelect.cpp:1312",
+  "lhs": "sel(uge(x, neg(C)), M1, add(x, C))",
+  "rhs": "uadds(x, C)",
+  "pre": "",
+  "note": "control: C = 0 is excluded in the code ('Zero does not work here')",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 0,
+   "C": 0,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 0,
+   "C": 0,
+   "h__": 9007199254740992
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 0,
+    "C": 0
+   },
+   "2": {
+    "x": 2,
+    "C": 0
+   },
+   "3": {
+    "x": 3,
+    "C": 0
+   },
+   "4": {
+    "x": 4,
+    "C": 0
+   },
+   "5": {
+    "x": 6,
+    "C": 0
+   },
+   "6": {
+    "x": 24,
+    "C": 0
+   },
+   "7": {
+    "x": 8,
+    "C": 0
+   },
+   "8": {
+    "x": 84,
+    "C": 0
+   },
+   "9": {
+    "x": 226,
+    "C": 0
+   },
+   "10": {
+    "x": 262,
+    "C": 0
+   },
+   "11": {
+    "x": 1350,
+    "C": 0
+   },
+   "12": {
+    "x": 421,
+    "C": 0
+   },
+   "13": {
+    "x": 3072,
+    "C": 0
+   },
+   "14": {
+    "x": 3726,
+    "C": 0
+   },
+   "15": {
+    "x": 24402,
+    "C": 0
+   },
+   "16": {
+    "x": 35476,
+    "C": 0
+   },
+   "24": {
+    "x": 12045932,
+    "C": 0
+   },
+   "32": {
+    "x": 2715861760,
+    "C": 0
+   },
+   "48": {
+    "x": 181695370231808,
+    "C": 0
+   },
+   "64": {
+    "x": 18014398509481983,
+    "C": 0
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@54": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.notx_ult",
+  "src": "InstCombineSelect.cpp:1335",
+  "lhs": "sel(ult(bnot(x), y), M1, add(x, y))",
+  "rhs": "uadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.notx_ule",
+  "src": "InstCombineSelect.cpp:1335",
+  "lhs": "sel(ule(bnot(x), y), M1, add(x, y))",
+  "rhs": "uadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.not_in_sum",
+  "src": "InstCombineSelect.cpp:1344",
+  "lhs": "sel(ult(x, y), M1, add(bnot(x), y))",
+  "rhs": "uadds(bnot(x), y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.wrapcheck",
+  "src": "InstCombineSelect.cpp:1355",
+  "lhs": "sel(ult(add(x, y), x), M1, add(x, y))",
+  "rhs": "uadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.uadds.wrapcheck/ule",
+  "src": "InstCombineSelect.cpp:1352",
+  "lhs": "sel(ule(add(x, y), x), M1, add(x, y))",
+  "rhs": "uadds(x, y)",
+  "pre": "",
+  "note": "control: 'only valid for strict comparison'",
+  "frag": "out",
+  "reasons": [
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 0,
+   "y": 0,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 8589934590,
+   "y": 0,
+   "h__": 4294967296
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 0,
+    "y": 0
+   },
+   "2": {
+    "x": 1,
+    "y": 0
+   },
+   "3": {
+    "x": 5,
+    "y": 0
+   },
+   "4": {
+    "x": 8,
+    "y": 0
+   },
+   "5": {
+    "x": 6,
+    "y": 0
+   },
+   "6": {
+    "x": 21,
+    "y": 0
+   },
+   "7": {
+    "x": 7,
+    "y": 0
+   },
+   "8": {
+    "x": 81,
+    "y": 0
+   },
+   "9": {
+    "x": 261,
+    "y": 0
+   },
+   "10": {
+    "x": 330,
+    "y": 0
+   },
+   "11": {
+    "x": 345,
+    "y": 0
+   },
+   "12": {
+    "x": 3463,
+    "y": 0
+   },
+   "13": {
+    "x": 6389,
+    "y": 0
+   },
+   "14": {
+    "x": 4671,
+    "y": 0
+   },
+   "15": {
+    "x": 12176,
+    "y": 0
+   },
+   "16": {
+    "x": 14563,
+    "y": 0
+   },
+   "24": {
+    "x": 13318538,
+    "y": 0
+   },
+   "32": {
+    "x": 800875784,
+    "y": 0
+   },
+   "48": {
+    "x": 49555399004189,
+    "y": 0
+   },
+   "64": {
+    "x": 17860100743120339709,
+    "y": 0
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@33": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.max_one",
+  "src": "InstCombineSelect.cpp:1388",
+  "lhs": "sel(eq(a, SMAX), SMAX, add(a, ONE))",
+  "rhs": "sadds(a, ONE)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 1,
+  "lia_all_h": false,
+  "lia_cex": {
+   "a": 0,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "a": 0,
+   "h__": 1
+  },
+  "lia_from_w2": true,
+  "fail_widths": [
+   1
+  ],
+  "cex": {
+   "1": {
+    "a": 0
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "lia@1": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.min_mone",
+  "src": "InstCombineSelect.cpp:1394",
+  "lhs": "sel(eq(a, SMIN), SMIN, add(a, M1))",
+  "rhs": "sadds(a, M1)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 1,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.thresh",
+  "src": "InstCombineSelect.cpp:1405",
+  "lhs": "sel(sgt(x, sub(SMAX, C)), SMAX, add(x, C))",
+  "rhs": "sadds(x, C)",
+  "pre": "sgt(C, Z)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.thresh_m1",
+  "src": "InstCombineSelect.cpp:1405",
+  "lhs": "sel(sgt(x, sub(sub(SMAX, C), ONE)), SMAX, add(x, C))",
+  "rhs": "sadds(x, C)",
+  "pre": "sgt(C, Z)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.thresh_neg",
+  "src": "InstCombineSelect.cpp:1428",
+  "lhs": "sel(slt(x, sub(SMIN, C)), SMIN, add(x, C))",
+  "rhs": "sadds(x, C)",
+  "pre": "slt(C, Z)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.thresh_neg_p1",
+  "src": "InstCombineSelect.cpp:1428",
+  "lhs": "sel(slt(x, add(sub(SMIN, C), ONE)), SMIN, add(x, C))",
+  "rhs": "sadds(x, C)",
+  "pre": "slt(C, Z)",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "precondition",
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select",
+   "constant ONE"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 1,
+   "C": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 1,
+   "C": 1,
+   "h__": 1
+  },
+  "lia_from_w2": true,
+  "fail_widths": [
+   1
+  ],
+  "cex": {
+   "1": {
+    "x": 1,
+    "C": 1
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "lia@1": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.thresh/noprec",
+  "src": "InstCombineSelect.cpp:1405",
+  "lhs": "sel(sgt(x, sub(SMAX, C)), SMAX, add(x, C))",
+  "rhs": "sadds(x, C)",
+  "pre": "",
+  "note": "control: without C > 0",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 1,
+   "C": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 1048576,
+   "C": 2097150,
+   "h__": 1048576
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 0,
+    "C": 1
+   },
+   "2": {
+    "x": 3,
+    "C": 3
+   },
+   "3": {
+    "x": 5,
+    "C": 6
+   },
+   "4": {
+    "x": 10,
+    "C": 11
+   },
+   "5": {
+    "x": 22,
+    "C": 19
+   },
+   "6": {
+    "x": 46,
+    "C": 43
+   },
+   "7": {
+    "x": 76,
+    "C": 101
+   },
+   "8": {
+    "x": 147,
+    "C": 237
+   },
+   "9": {
+    "x": 259,
+    "C": 448
+   },
+   "10": {
+    "x": 43,
+    "C": 745
+   },
+   "11": {
+    "x": 1687,
+    "C": 1519
+   },
+   "12": {
+    "x": 1241,
+    "C": 2470
+   },
+   "13": {
+    "x": 192,
+    "C": 4246
+   },
+   "14": {
+    "x": 11083,
+    "C": 9059
+   },
+   "15": {
+    "x": 30567,
+    "C": 24846
+   },
+   "16": {
+    "x": 58943,
+    "C": 32768
+   },
+   "24": {
+    "x": 11020074,
+    "C": 15714846
+   },
+   "32": {
+    "x": 2497989437,
+    "C": 2906671616
+   },
+   "48": {
+    "x": 105991202930688,
+    "C": 158235185119232
+   },
+   "64": {
+    "x": 0,
+    "C": 9223372036854775808
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@21": true
+  },
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.var_max_slt",
+  "src": "InstCombineSelect.cpp:1463",
+  "lhs": "sel(slt(subnsw(SMAX, x), y), SMAX, add(x, y))",
+  "rhs": "sadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "poison flags",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.var_max_sle",
+  "src": "InstCombineSelect.cpp:1463",
+  "lhs": "sel(sle(subnsw(SMAX, x), y), SMAX, add(x, y))",
+  "rhs": "sadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "poison flags",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.var_min_sgt",
+  "src": "InstCombineSelect.cpp:1470",
+  "lhs": "sel(sgt(subnsw(SMIN, x), y), SMIN, add(x, y))",
+  "rhs": "sadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "poison flags",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.var_min_sge",
+  "src": "InstCombineSelect.cpp:1470",
+  "lhs": "sel(sge(subnsw(SMIN, x), y), SMIN, add(x, y))",
+  "rhs": "sadds(x, y)",
+  "pre": "",
+  "note": "",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "poison flags",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": true,
+  "lia_cex": null,
+  "fail_widths": [],
+  "cex": {},
+  "direct_confirms": {},
+  "consistent": true
+ },
+ {
+  "id": "sel.sadds.var_max/nonsw",
+  "src": "InstCombineSelect.cpp:1463",
+  "lhs": "sel(slt(sub(SMAX, x), y), SMAX, add(x, y))",
+  "rhs": "sadds(x, y)",
+  "pre": "",
+  "note": "control: without nsw on INT_MAX - X",
+  "frag": "out",
+  "reasons": [
+   "signed saturation",
+   "wrapping +/-",
+   "icmp/select"
+  ],
+  "n": 2,
+  "lia_all_h": false,
+  "lia_cex": {
+   "x": 1,
+   "y": 1,
+   "h__": 1
+  },
+  "lia_pow2": false,
+  "lia_pow2_cex": {
+   "x": 4398046511104,
+   "y": 8796093022206,
+   "h__": 4398046511104
+  },
+  "lia_from_w2": false,
+  "fail_widths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "cex": {
+   "1": {
+    "x": 1,
+    "y": 0
+   },
+   "2": {
+    "x": 2,
+    "y": 3
+   },
+   "3": {
+    "x": 6,
+    "y": 5
+   },
+   "4": {
+    "x": 9,
+    "y": 9
+   },
+   "5": {
+    "x": 18,
+    "y": 25
+   },
+   "6": {
+    "x": 32,
+    "y": 0
+   },
+   "7": {
+    "x": 96,
+    "y": 81
+   },
+   "8": {
+    "x": 154,
+    "y": 38
+   },
+   "9": {
+    "x": 320,
+    "y": 465
+   },
+   "10": {
+    "x": 576,
+    "y": 953
+   },
+   "11": {
+    "x": 1940,
+    "y": 132
+   },
+   "12": {
+    "x": 2304,
+    "y": 2476
+   },
+   "13": {
+    "x": 4627,
+    "y": 6760
+   },
+   "14": {
+    "x": 8192,
+    "y": 13971
+   },
+   "15": {
+    "x": 23851,
+    "y": 16543
+   },
+   "16": {
+    "x": 48598,
+    "y": 49744
+   },
+   "24": {
+    "x": 8522749,
+    "y": 548
+   },
+   "32": {
+    "x": 4277956024,
+    "y": 17050768
+   },
+   "48": {
+    "x": 238833769299968,
+    "y": 223820879915438
+   },
+   "64": {
+    "x": 13835058055282163712,
+    "y": 14397638422148855731
+   }
+  },
+  "direct_confirms": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true,
+   "10": true,
+   "11": true,
+   "12": true,
+   "13": true,
+   "14": true,
+   "15": true,
+   "16": true,
+   "24": true,
+   "32": true,
+   "48": true,
+   "64": true,
+   "lia@43": true
+  },
+  "consistent": true
+ }
+]

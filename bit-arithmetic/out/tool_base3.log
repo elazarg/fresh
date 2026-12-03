@@ -1,0 +1,2 @@
+cgtv15-ks-L3                       expect=upto:9  different    0.069s automaton                                smallest_width=10  | smallest width 10 witness confirmed by instances.evaluate: True; widths 1..9 hold (exhaustive or z3): [True, True, True, True, True, True, True, True,
+cgtv15-alg5-L3                     expect=upto:9  timeout     30.000s                                           | 

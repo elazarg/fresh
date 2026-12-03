@@ -1,0 +1,254 @@
+[
+  {
+    "id": "balance-01",
+    "nonempty": 1,
+    "empty": 1,
+    "width": 2,
+    "convex_width": 2
+  },
+  {
+    "id": "balance-02",
+    "nonempty": 0,
+    "empty": 1,
+    "width": 1,
+    "convex_width": 10
+  },
+  {
+    "id": "balance-03",
+    "nonempty": 2,
+    "empty": 1,
+    "width": 3,
+    "convex_width": 15
+  },
+  {
+    "id": "balance-04",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "convex_width": 12
+  },
+  {
+    "id": "balance-05",
+    "nonempty": 0,
+    "empty": 1,
+    "width": 1,
+    "convex_width": 1
+  },
+  {
+    "id": "balance-06",
+    "nonempty": 0,
+    "empty": 1,
+    "width": 1,
+    "convex_width": 1
+  },
+  {
+    "id": "balance-07",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "convex_width": 6
+  },
+  {
+    "id": "balance-08",
+    "nonempty": 11,
+    "empty": 1,
+    "width": 12,
+    "convex_width": 16
+  },
+  {
+    "id": "balance-09",
+    "nonempty": 4,
+    "empty": 1,
+    "width": 5,
+    "convex_width": 13
+  },
+  {
+    "id": "balance-10",
+    "nonempty": 8,
+    "empty": 1,
+    "width": 9,
+    "convex_width": 81
+  },
+  {
+    "id": "balance-11",
+    "nonempty": 0,
+    "empty": 1,
+    "width": 1,
+    "convex_width": 5
+  },
+  {
+    "id": "balance-12",
+    "nonempty": 11,
+    "empty": 1,
+    "width": 12,
+    "convex_width": 18
+  },
+  {
+    "id": "threshold-01",
+    "nonempty": 1,
+    "empty": 1,
+    "width": 2,
+    "convex_width": 2
+  },
+  {
+    "id": "threshold-02",
+    "nonempty": 7,
+    "empty": 0,
+    "width": 7,
+    "convex_width": 10
+  },
+  {
+    "id": "threshold-03",
+    "nonempty": 6,
+    "empty": 1,
+    "width": 7,
+    "convex_width": 7
+  },
+  {
+    "id": "threshold-04",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "convex_width": 8
+  },
+  {
+    "id": "threshold-05",
+    "nonempty": 1,
+    "empty": 0,
+    "width": 1,
+    "convex_width": 1
+  },
+  {
+    "id": "threshold-06",
+    "nonempty": 5,
+    "empty": 0,
+    "width": 5,
+    "convex_width": 9
+  },
+  {
+    "id": "threshold-07",
+    "nonempty": 4,
+    "empty": 1,
+    "width": 5,
+    "convex_width": 11
+  },
+  {
+    "id": "threshold-08",
+    "nonempty": 2,
+    "empty": 0,
+    "width": 2,
+    "convex_width": 2
+  },
+  {
+    "id": "threshold-09",
+    "nonempty": 8,
+    "empty": 0,
+    "width": 8,
+    "convex_width": 19
+  },
+  {
+    "id": "threshold-10",
+    "nonempty": 2,
+    "empty": 1,
+    "width": 3,
+    "convex_width": 4
+  },
+  {
+    "id": "threshold-11",
+    "nonempty": 4,
+    "empty": 1,
+    "width": 5,
+    "convex_width": 9
+  },
+  {
+    "id": "threshold-12",
+    "nonempty": 4,
+    "empty": 0,
+    "width": 4,
+    "convex_width": 8
+  },
+  {
+    "id": "brackets-01",
+    "nonempty": 7,
+    "empty": 1,
+    "width": 8,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-02",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": true
+  },
+  {
+    "id": "brackets-03",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": true
+  },
+  {
+    "id": "brackets-04",
+    "nonempty": 7,
+    "empty": 1,
+    "width": 8,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-05",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-06",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-07",
+    "nonempty": 7,
+    "empty": 1,
+    "width": 8,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-08",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": true
+  },
+  {
+    "id": "brackets-09",
+    "nonempty": 7,
+    "empty": 1,
+    "width": 8,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-10",
+    "nonempty": 7,
+    "empty": 1,
+    "width": 8,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-11",
+    "nonempty": 15,
+    "empty": 1,
+    "width": 16,
+    "histogram_suffices": false
+  },
+  {
+    "id": "brackets-12",
+    "nonempty": 3,
+    "empty": 1,
+    "width": 4,
+    "histogram_suffices": true
+  }
+]

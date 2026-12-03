@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={The distance a witness makes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Z}{\mathbb Z}
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\Large\bfseries The distance a witness makes}\\[3pt]
+{\large A geometry that changes by measuring itself}
+
+Let every point be an observer. Give the observers the current distances and ask
+each whether two specified points are equally far away. Define the next distance by
+\[
+ (\F d)(x,y)=\#\{z:d(x,z)\ne d(y,z)\}.
+\]
+This uses only equality of readings. It makes sense with arbitrary simultaneous
+readings as input. With a finite metric as input its output is again a metric.
+It is the Hamming distance between the two rows, and $x$ and $y$ themselves
+distinguish the rows when $x\ne y$. For a probability measure $\mu$, replace
+the count by the measure of the same set. This gives a pseudometric in general.
+For a uniform finite population of size $n$, dividing each output by $n$
+converts between the two conventions. A common positive rescaling of the input
+leaves all comparisons intact.
+
+\section{A clock whose distance histograms stand still}
+Use the eleven residues modulo 11. The distance from $i$ to $j$ depends on
+their difference up to sign. Set the diagonal to zero and read the other
+distances from the table. The first two rows describe spaces $A$ and $B$.
+\[
+\begin{array}{c|rrrrr}
+\text{difference up to sign}&1&2&3&4&5\\\hline
+ A&6&8&8&10&10\\
+ B=\F A&6&8&10&10&8\\
+ \F B&8&10&8&6&10
+\end{array}
+\]
+All three rows define metrics since the nonzero entries lie between 6 and 10.
+For a row $a$, each new entry at difference $g$ is obtained by comparing
+$a(i)$ and $a(i+g)$ for $i=0,\ldots,10$. The last row is $A$ with
+the residues relabelled by $i\mapsto3i$. Consequently the rule exchanges two
+shapes up to isometry. In either shape every point sees exactly two other
+points at distance 6, four at 8 and four at 10.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\foreach \x/\stepa/\stepb/\lab in {0/4/5/A,6/3/4/B}{
+\begin{scope}[xshift=\x cm]
+\foreach \i in {0,...,10} {\coordinate (v\i) at ({90-360*\i/11}:1.65);}
+\foreach \i in {0,...,10} {
+ \foreach \s in {\stepa,\stepb} {\pgfmathtruncatemacro{\j}{mod(\i+\s,11)}
+ \draw[black!38,line width=.55pt] (v\i)--(v\j);}
+}
+\ifnum\stepa=3 \draw[teal!80!black,line width=1.7pt] (v0)--(v3)--(v7)--cycle;\fi
+\foreach \i in {0,...,10} {\fill (v\i) circle (2pt);}
+\node at (0,-2.05) {Shape $\lab$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+The drawn edges have length 10 in the metric. In $A$ their steps are
+$\{\pm4,\pm5\}$ and no sum of two such steps lies in this set modulo 11.
+In $B$, the points $0,3,7$ form a triangle with all sides 10. There are eleven
+such unordered triangles in $B$. Three points can therefore detect a change
+that all the individual distance histograms miss.
+
+\newpage
+\section{How many points does it take to observe a tick?}
+Write $\Law_k(X)$ for the joint law of the full $k\times k$ distance matrix
+of $k$ independent uniform points in a single snapshot of $X$.
+The observer receives the matrix with its sample ordering. Persistent names
+or cross-time correspondences would give a different experiment.
+
+\begin{theorem}
+For every $r\ge0$ there are finite metric spaces $A_r,B_r$ on
+$11\cdot12^r$ points such that $\F A_r\cong B_r$ and $\F B_r\cong A_r$.
+The smallest $k$ for which $\Law_k(A_r)\ne\Law_k(B_r)$ is exactly
+$3^{r+1}$. At this $k$ a specified matrix occurs in $B_r$ and is impossible
+in $A_r$.
+\end{theorem}
+
+\textbf{Joining populations.}
+For equally large components of size $n$ and diameter at most $n$, keep
+their internal metrics and give points from different components distance
+$2n$. This is a metric. For a pair in one component, everyone outside
+it reports equality. For a pair in different components, precisely the
+observers in their two components distinguish them. Thus $\F$ updates each
+component independently and leaves the cross distance at $2n$. All joins
+below have at least two components and retain the diameter bound.
+
+\textbf{Construction.}
+Start with $A_0=A$ and $B_0=B$. For the next $A$, form four branches,
+indexed by the even-parity three-bit words $000,011,101,110$.
+A branch is the join of three slots, using the old $A$ for a zero and the old
+$B$ for a one. Join the four branches. For the next $B$, use the four
+odd-parity words. One tick complements all three bits and exchanges the
+two spaces up to isometry. This multiplies the population by twelve.
+
+\textbf{Blindness.}
+Suppose $\Law_\ell$ agrees for the old pair for every $1\le\ell<q$. Sample $k<3q$
+points in the new space by first choosing their slots $1,2,3$, then their
+branch words, then their positions inside the cells. The slot choices are
+uniform and independent of the branch words. Some slot index $j$ receives
+fewer than $q$ samples in total. Conditional on all slot choices, flip bit
+$j$ of every sampled branch word. This bijection gives the correct independent
+branch distribution in the other space and preserves all branch and slot
+coincidences. Given the addresses, sample positions are independent and
+uniform within their cells, and the addresses fix all cross-cell distances.
+Only cells in slot $j$ change type. Each such cell has fewer than $q$ samples,
+so its internal matrix has the same law in either type by the hypothesis.
+This proves equality of the complete matrix laws.
+
+\textbf{Detection.}
+Let $W$ be a $q$-point pattern possible only in the old $B$. Demand three
+copies of $W$, with every distance between different copies equal to $2n$.
+All samples must belong to one branch since cross-branch distances are $6n$.
+Each copy lies in one slot because the old diameter is at most $n<2n$.
+The cross-copy distance $2n$ forces three different slots, so the branch
+must be $111$. Only the odd space has this branch, and there the event has
+positive probability. For the base case $q=3$, $\Law_1$ is trivial and
+$\Law_2$ agrees by the common distance histogram, including distance zero.
+The eleven-point triangle gives the required pattern for $\Law_3$.
+
+At $r=1$ the test uses nine points. It asks for three triangles with sides 10
+and distance 22 between triangles. Its probability for the specified sample
+ordering is $6\,66^3/132^9$ in $B_1$ and zero in $A_1$. For eight points even
+the exact law of every matrix entry together is the same. At $r=2$ the first
+detecting sample has 27 points among 1,584.
+
+\newpage
+\section{A space whose next instant is inside each piece}
+Use probability of disagreement as the update. Let $a_t(g)$ be the integer
+eleven-point row after $t$ updates of the initial row $A$. Every $a_t$ has the
+same multiset of entries. Let $X=(\Z/11)^{\mathbb N}$ with independent uniform
+digits, numbered from zero. If $x$ and $y$ first differ at digit $j$, put
+\[
+ D_t(x,y)=11^{-(j+1)}a_{t+j}(x_j-y_j),\qquad D_t(x,x)=0.
+\]
+This is a compact metric. For a triple, consider the first digit where it
+splits. If all three digits differ, the triangle inequality is the one on the
+finite row. If only two digits differ, two distances agree and dominate the
+third. Cylinder diameters tend to zero, and a first difference at a fixed
+level gives a positive lower bound. Hence the metric gives the compact
+product topology.
+
+\begin{theorem}
+Updating $D_t$ and magnifying any one of its first-digit cylinders give the
+same measured metric space. More precisely, for every digit $i$,
+\[
+ (\F D_t)(x,y)=D_{t+1}(x,y)=11D_t(ix,iy),
+\]
+where $ix$ denotes prefixing $i$ to $x$. Magnification uses the conditional
+probability on the cylinder.
+\end{theorem}
+
+\begin{proof}
+An observer outside the shared prefix of length $j$ has equal distances to
+the two targets. Within the prefix, conditioning on the next digit gives
+eleven equiprobable cases. For either target digit, the observer's internal
+distance is strictly less than the distance to the other target, just as zero
+differs from a nonzero entry in the finite row. The other nine cases compare
+two entries in $a_{t+j}$. Thus the probability of disagreement is the prefix
+mass $11^{-j}$ times $a_{t+j+1}(x_j-y_j)/11$. This is $D_{t+1}$.
+Prefixing both targets by $i$ proves the second equality directly.
+\end{proof}
+
+This time step changes the isometry type. A triangle with all sides $10/11$
+is possible in the odd phase and impossible in the even phase. Every point
+nevertheless has the same distribution of distances to a random observer
+in both phases, simultaneously at every depth. At level $j$, the values
+$6,8,10$ divided by $11^{j+1}$ have respective masses $2,4,4$ divided
+by $11^{j+1}$. The first-digit pieces themselves are identifiable without
+coordinates as the classes $D_t(x,y)<1/11$. Thus an observer can take the
+magnification using the metric and measure alone.
+
+\textbf{A longer finite orbit.}
+On the residues modulo 23, use the symmetric row
+\[(14,16,14,10,14,14,14,14,14,14,16)\]
+at differences $1,\ldots,11$ and
+zero on the diagonal. There are 255 consecutive pairwise nonisometric
+snapshots. At tick 255 the initial shape returns by $i\mapsto3i$, and the
+original labelled matrix returns at tick 2,805. The finite certificate in
+\texttt{verify.py} iterates the stated rule exactly. It distinguishes the
+first 255 shapes by the multisets of triangle side lengths through one point.
+Translation invariance makes this statistic independent of the point.
+
+\newpage
+\section{What a stationary space permits}
+A stationary probability metric satisfies $d(x,y)=\mu\{z:d(x,z)\ne d(y,z)\}$.
+One example uses fair infinite binary strings and distance $2^{-j}$ for
+strings first differing at position $j$, starting at zero. Precisely the
+observers sharing the first $j$ digits distinguish them. This construction
+recovers the usual binary ultrametric. 
+
+\begin{theorem}
+Let $d$ be a metric and $\mu$ a Borel probability satisfying the stationarity
+equation. Every connected subset containing two distinct points has positive
+two-dimensional Hausdorff measure in $d$, and hence Hausdorff dimension at
+least two. Every rectifiable path is constant.
+\end{theorem}
+
+\begin{proof}
+Set $R(x)(z)=d(x,z)$ as an element of $L^1(\mu)$. The reverse triangle
+inequality bounds a change in this reading by $d(x,y)$. Stationarity says
+that a change occurs on a set of measure exactly $d(x,y)$. Hence
+\[
+  \|R(x)-R(y)\|_1\le d(x,y)^2.
+\]
+For $x\ne y$ the left-hand side is positive, since the integrand is positive
+on a set of positive measure. Fix one such $x$ and let
+$f(u)=\|R(u)-R(x)\|_1$. Then $|f(u)-f(v)|\le d(u,v)^2$.
+On a connected set containing $x,y$, the image covers the interval
+$[0,f(y)]$. Every countable cover of that set therefore has
+$\sum_i(\operatorname{diam} U_i)^2\ge f(y)>0$. Taking arbitrarily fine
+covers proves the Hausdorff measure assertion, up to the usual normalization.
+A finite-length path has an image of zero two-dimensional Hausdorff measure.
+\end{proof}
+
+The theorem allows any support for $\mu$. Can a compact connected space
+with at least two points and a full-support Borel probability satisfy the
+stationarity equation? The binary example is totally disconnected.
+The existence question is unresolved in this investigation.
+
+\section{Known ingredients and scope}
+The distinguishing observers form the classical resolving neighborhood of a
+pair. Hamming row distances, lexicographic metric products, and finite
+distance-matrix sample laws are established tools. Distance histograms can
+coincide for different spaces. The claims proved here concern feeding the
+comparison back as the entire next metric, the exact sampling threshold for
+the resulting two-cycle, and its realization by magnifying a single space.
+The sources checked do not establish publication priority.
+\href{https://doi.org/10.1016/j.disc.2011.05.039}{Arumugam and Mathew on fractional metric dimension},
+\href{https://arxiv.org/abs/1806.10908}{Rodr\'iguez-Vel\'azquez on lexicographic metrics},
+\href{https://arxiv.org/abs/1810.09646}{M\'emoli and Needham on distance distributions},
+and \href{https://arxiv.org/abs/2311.14550}{Vershik, Veprev and Zatitskii on matrix distributions}.
+Related reconstruction questions for leaf-induced subtree multidecks use
+different observables. \href{https://arxiv.org/abs/2311.02255}{Decks of rooted binary trees}.
+
+\textbf{Reproduction.} Run \texttt{python3 verify.py} beside this note.
+It checks the 11-point rows and triangle counts, both full 132-point updates,
+the nine-point witness counts, a direct 121-point count for the magnification
+identity, and the 23-point orbit. The proof gives equality for sample sizes
+up to eight at $r=1$ and the corresponding equality at every depth. The
+continuum statements also follow from the proofs above.
+\end{document}

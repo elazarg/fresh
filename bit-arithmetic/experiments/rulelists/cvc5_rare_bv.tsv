@@ -1,0 +1,20 @@
+# In-fragment rules of cvc5's RARE bit-vector rewrite database (src/theory/bv/rewrites*),
+# hand-instantiated: list variables xs/ys/zs taken empty or as one fresh variable each.
+bv-not-xor/0	~(x1 ^ x2)	~x1 ^ x2		cvc5 rewrites
+bv-not-xor/1	~(x1 ^ x2 ^ x3)	~x1 ^ x2 ^ x3		cvc5 rewrites
+bv-and-simplify-1/0	~x & x	0		cvc5 rewrites
+bv-and-simplify-1/1	a & ~x & b & x & c	0		cvc5 rewrites
+bv-and-simplify-2/1	a & x & b & ~x & c	0		cvc5 rewrites
+bv-or-simplify-1/0	~x | x	~0		cvc5 rewrites
+bv-or-simplify-1/1	a | ~x | b | x | c	~0		cvc5 rewrites
+bv-or-simplify-2/1	a | x | b | ~x | c	~0		cvc5 rewrites
+bv-xor-simplify-1/1	a ^ x ^ b ^ x ^ c	a ^ b ^ c		cvc5 rewrites
+bv-xor-simplify-2/1	a ^ x ^ b ^ ~x ^ c	~(a ^ b ^ c)		cvc5 rewrites
+bv-xor-simplify-3/1	a ^ ~x ^ b ^ x ^ c	~(a ^ b ^ c)		cvc5 rewrites
+bv-commutative-xor	x ^ y	y ^ x		cvc5 rewrites
+bv-commutative-add	x + y	y + x		cvc5 rewrites
+bv-sub-eliminate	x - y	x + (-y)		cvc5 rewrites-elimination
+bv-xor-duplicate	x ^ x	0		cvc5 rewrites
+bv-xor-ones/1	a ^ -1 ^ c	~(a ^ c)		cvc5 rewrites
+bv-xor-not	~x ^ ~y	x ^ y		cvc5 rewrites
+bv-not-idemp	~~x	x		cvc5 rewrites

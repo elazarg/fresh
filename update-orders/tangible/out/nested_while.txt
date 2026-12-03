@@ -1,0 +1,27 @@
+RPO, natural children (before #80030)
+  order [9, 8, 7, 1, 0, 6, 5, 2, 4, 3]
+  effective updates: 8 7 1 0 6 5 2 4 3 5 4 3 5 2 7 1 0   (21 block visits)
+    B7: (x [2, 3], y [-∞, 0])
+    B5: (x [2, 2], y [-∞, 2])
+    B2: (x [2, 2], y [-∞, 0])
+    B3: (x [2, 2], y [-∞, 1])
+    B1: (x [4, 4], y [-∞, 0])
+RPO, reversed children (ForwardDataflowWorklist today)
+  order [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+  effective updates: 8 7 6 5 4 3 5 4 3 5 2 7 1 0   (16 block visits)
+    B7: (x [2, 3], y [-∞, 0])
+    B5: (x [2, 2], y [-∞, 2])
+    B2: (x [2, 2], y [-∞, 0])
+    B3: (x [2, 2], y [-∞, 1])
+    B1: (x [4, 4], y [-∞, 0])
+interval WTO (WTODataflowWorklist)
+  order [9, 8, 7, 6, 1, 0, 5, 4, 2, 3]
+  effective updates: 8 7 6 1 0 5 4 2 3 5 4 3 5 2 7 1 0   (21 block visits)
+    B7: (x [2, 3], y [-∞, 0])
+    B5: (x [2, 2], y [-∞, 2])
+    B2: (x [2, 2], y [-∞, 0])
+    B3: (x [2, 2], y [-∞, 1])
+    B1: (x [4, 4], y [-∞, 0])
+free terms equal [0] vs [1]: False;  results equal: True
+free terms equal [0] vs [2]: True;  results equal: True
+free terms equal [1] vs [2]: False;  results equal: True

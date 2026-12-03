@@ -1,0 +1,16 @@
+\subsection*{How much of the certificate distribution has to survive?}
+
+Consider a very coarse observable $v(P)$, the number of feasible orders in which \emph{every} adjacent pair requires verification. The six orders of three unconstrained keys followed by a fixed largest key all have certificate size two. The six interleavings of two sorted pairs also have mean certificate size two, and both problems take three comparisons in the worst case. Yet in the latter problem two orders require checking every adjacency. Even equal answer counts, mean certificate sizes and worst-case discovery costs can carry different evidence.
+
+\begin{theorem}
+For nonempty posets of a fixed size $n$, two inputs give the same $v$ in every context built with ordinal sum and disjoint union exactly when their jump polynomials $J_P$ agree. Disjoint union with each of the antichains of sizes $0,\ldots,n-1$ already suffices to distinguish unequal polynomials.
+\end{theorem}
+\begin{proof}
+The two block rules compute $v$ after any substitution, since $J$ and $C$ determine each other at a known size and $v(P)=[t^{n-1}]J_P(t)$. For necessity, fix an extension $w$ and adjoin $k$ fresh mutually incomparable labels, with no relations to $P$. The old word has $r=n-1-j_P(w)$ gaps between comparable neighbors. Every such gap must receive a new label to make every adjacency compulsory. In the $n+1$ gaps of the word, including its ends, distribute these required labels and any extras, then permute the new labels. Thus if $A_k$ is the added antichain and $A_0$ is empty,
+\[
+ (1-z)^{n+1}\sum_{k\ge0}\frac{v(P\parallel A_k)}{k!}z^k
+       =\sum_w z^{n-1-j_P(w)} .
+\]
+For each old word the left-hand series before multiplication has contribution $z^r/(1-z)^{n+1}$ by the gap construction. The polynomial on the right is the reversed jump histogram. Its degree is at most $n-1$, so the stated finite list of observations recovers every coefficient.
+\end{proof}
+The surrounding computation here is simply a supply of fresh labels. They expose every coefficient of an otherwise hidden distribution using the same final question each time.

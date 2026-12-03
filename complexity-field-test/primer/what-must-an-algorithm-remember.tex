@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.84in,top=.67in,bottom=.75in,footskip=.32in]{geometry}
+\usepackage{newpxtext}
+\usepackage{amsmath,newpxmath}
+\usepackage[scale=.96]{sourcesanspro}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F35}
+\definecolor{label}{HTML}{00665E}
+\definecolor{muted}{HTML}{42565B}
+\definecolor{rulecolor}{HTML}{B5C7C5}
+\hypersetup{colorlinks=true,urlcolor=label,pdftitle={What must an algorithm remember?},pdfsubject={Distinguishable futures and exact streaming memory}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\small\color{muted}Distinguishable futures and exact streaming memory}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage\,/\,2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\tabcolsep}{9pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{27}{30}\selectfont #1\par}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{label}#1\par}\vspace{-4pt}}
+\newcommand{\ruleline}{\par\vspace{1pt}{\color{rulecolor}\hrule height .6pt}\vspace{5pt}}
+\newcommand{\lit}[1]{{\sffamily\bfseries #1}}
+\begin{document}\color{ink}
+\titleline{What must an algorithm remember?}
+\vspace{2pt}
+A streaming algorithm has read part of its input. What is the shortest message its next stage needs to answer correctly, whatever arrives next?
+\ruleline
+\sect{One definition gives both halves of a memory proof}
+Fix the output $f$ and a finite alphabet. At a cut, $t$ symbols have arrived and $h$ remain. Assume every length-$h$ suffix is legal after every prefix. Each past $x$ defines a function on those suffixes, its \emph{residual},
+\[
+                      R_x(y)=f(xy), \qquad |y|=h.
+\]
+Two pasts can share a state exactly when their functions agree. If they differ, some suffix forces different answers. If they agree, store the common function. After reading $a$, update by restricting the function to suffixes beginning with $a$, since $R_{xa}(z)=R_x(az)$.
+    
+Thus $W$ distinct residuals require exactly $\lceil\log_2 W\rceil$ bits at the cut. We count fixed-length state retained between arrivals in a deterministic, exact pass, with the position known. The time and scratch space needed to compute an update are separate costs.
+
+\sect{What the future can repair}
+Read $+1$, $0$ and $-1$ symbols. Decide whether the final sum is zero. After 100 arrivals the running sum can have 201 values. If only two arrivals remain, a sum of $+2$ can still succeed, but only on $(-1,-1)$. Every sum outside $[-2,2]$ fails on every remaining input.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Past sum & $-2$ & $-1$ & $0$ & $1$ & $2$ & Any other\\
+Future sum required & $2$ & $1$ & $0$ & $-1$ & $-2$ & Impossible\\
+\bottomrule
+\end{tabular}
+\end{center}
+Five live sums have different accepting futures. The other 196 share one rejection state. Keeping the running sum takes 8 bits at this cut. The decision takes \lit{3 bits} for six states.
+
+The calculation generalizes. Let $A$ be the set of sums the past can produce and $B$ the set the future can produce. Each element of $A\cap(-B)$ has its own accepting futures. Add one rejecting state if any element of $A$ lies outside $-B$. Taking the size of this intersection and adding that indicator gives the exact state count.
+
+\sect{What the research adds}
+The starting point is Myhill--Nerode equivalence, also familiar from deterministic one-way communication. The research task is to find a mathematical object that represents the residuals, derive a prediction from it, and test that prediction on new problems. For prior work on bounded continuations see \href{https://arxiv.org/abs/1507.03393}{Schneider and Borchmann (2017).}
+
+\sect{A held-out problem gives a lower bound}
+In AtCoder's \emph{Switch Seats}, a row contains two copies of each label. Count pairs of labels for which both couples sit apart but could both sit together by rearranging their four seats. Encode a perfect matching $M$ on $2m$ labels as a list of its pairs, following each pair with two copies of a fresh dummy label. Use matching $Q$ and fresh dummies in the second half. Every such suffix is legal after every matching prefix.
+
+The dummies already sit together. For two real couples to qualify, their four seats must form two adjacent pairs, one in each half. Thus the answer is exactly $|M\cap Q|$. The suffix $Q=M$ gives $m$ for that prefix and less for every other matching. There are $(2m-1)(2m-3)\cdots 1$ distinguishable prefixes. With $N=4m$ labels this forces $\Theta(N\log N)$ one-pass bits, attained by storing the row.  \href{https://atcoder.jp/contests/abc399/tasks/abc399_d?lang=en}{AtCoder problem.}
+
+\newpage
+\titleline{Why 302 graph summaries reduce to 24}
+\vspace{2pt}
+Take three vertices with arcs $A\to B$, $B\to C$, $C\to A$ and a loop at each vertex. Start empty. Each arrival inserts a copy of one arc. At the end, can you arrange all the inserted arcs into one closed tour? We ask for a yes/no answer.
+\ruleline
+\sect{A familiar sufficient summary}
+The directed Euler criterion suggests storing each vertex's outdegree minus indegree (its \emph{balance}), together with the weak components of the vertices touched so far. A tour exists when all balances vanish and all touched vertices belong to one component. \href{https://algs4.cs.princeton.edu/code/edu/princeton/cs/algs4/DirectedEulerianCycle.java.html}{Princeton's directed Euler tour criterion.}
+
+\sect{A prediction with three arrivals remaining}
+Count which balances a suffix can repair.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+\item \lit{18 live nonzero balances.} Three slots hold 20 possible triples of nonloop counts (nonnegative triples summing to at most three). Triples give the same balance exactly when they differ by complete laps. Only $(0,0,0)$ and $(1,1,1)$ coincide, leaving 19 balances including zero. Each nonzero one can be canceled by a prefix of six arcs. Reverse each nonloop suffix arc with the other two sides, and pad with loops. Any balanced graph that uses a nonloop arc uses all three sides, so connectivity is automatic here.
+\item \lit{5 ways for a zero balance to matter.} A prefix containing a full lap accepts every balanced suffix. A prefix made of loops at just $A$, $B$ or $C$ can also succeed on a loop-only suffix precisely at that vertex. A prefix with loops at multiple vertices needs a future lap. These are five distinct behaviors. Loop-only suffixes separate them, and a future lap keeps each live.
+\item \lit{1 common rejection.} Every balance beyond repair gives the same answer on every suffix. Six copies of $A\to B$ already reach such a state.
+\end{enumerate}
+Therefore the prediction is \lit{24 states for every $t\ge6$} when three arcs remain. More past input keeps generating new degree vectors, yet the list of possible repairs has stopped growing.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Past arcs, with three still to come & 3 & 6 & 12\\
+Reachable balance-and-component summaries & 32 & 95 & 302\\
+Distinct answer functions & 18 & 24 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 12 arrivals the conventional summary needs \lit{9 bits} even if perfectly packed. The decision needs \lit{5}. To check the prediction, we enumerated prefix and suffix arc multisets, constructed a candidate tour for each combined graph, verified its arc counts, and counted distinct answer rows. 
+
+Automaton minimization can recover each entry at a chosen length. The proof gives the plateau for every longer prefix. Updating the compressed state efficiently requires a separate analysis.
+
+\sect{When composition also saves work}
+In AtCoder's \emph{Stone XOR}, partition bags into groups and XOR the group sums. Take six bags of sizes $1,2,3,4,5,6$ and six of sizes $32(2,3,4,6,9,11)$. The small bags total $21<32$, so no group sum carries into the high bits. Every partition restricts to a partition of each family, and any two such partitions can be realized by keeping their groups separate. On this input the direct search examines 4,213,597 partitions. Two six-bag searches examine $203+203$ and combine $11\times16$ distinct partial results, producing exactly the same 176 values. \href{https://atcoder.jp/contests/abc390/editorial/12048?lang=en}{Official search algorithm.}
+\end{document}

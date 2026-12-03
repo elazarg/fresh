@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=.85in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdftitle={What two starting states can see in a ring of random maps}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\Large\bfseries #1}\par}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\titleline{What two starting states can see in a ring of random maps}
+\emph{Research notes, 25 November 2026}
+
+An observer has access to the four labelled inputs and outputs of a device. Inside are three independent, uniformly random functions. The first design maps four states into two, then into three, then back into four. The second design exchanges the hidden stages. The functions are drawn once and stay fixed on every lap and for every starting state. Write $F$ for the composite return map.
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=.67cm,>=Stealth,
+  state/.style={circle,draw,inner sep=2pt,minimum size=6.3mm}]
+\foreach \y/\lab/\a/\b in {1/A/2/3,0/B/3/2}{
+  \node[anchor=east] at (-.35,\y) {Design \lab};
+  \node[state] (x\lab) at (0,\y) {4};
+  \node[state] (a\lab) at (1,\y) {\a};
+  \node[state] (b\lab) at (2,\y) {\b};
+  \node[state] (y\lab) at (3,\y) {4};
+  \draw[->] (x\lab)--(a\lab); \draw[->] (a\lab)--(b\lab);
+  \draw[->] (b\lab)--(y\lab);
+}
+\node[anchor=south] at (0,1.52) {input};
+\node[anchor=south] at (1.5,1.52) {hidden};
+\node[anchor=south] at (3,1.52) {return};
+\end{tikzpicture}
+\end{center}
+
+\textbf{One starting state gives zero information about the swap.}
+Even if an observer follows $z,F(z),F^2(z),\ldots$ forever and records every label, the entire sequence has exactly the same distribution under the two designs. This holds for arbitrary permutations of the hidden sizes.
+
+\textbf{Two starting states detect the swap in two laps.}
+Launch 0 and 1 on the same device. Write $u=F(0)$ and $v=F(1)$. When $u,v$ are distinct and both fresh, meaning outside $\{0,1\}$, give a score of $+1$ if both second outputs are $u$. Give $-1$ if the second outputs are $u,v$ in that order. Give zero in all other cases.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Hidden capacities in traversal order & $\Pr(+1)$ & $\Pr(-1)$ & mean score\\
+\midrule
+2 then 3 & $1/96$ & $1/96$ & $0$\\
+3 then 2 & $5/432$ & $1/108$ & $1/432$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total variation distance between the complete two-lap readouts is $1/432$. With four distinct starting states observed for one lap it is $1/36$. With three starting states observed for one lap it is zero. For equal prior odds the best possible guess of the design from two starts and two laps succeeds with probability $433/864$, about $50.116\%$. The information is real and small. These are differences between laws over randomly drawn devices. An individual device can have a return map possible under either design.
+
+The next two pages prove the one-orbit blind spot, an inverse formula for the hidden sizes, and the four-query order test. The last page explains how the experiment arose from the word problem for cyclic graph updates. The computations use integer counts of all 9,216 and 10,368 assignments of local functions in the two designs.
+
+\newpage
+\titleline{One orbit determines a symmetric polynomial}
+
+Let $q_0=s$ be the number of observable states. A lap passes through sets of sizes $q_1,\ldots,q_{m-1}$ and returns to the original set. For $j\ge1$, write
+\[
+ A_j(q)=\frac{(q)_j}{q^j},\qquad B_j=\prod_{i=0}^{m-1} A_j(q_i),
+\]
+where $(q)_j$ is a falling factorial and $A_j(q)=0$ for $j>q$. Set $z_j=F^j(z_0)$ for a fixed seed. Counting at each layer gives
+\begin{align*}
+ p_j&=\Pr(\text{first positive return to }z_0\text{ at lap }j)=B_j/s,\\
+ D_j&=\Pr(z_0,\ldots,z_j\text{ all distinct})=(1-j/s)B_j .
+\end{align*}
+Indeed, distinct root inputs following $j$ traversals must have distinct labels at each hidden layer for their outputs to be distinct. For the first return, choose $j-1$ different new root labels and close the last edge at $z_0$. There are $(s-1)_{j-1}$ such choices. At hidden layer $i$ choose $(q_i)_j$ ordered distinct labels. The specified map values cost $(\prod_i q_i)^{-j}$. For survival, use $(s-1)_j$ choices at the root instead. For $j>s$ both probabilities vanish.
+
+For a first collision at lap $j$ back to $z_h$, $1\le h<j$, each of these $j-1$ older noninitial labels has the same probability. To see this, condition on the fully exposed first $j-1$ traversals with distinct root outputs. At a fresh hidden lookup, hitting any particular old traversal is equally likely and forces its root output. If every hidden lookup stays fresh, the final root lookup is uniform. Thus each such first collision has mass $(D_{j-1}-D_j-p_j)/(j-1)$ for $j>1$, with $D_0=1$. Symmetry under root relabelling fixing $z_0$ determines the distribution of the distinct labels along each possible orbit. The first repeated label determines its entire future. This proves invariance under hidden permutations, including when arbitrarily many laps are observed.
+
+\textbf{An inverse experiment.} Measure the exact ensemble return probabilities $R_d=\Pr(F^d(z_0)=z_0)$. Since $R_d=\sum_{j\mid d}p_j$, recover $p_j$ recursively by subtracting proper-divisor contributions. Wherever $p_h>0$,
+\[
+ \frac{p_{h+1}}{p_h}=P(h),\qquad P(x)=\prod_{i=0}^{m-1}(1-x/q_i).
+\]
+If $m$ is known and $\min_i q_i\ge m$, the measurements $R_1,\ldots,R_{m+1}$ give $P(1),\ldots,P(m)$. With $P(0)=1$ these determine the polynomial. Its roots are all the capacities with multiplicities. For $(4,3,5)$ the return fractions are $1/4,7/20,13/50,7/20$. Interpolation gives $60P(x)=60-47x+12x^2-x^3$. This is exact identification from the law. Sensitivity to sampling error is a separate question.
+
+The size hypothesis matters. A binary root sees exactly the same distribution of its \emph{whole return map} on rings $(2,3,10)$ and $(2,4,5)$. Two distinct inputs survive separately with probability $B_2=3/10$ on both. By independent input and output relabelling, each permutation then has mass $3/20$ and each constant map has mass $7/20$.
+
+\newpage
+\titleline{Why the fourth query sees order}
+
+A fresh random map into $q$ states sends $r$ distinct inputs to any specified equality partition with $k$ blocks with probability $(q)_k/q^r$. Once two labels coincide, every subsequent map carries them together. This partition process is the finite occupancy calculation used in the discrete Wright--Fisher genealogy. [\href{https://pubmed.ncbi.nlm.nih.gov/29655651/}{Single and simultaneous binary mergers}]
+
+For at most three inputs, the complete partition law is determined by pairwise distinctness and all-three distinctness. Specifically, any given pair survives with probability $\prod_i A_2(q_i)$, and all three survive with probability $\prod_i A_3(q_i)$. Exchangeability then fixes the probabilities of the three labelled pair collisions and the triple collision. Conditional on a partition, the distinct output labels are uniform without replacement. Hence permuting any layers preserves the one-lap law on up to three distinct seeds.
+
+For four distinct inputs, let $K=(a-1)(b-1)(a-b)/(a^3 b^3)$. Send the four through layers of sizes $a,b$, and subtract the probability for the opposite order. The signed difference \emph{for each particular labelled partition} is
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Block sizes & $1+1+1+1$ & $2+1+1$ & $3+1$ & $2+2$ & $4$\\
+Difference & 0 & 0 & $K$ & $-K$ & $-K$\\
+Number of partitions & 1 & 6 & 4 & 3 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification, a given final partition $\tau$ with $k$ blocks has probability
+\[
+ \sum_{j=k}^{4} n_{\tau,j}\frac{(a)_j}{a^4}\frac{(b)_k}{b^j},
+\]
+where $n_{\tau,j}$ counts its refinements into $j$ blocks. The refinement counts for $j=2,3,4$ are $1,3,1$ for a triple and singleton and $1,2,1$ for a pair of pairs. Substitution and exchange of $a,b$ gives the table. A final layer of size $s$ preserves two groups with probability $A_2(s)$, so multiplies all differences by $A_2(s)$, including the one-block entry by conservation of total probability.
+
+\textbf{Exact readout distances.} Put $c=|K|A_2(s)$ for an observable alphabet $s\ge4$ and two hidden layers. Summing absolute differences gives $\TV_{4\text{ seeds},1\text{ lap}}=4c$. For two seeds followed for two laps, transcripts using at most three distinct input queries have identical probabilities by the three-input result. All others start with two fresh distinct outputs $u,v$. Fix those labels. Every admissible partition separates the first two inputs, and assigning the two output labels has probability $1/[s(s-1)]$ for a two-block partition. Two of the $3+1$ partitions and two of the $2+2$ partitions separate the seeds. Summing over $(s-2)(s-3)$ choices gives
+\[
+ \TV_{2\text{ seeds},2\text{ laps}}
+       =2c\frac{(s-2)(s-3)}{s(s-1)} .
+\]
+This is positive for every $s\ge4$, $a,b\ge2$, $a\ne b$. For $s\le3$ the law of the entire return map is invariant, since one can query every input at once. More generally any adaptive transcript with at most three queries specifies map values at at most three particular inputs. Its probability is given by the three-input law. Four evaluations are therefore necessary as well as sufficient. The low-degree transition has a related polynomial description in the eigenstructure of Bernstein operators. [\href{https://doi.org/10.1006/jath.2000.3464}{Cooper and Waldron}]
+
+\newpage
+\titleline{Which graph updates can any finite observer distinguish?}
+
+Use a finite simple oriented graph, with no loops or opposite arrows. A word lists updates in chronological order. On firing $v$, replace its state by a function of its out-neighbours. The Hecke--Kiselman relations in this convention are idempotence, commutation of non-neighbours and $aba=bab=ba$ for $a\to b$. Each update system satisfies them directly. Graham gives the free-term construction and the history-reconstruction argument for the acyclic case. The following extension permits directed cycles. [\href{https://hexagonmath.org/2611.00861v1}{Graham}, \href{https://arxiv.org/abs/1904.10745}{Aragona and D'Andrea, Lemma 2.1}]
+
+\textbf{Walk criterion.} Two words are equal in the presented monoid exactly when their reversals contain the same directed walks as scattered subsequences. Each unequal pair has a separating finite local system.
+
+\emph{Proof.} Start at typed initial symbols. A firing stores a tree whose root is its vertex and whose children are the trees it reads, with slots labelled by neighbour. In a shortest word, between successive firings of a vertex there is a firing of an incoming and of an outgoing neighbour, by the elementary cancellation lemma. Give an initial symbol size zero and a constructed tree size one plus the sum of its children's sizes. Chronological induction shows that every firing strictly increases that vertex's size. At a repeat, child sizes never decreased and an outgoing neighbour has strictly grown since the last firing. Every overwritten tree was read before being overwritten, by the intervening incoming neighbour. Following such reads forward ends in a final coordinate. Consequently the distinct constructed subtrees of each type in the final tuple are precisely its firing history, ordered by size.
+
+In a reader's tree, the child for $b$ names the last firing of $b$ before that event, or the initial symbol. This determines the order of all events on adjacent vertices as well as each vertex's own order. Any two linear extensions of that dependence order differ by swaps of independent events. Thus identical final trees imply identical elements after choosing shortest representatives.
+
+A walk $v_1\cdots v_j$ traces constructed nodes from the final root $v_1$ precisely when $v_j\cdots v_1$ is an input subsequence. Descent chooses the latest available matching firing each time, which succeeds whenever any such match exists. The set of walks determines the tree, since each missing child in a prescribed slot is its typed initial symbol. For a separating walk, truncate all trees just below its last inspected node. Bounded-depth trees over the finite graph form finite local state sets, with truncation after each firing. This realizes the separation. $\square$
+
+On a DAG each witness visits every vertex at most once. A single bit per vertex suffices for each pair. Initialize bits to zero, set the last vertex of the witness to one on firing, and let each preceding vertex copy the next one's bit. Record the first vertex. The choice of walk depends on the pair.
+
+On a directed $m$-cycle with $i\to i+1\pmod m$, repeat the sweep $m-1,\ldots,0$. After $k\ge1$ sweeps the tree depths at vertex $i$ are $mk-i$. The shortest walk separating $k$ sweeps from $k+1$ has $m(k-1)+2$ vertices. At a fixed root 0, a random probe length with $\Pr(L>h)=\rho^h$ separates $k$ and $k+d$ sweeps with probability $\rho^{mk}(1-\rho^{md})$ for $0<\rho<1$. Under independent random binary local maps, the same root distinguishes these schedules with probability $2^{-m-1}$ for odd $d$ and zero for even $d$. Indeed a composite of binary maps is either constant or a permutation. All maps must be permutations for a toggle, and half those composites toggle. Thus for adjacent sweeps the depth observer's signal decays to zero while the binary observer's signal stays fixed.
+
+{\small \textbf{Checks and provenance.} \texttt{python3 walks.py} compares walk sets against the published cancellation normal form on 15,289 graph/word cases. \texttt{python3 rings.py} counts function assignments exactly. Directed-walk tests are related to \href{https://arxiv.org/abs/1804.10459}{Simon's subword congruence}. Cyclic multipartite random maps have an established \href{https://arxiv.org/abs/2609.30191}{enumerative literature}. The identification and protocol calculations here are direct derivations. Publication priority remains unverified.}
+\end{document}

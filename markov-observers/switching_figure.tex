@@ -1,0 +1,66 @@
+\documentclass[border=14pt]{standalone}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand*\familydefault{\sfdefault}
+\definecolor{stateone}{HTML}{12665C}
+\definecolor{statetwo}{HTML}{B5482D}
+\definecolor{ink}{HTML}{23323A}
+\definecolor{softgray}{HTML}{DCE2E2}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\sffamily]
+\node[anchor=west,font=\Large\bfseries] at (-1,5.55) {Which start does state 3 favor?};
+\node[anchor=west] at (-1,5.02) {Each phase slows one edge. Both directions of each edge have the same rate.};
+\foreach \x/\phase/\weak in {1.2/1/12,5.75/2/23,10.3/3/13} {
+  \begin{scope}[xshift=\x cm,yshift=3.9cm]
+    \coordinate (s1) at (-.64,-.40);
+    \coordinate (s2) at (.64,-.40);
+    \coordinate (s3) at (0,.56);
+    \foreach \a/\b in {1/2,2/3,1/3} {
+      \ifnum\a\b=\weak
+        \draw[ink!65,dashed,line width=1pt] (s\a) -- (s\b);
+      \else
+        \draw[ink,line width=2.1pt] (s\a) -- (s\b);
+      \fi
+    }
+    \foreach \a in {1,2,3}
+      \node[circle,draw=ink,fill=white,inner sep=1.7pt,font=\small] at (s\a) {\a};
+    \node[font=\small] at (0,-.83) {Phase \phase};
+  \end{scope}
+}
+\node[anchor=west,font=\small] at (-1,2.54) {Dashed edge is slow. One period visits all three phases, left to right.};
+\pgfmathsetmacro{\thetaDeg}{acos(115/128)}
+\gdef\firstcoords{}
+\gdef\secondcoords{}
+\foreach \m in {1,...,20}{
+  \pgfmathsetmacro{\phaseSine}{sin(\m*\thetaDeg)}
+  \pgfmathsetmacro{\loggap}{-\m*ln(512)/ln(10)+ln(abs(1.125*\phaseSine/sin(\thetaDeg)))/ln(10)}
+  \ifdim\phaseSine pt>0pt
+    \xdef\firstcoords{\firstcoords (\m,\loggap)}
+  \else
+    \xdef\secondcoords{\secondcoords (\m,\loggap)}
+  \fi
+}
+\begin{axis}[
+   at={(0cm,-2.55cm)},anchor=south west,width=13cm,height=5.55cm,
+   xmin=.5,xmax=20.5,ymin=-57,ymax=0,
+   xtick={1,4,7,10,13,16,19},ytick={0,-10,-20,-30,-40,-50},
+   xlabel={Completed periods},ylabel={$\log_{10}|F_m|$},
+   axis line style={ink!55},tick style={ink!55},ymajorgrids,grid style={softgray},
+   legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white,font=\small},
+   legend cell align=left]
+   \edef\plotfirst{\noexpand\addplot[only marks,mark=*,mark size=2.7pt,stateone] coordinates {\firstcoords};}
+   \plotfirst
+   \addlegendentry{Start 1 more likely}
+   \edef\plotsecond{\noexpand\addplot[only marks,mark=triangle*,mark size=3.4pt,statetwo] coordinates {\secondcoords};}
+   \plotsecond
+   \addlegendentry{Start 2 more likely}
+\end{axis}
+\node[anchor=north west,align=left,text width=13.7cm,font=\small] at (-1,-3.45)
+  {The two starts have equal prior odds. $F_m$ is the probability of seeing state 3 from start 1
+   minus that probability from start 2. At period seven the sign changes, with
+   $F_7\approx -1.13\times10^{-20}$. Parameters are $\eta=\log 2$ and $\lambda=3\log 2$.};
+\end{tikzpicture}
+\end{document}

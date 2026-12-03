@@ -1,0 +1,10 @@
+  KFOL K=3 +consts, all unary term functions: 131 functions x 1 non-test points: union formula fails 0 times
+  KFOL K=3 +perms +consts, all unary term functions: 751 functions x 1 non-test points: union formula fails 0 times
+  KFOL K=4 +consts, all unary term functions: 6575 functions x 5 non-test points: union formula fails 0 times
+   KFOL K=4 +perms +consts: more than 60000 1-ary term functions
+  KFOL K=3 +perms +consts, binary terms of size <= 4: 1387 functions x 13 non-test points: union formula fails 0 times
+  hash collisions met (resolved by exact comparison of rows): 0
+
+real	1m26.701s
+user	1m25.261s
+sys	0m0.546s

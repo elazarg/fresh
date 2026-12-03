@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=250mm,left=19mm,right=19mm,top=18mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,mathtools,amsthm,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{microtype,titlesec,xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The higher-order point packing coefficient of a periodic point set},pdfauthor={},pdfsubject={Conjecture 5.5 of Widdowson and Kurlin}}
+\urlstyle{same}
+\titleformat{\section}{\large\sffamily\bfseries}{\thesection}{.68em}{}
+\titlespacing*{\section}{0pt}{1.7ex plus .3ex}{.7ex}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\PDD}{PDD}
+\DeclareMathOperator{\PPC}{PPC}
+\DeclareMathOperator{\vol}{vol}
+\setlength{\parindent}{1em}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\begin{document}
+{\noindent\sffamily\bfseries\fontsize{18}{21}\selectfont
+The higher-order point packing coefficient\\of a periodic point set\par}
+\vspace{1em}
+\noindent\citet[Conjecture~5.5]{WK} ask whether the $k$th column average $a(h,k)$ of $\PDD^{\{h\}}(S;k)$, divided by $(h!k)^{1/(nh)}$, has a limit. For the full-rank periodic sets of their Theorem~5.1, the limit is a universal multiple of the ordinary point packing coefficient. The same limit holds in each row.
+
+Let $S=M+\Lambda\subset\R^n$ have $m$ motif points in a fundamental cell of volume $D$ for the rank-$n$ lattice $\Lambda$. Write $\rho=m/D$. For $x=(x_1,\ldots,x_h)\in(\R^n)^h$ and $x_0=0$, define
+\[
+ F_h(x)=\binom{h+1}{2}^{-1}\sum_{0\le i<j\le h}|x_i-x_j|,
+ \qquad v_{n,h}=\vol_{nh}\{x:F_h(x)\le1\}.
+\]
+At $p\in S$, let $a(p;h,k)$ be the $k$th smallest value of $F_h(q_1-p,\ldots,q_h-p)$ over unordered $h$-element subsets of $S\setminus\{p\}$, counting multiplicities.
+
+\medskip
+\noindent\textbf{Theorem.}\enspace\textit{For fixed $h\ge1$, uniformly over $p\in S$ and $k\ge1$,}
+\[
+ a(p;h,k)= (\rho^h v_{n,h})^{-1/(nh)} (h!k)^{1/(nh)} + O_{S,h}(1).
+\]
+\textit{Consequently, writing $V_n$ for the Euclidean unit ball volume,}
+\[
+ \lim_{k\to\infty}\frac{a(h,k)}{(h!k)^{1/(nh)}}
+ =\PPC(S;h)
+ =\PPC(S)\left(\frac{V_n^h}{v_{n,h}}\right)^{1/(nh)},\qquad
+ \PPC(S)=(\rho V_n)^{-1/n}.
+\]
+\textit{For $n\ge2$ the additive error in the first formula tends to zero as $k\to\infty$.}
+
+\paragraph{Proof of the bounded-error estimate.}
+Set $d=nh$ and $K=\{F_h\le1\}$. The function $F_h$ is a norm on $(\R^n)^h$ by the triangle inequality and the presence of every $|x_i|$ in the sum. Thus $K$ is a bounded convex body of positive volume. First count ordered tuples, allowing repetitions and the root. For each of the $m^h$ choices of motif labels the displacement tuples constitute a translate of $\Lambda^h$, of covolume $D^h$.
+
+We use the elementary cell estimate for dilates of a fixed body \citep[cf.][]{Davenport}. Let $L$ bound $F_h$ on a bounded fundamental parallelepiped of $\Lambda^h$ based at zero. For any translate of the product lattice, the cells based at its points in $RK$ cover $(R-L)K$ and lie in $(R+L)K$ for $R\ge L$. Their number is therefore $v_{n,h}R^d/D^h+O(R^{d-1})$, uniformly in the translate.
+
+If $F_h\le R$, every site is within $\binom{h+1}{2}R$ of $p$. This ball contains $O_{S,h}((1+R)^n)$ sites. An equality $q_i=q_j$ or $q_i=p$ leaves at most $h-1$ free sites, so excluding all such tuples costs $O_{S,h}((1+R)^{n(h-1)})$. Summing over the translates and dividing by $h!$ gives the count of admissible unordered subsets,
+\[
+ N_p(R)=A R^d+O_{S,h}((1+R)^{d-1}), \qquad A=\rho^h v_{n,h}/h!.
+\]
+For a sufficiently large constant $C$, this bounds $N_p(R)$ between $A\max(R-C,0)^d$ and $A(R+C)^d$ for all $R\ge0$. Since $a(p;h,k)=\inf\{R:N_p(R)\ge k\}$, it differs from $(k/A)^{1/d}$ by at most $C$, including at ties. Averaging over the motif preserves this bound.\unskip\nobreak\hspace{.6em plus 1fill}\qedsymbol
+
+\clearpage
+\section*{The additive error in dimension at least two}
+We prove the last assertion of the theorem. By \citet[Corollary~C and the following remark]{BB}, counting lattice points in a translate of $RK$ gives a volume error $o(R^{d-1})$ if $K$ has no facets. Here a facet is a support face of dimension $d-1$.
+
+In fact every support face $G$ of $K$ has dimension at most $h-1$. Fix $x$ in its relative interior. For any $y\in G$ distinct from $x$, there are $z\in G$ and $0<t<1$ with $x=ty+(1-t)z$. Since $F_h$ is one at all three points, equality holds in every Euclidean triangle inequality used to bound $F_h(x)$ by $tF_h(y)+(1-t)F_h(z)$. In particular
+\[
+ |x_i|=t|y_i|+(1-t)|z_i|,\qquad 1\le i\le h.
+\]
+Thus $y_i\in\R x_i$, with $y_i=0$ when $x_i=0$. The whole face lies in $\prod_i\R x_i$, a linear space of dimension at most $h$. Its intersection with the supporting hyperplane has dimension at most $h-1$, since the hyperplane misses the origin. For $n\ge2$ this excludes facets in dimension $d=nh$.
+
+The sharper lattice estimate applies to each of the finitely many product-lattice translates. The excluded tuples contribute $O(R^{d-n})=o(R^{d-1})$. Consequently $N_p(R)=AR^d+o(R^{d-1})$. For any fixed $\varepsilon>0$, the counts at $(k/A)^{1/d}-\varepsilon$ and $(k/A)^{1/d}+\varepsilon$ bracket $k$ for all sufficiently large $k$, with the first count strictly less than $k$. This proves the $o(1)$ remainder, uniformly over the finitely many motif roots.
+
+For $h\ge2$, set $u_j=(h!j)^{1/d}$ and $c=(\rho^h v_{n,h})^{-1/d}$. The least-squares coefficient in \citet[Definition~5.6(a)]{WK} satisfies
+\[
+ c(S;h,k)-c=\frac{\sum_{j=1}^k u_j\,[a(h,j)-cu_j]}{\sum_{j=1}^k u_j^2}
+            =o(k^{-1/d}).
+\]
+Indeed the bracket tends to zero, and the sums of $u_j$ and $u_j^2$ have orders $k^{1+1/d}$ and $k^{1+2/d}$. Hence the fitted endpoint deviation $a(h,k)-c(S;h,k)u_k$ tends to zero for $n\ge2$, as in Fig.~8 of \citet{WK}.
+
+For $h=1$, \citet{WK} set $c(S;1,k)=\PPC(S)$ for all $k$. In this case the theorem above gives $a(1,k)-\PPC(S)k^{1/n}=o(1)$ directly for $n\ge2$.
+
+\section*{Evaluation of the coefficient}
+For $h=1$ we have $v_{n,1}=V_n$, recovering the ordinary point packing coefficient. For $h=2$ the unit body consists of pairs $(x,y)$ with $|x|+|y|+|x-y|\le3$. At $r=|x|\le3/2$, the section in $y$ is an ellipsoid with foci $0,x$, semiaxis $(3-r)/2$ along $x$, and perpendicular semiaxes $\sqrt{9-6r}/2$. Polar integration gives
+\[
+\begin{aligned}
+ v_{n,2}
+ &=\frac{nV_n^2}{2^n}\int_0^{3/2} r^{n-1}(3-r)(9-6r)^{(n-1)/2}\,dr\\
+ &=nV_n^2\left(\frac94\right)^n\frac{2n+1}{3n+1}
+       \mathrm B\!\left(n,\frac{n+1}{2}\right),
+\end{aligned}
+\]
+where the second line follows by $r=3t/2$ and $\mathrm B$ is Euler's beta function. In particular $v_{2,2}=27\pi^2/14$. Every full-rank periodic point set in the plane thus has
+\[
+ \PPC(S;2)=\left(\frac{14}{27}\right)^{1/4}\PPC(S).
+\]
+
+\clearpage
+\section*{The line and periodic sets of lower rank}
+\paragraph{All orders on the line.}
+Put $H=\binom{h+1}{2}$. Ordering the $h$ labeled sites and the root partitions $\R^h$ into $(h+1)!$ chambers up to boundaries. On each chamber the gaps $g_1,\ldots,g_h$ between successive sites have unit Jacobian because the root is fixed. The sum of the distances is $\sum_{i=1}^h i(h+1-i)g_i$. The part of the chamber where this sum is at most $H$ is a simplex of volume $H^h/(h!)^3$. Hence
+\[
+ v_{1,h}=\frac{(h+1)H^h}{(h!)^2}.
+\]
+For $S=\Z$ and $h=2$, every triangle of diameter at most $s\in\Z_{\ge2}$ has average at most $2s/3$. There are exactly $k_s=3\binom{s}{2}$ such triangles at the root, by its three possible ranks and the two positive integer gaps with sum at most $s$. At $k_s$, the actual average $2s/3$ exceeds the leading term $(2/3)\sqrt{s(s-1)}$ by an amount tending to $1/3$. The bounded remainder in the theorem is sharp in general.
+
+\paragraph{Lower-rank periodicity.}
+The finite cell diameter in Theorem~5.1 presupposes full rank. For a rank-$\ell$ lattice in $\R^n$, $1\le\ell<n$, project onto its span and let $\rho_\ell$ be $m$ divided by its intrinsic covolume. The projected displacements for each fixed choice of motif labels still form a single product-lattice translate, counted separately for each choice. Projection changes each pair distance by at most the diameter of the motif projected onto the perpendicular space. Thus the product-body counting radii shift by a bounded amount. The same proof, excluding coincidences of actual sites, gives
+\[
+ a(p;h,k)=(\rho_\ell^h v_{\ell,h})^{-1/(\ell h)}(h!k)^{1/(\ell h)}+O_{S,h}(1).
+\]
+For such sets the ratio with the ambient exponent $1/(nh)$ tends to $+\infty$.
+
+\begingroup
+\small
+\setlength{\bibsep}{.2ex}
+\begin{thebibliography}{3}
+\bibitem[Betke and B{\"o}r{\"o}czky(1999)]{BB}
+Betke U, B{\"o}r{\"o}czky K Jr (1999) Asymptotic formulae for the lattice point enumerator. \textit{Canad J Math} \textbf{51}, 225--249. \href{https://doi.org/10.4153/CJM-1999-012-9}{doi:10.4153/CJM-1999-012-9}.
+\bibitem[Davenport(1951)]{Davenport}
+Davenport H (1951) On a principle of Lipschitz. \textit{J London Math Soc} \textbf{26}, 179--183. \href{https://doi.org/10.1112/jlms/s1-26.3.179}{doi:10.1112/jlms/s1-26.3.179}.
+\bibitem[Widdowson and Kurlin(2027)]{WK}
+Widdowson D, Kurlin V (2027) Higher-order, generically complete, continuous, and polynomial-time invariants of crystalline materials. \textit{Comput Appl Math} \textbf{46}, article 67. \href{https://doi.org/10.1007/s40314-026-03905-z}{doi:10.1007/s40314-026-03905-z}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

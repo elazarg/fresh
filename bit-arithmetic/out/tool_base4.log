@@ -1,0 +1,10 @@
+phi-affine-2                       expect=all     proved       0.002s automaton                                 | random 200x16 widths ok
+phi-affine-3                       expect=all     proved       0.005s automaton                                 | random 200x16 widths ok
+phi-affine-4                       expect=all     proved       0.013s automaton                                 | random 200x16 widths ok
+phi-affine-5                       expect=all     proved       0.031s automaton                                 | random 200x16 widths ok
+phi-affine-6                       expect=all     proved       0.116s automaton                                 | random 200x16 widths ok
+phi-affine-7                       expect=all     proved       0.577s automaton                                 | random 200x16 widths ok
+phi-affine-8                       expect=all     proved       2.723s automaton                                 | random 200x16 widths ok
+phi-affine-9                       expect=all     proved       9.265s automaton                                 | random 200x16 widths ok
+psi-affine-2-flipped               expect=false   different    0.002s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True
+psi-affine-3-flipped               expect=false   different    0.001s automaton                                smallest_width=1  | smallest width 1 witness confirmed by instances.evaluate: True

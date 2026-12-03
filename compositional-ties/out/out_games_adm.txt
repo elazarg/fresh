@@ -1,0 +1,9 @@
+K=3: reachable reduced (Omega,L) states: 115; observations: 7; 1.1s
+K=3: syntactic classes of 'outcomes of SPE in undominated strategies': 19; 2.2s
+   distinct (admissible set, SPE set, leaf set) triples: 31 ; max classes inside one triple: 1
+   bare observation composes: False
+   witness: 1 and *1(1,0) both have admissible set [1] ; after *0 with 2 : [1, 2] vs [1]
+
+real	0m2.411s
+user	0m2.324s
+sys	0m0.020s

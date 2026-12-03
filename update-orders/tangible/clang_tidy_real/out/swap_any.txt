@@ -1,0 +1,6 @@
+other fz006 {'m2v18': ['A2', 'A3', 'A4', 'S'], 'm2v19': ['A2', 'A3', 'A4', 'S'], 'm3v18': [], 'm3v19': ['A2', 'A3', 'A4', 'S']}
+swap fz037 {'m2v18': ['A1', 'A2', 'A5', 'S'], 'm2v19': [], 'm3v18': [], 'm3v19': ['A1', 'A2', 'A5', 'S']}
+   1  exact swap (one form hits the visit limit)
+  55  order-insensitive in both versions
+   1  other
+   3  timeout

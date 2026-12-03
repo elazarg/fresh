@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={Finite mean response without knowing the load or size law}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Finite mean response without knowing the load or size law}
+\author{Working proof for independent review}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+One causal policy for a single-server Poisson queue has finite stationary mean response for every integrable service law and every load below one under a fixed pause penalty. It uses neither job sizes nor load estimates. The rule also works for independent, initially unobserved pause durations with finite second moment, without knowing their law. If both service and pause durations have infinite second moments, no stationary policy can serve the queue with finite mean response. For fixed pause cost, response time has precisely the same finite positive moments as job size. For unobserved random blocking costs we identify exactly which response moments are achievable. The rule recursively processes arrivals collected within each service quantum. Increasing the quantum with recursion depth makes the expected population decay geometrically in deep generations. Controlling the waits of jobs collected in the same quantum is the additional step needed to bound mean response.
+\end{abstract}
+\paragraph{Model.} Arrivals form a Poisson process of rate $0<\lambda<\infty$. Independent positive service requirements $S$ have mean $\mu<\infty$ and $\rho=\lambda\mu<1$. The server runs at unit speed. Interrupting an unfinished job blocks all service for $V\ge0$ time and preserves completed work. Resumption and dispatch after completion are free. Successive $V$ are iid, independent of the input, and their realizations are unavailable before commitment. A policy must eventually finish every arrival. Mean response is the stationary arrival-average time from release to completion. The rule can interrupt at quantum boundaries and uses a fixed time unit $q_0>0$.
+
+\begin{theorem}
+The same size-blind, work-conserving rule has finite stationary mean response for every $\lambda,S,V$ as above with $\E V^2<\infty$. Its only parameter is $q_0$. More generally, for each real $p>0$ there exists a stationary causal policy with $\E T^p<\infty$ precisely when
+\[
+  \E S^p<\infty \quad\text{and}\quad
+  \bigl(\E S^{p+1}<\infty\ \text{or}\ \E V^{p+1}<\infty\bigr).
+\]
+Our single rule achieves this whenever $\E S^p$ and $\E V^{p+1}$ are finite. In particular, for a fixed pause cost its response has exactly the same finite positive moments as the service law.
+\end{theorem}
+
+\paragraph{Policy.} The first job after an idle period has depth zero. At depth $d$, give a job up to $q_d=(d+1)q_0$ units of uninterrupted useful service. Collect arrivals during that chunk. If the job survives and the list is nonempty, pause the job and append arrivals during the pause to the same list. If the job completes, record departure immediately. Handle the list in arrival order at depth $d+1$, recursively draining each listed job's entire family before starting its next sibling. Then give the original job its next chunk if it is unfinished. With an empty list it continues immediately. Children formed in a final chunk also have depth $d+1$. Depth records ancestry, including completed parents. A stack of job IDs and depths, with FIFO order within each collected list, suffices. The rule sees arrivals, elapsed service, completion signals and the end of a pause.
+
+\paragraph{Family construction.} A job's children are the arrivals during its own useful service and its charged pauses. Future increments at each chunk start and pause initiation are fresh Poisson increments. Equivalently, give each job independent random streams for its successive chunks, pauses and arrivals, attaching fresh independent marks and streams to its children. Expose the resulting tree in execution order. Conditional on the count and arrival offsets within a list, its children's hidden sizes and future streams are fresh. Potential generations can be constructed to each finite depth before almost-sure clearance is established.
+
+Write $a_d$ for the expected time spent on a depth-$d$ job's own service and charged pauses, and $m_d$ for its expected number of children. Fix the parent's hidden size and the history at a chunk start. Its useful chunk length $u\le q_d$ and whether this chunk is terminal are now determined. Take an independent candidate penalty $V'$, and let $N$ be a fresh Poisson process. Write $I$ for the indicator that this chunk is nonterminal and $N(u)>0$. Its actual duration and count are
+\[
+ U=u+I V',\qquad K=N(u)+I\bigl(N(u+V')-N(u)\bigr).
+\]
+The increment after $u$, conditional on $V'$, is independent of $N(u)$. Consequently $\E K=\lambda u+\lambda\E[I V']=\lambda\E U$ under the fixed history and size. In particular, with a positive deterministic penalty and a nonterminal chunk, $U=u$ forces $K=0$. The identity uses independent increments at the decision boundary. It only gives equality of first moments. A job of size $x$ has finitely many chunks and at most $x/q_d$ pauses. Summing yields
+\[
+ a_d\le\mu(1+\E V/q_d),\qquad m_d=\lambda a_d\le\rho(1+\E V/q_d).
+\]
+For any $r\in(\rho,1)$, $m_d\le r$ at all sufficiently large depths. For the population $Z_d$ of generation $d$ descended from the root, $\E Z_d=\prod_{i<d}m_i\le C r^d$ for a finite instance-dependent $C$. The tree has finite mean size, hence is finite almost surely. Let $H_d$ be the expected time from a fresh depth-$d$ job's start until its whole family drains. Summing the expected work across generations gives
+\[
+ H_d=\sum_{j\ge0}a_{d+j}\prod_{i=d}^{d+j-1}m_i,\qquad H=\sup_d H_d<\infty .
+\]
+The $a_i$ are bounded, the deep tail is geometric, and only finitely many shallow starting depths remain. The regeneration cycle has finite mean duration. For deterministic $V=q_0=v$, the product telescopes and gives $\E Z_d\le(d+1)\rho^d$ and $H\le\mu(2-\rho)/(1-\rho)^2$.
+
+\paragraph{Mean response.} In one chunk and its possible pause let $K$ count the arriving children and $U$ be the duration until their list closes. Given the parent's size and the past at chunk start, dominate $U$ by $Q=q_d+V'$ for a fresh candidate penalty drawn independently and concealed from the policy. On the fresh arrival stream $K\le N(Q)$, with $N$ Poisson of rate $\lambda$ independent of $V'$. Hence
+\[
+ \E[KU]\le\lambda\E Q^2,\qquad
+ \E K\le\lambda\E Q,\qquad
+ \E[K(K-1)]\le\lambda^2\E Q^2 .
+\]
+Each child waits first until its list closes, then for the families of its earlier siblings. Its time from service start until completion is bounded by its own family duration. The expected sum of response times for the list is therefore at most
+\[
+ B_d=\lambda\E Q^2+H\bigl(\lambda\E Q+\tfrac12\lambda^2\E Q^2\bigr).
+\]
+The children's hidden sizes and future family durations are independent of the list that collected them. There are at most $1+S/q_d$ chunks per parent. Conditional on $S=x$, apply the uniform $B_d$ estimate at the start of each potential chunk, including the last. The expected sum of response times for all jobs in a busy period is at most
+\[
+ H+\sum_{d\ge0}\E Z_d\,(1+\mu/q_d)B_d<\infty .
+\]
+Indeed $B_d=O((d+1)^2)$ when $\E V^2<\infty$. The $j$th child's pathwise bound is $U+\sum_{i=1}^jY_i$, where $Y_i$ is the family duration of the $i$th job in the list. All jobs except the root occur in exactly one list. Each cycle from one idle-to-busy arrival up to (and excluding) the next contains its root and all its descendants. The cycle has finite mean duration $1/\lambda+H_0$ and finite mean arrival count $\E M=\sum_d\E Z_d$. For the stationary arrival (Palm) law and every $p>0$, renewal reward applied to bounded marks gives
+\[
+ \E_{\rm arr}\min(T^p,b)
+ =\frac{\E\big[\sum_{i=1}^M\min(T_i^p,b)\big]}{\E M}.
+\]
+Let $b\uparrow\infty$ by monotone convergence. This ratio counts every position in every list, including arrivals during a pause. A finite expected cycle reward therefore suffices even when cycle length has infinite second moment. At fixed $\lambda,\mu,q_0$ and first two pause moments the mean bound is uniform over all service laws of mean $\mu$.
+
+\paragraph{Necessity for random pauses.} If $\E S^2<\infty$, first-come first-served has finite mean response by the M/G/1 waiting-time formula. Suppose both second moments are infinite and some stationary policy serves the queue with finite mean response. Let $\alpha$ be its intensity of pause commitments. At positive intensity, Poisson arrivals see the residual blocked time by PASTA. Each disjoint pause contributes at least $\min(V,M)^2/2$ to its time integral, counting only the first $\min(V,M)$ units. Independence of the mark at commitment gives $\E T\ge\alpha\E[\min(V,M)^2]/2$ for every $M$, a contradiction. The intensity is finite since the disjoint pauses occupy at least $\alpha\E[\min(V,1)]$ of calendar time. At zero intensity there are almost surely no pauses in stationarity. Every job receives uninterrupted service. Its start intensity is $\lambda$, and the service marks at starts have their arrival law by flow balance for every bounded mark class, even under size-dependent reordering. The same residual argument gives $\E T\ge\lambda\E[\min(S,M)^2]/2$ for every $M$, again a contradiction. This completes the existence criterion. It is a per-law existence statement. Observing each realized pause cost before committing changes the argument.
+
+\paragraph{Proof for higher real moments.}
+Fix real $p>1$ with $\E S^p,\E V^{p+1}<\infty$. Let $A$ and $K_*$ be a parent's total active time and its total number of direct children, over all its chunks. Uniformly in depth, $\E(A+K_*)^p$ is bounded. Indeed, conditional on $S=x$, expose the Poisson arrivals on the parent's $x$ useful service units and a fresh candidate pause and Poisson stream for every possible full quantum. Then $A$ is bounded by $x+\sum_{i=1}^{\lfloor x/q_0\rfloor}V_i$, and $K_*$ by the count on those useful units and candidate pauses. Conditional on $x$ and the candidate durations, that dominating count is Poisson with mean $\lambda(x+\sum_i V_i)$. The elementary inequality $(\sum_{i=1}^n v_i)^p\le n^{p-1}\sum_i v_i^p$ and $\E[\operatorname{Poisson}(u)^p]\le C_p(1+u)^p$ give the claimed uniform bound after averaging over $S$. The Poisson inequality follows by applying the integer moment polynomial at $\lceil p\rceil$ and Jensen before averaging over its random mean.
+
+Let $h_{d,D}^{(j)}$ be the $j$th moment of total family duration at depth $d$, truncating after depth $D$. At depth $D+1$ the duration is zero. We show $h_{d,D}^{(p)}$ is bounded uniformly in $d,D$, using the previously established first moment and induction in unit steps on the real order. Write $s=p-1$. For $s\ge1$ assume the uniform $s$th bound by induction. Conditional on $(A,K_*)=(a,n)$, family duration is $Z=a+\sum_{i=1}^n Y_i$ with iid child durations. Put $Z_i=Z-Y_i$ and $w=1+a+n$. Then $\E Z^s,\E Z_i^s\le C_s w^s$ by Jensen for $s\le1$ and Minkowski for $s>1$. Also $\E Z_i\le Cw$. Expectations in this calculation condition on $(a,n)$.
+
+Expand $Z^p=aZ^s+\sum_i Y_i(Y_i+Z_i)^s$. For $0<s\le1$, subadditivity bounds each summand by $Y_i^p+Y_iZ_i^s$. For $s>1$, the mean value theorem gives $(y+z)^s\le y^s+C_s(y^{s-1}z+z^s)$ for $y,z\ge0$. Since $Y_i$ and $Z_i$ are independent, the extra terms after summing have expectation at most $C n w^s$ in the first case and $C n(w+w^s)$ in the second. Including $a\E Z^s$, the total above $n\E Y_1^p$ is at most $C_p w^p$ (interpret the pure-child sum as zero at $n=0$). Consequently $h_{d,D}^{(p)}\le m_d h_{d+1,D}^{(p)}+C_p'$ since $\E w^p$ is uniformly bounded. Iteration gives the uniform bound by $\sup_d\sum_{l\ge0}\prod_{i=d}^{d+l-1}m_i<\infty$. This covers $1<p\le2$ first and then each successive unit interval. Pass to the full tree by monotone convergence.
+
+Within one sibling list of size $K$, every child's response is bounded by $U+\sum_{i=1}^K Y_i$ where $Y_i$ are the independent child family durations. The expected sum of their $p$th powers is at most
+\[
+ 2^{p-1}\left(\lambda\E Q^{p+1}
+       + \sup_d h_d^{(p)}\,\E[N(Q)^{p+1}]\right)=O((d+1)^{p+1}).
+\]
+Here $KU^p\le N(Q)Q^p$, and conditional on the list, $\E[(\sum Y_i)^p]\le K^p\sup_d h_d^{(p)}$. Summing the same polynomial bound over chunks and generations gives a finite regenerative $p$th response reward. This proves sufficiency for our rule. For the other branch, when $\E S^{p+1}<\infty$, the stationary FCFS waiting time is a geometric sum of independent equilibrium residual service times by the Pollaczek--Khinchine representation. Each summand has finite $p$th moment and so does the geometric sum. For necessity, $T\ge S$. At positive pause intensity the time integral of the $p$th power of residual pause is at least $\min(V,M)^{p+1}/(p+1)$ per pause. At zero intensity the analogous service bound uses $\min(S,M)^{p+1}/(p+1)$. The same stationarity argument as for the mean proves both directions.
+
+\paragraph{Fractional orders below one.}
+For $0<p<1$, $\E V^{p+1}<\infty$ still implies finite mean family duration by the generation bound, which only uses $\E V$. In the list estimate use subadditivity of the $p$th power and $\E[(\sum_{i=1}^K Y_i)^p\mid K]\le(KH)^p$ by concavity. The terms $\lambda\E Q^{p+1}$ and $H^p\E[N(Q)^{p+1}]$ are finite and polynomial in $d$, so the regenerative $p$th reward is finite. In the FCFS branch use subadditivity in the geometric-sum representation. The residual lower bounds need no mean response assumption. For completeness, in a proper stationary system serving every job, matching each arrival of a given size class to its service start preserves intensity without any delay moment. Write $I_j=[j,j+1)$. Sum the expected counts of matched pairs with first coordinate in $I_0$ and second in $I_j$ over $j\in\mathbb Z$. Stationarity equates each summand with the count from $I_{-j}$ to $I_0$. This also proves equality of the start intensities of a pause and its eventual restore.
+
+\paragraph{Charging for resumption as well.}
+Suppose resuming a previously paused job also blocks the server for a fresh duration $R$, independent of all past observations, arrivals, service marks and pause costs. The existence criterion holds at every real $p>0$ with $\E[(V+R)^{p+1}]$ in place of $\E V^{p+1}$. To see sufficiency, start the next chunk of a returning parent with its restore cost. Collect arrivals during restore, useful service and the possible new pause in one list. Commit to an uninterrupted useful chunk after restore. Each restore pairs with a distinct pause of this parent, so $a_d\le\mu(1+(\E V+\E R)/q_d)$, and a fresh dominating interval for the list is $Q=R'+q_d+V'$. Both estimates used above follow. For the higher-moment argument, assign each potential full quantum a candidate pair of independent pause and restore durations with its own Poisson streams. The sum dominating total active time and the count dominating direct offspring then have the same bounds with the pair cost in place of the pause cost. For necessity, matching pauses with subsequent restorations gives equal intensities by the stationary interval-count argument above. If either blocking mark has infinite $(p+1)$st moment and positive start intensity, its residual alone gives infinite $p$th response moment. With zero intensity the nonpreemptive lower bound applies. Thus the theorem covers fixed costs charged at both ends of an interruption as well. Dispatch of a fresh job at a completion remains free. A mandatory cost $c$ on every new job would already require $\lambda(\mu+c)\le1$ by work balance.
+
+\paragraph{Relation to the open problem.} 
+\href{https://ziv.codes/scully_open_2019/scully_open_2019.pdf}{Scully (2019), \emph{Ensuring Finite Mean Response Time}}, asks the existence question and suggests a queue-length-dependent PLCFS rule. This construction gives an affirmative existence proof in the fixed pause-only model. The performance of that particular conjectured rule and the optimum mean response remain open here. The load-dependent quantum condition in \href{https://ziv.codes/scully_how_2021/scully_how_2021.pdf}{Scully and Harchol-Balter (2021), Section 5}, concerns periodic checkpoints. The fixed-quantum comparator in our earlier pause-only note likewise needs a load bound. \href{https://arxiv.org/abs/2605.01522}{Ramakrishna, Peng and Scully (2026)} analyze priority policies with stochastic interruption overhead. Historical priority for this existence theorem and the random-penalty criterion remains to be established.
+\paragraph{Arrival-triggered version.}
+The finite-mean guarantee also holds in a version that permits a pause only when a new request arrives. After starting or resuming a job, collect arrivals and run it until either completion or the first new arrival after $q_d$ useful units. In the latter case charge a pause and process the collected list, including that triggering arrival and arrivals during overhead. Every pause still follows at least $q_d$ useful units. On each useful segment, the end is a bounded stopping time conditional on the parent's size. Poisson compensation gives the same identity $m_d=\lambda a_d$ by summing over its segments, counting the triggering arrival in its parent's list. For the waiting bound, dominate the length of one list-forming interval by $q_d+E+V'$, where $E$ is exponential of rate $\lambda$. Its count is dominated by $N_q+1+N_{V'}$, where $N_q$ counts arrivals in $q_d$ time and $N_{V'}$ counts those during a candidate pause immediately following the triggering arrival. These bounds use a fresh candidate stream even if service completes early. Each dominating variable has second moment $O((d+1)^2)$ when $\E V^2<\infty$. Cauchy--Schwarz gives the same order for $\E[KU]$, and $\E[K^2]$ has this order directly. The rest of the generation and response proof applies.
+
+\paragraph{Computing stationary mean response.}
+For the timer policy, the family decomposition also computes the stationary mean for a fully specified law. At depth $d$ put $q=q_d$, $J=\lceil S/q\rceil-1$, $\ell=S-Jq$, and $p=1-e^{-\lambda q}$. Here $J$ counts nonterminal chunks. The following expectations per parent describe its active time $a$, direct offspring in nonterminal chunks $u$, and the sum $b$ of the children's waits from their arrivals until their respective lists close:
+\[
+\begin{split}
+ a&=\mu+p\,\E V\,\E J,\qquad u=\lambda(q+p\E V)\E J,\\
+ b&=\lambda\bigl[\E[\ell^2]/2+\E J\,(q^2/2+q\E V+p\E[V^2]/2)\bigr].
+\end{split}
+\]
+In a nonterminal chunk, $N\sim{\rm Poisson}(\lambda q)$ arrivals trigger an extra $V$ time when $N>0$. The arrivals from the chunk also wait out that overhead, yielding the $q\E V$ term. Expanding the second factorial moment of the list size for each chunk gives $\E\sum_{\rm lists}\binom K2=\lambda b$. Put $m=\lambda a$. With $G_d$ the expected sum of response times in a family whose root starts immediately, and $F_d$ its mean number of jobs, the exact recursions are
+\[
+ H_d=a+mH_{d+1},\quad F_d=1+m F_{d+1},\quad
+ G_d=a+b+(u+\lambda b)H_{d+1}+mG_{d+1}.
+\]
+The root waits for children of its nonterminal chunks. Children wait for earlier siblings' families in every list. Their subsequent family response sums are counted in $mG_{d+1}$. At any depth with $q_d\ge\max S$, no further descendant can interrupt. There $H_d=\mu/(1-\rho)$, $F_d=1/(1-\rho)$ and $G_d/F_d=\mu+\lambda\E[S^2]/(2(1-\rho))$, directly from the same equations. Backward substitution yields the mean $G_0/F_0$. A chronological Poisson replay with regenerative error estimates provides an independent numerical check for bounded examples.
+
+\paragraph{A certified infinite-variance example.}
+Take $\Pr(S=2^j)=2/3^{j+1}$ for $j=0,1,\ldots$, $\lambda=3/8$ and $V=q_0=1$. Then $\mu=2$, $\rho=3/4$ and $\E S^p<\infty$ exactly for $p<\log_2 3$. The moment theorem gives this same cutoff for $T$, including divergence at equality. FCFS has infinite mean delay. For the depth policy, with physical time in units of the pause cost, the recursions give
+\[
+   9.918587615564\ \le\ \E_{\rm arr}T\ \le\ 9.918587615565 .
+\]
+Here is a finite certificate accounting for the full service law. At depth $D=192$, use $0\le H_D\le H=\mu(2-\rho)/(1-\rho)^2$. The preceding list bound gives $B_d\le b_*(d+2)^2$ with $b_*=\lambda+H(\lambda+\lambda^2/2)$. The expected generation size $j$ levels below a depth-$D$ root is at most $(j+1)\rho^j$. Its total response reward thus satisfies
+\[
+ 0\le G_D\le H+(1+\mu)b_*(D+2)^2
+        (1+4\rho+\rho^2)/(1-\rho)^4 .
+\]
+This uses $D+j+2\le(D+2)(j+1)$ and the geometric sum of $(j+1)^3\rho^j$. Iterate the positive recursions backward for $H,G$. At each quantum $q$, sum the first 48 service atoms for the final chunk $\ell$. The remaining mass is exactly $3^{-48}$ and $1\le\ell\le q$. Bound both $\E\ell$ and $\E\ell^2$ this way and use $\E J=(2-\E\ell)/q$, which includes the exact mean of the tail. The alternating exponential series at $3/8$ through terms 21 and 20 bounds $e^{-3/8}$ below and above; multiplication then bounds $e^{-3q/8}$. Rational interval operations with outward rounding complete the computation. Finally $F_0=1+\lambda H_0$ by summing the offspring identities across generations. Dividing the bounds on $G_0$ by the opposite bounds on $F_0$ gives the displayed interval. The accompanying \texttt{check\_depth\_heavy\_tail.py} implements these steps.
+\end{document}
+

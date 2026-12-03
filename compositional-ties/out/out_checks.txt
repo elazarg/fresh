@@ -1,0 +1,35 @@
+(a) Sankoff DP = exhaustive search on 1561 trees (4 matrices)
+(b) k=2, costs (p,q) coprime, p<=q<=7: syntactic index = p+q+1; bare set composes iff p=q
+(c) 60 random weighted trees (<= 8 vertices): tie sets compose, optimum-supported, reachable tie sets = all paths, relaxed slack = distance to the tie set
+(d) 300 random unit-Lipschitz tables (2-4 states): tie sets compose, equal to the Boolean rule, and the whole slack vector is the Boolean-run value
+(d') random tables with entries in 0..2 (swing 2), 3 states: tie sets fail to compose in 263 of 300
+(e) counterexamples (term, optimal root states, cost, check):
+   ts/tv 1:2 on (A,G,C,T): sets 15, syntactic classes 33
+       ('0', [0], 0, 'brute-force checked')
+       ('N(N(3,0),N(2,0))', [0], 4, 'brute-force checked')
+       ('N(0,2)', [0, 2], 2, 'brute-force checked')
+       ('N(N(N(3,0),N(2,0)),2)', [2], 5, 'brute-force checked')
+   k=2 costs 1,2: sets 3, syntactic classes 4
+       ('0', [0], 0, 'brute-force checked')
+       ('N(1,0)', [0], 1, 'brute-force checked')
+       ('N(0,1)', [0], 1, 'brute-force checked')
+       ('N(N(1,0),1)', [0, 1], 2, 'brute-force checked')
+   C5: sets 31, syntactic classes 51
+       ('0', [0], 0, 'brute-force checked')
+       ('N(N(3,0),N(2,0))', [0], 4, 'brute-force checked')
+       ('N(0,2)', [0, 1, 2], 2, 'brute-force checked')
+       ('N(N(N(3,0),N(2,0)),2)', [2], 5, 'brute-force checked')
+   K_{2,3}: sets 19, syntactic classes 21
+       ('0', [0], 0, 'brute-force checked')
+       ('N(N(4,0),N(3,2))', [0], 3, 'brute-force checked')
+       ('N(0,1)', [0, 1, 2, 3, 4], 2, 'brute-force checked')
+       ('N(N(N(4,0),N(3,2)),1)', [1], 4, 'brute-force checked')
+   K5 minus an edge: sets 31, syntactic classes 33
+       ('0', [0], 0, 'brute-force checked')
+       ('N(N(N(3,0),N(2,1)),N(4,0))', [0], 4, 'brute-force checked')
+       ('N(0,1)', [0, 1, 2, 3, 4], 2, 'brute-force checked')
+       ('N(N(N(N(3,0),N(2,1)),N(4,0)),1)', [1], 5, 'brute-force checked')
+
+real	0m3.305s
+user	0m2.704s
+sys	0m0.094s

@@ -1,0 +1,21 @@
+id	seed	prompt	reader	rank	decision	reason
+V01	shadow price	harder	A	9	reserve	The triple isolates a genuine sign effect, but the single-cycle question looks close to a standard determinant computation.
+V02	carry	open	A	5	investigate	The value-six example makes the storage obstruction tangible, and carry-stable endpoints give a broader test than sitewise sparsity.
+V03	hollow	open	A	2	fund	The one-hole example shows why the order of growth matters, and bounded seeds make a growing protected interval a sharp construction problem.
+V04	twist	open	A	3	fund	The pentagon separates dial reachability from the distance needed to realize it, and the two-weight restriction gives the latter question bite.
+V05	aftertaste	harder	A	1	fund	The four-vertex example makes deletion order consequential, and pivot diagonals give a concrete way to test whether interleavings admit a shared-edge recursion.
+V06	carry	harder	A	8	investigate	The chip cap gives a clean finite test for the value-six example, but the proposed lower-bound family has little guidance beyond disconnection itself.
+V07	hollow	harder	A	10	reserve	Padding gives a clear test for jamming, but the hand exercise leaves the additional obstruction largely unspecified.
+V08	twist	harder	A	6	investigate	The two-particle loop gives a concrete winding effect, and the three-particle case offers a tractable search for sign changes at zero winding.
+V09	aftertaste	open	A	4	investigate	The explicit negative eigenvalue makes the reversal vivid, and equal-size overlaps turn simultaneous reversal into a concrete design problem.
+V10	shadow price	open	A	7	investigate	The three-menu swap is persuasive, though it leaves open whether the matroid restrictions allow comparably small loops with unique matchings.
+V02	carry	open	B	1	fund	The value-six example isolates a storage bottleneck, and the rewriting-system view gives a concrete way to look for larger ones in bounded fibers.
+V10	shadow price	open	B	2	fund	The three-menu swap makes the phenomenon tangible, and matroid exchange could sharply constrain which permutations survive the uniqueness requirement.
+V06	carry	harder	B	3	investigate	The value-six example gives a clean starting cap, and the absolute-bound question is especially sharp for sparse endpoints.
+V05	aftertaste	harder	B	4	investigate	The triangle example makes order matter immediately, and the pivot interpretation suggests a precise test of what information a shared edge must retain.
+V03	hollow	open	B	5	investigate	The single protected hole makes the timing constraint visible, and growing two flanks around a long empty interval asks for a striking construction.
+V04	twist	open	B	6	investigate	The pentagon exposes the difference between an attainable dial change and the geometry of a shortest loop realizing it.
+V09	aftertaste	open	B	7	investigate	The three-person reversal is surprising, and equal-size overlap tables give a concrete way to test how far the projection example scales.
+V08	twist	harder	B	8	reserve	The returning pair illustrates the sign effect, and the graph-cover viewpoint gives a direct first test for information beyond winding.
+V07	hollow	harder	B	9	reserve	The small-board example makes component separation tangible, though the main payoff depends on finding a mobile obstruction that survives padding.
+V01	shadow price	harder	B	10	reserve	The triple cleanly hides a sign effect from smaller bundles, but the closed-walk expansion already suggests strong attenuation on a long well-conditioned cycle.

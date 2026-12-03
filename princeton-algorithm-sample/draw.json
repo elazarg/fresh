@@ -1,0 +1,85 @@
+{
+  "source": "https://algs4.cs.princeton.edu/cheatsheet/",
+  "sha256": "14a6c2df1bd2d80800d5f60455a5935b5f2e3ba72c1438b9bb30c12858c37c4b",
+  "rule": "Distinct .java.html links in the four performance tables, sorted by absolute URL. Each zero-based index was sampled with secrets.randbelow from the remaining sorted list, then that entry was removed.",
+  "pool": [
+    "https://algs4.cs.princeton.edu/21elementary/Bubble.java.html",
+    "https://algs4.cs.princeton.edu/21elementary/Insertion.java.html",
+    "https://algs4.cs.princeton.edu/21elementary/Selection.java.html",
+    "https://algs4.cs.princeton.edu/21elementary/Shell.java.html",
+    "https://algs4.cs.princeton.edu/22mergesort/Merge.java.html",
+    "https://algs4.cs.princeton.edu/23quicksort/Quick.java.html",
+    "https://algs4.cs.princeton.edu/24pq/BruteIndexMinPQ.java.html",
+    "https://algs4.cs.princeton.edu/24pq/Heap.java.html",
+    "https://algs4.cs.princeton.edu/24pq/IndexMinPQ.java.html",
+    "https://algs4.cs.princeton.edu/31elementary/BinarySearchST.java.html",
+    "https://algs4.cs.princeton.edu/31elementary/SequentialSearchST.java.html",
+    "https://algs4.cs.princeton.edu/32bst/BST.java.html",
+    "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html",
+    "https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html",
+    "https://algs4.cs.princeton.edu/34hash/SeparateChainingHashST.java.html",
+    "https://algs4.cs.princeton.edu/41graph/Bipartite.java.html",
+    "https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html",
+    "https://algs4.cs.princeton.edu/41graph/CC.java.html",
+    "https://algs4.cs.princeton.edu/41graph/Cycle.java.html",
+    "https://algs4.cs.princeton.edu/41graph/DepthFirstPaths.java.html",
+    "https://algs4.cs.princeton.edu/41graph/EulerianCycle.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/BreadthFirstDirectedPaths.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/DepthFirstDirectedPaths.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/DirectedCycle.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/DirectedEulerianCycle.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/GabowSCC.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/KosarajuSharirSCC.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/TarjanSCC.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/Topological.java.html",
+    "https://algs4.cs.princeton.edu/42digraph/TransitiveClosure.java.html",
+    "https://algs4.cs.princeton.edu/43mst/BoruvkaMST.java.html",
+    "https://algs4.cs.princeton.edu/43mst/KruskalMST.java.html",
+    "https://algs4.cs.princeton.edu/43mst/PrimMST.java.html",
+    "https://algs4.cs.princeton.edu/44sp/AcyclicSP.java.html",
+    "https://algs4.cs.princeton.edu/44sp/BellmanFordSP.java.html",
+    "https://algs4.cs.princeton.edu/44sp/DijkstraSP.java.html",
+    "https://algs4.cs.princeton.edu/44sp/FloydWarshall.java.html",
+    "https://algs4.cs.princeton.edu/64maxflow/FordFulkerson.java.html",
+    "https://algs4.cs.princeton.edu/65reductions/AssignmentProblem.java.html",
+    "https://algs4.cs.princeton.edu/65reductions/HopcroftKarp.java.html",
+    "https://algs4.cs.princeton.edu/99misc/AVLTreeST.java.html",
+    "https://algs4.cs.princeton.edu/99misc/IndexBinomialMinPQ.java.html",
+    "https://algs4.cs.princeton.edu/99misc/IndexFibonacciMinPQ.java.html",
+    "https://algs4.cs.princeton.edu/99misc/IndexMultiwayMinPQ.java.html"
+  ],
+  "draw": [
+    {
+      "index": 39,
+      "url": "https://algs4.cs.princeton.edu/65reductions/HopcroftKarp.java.html"
+    },
+    {
+      "index": 6,
+      "url": "https://algs4.cs.princeton.edu/24pq/BruteIndexMinPQ.java.html"
+    },
+    {
+      "index": 31,
+      "url": "https://algs4.cs.princeton.edu/43mst/PrimMST.java.html"
+    },
+    {
+      "index": 0,
+      "url": "https://algs4.cs.princeton.edu/21elementary/Bubble.java.html"
+    },
+    {
+      "index": 18,
+      "url": "https://algs4.cs.princeton.edu/41graph/EulerianCycle.java.html"
+    },
+    {
+      "index": 4,
+      "url": "https://algs4.cs.princeton.edu/23quicksort/Quick.java.html"
+    },
+    {
+      "index": 3,
+      "url": "https://algs4.cs.princeton.edu/22mergesort/Merge.java.html"
+    },
+    {
+      "index": 14,
+      "url": "https://algs4.cs.princeton.edu/41graph/Cycle.java.html"
+    }
+  ]
+}

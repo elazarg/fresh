@@ -1,0 +1,186 @@
+# {'functions': 1320, 'with_loop': 292, 'irreducible': 0, 'one back edge': 222, 'one_back_edge': 222, 'one_back_edge_orders_topological': 222, 'sequential': 38, 'nested': 18, 'mixed': 12, 'shared head': 2}  (114 s)
+| family | pair | CFG | E | M | D | timeout |
+|---|---|---|---|---|---|---|
+| finite | new/bou | mixed | 204 | 36 | 0 | 0 |
+| finite | new/bou | nested | 340 | 20 | 0 | 0 |
+| finite | new/bou | one back edge | 4311 | 129 | 0 | 0 |
+| finite | new/bou | sequential | 711 | 49 | 0 | 0 |
+| finite | new/bou | shared head | 5 | 35 | 0 | 0 |
+| finite | new/wto | mixed | 155 | 85 | 0 | 0 |
+| finite | new/wto | nested | 269 | 91 | 0 | 0 |
+| finite | new/wto | one back edge | 3433 | 1007 | 0 | 0 |
+| finite | new/wto | sequential | 498 | 262 | 0 | 0 |
+| finite | new/wto | shared head | 7 | 33 | 0 | 0 |
+| finite | old/new | mixed | 120 | 120 | 0 | 0 |
+| finite | old/new | nested | 219 | 141 | 0 | 0 |
+| finite | old/new | one back edge | 3221 | 1219 | 0 | 0 |
+| finite | old/new | sequential | 347 | 413 | 0 | 0 |
+| finite | old/new | shared head | 5 | 35 | 0 | 0 |
+| finite | old/wto | mixed | 161 | 79 | 0 | 0 |
+| finite | old/wto | nested | 288 | 72 | 0 | 0 |
+| finite | old/wto | one back edge | 4170 | 270 | 0 | 0 |
+| finite | old/wto | sequential | 514 | 246 | 0 | 0 |
+| finite | old/wto | shared head | 5 | 35 | 0 | 0 |
+| finite | wto/bou | mixed | 153 | 87 | 0 | 0 |
+| finite | wto/bou | nested | 251 | 109 | 0 | 0 |
+| finite | wto/bou | one back edge | 3357 | 1083 | 0 | 0 |
+| finite | wto/bou | sequential | 492 | 268 | 0 | 0 |
+| finite | wto/bou | shared head | 5 | 35 | 0 | 0 |
+| widen | new/bou | mixed | 202 | 38 | 0 | 0 |
+| widen | new/bou | nested | 341 | 19 | 0 | 0 |
+| widen | new/bou | one back edge | 4303 | 137 | 0 | 0 |
+| widen | new/bou | sequential | 713 | 46 | 1 | 0 |
+| widen | new/bou | shared head | 6 | 20 | 14 | 0 |
+| widen | new/wto | mixed | 154 | 81 | 5 | 0 |
+| widen | new/wto | nested | 274 | 83 | 3 | 0 |
+| widen | new/wto | one back edge | 3506 | 934 | 0 | 0 |
+| widen | new/wto | sequential | 509 | 250 | 1 | 0 |
+| widen | new/wto | shared head | 7 | 22 | 11 | 0 |
+| widen | old/new | mixed | 117 | 114 | 9 | 0 |
+| widen | old/new | nested | 220 | 131 | 9 | 0 |
+| widen | old/new | one back edge | 3284 | 1156 | 0 | 0 |
+| widen | old/new | sequential | 344 | 405 | 11 | 0 |
+| widen | old/new | shared head | 5 | 19 | 16 | 0 |
+| widen | old/wto | mixed | 156 | 80 | 4 | 0 |
+| widen | old/wto | nested | 282 | 72 | 6 | 0 |
+| widen | old/wto | one back edge | 4166 | 274 | 0 | 0 |
+| widen | old/wto | sequential | 505 | 245 | 10 | 0 |
+| widen | old/wto | shared head | 5 | 21 | 14 | 0 |
+| widen | wto/bou | mixed | 152 | 83 | 5 | 0 |
+| widen | wto/bou | nested | 257 | 100 | 3 | 0 |
+| widen | wto/bou | one back edge | 3422 | 1018 | 0 | 0 |
+| widen | wto/bou | sequential | 502 | 258 | 0 | 0 |
+| widen | wto/bou | shared head | 5 | 21 | 14 | 0 |
+| wild | new/bou | mixed | 165 | 29 | 46 | 0 |
+| wild | new/bou | nested | 334 | 26 | 0 | 0 |
+| wild | new/bou | one back edge | 4304 | 136 | 0 | 0 |
+| wild | new/bou | sequential | 721 | 30 | 9 | 0 |
+| wild | new/bou | shared head | 7 | 2 | 31 | 0 |
+| wild | new/wto | mixed | 104 | 42 | 94 | 0 |
+| wild | new/wto | nested | 273 | 44 | 43 | 0 |
+| wild | new/wto | one back edge | 4155 | 285 | 0 | 0 |
+| wild | new/wto | sequential | 672 | 79 | 9 | 0 |
+| wild | new/wto | shared head | 7 | 12 | 21 | 0 |
+| wild | old/new | mixed | 24 | 22 | 194 | 0 |
+| wild | old/new | nested | 162 | 89 | 109 | 0 |
+| wild | old/new | one back edge | 3899 | 541 | 0 | 0 |
+| wild | old/new | sequential | 254 | 259 | 247 | 0 |
+| wild | old/new | shared head | 7 | 1 | 32 | 0 |
+| wild | old/wto | mixed | 33 | 43 | 164 | 0 |
+| wild | old/wto | nested | 219 | 75 | 66 | 0 |
+| wild | old/wto | one back edge | 4115 | 325 | 0 | 0 |
+| wild | old/wto | sequential | 284 | 237 | 239 | 0 |
+| wild | old/wto | shared head | 7 | 2 | 31 | 0 |
+| wild | wto/bou | mixed | 111 | 71 | 58 | 0 |
+| wild | wto/bou | nested | 249 | 68 | 43 | 0 |
+| wild | wto/bou | one back edge | 4073 | 367 | 0 | 0 |
+| wild | wto/bou | sequential | 670 | 90 | 0 | 0 |
+| wild | wto/bou | shared head | 7 | 3 | 30 | 0 |
+
+several back edges, split by loop closure of the two orders:
+| family | pair | orders | E | M | D |
+|---|---|---|---|---|---|
+| finite | new/bou | both loop-closed | 820 | 0 | 0 |
+| finite | new/bou | not both | 440 | 140 | 0 |
+| finite | new/wto | both loop-closed | 100 | 0 | 0 |
+| finite | new/wto | not both | 829 | 471 | 0 |
+| finite | old/new | not both | 691 | 709 | 0 |
+| finite | old/wto | not both | 968 | 432 | 0 |
+| finite | wto/bou | both loop-closed | 100 | 0 | 0 |
+| finite | wto/bou | not both | 801 | 499 | 0 |
+| widen | new/bou | both loop-closed | 820 | 0 | 0 |
+| widen | new/bou | not both | 442 | 123 | 15 |
+| widen | new/wto | both loop-closed | 100 | 0 | 0 |
+| widen | new/wto | not both | 844 | 436 | 20 |
+| widen | old/new | not both | 686 | 669 | 45 |
+| widen | old/wto | not both | 948 | 418 | 34 |
+| widen | wto/bou | both loop-closed | 100 | 0 | 0 |
+| widen | wto/bou | not both | 816 | 462 | 22 |
+| wild | new/bou | both loop-closed | 820 | 0 | 0 |
+| wild | new/bou | not both | 407 | 87 | 86 |
+| wild | new/wto | both loop-closed | 100 | 0 | 0 |
+| wild | new/wto | not both | 956 | 177 | 167 |
+| wild | old/new | not both | 447 | 371 | 582 |
+| wild | old/wto | not both | 543 | 357 | 500 |
+| wild | wto/bou | both loop-closed | 100 | 0 | 0 |
+| wild | wto/bou | not both | 937 | 232 | 131 |
+loop-closed orders among functions with several back edges: {'old': 1, 'new': 41, 'wto': 5, 'bou': 70}
+
+E pairs whose equality needs the HK relations (aa = a, aba = ba), not only commutation:
+  ('finite', 'new/bou') 83
+  ('finite', 'new/wto') 676
+  ('finite', 'old/new') 562
+  ('finite', 'old/wto') 281
+  ('finite', 'wto/bou') 680
+  ('widen', 'new/bou') 88
+  ('widen', 'new/wto') 783
+  ('widen', 'old/new') 651
+  ('widen', 'old/wto') 327
+  ('widen', 'wto/bou') 780
+  ('wild', 'new/bou') 723
+  ('wild', 'new/wto') 2327
+  ('wild', 'old/new') 2105
+  ('wild', 'old/wto') 1263
+  ('wild', 'wto/bou') 2544
+
+functions with at least one D, per family/pair:
+  ('widen', 'new/bou') 3
+  ('widen', 'new/wto') 9
+  ('widen', 'old/new') 23
+  ('widen', 'old/wto') 16
+  ('widen', 'wto/bou') 8
+  ('wild', 'new/bou') 7
+  ('wild', 'new/wto') 14
+  ('wild', 'old/new') 58
+  ('wild', 'old/wto') 53
+  ('wild', 'wto/bou') 11
+
+smallest D example per family/pair (file, function, seed, |reachable blocks|, back edges):
+  ('widen', 'new/bou') ('lua_ldo', 'CallInfo *luaD_precall(lua_State *L, StkId func, int nresults)', 599312729, 18, 2)
+  ('widen', 'new/wto') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+  ('widen', 'old/new') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+  ('widen', 'old/wto') ('lua_ldo', 'static void correctstack(lua_State *L, StkId oldstack)', 2904765486, 11, 2)
+  ('widen', 'wto/bou') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+  ('wild', 'new/bou') ('lua_ldo', 'CallInfo *luaD_precall(lua_State *L, StkId func, int nresults)', 3607348526, 18, 2)
+  ('wild', 'new/wto') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+  ('wild', 'old/new') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+  ('wild', 'old/wto') ('lua_ldo', 'static void relstack(lua_State *L)', 1761592537, 10, 2)
+  ('wild', 'wto/bou') ('lua_lstring', 'void luaS_init(lua_State *L)', 2417929215, 9, 2)
+
+total block visits:
+  ('finite', 'bou'): runs 5840, sum 170110
+  ('finite', 'bou', 'HK-reduced'): runs 5840, sum 155143
+  ('finite', 'bou', 'effective'): runs 5840, sum 155543
+  ('finite', 'new'): runs 5840, sum 173979
+  ('finite', 'new', 'HK-reduced'): runs 5840, sum 156210
+  ('finite', 'new', 'effective'): runs 5840, sum 157734
+  ('finite', 'old'): runs 5840, sum 177950
+  ('finite', 'old', 'HK-reduced'): runs 5840, sum 156429
+  ('finite', 'old', 'effective'): runs 5840, sum 159408
+  ('finite', 'wto'): runs 5840, sum 189498
+  ('finite', 'wto', 'HK-reduced'): runs 5840, sum 156968
+  ('finite', 'wto', 'effective'): runs 5840, sum 166780
+  ('widen', 'bou'): runs 5840, sum 167095
+  ('widen', 'bou', 'HK-reduced'): runs 5840, sum 151816
+  ('widen', 'bou', 'effective'): runs 5840, sum 152542
+  ('widen', 'new'): runs 5840, sum 169576
+  ('widen', 'new', 'HK-reduced'): runs 5840, sum 152655
+  ('widen', 'new', 'effective'): runs 5840, sum 154124
+  ('widen', 'old'): runs 5840, sum 174419
+  ('widen', 'old', 'HK-reduced'): runs 5840, sum 153481
+  ('widen', 'old', 'effective'): runs 5840, sum 156680
+  ('widen', 'wto'): runs 5840, sum 182867
+  ('widen', 'wto', 'HK-reduced'): runs 5840, sum 152978
+  ('widen', 'wto', 'effective'): runs 5840, sum 162727
+  ('wild', 'bou'): runs 5840, sum 193845
+  ('wild', 'bou', 'HK-reduced'): runs 5840, sum 180119
+  ('wild', 'bou', 'effective'): runs 5840, sum 180525
+  ('wild', 'new'): runs 5840, sum 202931
+  ('wild', 'new', 'HK-reduced'): runs 5840, sum 182737
+  ('wild', 'new', 'effective'): runs 5840, sum 188411
+  ('wild', 'old'): runs 5840, sum 222238
+  ('wild', 'old', 'HK-reduced'): runs 5840, sum 188911
+  ('wild', 'old', 'effective'): runs 5840, sum 204497
+  ('wild', 'wto'): runs 5840, sum 215301
+  ('wild', 'wto', 'HK-reduced'): runs 5840, sum 182509
+  ('wild', 'wto', 'effective'): runs 5840, sum 199614

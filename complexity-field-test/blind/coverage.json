@@ -1,0 +1,26 @@
+{
+  "balance": {
+    "n": 12,
+    "word_pairs": 565000,
+    "min_width": 1,
+    "max_width": 12,
+    "one_state": 4,
+    "zero_live": 4
+  },
+  "threshold": {
+    "n": 12,
+    "word_pairs": 85824,
+    "min_width": 1,
+    "max_width": 8,
+    "one_state": 1,
+    "zero_live": 0
+  },
+  "brackets": {
+    "n": 12,
+    "word_pairs": 82900,
+    "min_width": 4,
+    "max_width": 16,
+    "one_state": 0,
+    "zero_live": 0
+  }
+}

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Which length information determines finite-cache batching capacity?}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Which length information determines finite-cache batching capacity?}
+\author{Working note for review}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one-token prompts and a hidden output that can fill persistent memory, we compute the exact stable arrival rate and exhibit an attaining schedule. An arbitrarily small change to the output law can cause a discontinuous loss of capacity while preserving its mean. At one common arrival rate two individually stabilizable workloads defeat every scheduler that lacks knowledge of which output lengths are possible. For bounded prompt and output lengths we give a finite-state capacity program and show that knowledge of the joint support suffices even when its probabilities are unknown. The conclusions use a hard no-eviction, no-recomputation constraint.
+\end{abstract}
+
+\section{Two cache conventions and a closed-form answer}
+
+Waiting requests occupy no cache before their first prompt operation. From admission until completion each request retains all its processed tokens, including tokens of a request sitting out a batch. There is one processor, with $M$ token positions in cache. A batch selects at most $K$ distinct requests and processes at most $B$ tokens. A prompt can contribute part of its remaining prefix. Decode starts only after the completed prompt batch and contributes at most one token per request per batch. The scheduler sees prompt length at arrival, decode age, and completion signals. It has no further side information about hidden output length. Request marks are i.i.d. and independent of the i.i.d. arrival counts per slot of finite mean $\lambda>0$. Every request must finish almost surely. From empty, stability means finite expected return times to a finite set and positive recurrence on the accessible closed classes of the natural process. With positive probability of a zero-arrival slot the gated constructions can return to empty itself. Rates below concern suprema over rates; neither positive recurrence at equality nor finite mean response is asserted.
+
+Under \emph{boundary release}, all previous cache contents are held throughout the batch. At its end, departures release storage before other updates are stored. Pre- and postbatch occupancies must fit. Under \emph{reserve before release}, the prebatch occupancy plus every token processed by the batch must also fit, including terminal tokens. These are two precise idealizations. A system that can swap or recompute has a different action set.
+
+\begin{theorem}\label{thm:closed}
+Let $M\ge4$, $K,B\ge3$, each productive batch take two slots, and every prompt contain one token. The output $D$ is a positive integer at most $M-1$, with $q=\Prb(D=M-1)>0$. The two capacities in requests per slot are
+\[
+  \lambda^*_{\rm boundary}=\frac{1}{2(\E D-q)},\qquad
+  \lambda^*_{\rm reserve}=\frac{1}{2(1+\E D)}.
+\]
+The respective optimal expected isolated-cohort clearance times for $n\ge1$ jobs are $2[n(\E D-q)+1+q]$ and $2n(1+\E D)$ slots.
+\end{theorem}
+
+\begin{proof}
+Call a request's first decode its test. Under boundary release a maximum-length request needs $M-1$ cached tokens before its final decode. If two maximum-length jobs have already survived their tests, each occupies at least two tokens. Neither can be the first to finish. The joint maximum outcome has positive conditional probability for any pair of live jobs that have survived an earlier age, since all their observations agree with maximum length. Thus testing two jobs at once, or testing a new job while an older tested job could survive that batch, is excluded for a scheduler which serves every job almost surely. In the trap no later maximum-length job can finish either, so positive-rate maximum-length arrivals cause divergence.
+
+Order the jobs by tests. Their unobserved marks in test order have the original i.i.d. law. After a test whose output length is $d<M-1$, the next test must follow its terminal batch, giving at least $d$ batches between test indices. For $d=M-1$, the final step is predictable once $M-1$ tokens are cached and can coincide with the next test, giving an index gap at least $d-1$. These statements include $d=1$. An infinite stable stream needs infinitely many tests. The strong law on these gaps gives the first rate bound. For a finite cohort the first test needs a preceding prefill, and after the last test its remaining $D-1$ tokens must still be served. Taking expectations gives the claimed lower bound.
+
+To attain all these gaps, prefill job 1, then at each test prefill its successor if present. Keep the successor at its one-token prefix until it is legal to test it. For a shorter predecessor the next test immediately follows completion. For a maximum-length predecessor, combine its final decode, its successor's test, and a prefill for the following job. Before this triple batch the two incumbents hold $M-1$ and one token; after it at most three tokens remain. All earlier batches fit. At the end drain the final request. This rule needs $M$ and the observed end signals.
+
+Under reserve before release a maximum-length job needs all $M$ token positions to finish. Two simultaneously live jobs could both be maximum-length and hence trapped. A new admission cannot share the final batch of a known maximum-length job because that batch reserves $M$, and cannot share an earlier uncertain completion due to the positive probability of survival. Every productive batch thus serves one job, one token. Serial service attains the second bound. In either convention gate all waiting requests after each cohort and idle one slot when empty. The expected next count conditional on cohort size $n$ is $\lambda$ times expected clearance; newly gated marks are fresh. Strictly below the formula the count has negative drift proportional to $n$ outside a finite set. Cohort length is $O(1+n)$, so summing the same drift to a return time bounds expected calendar time as well.
+\end{proof}
+
+\paragraph{Same machine and mean.} Take $M=24$, $K=B=8$. For $D=1$ with probability $21/22$ and $D=23$ otherwise, $\E D=2$, giving $11/43$ under boundary release and $1/6$ under advance reservation. If $D=2$ deterministically, each cohort of eight completes in six slots. The batch token bound proves exact capacity $4/3$ in both conventions. A Bernoulli arrival stream can only offer rates up to one; the definition permits multiple arrivals per slot.
+
+\paragraph{A discontinuity at fixed mean.} Put probabilities $21\epsilon,1-22\epsilon,\epsilon$ on $D=1,2,23$ for $0<\epsilon<1/22$. Every distribution has mean two, and its total variation distance from deterministic size two is $22\epsilon$. Theorem~\ref{thm:closed} gives boundary-release capacity $1/[2(2-\epsilon)]$, tending to $1/4$. At the limiting law the capacity is $4/3$. This happens even when each law is fully known. The change is in the set of operations from which every possible resident workload can still be completed.
+
+\paragraph{A finite-cost recovery changes the limit.}
+For exactly the preceding mean-preserving family, suppose a resident can instead be removed from cache and restarted from scratch. A restart costs at most $c<\infty$ slots per job, frees its entire allocation and preserves its underlying output length. With this additional operation the capacity tends to $4/3$ as $\epsilon\downarrow0$, under either convention. Process eight requests together through one prefill and up to two output steps. These three batches fit even if all eight require a third output. All jobs still present are length 23. Reset those survivors and finish each serially; each costs at most $c+48$ additional slots. Thus expected time for eight requests is at most $6+8\epsilon(c+48)$. A fixed-cohort queue is stable for $\lambda<8/[6+8\epsilon(c+48)]$, by the negative mean drift of the waiting count at cohort boundaries (waiting for an undersized cohort to fill has finite mean). The common token-load converse gives $\lambda\le4/3$. This limit is for fixed $c$ and this family. It explains the sensitivity of the discontinuity to the recovery operations allowed by the model.
+
+\section{Learning without support information can be impossible}
+
+\begin{proposition}\label{prop:impossible}
+On the same 24-token machine under either convention, no single causal scheduler can stabilize both of the following i.i.d. output laws at the same Bernoulli arrival rate $21/100$, even if given the arrival rate, common upper bound 23, and these two candidate laws. Each workload is strictly below its own known-law capacity.
+\end{proposition}
+\begin{proof}
+Under law A, $D=5$ deterministically. A cohort of four uses at most $4(1+5)=24$ cache positions and finishes in twelve slots, giving capacity at least $1/3$. Under law B, $D$ takes values $1,5,23$ with probabilities $0.98,0.01,0.01$. Serial service needs $2(1+1.26)=4.52$ slots per job on average; the resulting capacity $25/113$ exceeds $21/100$.
+
+At a batch boundary, three live maximum-length requests pin at least one token each. None can attain the $23$ positions required before its last step while the other two remain. No later maximum-length job can finish, so the backlog grows on this event. Suppose a common policy ever creates three residents under A with positive probability. There is a finite horizon $T$ by which this has positive probability. Couple arrivals and internal randomization across laws. On paths through the first such boundary under A, mark every completed request as length five under B and all still-live requests as length 23. This finite prefix of marks has positive probability under B, preserves every observation and decision, and produces the trap. More formally, fixing the arrivals and randomization fixes the A prefix; Bernoulli arrivals bound its size by $T$, so its B probability is at least $0.01^T$. This argument also covers randomized policies with continuous internal randomization.
+
+A policy stabilizing B must therefore have at most two residents at every batch boundary on A. Every decode requires a previously resident job. It can generate at most two decode tokens per two slots. Jobs on A need five, giving departure rate at most $1/5<21/100$. This contradicts stability on A.
+\end{proof}
+
+\section{A finite capacity program with known support and probabilities}
+
+Allow arbitrary bounded positive integer $(P,D)$ with finite joint support $H$. Let $f_p=\Prb(P=p)>0$ on the set of prompt types. Each possible job can finish in isolation. Batch times $t(b)$ are positive integers and nondecreasing in the total token count. A controller may wait, so empty positions or an entirely simulated batch can be padded to their scheduled duration.
+
+A resident profile records each live request's original prompt length, processed prompt tokens and decode age, up to relabeling. It has finitely many possibilities because residents hold at least one of the $M$ tokens. With $a_i$ tokens currently held, job $i$ needs at most $J_i=P_i+\max\{d:(P_i,d)\in H\}$ tokens over its life. Its peak individually is $U_i=J_i-1$ under boundary release and $U_i=J_i$ under reserve before release. The peak under boundary release is measured at batch boundaries. The following safe-completion test is the one-resource form of Dijkstra's Banker's algorithm, with terminal release encoded in $U_i$.
+
+\paragraph{Test for safe profiles.} Repeatedly remove any job $i$ for which $U_i+\sum_{j\ne i}a_j\le M$ among the remaining jobs. Accept if this removes every job. Each such job can finish serially before admitting another, and removing it only improves prospects for other jobs. Conversely, consider the simultaneous maximum-length outcome for the finite resident list, which has positive conditional probability. Before or during its first terminal batch some finishing job must meet this test with every other resident holding at least its initial allocation. In the case of simultaneous finishes the same inequality holds for each one. Remove that job, replay the remaining schedule with its operations deleted, and repeat. Thus failure of the test rules out almost-sure completion. Extra incoming jobs cannot reduce the space already held by the originals.
+
+In an auxiliary system, every prompt type is always available for admission. From empty enumerate profiles reachable through actions which are feasible and preserve safe profiles for every outcome of positive probability. Include an idle action of duration one. Let $P_{say}$ be the transition probability from $s$ to $y$ under action $a$, $t_{sa}$ its duration and $k_p(s,a)$ the number of new type-$p$ admissions. The transition probabilities of decoders use the end probability conditional on the initial prompt and attained age. The reachable state space communicates under the union of actions: every included state has a path to empty using only the drains from the safety test. Define
+\begin{align}
+\Lambda=\max_{x\ge0,\,r\ge0}\ &r \nonumber\\
+\text{subject to}\quad
+\sum_{s,a}t_{sa}x_{sa}&=1,&
+\sum_a x_{ya}&=\sum_{s,a}P_{say}x_{sa}\quad(\text{all }y),\label{eq:occ}\\
+\sum_{s,a}k_p(s,a)x_{sa}&\ge r f_p &&(\text{all }p).\nonumber
+\end{align}
+The variables are expected batch counts per time slot. Enumerating the resident states can be expensive. This program gives a finite characterization rather than a compact product-form capacity formula.
+
+\begin{theorem}\label{thm:occ}
+$\Lambda$ equals the supremal stable rate for causal scheduling with known law. If $a_n$ is the minimum expected time to clear $n$ i.i.d. requests available initially, given their prompts and subsequent end signals, $a_n/n\to1/\Lambda$.
+\end{theorem}
+\begin{proof}
+A stable queue that eventually serves all arrivals uses only safe actions. Stationary batch counts per unit time satisfy the balance equations, and type admission rates equal arrival rates. One may obtain the same equations by counting up to time $T$, discarding the bounded endpoint time of a batch. The finite-state transition-count martingales divided by $T$ vanish; stationary input-queue counts divided by $T$ vanish in probability, which suffices along a subsequence. This proves necessity without a finite stationary mean queue length. For a finite cohort the expected counts of actions divided by expected clearance time also satisfy flow balance since both endpoints are empty. Expected admissions are $nf_p$. This gives $a_n/n\ge 1/\Lambda$.
+
+Fix $0<r<\Lambda$. Mix an optimal time-normalized solution with a sufficiently small positive fraction of a full-exploration occupation vector. The latter exists by assigning positive probability to every included action in the communicating finite graph. Randomize at each state proportionally to its mixed action frequencies. This gives an irreducible embedded chain whose mean type admission rates per slot exceed $r f_p$. The conversion between per-decision and per-slot rates follows by averaging the positive bounded batch durations. Strict inequalities for every present type use $f_p>0$.
+
+Start this saturated chain from empty and run it until the first batch boundary at or after $n/r$ slots. When it calls for type $p$, take an unadmitted real job of that type, or simulate a dummy request drawn from its true conditional output law if none is left. Use input order within type. Real jobs reveal their own end signals. The virtual profile has the saturated chain's law even conditional on the real prompt list, because the unrevealed lengths have the correct independent conditional laws. Deleting dummy operations and padding the time preserves feasibility under either cache convention. By the finite-state ergodic theorem, the number of opportunities divided by $n$ eventually exceeds $f_p$ with probability tending to one, while the real demand divided by $n$ converges to $f_p$. The expected fraction of jobs still unadmitted tends to zero, by boundedness. Finish the virtual resident list by a safe drain costing a bounded time, then serve any unadmitted jobs serially at bounded cost per job. The expected clearance time is at most $n/r+o(n)$. Taking $r$ up to $\Lambda$ proves the limit. For every $\lambda<\Lambda$, gating gives negative drift proportional to cohort size outside a finite set and finite expected calendar-time return to that set, as in Theorem~\ref{thm:closed}. Real requests all finish.
+\end{proof}
+
+\section{Knowledge of the possible lengths suffices}
+
+\begin{theorem}
+For fixed finite joint support $H$ known to the scheduler, a single causal policy achieves every strictly interior load for every choice of positive probabilities on $H$. Neither the arrival rate nor the probabilities are inputs to the rule.
+\end{theorem}
+\begin{proof}
+In a finite isolated block of $m$ jobs, restrict to policies that always send some real work when there is work and keep every possible successor safe. Any policy with eventual clearance can omit idle time or simulated-only operations since the block is closed and no new observation occurs during such an interval. Private randomization can reproduce choices made during omitted time. A safe real operation always exists by the serial test. A policy in this class finishes in at most $Cm$ slots on every path, $C=\max_b t(b)\max_H(P+D)$. Its action class is common to all probability vectors with support $H$. Dynamic programming on the finite remaining operations computes an expected-clearance minimizer for any such law, with all actual prompts visible at the start. Thus compression of the comparison policy in the preceding proof also works in this class.
+
+At a gate containing $n$ requests, fully serve the first $k=\lceil n^{2/3}\rceil$ in arrival order. Estimate the joint law from their revealed marks, adding one pseudocount per member of $H$. The expected total variation error $\E\|F-\widehat F\|_{\rm TV}=O(k^{-1/2})$ follows by summing the multinomial standard deviations on this fixed finite alphabet. Clear subsequent disjoint blocks of $m=\max(1,\lfloor n^{1/4}\rfloor)$ jobs using a safe minimizer for the estimated law. Serve any final remainder serially. Conditional on the pilot and cohort count, the block's marks are fresh i.i.d. draws from $F$.
+
+For any fixed safe block controller the change in its expected cost between the two mark laws is at most $Cm^2\|F-\widehat F\|_{\rm TV}$. Couple the two $m$-tuples of marks with mismatch probability at most $m\|F-\widehat F\|_{\rm TV}$ and use the common deterministic bound on total time. Applying the bound to each law's minimizer gives expected regret per job $O(m/\sqrt k)=o(1)$. The pilot and remainder cost $o(n)$ and Theorem~\ref{thm:occ} gives $a_m/m\to1/\Lambda$. Hence expected cohort clearance is at most $n/\Lambda+o(n)$. The same gated drift argument proves the result under the usual recurrence convention (the empty state is accessible when arrival-free slots have positive probability). Proposition~\ref{prop:impossible} shows why replacing $H$ by an arbitrary upper bound on lengths would change the claim.
+\end{proof}
+
+\paragraph{Sufficient support information.} In this particular cache model it suffices to know the finite prompt alphabet and, for each prompt $p$, the \emph{largest possible} output $d_p$. Interior holes in the conditional support need not be supplied. Use the enlarged alphabet containing every output from one through $d_p$ when fitting the estimator and restricting the finite-cohort decisions. To see why this preserves the optimum under the true law, fix a positive-probability observation history and a proposed action. Conditional on the history, the event that all live and newly admitted requests have their respective maximum outputs has positive probability. Its successor profile is the largest one: other possible outcomes merely delete requests that finish early. The physical checks and safe drainage are preserved on deleting requests. Thus an action that preserves viability on the true support also preserves it under the enlarged alphabet at this history. Extend any true-law optimal controller by safe serial drainage following a history of zero true probability. This gives a common class of admissible policies with the same true-law optimum, and the coupling and empirical proof applies unchanged. A bound that can strictly exceed the actual maximum does not give this conclusion, by Proposition~\ref{prop:impossible}.
+
+\paragraph{Relation to existing results.} The safe-sequence test is classical, as is the use of state--action frequencies of a saturated system to describe a capacity region. The application-specific work here is specifying viability under hidden request lengths, constructing the clearing policy, computing the capacity for a cache-filling support point, and separating unknown probabilities from unknown support. The earlier token-only proof uses no knowledge of the length law or its support. Theorems here charge cache that remains resident between batches and prohibit recovery by eviction. Literature priority and external validation remain open.
+\begin{itemize}
+\item Dijkstra, \href{https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD623.html}{\emph{The mathematics behind the Banker's Algorithm}}.
+\item \c{C}elik, Le and Modiano, \href{https://arxiv.org/abs/1008.2347}{\emph{Scheduling in Parallel Queues with Randomly Varying Connectivity and Switchover Delay}}. A saturated Markov decision process supplies state--action frequencies and a stabilizing construction in their network.
+\item Georgiadis et al., \href{https://arxiv.org/abs/1211.4660}{\emph{Minimal Evacuation Times and Stability}}, Theorem 15. Efficient evacuation in discrete epochs yields stability under i.i.d. input.
+\item Dai et al., \href{https://arxiv.org/html/2504.07347v3}{\emph{Throughput-Optimal Scheduling Algorithms for LLM Inference and AI Agents}}, section 6, models a per-batch request cap. Nie et al., \href{https://proceedings.mlr.press/v306/nie26a.html}{\emph{A Queueing-Theoretic Framework for Stability Analysis of LLM Inference with KV Cache Memory Constraints}}, and Ao et al., \href{https://arxiv.org/abs/2504.11320v4}{\emph{Optimizing LLM Inference}}, study related cache-constrained systems.
+\end{itemize}
+\end{document}

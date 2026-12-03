@@ -1,0 +1,9 @@
+# Boolean/arithmetic masking conversion identities (functional correctness only), hand-transcribed.
+# xp = x ^ r is the Boolean share, g (gamma) a fresh random.
+Goubin-B2A	((xp ^ g) - g) ^ xp ^ ((xp ^ (g ^ r)) - (g ^ r))	(xp ^ r) - r		L. Goubin, CHES 2001, B2A conversion (the result A satisfies A = x - r)
+Goubin-B2A-unmask	(((xp ^ g) - g) ^ xp ^ ((xp ^ (g ^ r)) - (g ^ r))) + r	xp ^ r		same, A + r = x
+Phi-affine-2	(x ^ (a ^ b)) - (a ^ b)	((x ^ a) - a) ^ ((x ^ b) - b) ^ x		Phi(x,a)=(x^a)-a is affine in a over GF(2) (Goubin 2001; Coron CHES 2017 / Bettale-Coron-Zeitoun TCHES 2018 build on it)
+Phi-affine-3	(x ^ (a ^ b ^ c)) - (a ^ b ^ c)	((x ^ a) - a) ^ ((x ^ b) - b) ^ ((x ^ c) - c)		affine, three-term form
+Arith-mul-shares	(x1 + x2) * (y1 + y2)	x1*y1 + x1*y2 + x2*y1 + x2*y2		product of additive sharings mod 2^k (share-wise multiplication)
+Phi-affine-5	(x ^ (a0 ^ a1 ^ a2 ^ a3 ^ a4)) - (a0 ^ a1 ^ a2 ^ a3 ^ a4)	((x ^ a0) - a0) ^ ((x ^ a1) - a1) ^ ((x ^ a2) - a2) ^ ((x ^ a3) - a3) ^ ((x ^ a4) - a4)		affine property, 5-term instance (the n-share form used by higher-order B2A, Coron CHES 2017)
+Phi-affine-7	(x ^ (a0 ^ a1 ^ a2 ^ a3 ^ a4 ^ a5 ^ a6)) - (a0 ^ a1 ^ a2 ^ a3 ^ a4 ^ a5 ^ a6)	((x ^ a0) - a0) ^ ((x ^ a1) - a1) ^ ((x ^ a2) - a2) ^ ((x ^ a3) - a3) ^ ((x ^ a4) - a4) ^ ((x ^ a5) - a5) ^ ((x ^ a6) - a6)		affine property, 7-term instance (the n-share form used by higher-order B2A, Coron CHES 2017)

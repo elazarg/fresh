@@ -1,0 +1,19 @@
+# Cache: anything that can be fetched or regenerated (see README.md, "Conventions").
+.venv/
+__pycache__/
+*.pyc
+**/.lake/
+# third-party sources recreated by ./fetch-external.sh (the masking papers are kept: no reliable fetch)
+**/external/*
+!**/external/masking/
+**/bit-arithmetic/benchmarks/
+# LaTeX build by-products
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+# its own git repository, synced with its Overleaf project
+**/crystalline/

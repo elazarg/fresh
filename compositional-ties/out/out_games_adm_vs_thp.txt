@@ -1,0 +1,10 @@
+K=4: 124036 trees; THP set == admissible set: True 
+K=5: 46380 trees; THP set == admissible set: True 
+K=6: 55774 trees; THP set == admissible set: True 
+
+real	0m16.224s
+user	0m15.645s
+sys	0m0.110s
+K=3: 115 reachable product states; THP set != admissible set on 0 of them
+   syntactic classes (admissible obs): 19 ; THP-states (T,L): 19
+   admissible class is a function of the THP state (T,L): True

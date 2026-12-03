@@ -1,0 +1,207 @@
+\section{What survives when answers are added?}\label{sec:agg}
+
+Return to finite nonempty sets of histories $x$ and futures $y$. Write $R=\{F(x,\cdot)\mid x\in X\}$ for the distinct residual rows. Section~\ref{sec:cut} showed that $|R|$ is the exact one-way alphabet size. We now keep the behavior of these rows when several answers feed one operation. Local computation is free, and the fixed-length message uses $\lceil\log_2|R|\rceil$ bits. \href{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/amortized.pdf}{Feder, Kushilevitz, Naor and Nisan on amortized communication}.
+
+\paragraph{One source, five workloads.}
+Let a past select one of three responses to a future bit $y$,
+$0$, $1$, or $y$. At $n$ copies the past selections are independent. With
+independent futures the receiver can choose each $y_i$ separately. With a
+synchronized future all copies receive the same $y$. What the receiver
+must produce matters as much as which futures it can supply.
+
+\begin{center}
+\begin{tabular}{lll}
+Future inputs & Output & Exact width\\
+\hline
+Independent & Ordered tuple & $3^n$\\
+Independent & Integer sum & $2^n+n2^{n-1}$\\
+Independent & Parity & $2^{n+1}-1$\\
+Synchronized & Integer sum & $\binom{n+2}{2}$\\
+Synchronized & Parity & $4$ for $n\geq2$, $3$ for $n=1$
+\end{tabular}
+\end{center}
+
+In the tuple every coordinate still identifies its selected function.
+For the independent integer sum, the row is
+$k+\sum_{i\in S}y_i$, with $0\leq k\leq n-|S|$. Evaluating at zero and
+at unit vectors recovers $k$ and $S$. Counting $(S,k)$ gives the displayed
+formula. For parity only the parity of $k$ survives. Both offsets occur
+for every $S$ except the full set. Synchronizing the future turns the
+integer row into $k+jy$, with $k,j\geq0$ and $k+j\leq n$. Its two
+evaluations determine the coefficient pair. Reducing modulo two permits all
+four affine functions once $n\geq2$. Each count follows from a description
+of the message one could actually send.
+
+\paragraph{The information preserved by independent addition.}
+Let outputs lie in an abelian group $G$, written additively. Fix a reference
+future $y_0$. The \emph{shape} of a row $r$ is the function
+$h(y)=r(y)-r(y_0)$. Each realized shape has a nonempty set of possible
+offsets
+\[
+                   A_h=\{r(y_0)\mid r-r(y_0)=h\}.
+\]
+Changing the reference translates each offset set and induces a bijection
+on the shapes. Write $[A]$ for the translation class of $A\subseteq G$.
+Represent a source by the multiset $\Phi(F)$ containing one symbol $[A_h]$
+per shape. Equal symbols can occur for different shapes.
+
+Combining independent sources $F$ and $J$ adds their answers on separate
+future inputs. The normalized result is $h(y)+k(z)$. Setting one input to
+its reference recovers the other shape. Hence the product rule and width
+measurement are
+\[
+        [A]\,[B]=[A+B],\qquad
+        A+B=\{a+b\mid a\in A,\ b\in B\},\qquad
+        W(\Phi)=\sum_{[A]\in\Phi}|A|,
+\]
+where multiplication distributes over multiset union and the sum includes
+multiplicity. A symbol retains which offsets are available together. Two
+sets of the same cardinality can behave differently when another set is
+added.
+
+\begin{theorem}
+For finite abelian $G$, two sources have identical multisets $\Phi$ exactly
+when their optimal fixed-length bit costs agree after independent addition
+of every group-valued source.
+\end{theorem}
+\begin{proof}
+The product rule proves sufficiency. First suppose raw widths are observable.
+For any nonempty $B\subseteq G$, use a source with constant rows indexed by
+$b\in B$. The observed width is $M(B)=\sum_h|A_h+B|$. Taking $B=G$
+recovers the number of shapes $s=M(G)/|G|$. For a proper subset $C\subset G$,
+put $B=-(G\setminus C)$. A group element $g$ lies outside $A+B$ exactly
+when $A-g\subseteq C$. Therefore
+\[
+         |G|s-M(B)=\sum_h|\{g\in G\mid A_h-g\subseteq C\}|.
+\]
+Recover the multiplicities of offset types in increasing order of size.
+Larger sets cannot contribute. At equal size a term contributes precisely
+when $[A_h]=[C]$, in which case it contributes the positive number of
+translations fixing $C$. After subtracting the known contributions of
+smaller types, division gives the multiplicity of $[C]$. The total $s$
+recovers the remaining multiplicity of $[G]$. This finite containment
+inversion is related to the determination of a random set by its hitting
+probabilities in \href{https://doi.org/10.5802/aif.53}{Choquet's theory
+of capacities}.
+
+For $|G|\geq2$, a further independent source can multiply any width by
+an arbitrary positive integer $t$. Give it $t$ distinct normalized row
+functions with offset zero on a sufficiently large future domain. For
+different observed widths $a<b$, choose $k$ large enough that
+$(2^k/b,2^k/a]$ contains an integer $t$. Then $ta\leq 2^k<tb$, so the
+rounded bit costs differ. Both probes together form a single permitted
+context. For the trivial group every source has the same single symbol.
+\end{proof}
+
+For parity, there are only two offset types, a singleton and a pair.
+If $s$ counts shapes and $u$ counts shapes with a singleton offset,
+$n$ independent copies have $s^n$ shape words. Only the $u^n$ all-singleton
+words have one final offset. Thus their exact width is $2s^n-u^n$.
+Synchronized addition instead gives the set of rows $nR=R+\dots+R$ in the
+group of functions on the common future domain. Equal row values at
+different futures now matter. In the three-response example this change
+turns an exponentially growing parity alphabet into four states.
+
+\paragraph{Structural classes of repeated workloads.}
+For fixed finite row sets, the following theorem determines both the
+exponential and polynomial factors. For a finitely generated abelian
+group, rank means the number of independent integer directions in its
+quotient by torsion. Every subgroup generated by the finite difference
+sets below is finitely generated, even when the ambient group is larger.
+
+\begin{theorem}
+Let $s$ be the number of shapes of a fixed source. Let $d$ be the rank
+generated by differences of offsets \emph{within} individual shapes.
+Let $e$ be the rank generated by differences of entire rows in $G^Y$.
+Under additive repetition, with independent pasts, the widths satisfy
+\[
+     W_{\rm independent}(n)=\Theta(s^n n^d),\qquad
+     W_{\rm synchronized}(n)=\Theta(n^e).
+\]
+More precisely, for all sufficiently large $n$ the independent width has
+the form $\sum_{j=1}^s P_j(n)j^n$ with rational polynomials $P_j$, and
+$\deg P_s=d$. The synchronized width is eventually a polynomial of degree
+$e$.
+\end{theorem}
+\begin{proof}
+Translate every offset set to contain zero. For an independent shape word
+of length $n$, its possible total offsets then occupy a box of side $O(n)$
+in a lattice of rank $d$, with a bounded factor for torsion. This gives
+the upper bound. For $d>0$, choose $d$ independent generators in the free
+quotient, each a difference of two offsets from one shape. A positive
+fraction of the $s^n$ shape words have at least $n/(2s)$ occurrences of
+every shape for large $n$. Indeed each count in a uniformly random word
+has mean $n/s$ and variance at most $n/s$, so Chebyshev's inequality and
+a union bound suffice. In each such word allocate
+$\lfloor n/(2sd)\rfloor$ disjoint positions per generator of its required
+shape. Switching any number of these positions from one chosen offset to
+the other gives $\Omega(n^d)$ distinct sums by independence of the
+generators. When $d=0$, each shape word already supplies one offset.
+
+For synchronized futures choose a reference row $r_0$. After subtracting
+$nr_0$, every attainable row sum lies in a box of side $O(n)$ in the free
+quotient of rank $e$, again with bounded torsion. Choose $e$ differences
+$r_i-r_0$ independent in that quotient. Assign nonnegative multiplicities
+to the $r_i$ totaling at most $n$, filling remaining positions with $r_0$.
+This realizes $\binom{n+e}{e}$ distinct sums and proves the lower bound.
+
+For the exact statement enumerate the offset sets $A_1,\ldots,A_s$ and
+write $H(v)=|v_1A_1+\cdots+v_sA_s|$ for multiplicities $v_i\geq0$.
+Here $0A_i=\{0\}$. These are multigraded Hilbert function values for
+iterated sumsets, as in \href{https://arxiv.org/abs/math/0002091}{Nathanson's
+sumset theorem}. Their ordinary generating series has the form
+\[
+        \sum_{v\geq0}H(v)t^v
+        =\frac{P(t_1,\ldots,t_s)}
+                    {\prod_{i=1}^s (1-t_i)^{|A_i|}}.
+\]
+To see this, introduce an exponent for each generator $(i,a)$ with
+$a\in A_i$. In each fiber of equal multidegree and equal offset sum keep
+the lexicographically least exponent vector. Every discarded vector
+remains discarded after adding any nonnegative vector. There are
+finitely many minimal discarded vectors by Dickson's lemma. Their
+upward cones have monomial generating functions with the displayed
+common denominator, as do their intersections. Inclusion--exclusion
+removes them from the series for all exponents and proves the formula.
+
+Each monomial of $P$ thus contributes a product of univariate sequences
+of shifted binomial coefficients, eventually polynomial in their individual
+indices. The exponential generating series of an eventually polynomial
+sequence has form $e^z q(z)+u(z)$ with $q,u$ polynomials. This follows by
+expanding the polynomial tail in falling factorials and correcting the
+finitely many initial terms. There are $n!/\prod_i v_i!$ words with
+multiplicities $v$ totaling $n$. This multinomial weight converts each
+product of sequences into an ordinary product of their exponential
+generating series. Consequently
+\[
+              \sum_{n\geq0}W_{\rm independent}(n)\frac{z^n}{n!}
+                    =\sum_{j=0}^s e^{jz}Q_j(z)
+\]
+for rational polynomials $Q_j$. Extracting coefficients gives the asserted
+form after finitely many initial terms. The order bounds above force
+$P_s$ to have degree $d$. For synchronized futures apply the same Hilbert
+series argument to the single set $R\subseteq G^Y$. Its coefficient
+sequence is eventually polynomial, of degree $e$ by the order bounds.
+\end{proof}
+
+The bit costs are thus $n\log_2 s+d\log_2 n+O(1)$ and
+$e\log_2 n+O(1)$, respectively. A shape records a distinct dependence on
+future input. A free offset direction can accumulate an integer count. A
+torsion direction can store only finitely many accumulated values. Over a
+finite group the ranks vanish, while the exact finite-size behavior still
+depends on which offsets each shape allows.
+
+\paragraph{A late change of growth.}
+Take one shape with integer offsets $\{0,1,M\}$, where $M\geq3$. A sum of
+$n$ offsets has the description $i+Mj$ with $i,j\geq0$ and $i+j\leq n$.
+For $n<M$ every pair is distinguishable, giving $\binom{n+2}{2}$
+messages. The first coincidence comes at $n=M$, when $M$ unit offsets
+equal one large offset. In fact the width is exactly
+$Mn+1-(M-1)(M-2)/2$ for $n\geq M-2$. For fixed $j$ the attainable
+integers form the interval $[Mj,Mj+n-j]$. The positive gaps between
+successive intervals have lengths $1,2,\ldots,M-2$ once $n\geq M-2$,
+which proves the formula. The two formulas agree at $M-2$ and $M-1$.
+An $O(\log M)$-bit specification can therefore sustain exact quadratic
+alphabet growth until its first saved symbol at $M$ copies. The eventual
+degree is one. The relation $M\cdot1=M$ explains both the degree and
+the delay.

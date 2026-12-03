@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=.82in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A 232-point witness clock}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\Large\bfseries A 232-point witness clock}\par
+\emph{Exact finite certificate, 25 November 2026}
+
+Each tick replaces the distance between two points by the number of observers whose distances to them differ. There is a 232-point metric whose \emph{first} return up to isometry is at tick $1{,}782{,}700{,}920$. The certificate checks at most 873 quotient ticks per component.
+
+On the residues modulo an odd integer $n$, put $d(i,j)=a(j-i)$ for a symmetric row with $a(0)=0$. The next row is $g\mapsto\#\{i:a(i)\ne a(i+g)\}$. Specify the initial rows by their values at $1,\ldots,(n-1)/2$, in that order.
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+$n$ & Initial half-row\\
+\midrule
+23 & $14,16,14,10,14,14,14,14,14,14,16$\\
+29 & $24,22,18,18,18,24,18,16,20,18,20,18,16,22$\\
+19 & $14,12,16,12,16,14,14,12,12$\\
+19 & $16,14,12,16,14,14,10,18,12$\\
+\bottomrule
+\end{tabular}\end{center}
+These are metrics because their largest initial off-diagonal entry is at most twice their smallest. At later ticks each metric is a Hamming distance matrix on distinct rows. On each quotient the script checks distinct triangle multisets through the origin for the first $P$ ticks. Translation invariance makes this an isometry invariant. At tick $P$ the row equals $g\mapsto a(mg)$ for the multiplier $m$ below. Equivariance therefore computes the row at every multiple of $P$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Shape period $P$ & $m$ & Marked pair & Component size & Component period\\
+\midrule
+23 & 255 & 3 & $0,4$ & 69 & 2,805\\
+29 & 873 & 4 & $0,2$ & 87 & 6,111\\
+19 & 39 & 6 & $0,2$ & 57 & 351\\
+19 & 8 & 5 & none & 19 & 8\\
+\bottomrule
+\end{tabular}\end{center}
+
+To make a marked pair visible, replace each quotient vertex by three points. The internal side lengths are $(2,3,3)$ at the two marked vertices and $(2,2,2)$ elsewhere. Both triples are stationary. Give points in different triples distance $3a(j-i)$. Observers outside a triple cannot distinguish its internal points. For a cross-pair, each original distinguishing vertex supplies three distinguishing observers, since internal distances are at most 3 and all cross distances are at least 6. Thus the quotient continues to tick undisturbed. Distances at most 3 recover the triples, and their shapes recover the unordered marked pair.
+
+In the marked cases the multiplier returns the labelled row after respectively $11,7,9$ quotient periods. For each such number $b$, the script checks the distance of the marked pair has changed at $b/\ell$ periods for each prime divisor $\ell$ of $b$. The first isometry return must divide $bP$ and be a multiple of $P$, so these tests rule out every proper return.
+
+Join the four components from top to bottom. At each join set every cross distance equal to the total size of the join, successively $156,213,232$. All observers distinguish a cross-pair, and each component evolves independently. Its diameter is at most its own population, strictly below the cross distance. Consequently the two children are identifiable and their unequal sizes prevent exchange. The period of the full space is the least common multiple of the four component periods. Run \texttt{python3 long\_clock.py} to reproduce the checks. This construction alone gives no unbounded-period theorem.
+
+\newpage
+{\Large\bfseries The parity of a tick is an additive cellular automaton}\par
+
+Use an odd-order finite abelian group $G$. Suppose its nonzero differences carry just two distances. Let $S=-S$ be the set carrying the first distance and $k=|S|$. For $g\ne0$, write $c(g)=\#\{(x,y)\in S^2:x+y=g\}$. Directly comparing the two rows gives
+\[
+       \frac{(\mathcal F d)(0,g)}{2}= k+1-c(g)-\mathbf 1_S(g).
+\]
+Indeed the positions in $S$ and its translate disagree at $2(k-c(g))$ positions if one uses only a binary mask. At positions $0$ and $-g$ the metric has a separate diagonal color. This contributes two extra disagreements when $g\notin S$, and no extra disagreements when $g\in S$.
+
+Modulo 2, each ordered pair $(x,y)$ with $x\ne y$ cancels with $(y,x)$. Hence $c(g)\equiv\mathbf 1_{2S}(g)$, and the parity pattern of the updated counts, up to a global complement on the nonzero differences, is
+\[
+                              S\ \triangle\ 2S .
+\]
+This computes one tick without counting every observer. When there is exactly one integer value in each parity class, the pattern recovers the full next two-color partition. The distinction matters. On $\mathbb Z/15$, for $S=\{\pm1,\pm2\}$ the values of $c(g)+\mathbf1_S(g)$ at $g=1,2,4,5$ are respectively $3,2,1,0$. The parity partition loses two distances at this single tick. On $\mathbb Z/7$ there is an exact example: starting with $S=\{\pm a\}$, the two surviving colors split $\{\pm a,\pm2a\}$ from $\{\pm4a\}$. The minority pair returns in three labelled ticks.
+
+The isolated parity rule has arbitrarily long finite periods. For odd $s\ge3$, on $\mathbb Z/(2^s-1)$ the shells $\{\pm2^j\}$ form a doubling orbit of length $s$. A mask on this orbit is a polynomial modulo $t^s-1$ over $\mathbb F_2$, and the rule multiplies by $1+t$. Start with $1+t$. On its ideal multiplication by $1+t$ is invertible, since $s$ is odd and $1+t$ is coprime to $(t^s-1)/(t+1)$. A return after $P$ ticks requires $(t^s-1)/(t+1)$ to divide $(1+t)^P-1$, so $P\ge s-1$. This argument concerns the parity rule. An unbounded family of periods for the original integer metric update would need a way to control the integer counts as well. The polynomial representation of additive cellular automata is classical. [\href{https://www-users.cse.umn.edu/~odlyzko/doc/arch/cellular.automata.pdf}{Martin, Odlyzko and Wolfram}]
+
+The script for page 1 also verifies the three-tick parity example and recomputes one tick of the full 232-point metric directly for every one of its 26,796 unordered pairs.
+\end{document}

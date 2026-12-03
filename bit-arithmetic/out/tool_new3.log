@@ -1,0 +1,9 @@
+cgv14-a2b-n4-m1                    expect=upto:2  timeout     60.000s                                           | 
+cgv14-b2a-n2-m2                    expect=upto:3  different   21.740s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+cgtv15-ks-L1                       expect=upto:3  different    0.002s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+cgtv15-alg5-L1                     expect=upto:3  different    0.007s automaton                                smallest_width=4  | smallest width 4 witness confirmed by instances.evaluate: True; widths 1..3 hold (exhaustive or z3): [True, True, True]
+cgtv15-ks-L2                       expect=upto:5  different    0.006s automaton                                smallest_width=6  | smallest width 6 witness confirmed by instances.evaluate: True; widths 1..5 hold (exhaustive or z3): [True, True, True, True, True]
+cgtv15-alg5-L2                     expect=upto:5  different    0.341s automaton                                smallest_width=6  | smallest width 6 witness confirmed by instances.evaluate: True; widths 1..5 hold (exhaustive or z3): [True, True, True, True, True]
+cgtv15-ks-L3                       expect=upto:9  different    0.064s automaton                                smallest_width=10  | smallest width 10 witness confirmed by instances.evaluate: True; widths 1..9 hold (exhaustive or z3): [True, True, True, True, True, True, True, True,
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown: {'/mp-nz_mvbiq', '/mp-_t120n84', '/mp-h8xt4x5w'}
+  warnings.warn(

@@ -1,0 +1,11 @@
+{
+  "seed_hex": "feb9d74e9d01f5ccc78609b438a07dbc4f71f7f0f32cf3a093c7ea2780edcb4c",
+  "best_partition_leaf_histograms": {
+    "iid": {
+      "4213597": 128
+    },
+    "banded": {
+      "406": 128
+    }
+  }
+}

@@ -1,0 +1,403 @@
+self-test: 12920 (operation, width, input) triples, evn = bv = lia on all: True (0 mismatches)
+
+192 rules
+
+simp.umax.satpoint                       U       ALL widths                                    n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True  consistent=True
+    umax(x, M1)  -->  M1
+simp.umax.identity                       U       ALL widths                                    n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True  consistent=True
+    umax(x, Z)  -->  x
+simp.umin.satpoint                       U       ALL widths                                    n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True  consistent=True
+    umin(x, Z)  -->  Z
+simp.umin.identity                       U       ALL widths                                    n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True  consistent=True
+    umin(x, M1)  -->  x
+simp.smax.satpoint                       S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(x, SMAX)  -->  SMAX
+simp.smax.identity                       S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(x, SMIN)  -->  x
+simp.smin.satpoint                       S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(x, SMIN)  -->  SMIN
+simp.smin.identity                       S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(x, SMAX)  -->  x
+simp.umax.nestedconst                    out     ALL widths                                    [precondition]  consistent=True
+    umax(umax(x, C0), C1)  -->  umax(x, C0)   if uge(C0, C1)
+simp.umin.nestedconst                    out     ALL widths                                    [precondition]  consistent=True
+    umin(umin(x, C0), C1)  -->  umin(x, C0)   if ule(C0, C1)
+simp.smax.nestedconst                    out     ALL widths                                    [precondition]  consistent=True
+    smax(smax(x, C0), C1)  -->  smax(x, C0)   if sge(C0, C1)
+simp.smin.nestedconst                    out     ALL widths                                    [precondition]  consistent=True
+    smin(smin(x, C0), C1)  -->  smin(x, C0)   if sle(C0, C1)
+simp.umax.shared.same                    U       ALL widths                                    n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True  consistent=True
+    umax(umax(x, y), x)  -->  umax(x, y)
+simp.umax.shared.inv                     U       ALL widths                                    n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True  consistent=True
+    umax(umin(x, y), x)  -->  x
+simp.umax.shared2.same.umax              U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umax(umax(x, y), umax(x, y))  -->  umax(x, y)
+simp.umax.shared2.inv.umax               U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umax(umin(x, y), umax(x, y))  -->  umax(x, y)
+simp.umax.shared2.same.umin              U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umax(umax(x, y), umin(x, y))  -->  umax(x, y)
+simp.umax.shared2.inv.umin               U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umax(umin(x, y), umin(x, y))  -->  umin(x, y)
+simp.umax.shared2.same.smax              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umax(umax(x, y), smax(x, y))  -->  umax(x, y)
+simp.umax.shared2.inv.smax               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umax(umin(x, y), smax(x, y))  -->  smax(x, y)
+simp.umax.shared2.same.smin              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umax(umax(x, y), smin(x, y))  -->  umax(x, y)
+simp.umax.shared2.inv.smin               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umax(umin(x, y), smin(x, y))  -->  smin(x, y)
+simp.umin.shared.same                    U       ALL widths                                    n=2 L=5 q=3 w_W=5 exh@w_W=True lra=True  consistent=True
+    umin(umin(x, y), x)  -->  umin(x, y)
+simp.umin.shared.inv                     U       ALL widths                                    n=2 L=4 q=3 w_W=5 exh@w_W=True lra=True  consistent=True
+    umin(umax(x, y), x)  -->  x
+simp.umin.shared2.same.umax              U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umin(umin(x, y), umax(x, y))  -->  umin(x, y)
+simp.umin.shared2.inv.umax               U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umin(umax(x, y), umax(x, y))  -->  umax(x, y)
+simp.umin.shared2.same.umin              U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umin(umin(x, y), umin(x, y))  -->  umin(x, y)
+simp.umin.shared2.inv.umin               U       ALL widths                                    n=2 L=6 q=4 w_W=6 exh@w_W=True lra=True  consistent=True
+    umin(umax(x, y), umin(x, y))  -->  umin(x, y)
+simp.umin.shared2.same.smax              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umin(umin(x, y), smax(x, y))  -->  umin(x, y)
+simp.umin.shared2.inv.smax               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umin(umax(x, y), smax(x, y))  -->  smax(x, y)
+simp.umin.shared2.same.smin              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umin(umin(x, y), smin(x, y))  -->  umin(x, y)
+simp.umin.shared2.inv.smin               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    umin(umax(x, y), smin(x, y))  -->  smin(x, y)
+simp.smax.shared.same                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(x, y), x)  -->  smax(x, y)
+simp.smax.shared.inv                     S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smin(x, y), x)  -->  x
+simp.smax.shared2.same.umax              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smax(smax(x, y), umax(x, y))  -->  smax(x, y)
+simp.smax.shared2.inv.umax               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smax(smin(x, y), umax(x, y))  -->  umax(x, y)
+simp.smax.shared2.same.umin              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smax(smax(x, y), umin(x, y))  -->  smax(x, y)
+simp.smax.shared2.inv.umin               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smax(smin(x, y), umin(x, y))  -->  umin(x, y)
+simp.smax.shared2.same.smax              S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(x, y), smax(x, y))  -->  smax(x, y)
+simp.smax.shared2.inv.smax               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smin(x, y), smax(x, y))  -->  smax(x, y)
+simp.smax.shared2.same.smin              S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(x, y), smin(x, y))  -->  smax(x, y)
+simp.smax.shared2.inv.smin               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smin(x, y), smin(x, y))  -->  smin(x, y)
+simp.smin.shared.same                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(x, y), x)  -->  smin(x, y)
+simp.smin.shared.inv                     S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smax(x, y), x)  -->  x
+simp.smin.shared2.same.umax              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smin(smin(x, y), umax(x, y))  -->  smin(x, y)
+simp.smin.shared2.inv.umax               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smin(smax(x, y), umax(x, y))  -->  umax(x, y)
+simp.smin.shared2.same.umin              out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smin(smin(x, y), umin(x, y))  -->  smin(x, y)
+simp.smin.shared2.inv.umin               out     ALL widths                                    [mixed signed/unsigned]  consistent=True
+    smin(smax(x, y), umin(x, y))  -->  umin(x, y)
+simp.smin.shared2.same.smax              S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(x, y), smax(x, y))  -->  smin(x, y)
+simp.smin.shared2.inv.smax               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smax(x, y), smax(x, y))  -->  smax(x, y)
+simp.smin.shared2.same.smin              S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(x, y), smin(x, y))  -->  smin(x, y)
+simp.smin.shared2.inv.smin               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smax(x, y), smin(x, y))  -->  smin(x, y)
+simp.uadds.max                           U       ALL widths                                    n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True  consistent=True
+    uadds(x, M1)  -->  M1
+simp.uadds.zero                          U       ALL widths                                    n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True  consistent=True
+    uadds(x, Z)  -->  x
+simp.sadds.zero                          out     ALL widths                                    [signed saturation]  consistent=True
+    sadds(x, Z)  -->  x
+simp.usubs.zero_lhs                      U       ALL widths                                    n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True  consistent=True
+    usubs(Z, x)  -->  Z
+simp.usubs.max_rhs                       U       ALL widths                                    n=1 L=1 q=1 w_W=1 exh@w_W=True lra=True  consistent=True
+    usubs(x, M1)  -->  Z
+simp.usubs.self                          U       ALL widths                                    n=1 L=2 q=2 w_W=2 exh@w_W=True lra=True  consistent=True
+    usubs(x, x)  -->  Z
+simp.ssubs.self                          out     ALL widths                                    [signed saturation]  consistent=True
+    ssubs(x, x)  -->  Z
+simp.usubs.zero                          U       ALL widths                                    n=1 L=2 q=1 w_W=2 exh@w_W=True lra=True  consistent=True
+    usubs(x, Z)  -->  x
+simp.ssubs.zero                          out     ALL widths                                    [signed saturation]  consistent=True
+    ssubs(x, Z)  -->  x
+calls.usubs.nuwsub                       out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    usubs(subnuw(C, a), C1)  -->  usubs(usubs(C, C1), a)
+calls.usubs.nuwsub/subst                 U       ALL widths                                    n=3 L=8 q=4 w_W=9 exh@w_W=True lra=True  consistent=True
+    usubs(usubs(C, umin(a, C)), C1)  -->  usubs(usubs(C, C1), umin(a, C))
+calls.ssubs.to_sadds                     out     ALL widths                                    [precondition; signed saturation; wrapping +/-]  consistent=True
+    ssubs(x, C)  -->  sadds(x, neg(C))   if ne(C, SMIN)
+calls.ssubs.to_sadds/noprec              out     fails at every width tested                   [signed saturation; wrapping +/-]  consistent=True
+    ssubs(x, C)  -->  sadds(x, neg(C))
+    counterexample at width 1: {'x': 0, 'C': 1}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@25': True}
+calls.uadds.combine                      U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    uadds(uadds(x, C2), C)  -->  uadds(x, uadds(C, C2))
+calls.usubs.combine                      U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    usubs(usubs(x, C2), C)  -->  usubs(x, uadds(C, C2))
+calls.sadds.combine                      out     ALL widths                                    [precondition; signed saturation; wrapping +/-]  consistent=True
+    sadds(sadds(x, C2), C)  -->  sadds(x, add(C, C2))   if lor(land(land(sge(C, Z), sge(C2, Z)), sge(add(C, C2), Z)), land(land(slt(C, Z), slt(C2, Z)), slt(add(C, C2), Z)))
+calls.ssubs.combine                      out     ALL widths                                    [precondition; signed saturation; wrapping +/-]  consistent=True
+    ssubs(ssubs(x, C2), C)  -->  ssubs(x, add(C, C2))   if lor(land(land(sge(C, Z), sge(C2, Z)), sge(add(C, C2), Z)), land(land(slt(C, Z), slt(C2, Z)), slt(add(C, C2), Z)))
+calls.sadds.combine/mixedsign            out     fails at widths [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 48, 64] [signed saturation]  consistent=True
+    sadds(sadds(x, C2), C)  -->  sadds(x, sadds(C, C2))
+    counterexample at width 2: {'x': 3, 'C2': 2, 'C': 1}; direct evaluation confirms: {2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@23': True}
+calls.smax.clamp_canon                   out     ALL widths                                    [precondition]  consistent=True
+    smax(smin(x, A), B)  -->  smin(smax(x, B), A)   if sgt(A, B)
+calls.umax.clamp_canon                   out     ALL widths                                    [precondition]  consistent=True
+    umax(umin(x, A), B)  -->  umin(umax(x, B), A)   if ugt(A, B)
+calls.umax.clamp_canon/subst             U       ALL widths                                    n=3 L=8 q=4 w_W=9 exh@w_W=True lra=True  consistent=True
+    umax(umin(x, A), umin(B, A))  -->  umin(umax(x, umin(B, A)), A)
+calls.smax.clamp_canon/subst             S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smin(x, A), smin(B, A))  -->  smin(smax(x, smin(B, A)), A)
+calls.smax.negnsw                        out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smax(negnsw(x), negnsw(y))  -->  negnsw(smin(x, y))
+calls.smin.negnsw                        out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smin(negnsw(x), negnsw(y))  -->  negnsw(smax(x, y))
+calls.smax.negnsw/subst                  S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(neg(smax(x, SMIN1)), neg(smax(y, SMIN1)))  -->  neg(smin(smax(x, SMIN1), smax(y, SMIN1)))
+calls.smax.neg/nonsw                     S       fails at every width tested                   2bit=False 1bit=False  consistent=True
+    smax(neg(x), neg(y))  -->  neg(smin(x, y))
+    counterexample at width 1: {'x': 1, 'y': 0}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@4': True}
+calls.umax.not_not                       U       ALL widths                                    n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True  consistent=True
+    umax(bnot(a), bnot(y))  -->  bnot(umin(a, y))
+calls.umax.not_const                     U       ALL widths                                    n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True  consistent=True
+    umax(bnot(a), C)  -->  bnot(umin(a, bnot(C)))
+calls.umax.not_tree                      U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umax(bnot(a), umax(bnot(y), bnot(z)))  -->  bnot(umin(a, umin(y, z)))
+calls.umin.not_not                       U       ALL widths                                    n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True  consistent=True
+    umin(bnot(a), bnot(y))  -->  bnot(umax(a, y))
+calls.umin.not_const                     U       ALL widths                                    n=2 L=4 q=2 w_W=4 exh@w_W=True lra=True  consistent=True
+    umin(bnot(a), C)  -->  bnot(umax(a, bnot(C)))
+calls.umin.not_tree                      U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umin(bnot(a), umin(bnot(y), bnot(z)))  -->  bnot(umax(a, umax(y, z)))
+calls.smax.not_not                       K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(bnot(a), bnot(y))  -->  bnot(smin(a, y))
+calls.smax.not_const                     K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(bnot(a), C)  -->  bnot(smin(a, bnot(C)))
+calls.smax.not_tree                      K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(bnot(a), smax(bnot(y), bnot(z)))  -->  bnot(smin(a, smin(y, z)))
+calls.smin.not_not                       K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(bnot(a), bnot(y))  -->  bnot(smax(a, y))
+calls.smin.not_const                     K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(bnot(a), C)  -->  bnot(smax(a, bnot(C)))
+calls.smin.not_tree                      K       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(bnot(a), smin(bnot(y), bnot(z)))  -->  bnot(smax(a, smax(y, z)))
+calls.smax.negabs                        S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(x, neg(x))  -->  abs(x)
+calls.smin.negabs                        S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(x, neg(x))  -->  neg(abs(x))
+calls.umax.negabs                        out     ALL widths                                    [mixed signed/unsigned; wrapping +/-]  consistent=True
+    umax(x, neg(x))  -->  neg(abs(x))
+calls.umin.negabs                        out     ALL widths                                    [mixed signed/unsigned; wrapping +/-]  consistent=True
+    umin(x, neg(x))  -->  abs(x)
+calls.smax.negabs.nsw                    out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smax(x, negnsw(x))  -->  absp(x)
+calls.smin.negabs.nsw                    out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smin(x, negnsw(x))  -->  negnsw(absp(x))
+calls.umax.negabs.nsw                    out     ALL widths                                    [mixed signed/unsigned; wrapping +/-; poison flags]  consistent=True
+    umax(x, negnsw(x))  -->  negnsw(absp(x))
+calls.umin.negabs.nsw                    out     ALL widths                                    [mixed signed/unsigned; wrapping +/-; poison flags]  consistent=True
+    umin(x, negnsw(x))  -->  absp(x)
+calls.abs.neg                            S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    abs(neg(x))  -->  abs(x)
+calls.abs.negnsw                         out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    abs(negnsw(x))  -->  absp(x)
+calls.absp.neg                           out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    absp(neg(x))  -->  absp(x)
+calls.umin.one                           out     ALL widths                                    [icmp/select; constant ONE]  consistent=True
+    umin(x, ONE)  -->  zext(ne(x, Z))
+calls.smax.clamp_two                     out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    smax(smin(x, add(C, ONE)), C)  -->  sel(sgt(x, C), add(C, ONE), C)
+calls.umax.clamp_two                     out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    umax(umin(x, add(C, ONE)), C)  -->  sel(ugt(x, C), add(C, ONE), C)
+calls.smin.clamp_two                     out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    smin(smax(x, C), add(C, ONE))  -->  sel(slt(x, add(C, ONE)), C, add(C, ONE))
+calls.umin.clamp_two                     out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    umin(umax(x, C), add(C, ONE))  -->  sel(ult(x, add(C, ONE)), C, add(C, ONE))
+calls.umax.reassoc_const                 U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umax(umax(x, C0), C1)  -->  umax(x, umax(C0, C1))
+calls.umax.reassoc_operand               U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umax(umax(x, C), y)  -->  umax(umax(x, y), C)
+calls.umin.reassoc_const                 U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umin(umin(x, C0), C1)  -->  umin(x, umin(C0, C1))
+calls.umin.reassoc_operand               U       ALL widths                                    n=3 L=6 q=3 w_W=7 exh@w_W=True lra=True  consistent=True
+    umin(umin(x, C), y)  -->  umin(umin(x, y), C)
+calls.smax.reassoc_const                 S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(x, C0), C1)  -->  smax(x, smax(C0, C1))
+calls.smax.reassoc_operand               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(x, C), y)  -->  smax(smax(x, y), C)
+calls.smin.reassoc_const                 S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(x, C0), C1)  -->  smin(x, smin(C0, C1))
+calls.smin.reassoc_operand               S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(x, C), y)  -->  smin(smin(x, y), C)
+calls.umax_smax.reassoc_const            out     ALL widths                                    [precondition; mixed signed/unsigned]  consistent=True
+    umax(smax(x, C0), C1)  -->  smax(x, umax(C0, C1))   if land(sge(C0, Z), sge(C1, Z))
+calls.smin_umin.reassoc_const            out     ALL widths                                    [precondition; mixed signed/unsigned]  consistent=True
+    smin(umin(x, C0), C1)  -->  umin(x, smin(C0, C1))   if land(sge(C0, Z), sge(C1, Z))
+calls.umax_smax.reassoc_const/noprec     out     fails at every width tested                   [mixed signed/unsigned]  consistent=True
+    umax(smax(x, C0), C1)  -->  smax(x, umax(C0, C1))
+    counterexample at width 1: {'x': 0, 'C0': 1, 'C1': 1}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@55': True}
+calls.umax.factorize1                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umax(umax(a, b), umax(c, a))  -->  umax(umax(c, a), b)
+calls.umax.factorize2                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umax(umax(a, b), umax(a, d))  -->  umax(umax(a, d), b)
+calls.umax.factorize3                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umax(umax(a, b), umax(c, b))  -->  umax(umax(c, b), a)
+calls.umax.factorize4                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umax(umax(a, b), umax(b, d))  -->  umax(umax(b, d), a)
+calls.umin.factorize1                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umin(umin(a, b), umin(c, a))  -->  umin(umin(c, a), b)
+calls.umin.factorize2                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umin(umin(a, b), umin(a, d))  -->  umin(umin(a, d), b)
+calls.umin.factorize3                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umin(umin(a, b), umin(c, b))  -->  umin(umin(c, b), a)
+calls.umin.factorize4                    U       ALL widths                                    n=3 L=7 q=4 w_W=8 exh@w_W=True lra=True  consistent=True
+    umin(umin(a, b), umin(b, d))  -->  umin(umin(b, d), a)
+calls.smax.factorize1                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(a, b), smax(c, a))  -->  smax(smax(c, a), b)
+calls.smax.factorize2                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(a, b), smax(a, d))  -->  smax(smax(a, d), b)
+calls.smax.factorize3                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(a, b), smax(c, b))  -->  smax(smax(c, b), a)
+calls.smax.factorize4                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smax(smax(a, b), smax(b, d))  -->  smax(smax(b, d), a)
+calls.smin.factorize1                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(a, b), smin(c, a))  -->  smin(smin(c, a), b)
+calls.smin.factorize2                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(a, b), smin(a, d))  -->  smin(smin(a, d), b)
+calls.smin.factorize3                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(a, b), smin(c, b))  -->  smin(smin(c, b), a)
+calls.smin.factorize4                    S       ALL widths                                    2bit=True 1bit=True  consistent=True
+    smin(smin(a, b), smin(b, d))  -->  smin(smin(b, d), a)
+calls.umax.move_add                      out     ALL widths                                    [precondition; wrapping +/-; poison flags]  consistent=True
+    umax(addnuw(x, C0), C1)  -->  addnuw(umax(x, sub(C1, C0)), C0)   if uge(C1, C0)
+calls.umax.distrib_add                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    umax(addnuw(a, b), addnuw(a, d))  -->  addnuw(a, umax(b, d))
+calls.umax.distrib_sub                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    umax(subnuw(a, b), subnuw(c, b))  -->  subnuw(umax(a, c), b)
+calls.umin.move_add                      out     ALL widths                                    [precondition; wrapping +/-; poison flags]  consistent=True
+    umin(addnuw(x, C0), C1)  -->  addnuw(umin(x, sub(C1, C0)), C0)   if uge(C1, C0)
+calls.umin.distrib_add                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    umin(addnuw(a, b), addnuw(a, d))  -->  addnuw(a, umin(b, d))
+calls.umin.distrib_sub                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    umin(subnuw(a, b), subnuw(c, b))  -->  subnuw(umin(a, c), b)
+calls.smax.move_add                      out     ALL widths                                    [precondition; wrapping +/-; poison flags]  consistent=True
+    smax(addnsw(x, C0), C1)  -->  addnsw(smax(x, sub(C1, C0)), C0)   if lnot(lor(land(land(sge(C1, Z), slt(C0, Z)), slt(sub(C1, C0), Z)), land(land(slt(C1, Z), sge(C0, Z)), sge(sub(C1, C0), Z))))
+calls.smax.distrib_add                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smax(addnsw(a, b), addnsw(a, d))  -->  addnsw(a, smax(b, d))
+calls.smax.distrib_sub                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smax(subnsw(a, b), subnsw(c, b))  -->  subnsw(smax(a, c), b)
+calls.smin.move_add                      out     ALL widths                                    [precondition; wrapping +/-; poison flags]  consistent=True
+    smin(addnsw(x, C0), C1)  -->  addnsw(smin(x, sub(C1, C0)), C0)   if lnot(lor(land(land(sge(C1, Z), slt(C0, Z)), slt(sub(C1, C0), Z)), land(land(slt(C1, Z), sge(C0, Z)), sge(sub(C1, C0), Z))))
+calls.smin.distrib_add                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smin(addnsw(a, b), addnsw(a, d))  -->  addnsw(a, smin(b, d))
+calls.smin.distrib_sub                   out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    smin(subnsw(a, b), subnsw(c, b))  -->  subnsw(smin(a, c), b)
+calls.umax.distrib_add/noflag            out     fails at every width tested                   [wrapping +/-]  consistent=True
+    umax(add(a, b), add(a, d))  -->  add(a, umax(b, d))
+    counterexample at width 1: {'a': 1, 'b': 1, 'd': 0}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@38': True}
+addsub.umax_minus_C                      U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    add(umax(x, C), neg(C))  -->  usubs(x, C)
+addsub.uadds_minus_C                     U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    add(uadds(x, C), neg(C))  -->  umin(x, bnot(C))
+addsub.to_uadds                          U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    add(umin(x, bnot(y)), y)  -->  uadds(x, y)
+addsub.usubs_plus                        U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    add(usubs(a, b), b)  -->  umax(a, b)
+addsub.sum_minus_umax                    U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(add(x, y), umax(x, y))  -->  umin(x, y)
+addsub.sum_minus_umin                    U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(add(x, y), umin(x, y))  -->  umax(x, y)
+addsub.sum_minus_smax                    out     ALL widths                                    [wrapping +/-]  consistent=True
+    sub(add(x, y), smax(x, y))  -->  smin(x, y)
+addsub.sum_minus_smin                    out     ALL widths                                    [wrapping +/-]  consistent=True
+    sub(add(x, y), smin(x, y))  -->  smax(x, y)
+addsub.sum_minus_umin_yz                 U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(add(x, y), umin(y, z))  -->  add(x, usubs(y, z))
+addsub.sum_minus_umin_zy                 U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(add(x, z), umin(y, z))  -->  add(x, usubs(z, y))
+addsub.sub_smin_nsw                      out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    sub(a, smin(subnsw(a, z), Z))  -->  smax(a, z)
+addsub.sub_smax_nsw                      out     ALL widths                                    [wrapping +/-; poison flags]  consistent=True
+    sub(a, smax(subnsw(a, z), Z))  -->  smin(a, z)
+addsub.x_minus_usubs                     U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(x, usubs(x, y))  -->  umin(x, y)
+addsub.umax_minus                        U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(umax(x, y), y)  -->  usubs(x, y)
+addsub.minus_umin                        U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(a, umin(x, a))  -->  usubs(a, x)
+addsub.minus_umax                        U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(a, umax(x, a))  -->  neg(usubs(x, a))
+addsub.umin_minus                        U+ring  ALL widths                                    lra(real identity)=True  consistent=True
+    sub(umin(x, b), b)  -->  neg(usubs(b, x))
+sel.usubs                                out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ugt(a, b), sub(a, b), Z)  -->  usubs(a, b)
+sel.usubs.neg                            out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ugt(a, b), sub(b, a), Z)  -->  neg(usubs(a, b))
+sel.usubs.uge                            out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(uge(a, b), sub(a, b), Z)  -->  usubs(a, b)
+sel.usubs.one                            out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(ne(a, Z), add(a, M1), Z)  -->  usubs(a, ONE)
+sel.ssubs.negmin                         out     ALL widths                                    [signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(eq(a, SMIN), SMAX, sub(Z, a))  -->  ssubs(Z, a)
+sel.uadds.one                            out     ALL widths                                    [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(eq(a, M1), M1, add(a, ONE))  -->  uadds(a, ONE)
+sel.uadds.ugt_notC                       out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ugt(x, bnot(C)), M1, add(x, C))  -->  uadds(x, C)
+sel.uadds.uge_notC                       out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(uge(x, bnot(C)), M1, add(x, C))  -->  uadds(x, C)
+sel.uadds.ugt_notC_m1                    out     ALL widths                                    [precondition; wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(ugt(x, sub(bnot(C), ONE)), M1, add(x, C))  -->  uadds(x, C)   if ne(C, M1)
+sel.uadds.ugt_notC_m1/noprec             out     fails at every width tested                   [wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(ugt(x, sub(bnot(C), ONE)), M1, add(x, C))  -->  uadds(x, C)
+    counterexample at width 1: {'x': 1, 'C': 1}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@54': True}
+sel.uadds.uge_negC                       out     ALL widths                                    [precondition; wrapping +/-; icmp/select]  consistent=True
+    sel(uge(x, neg(C)), M1, add(x, C))  -->  uadds(x, C)   if ne(C, Z)
+sel.uadds.uge_negC/noprec                out     fails at every width tested                   [wrapping +/-; icmp/select]  consistent=True
+    sel(uge(x, neg(C)), M1, add(x, C))  -->  uadds(x, C)
+    counterexample at width 1: {'x': 0, 'C': 0}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@54': True}
+sel.uadds.notx_ult                       out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ult(bnot(x), y), M1, add(x, y))  -->  uadds(x, y)
+sel.uadds.notx_ule                       out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ule(bnot(x), y), M1, add(x, y))  -->  uadds(x, y)
+sel.uadds.not_in_sum                     out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ult(x, y), M1, add(bnot(x), y))  -->  uadds(bnot(x), y)
+sel.uadds.wrapcheck                      out     ALL widths                                    [wrapping +/-; icmp/select]  consistent=True
+    sel(ult(add(x, y), x), M1, add(x, y))  -->  uadds(x, y)
+sel.uadds.wrapcheck/ule                  out     fails at every width tested                   [wrapping +/-; icmp/select]  consistent=True
+    sel(ule(add(x, y), x), M1, add(x, y))  -->  uadds(x, y)
+    counterexample at width 1: {'x': 0, 'y': 0}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@33': True}
+sel.sadds.max_one                        out     fails at width 1 only; ALL widths >= 2 (symbolic h >= 2) [signed saturation; wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(eq(a, SMAX), SMAX, add(a, ONE))  -->  sadds(a, ONE)
+    counterexample at width 1: {'a': 0}; direct evaluation confirms: {1: True, 'lia@1': True}
+sel.sadds.min_mone                       out     ALL widths                                    [signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(eq(a, SMIN), SMIN, add(a, M1))  -->  sadds(a, M1)
+sel.sadds.thresh                         out     ALL widths                                    [precondition; signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(sgt(x, sub(SMAX, C)), SMAX, add(x, C))  -->  sadds(x, C)   if sgt(C, Z)
+sel.sadds.thresh_m1                      out     ALL widths                                    [precondition; signed saturation; wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(sgt(x, sub(sub(SMAX, C), ONE)), SMAX, add(x, C))  -->  sadds(x, C)   if sgt(C, Z)
+sel.sadds.thresh_neg                     out     ALL widths                                    [precondition; signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(slt(x, sub(SMIN, C)), SMIN, add(x, C))  -->  sadds(x, C)   if slt(C, Z)
+sel.sadds.thresh_neg_p1                  out     fails at width 1 only; ALL widths >= 2 (symbolic h >= 2) [precondition; signed saturation; wrapping +/-; icmp/select; constant ONE]  consistent=True
+    sel(slt(x, add(sub(SMIN, C), ONE)), SMIN, add(x, C))  -->  sadds(x, C)   if slt(C, Z)
+    counterexample at width 1: {'x': 1, 'C': 1}; direct evaluation confirms: {1: True, 'lia@1': True}
+sel.sadds.thresh/noprec                  out     fails at every width tested                   [signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(sgt(x, sub(SMAX, C)), SMAX, add(x, C))  -->  sadds(x, C)
+    counterexample at width 1: {'x': 0, 'C': 1}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@21': True}
+sel.sadds.var_max_slt                    out     ALL widths                                    [signed saturation; wrapping +/-; poison flags; icmp/select]  consistent=True
+    sel(slt(subnsw(SMAX, x), y), SMAX, add(x, y))  -->  sadds(x, y)
+sel.sadds.var_max_sle                    out     ALL widths                                    [signed saturation; wrapping +/-; poison flags; icmp/select]  consistent=True
+    sel(sle(subnsw(SMAX, x), y), SMAX, add(x, y))  -->  sadds(x, y)
+sel.sadds.var_min_sgt                    out     ALL widths                                    [signed saturation; wrapping +/-; poison flags; icmp/select]  consistent=True
+    sel(sgt(subnsw(SMIN, x), y), SMIN, add(x, y))  -->  sadds(x, y)
+sel.sadds.var_min_sge                    out     ALL widths                                    [signed saturation; wrapping +/-; poison flags; icmp/select]  consistent=True
+    sel(sge(subnsw(SMIN, x), y), SMIN, add(x, y))  -->  sadds(x, y)
+sel.sadds.var_max/nonsw                  out     fails at every width tested                   [signed saturation; wrapping +/-; icmp/select]  consistent=True
+    sel(slt(sub(SMAX, x), y), SMAX, add(x, y))  -->  sadds(x, y)
+    counterexample at width 1: {'x': 1, 'y': 0}; direct evaluation confirms: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True, 8: True, 9: True, 10: True, 11: True, 12: True, 13: True, 14: True, 15: True, 16: True, 24: True, 32: True, 48: True, 64: True, 'lia@43': True}
+
+all rules consistent across engines: True; self-test True
+time 193 s

@@ -1,0 +1,241 @@
+u	v	verdict	why	ball_growth	ends(r=2,3,4)	max_indeg	lcanc	rcanc	rev:ball_growth	rev:ends	rev:max_indeg	rules
+a	1	CF	tietze(free monoid on one letter)	n^1	1,1,1	2	0	0	n^1	1,1,1	2	a>1
+b	a	CF	tietze(free monoid on one letter)	n^1	1,1,1	2	1	1	n^1	1,1,1	2	b>a
+aa	1	CF	special	exp 1.618	5,8,13	2	0	0	exp 1.618	5,8,13	2	aa>1
+aa	a	CF	monadic	exp 1.618	5,8,13	2	0	0	exp 1.618	5,8,13	2	aa>a
+aa	b	CF	tietze(free monoid on one letter)	n^1	1,1,1	2	1	1	n^1	1,1,1	2	aa>b ba>ab
+ab	1	CF	special	n^2	4,5,6	2	0	0	n^2	4,5,6	2	ab>1
+ab	a	CF	monadic	n^2	4,5,6	2	0	1	n^2	3,4,5	10	ab>a
+ab	b	CF	monadic	n^2	3,4,5	10	1	0	n^2	4,5,6	2	ab>b
+ab	aa	CF	suffix<=0	n^2	4,5,6	2	0	1	n^2	1,1,1	10	ab>aa
+ba	aa	CF	rev:suffix<=0	n^2	1,1,1	10	1	0	n^2	4,5,6	2	ba>aa
+ba	ab	nonCF	N2! a b	n^2	1,1,1	2	1	1	n^2	1,1,1	2	ba>ab
+bb	aa	nonCF	N2! aa ab	n^2	1,1,1	2	1	1	n^2	1,1,1	2	bb>aa baa>aab
+aaa	1	CF	special	exp 1.839	7,13,24	2	0	0	exp 1.839	7,13,24	2	aaa>1
+aaa	a	CF	monadic	exp 1.839	7,13,24	2	0	0	exp 1.839	7,13,24	2	aaa>a
+aaa	b	CF	tietze(free monoid on one letter)	n^1	1,1,1	2	1	1	n^1	1,1,1	2	aaa>b ba>ab
+aaa	aa	CF	suffix<=0	exp 1.839	7,13,24	2	0	0	exp 1.839	7,13,24	2	aaa>aa
+aaa	ab	CF	suffix<=0	n^2~	4,5,6	2	0	1	n^2~	1,1,1	9	ab>aaa
+aaa	ba	CF	rev:suffix<=0	n^2~	1,1,1	9	1	0	n^2~	4,5,6	2	ba>aaa
+aaa	bb	nonCF	N2! ab bb	exp 1.325	1,1,1	2	1	1	exp 1.325	1,1,1	2	aaa>bb bba>abb
+aab	1	CF	special	exp 1.618	7,12,20	2	0	0	exp 1.618	7,12,20	2	aab>1
+aab	a	CF	monadic	exp 1.618	7,12,20	2	0	1	exp 1.618	4,7,12	5	aab>a
+aab	b	CF	monadic	exp 1.618	4,7,12	5	1	0	exp 1.618	7,12,20	2	aab>b
+aab	aa	CF	suffix<=0	exp 1.618	7,12,20	2	0	1	exp 1.618	1,2,10	26	aab>aa
+aab	ab	CF	rev:suffix<=0	exp 1.618	6,10,17	8	0	0	exp 1.618	7,12,20	2	aab>ab
+aab	ba	nonCF	nonlin b a b a l(i,1)=2,4,8	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	aab>ba
+aab	bb	CF	rev:suffix<=1	exp 1.618	1,1,1	5	1	0	exp 1.618	5,8,13	2	aab>bb
+aab	aaa	CF	suffix<=0	exp 1.618	7,12,20	2	0	1	exp 1.618	1,1,1	34	aab>aaa
+aba	1	?		n^1	2,2,2	2	0	0	n^1	2,2,2	2	ba>ab aab>1
+aba	a	CF	monadic	exp 1.755	7,12,21	2	0	0	exp 1.755	7,12,21	2	aba>a
+aba	b	nonCF	N2! a bb	n^2	1,1,1	2	1	1	n^2	1,1,1	2	aba>b bba>abb
+aba	aa	CF	suffix<=1	exp 1.755	5,9,16	2	0	0	exp 1.755	5,9,16	2	aba>aa
+aba	ab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+aba	ba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+aba	bb	nonCF	N2! a bab	exp 1.466	1,1,1	2	1	1	exp 1.466	1,1,1	2	aba>bb bbba>abbb
+aba	aaa	CF	suffix<=1	exp 1.755	5,9,16	2	0	0	exp 1.755	5,9,16	2	aba>aaa
+aba	aab	nonCF	N2! a ab	exp 1.618	5,8,13	2	0	1	exp 1.618	1,1,1	5	aab>aba
+abb	1	CF	special	exp 1.618	7,12,20	2	0	0	exp 1.618	7,12,20	2	abb>1
+abb	a	CF	monadic	exp 1.618	7,12,20	2	0	1	exp 1.618	4,7,12	5	abb>a
+abb	b	CF	monadic	exp 1.618	4,7,12	5	1	0	exp 1.618	7,12,20	2	abb>b
+abb	aa	CF	suffix<=1	exp 1.618	5,8,13	2	0	1	exp 1.618	1,1,1	5	abb>aa
+abb	ab	CF	suffix<=0	exp 1.618	7,12,20	2	0	0	exp 1.618	6,10,17	8	abb>ab
+abb	ba	nonCF	rev:nonlin a b a b l(i,1)=2,4,8	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	abb>ba
+abb	bb	CF	rev:suffix<=0	exp 1.618	1,2,10	26	1	0	exp 1.618	7,12,20	2	abb>bb
+abb	aaa	CF	suffix<=1	exp 1.618	5,8,13	2	0	1	exp 1.618	1,1,1	5	abb>aaa
+abb	aab	CF	suffix<=1	exp 1.618	5,8,13	2	0	0	exp 1.618	5,8,13	2	abb>aab
+abb	aba	CF	suffix<=0	exp 1.618	7,12,20	2	0	1	exp 1.618	1,1,1	5	abb>aba
+baa	aaa	CF	rev:suffix<=0	exp 1.618	1,1,1	34	1	0	exp 1.618	7,12,20	2	baa>aaa
+baa	aab	nonCF	N2! b aa	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	baa>aab
+baa	aba	nonCF	N2! a ba	exp 1.618	1,1,1	5	1	0	exp 1.618	5,8,13	2	baa>aba
+baa	abb	?		exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	baa>abb
+bab	aaa	nonCF	N2! b aba	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	bab>aaa baaaa>aaaab
+bab	aab	CF	rev:suffix<=0	exp 1.618	1,1,1	5	1	0	exp 1.618	7,12,20	2	aab>bab
+bab	aba	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+bba	aaa	CF	rev:suffix<=1	exp 1.618	1,1,1	5	1	0	exp 1.618	5,8,13	2	bba>aaa
+bba	aab	?		exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	bba>aab
+bbb	aaa	nonCF	N2! ab aaa	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	bbb>aaa baaa>aaab
+aaaa	1	CF	special	exp 1.928	8,15,29	2	0	0	exp 1.928	8,15,29	2	aaaa>1
+aaaa	a	CF	monadic	exp 1.928	8,15,29	2	0	0	exp 1.928	8,15,29	2	aaaa>a
+aaaa	b	CF	tietze(free monoid on one letter)	n^1	1,1,1	2	1	1	n^1	1,1,1	2	aaaa>b ba>ab
+aaaa	aa	CF	suffix<=1	exp 1.928	8,15,29	2	0	0	exp 1.928	8,15,29	2	aaaa>aa
+aaaa	ab	CF	suffix<=0	n^2~	4,5,6	2	0	1	n^2~	1,1,1	9	ab>aaaa
+aaaa	ba	CF	rev:suffix<=0	n^2~	1,1,1	9	1	0	n^2~	4,5,6	2	ba>aaaa
+aaaa	bb	nonCF	N2! ab bb	exp 1.466	1,1,1	2	1	1	exp 1.466	1,1,1	2	aaaa>bb bba>abb
+aaaa	aaa	CF	suffix<=0	exp 1.928	8,15,29	2	0	0	exp 1.928	8,15,29	2	aaaa>aaa
+aaaa	aab	CF	suffix<=0	exp 1.618~	7,12,20	2	0	1	exp 1.618~	1,1,1	20	aab>aaaa
+aaaa	aba	nonCF	cross ab aba ba aba 1 1	exp 1.812	5,9,17	2	0	0	exp 1.812	5,9,17	2	aaaa>aba abaa>aaba
+aaaa	abb	CF	suffix<=1	exp 1.618~	5,8,14	2	0	1	exp 1.618~	1,1,1	4	abb>aaaa
+aaaa	baa	CF	rev:suffix<=0	exp 1.618~	1,1,1	20	1	0	exp 1.618~	7,12,20	2	baa>aaaa
+aaaa	bab	nonCF	N2! b aba	exp 1.685~	1,1,1	2	1	1	exp 1.685~	1,1,1	2	bab>aaaa baaaaa>aaaaab
+aaaa	bba	CF	rev:suffix<=1	exp 1.618~	1,1,1	4	1	0	exp 1.618~	5,8,14	2	bba>aaaa
+aaaa	bbb	nonCF	N2! ab bbb	exp 1.735	1,1,1	2	1	1	exp 1.735	1,1,1	2	aaaa>bbb bbba>abbb
+aaab	1	CF	special	exp 1.839	8,15,28	2	0	0	exp 1.839	8,15,28	2	aaab>1
+aaab	a	CF	monadic	exp 1.839	8,15,28	2	0	1	exp 1.839	4,8,15	3	aaab>a
+aaab	b	CF	monadic	exp 1.839	4,8,15	3	1	0	exp 1.839	8,15,28	2	aaab>b
+aaab	aa	CF	suffix<=1	exp 1.839	8,15,28	2	0	1	exp 1.839	1,6,13	8	aaab>aa
+aaab	ab	CF	rev:suffix<=1	exp 1.839	6,12,22	4	0	0	exp 1.839	8,15,28	2	aaab>ab
+aaab	ba	?		exp 1.839	1,2,4	2	1	1	exp 1.839	1,2,4	2	aaab>ba
+aaab	bb	CF	rev:suffix<=2	exp 1.839	1,2,4	3	1	0	exp 1.839	6,11,20	2	aaab>bb
+aaab	aaa	CF	suffix<=0	exp 1.839	8,15,28	2	0	1	exp 1.839	1,1,7	21	aaab>aaa
+aaab	aab	CF	rev:suffix<=0	exp 1.839	7,14,26	7	0	0	exp 1.839	8,15,28	2	aaab>aab
+aaab	aba	nonCF	nonlin ab a ab a l(i,1)=2,4,8	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aaab>aba
+aaab	abb	CF	rev:suffix<=2	exp 1.839	5,9,16	2	0	0	exp 1.839	5,9,16	2	aaab>abb
+aaab	baa	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aaab>baa
+aaab	bab	CF	rev:suffix<=1	exp 1.839	1,1,1	3	1	0	exp 1.839	7,13,24	2	aaab>bab
+aaab	bba	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aaab>bba
+aaab	bbb	CF	rev:suffix<=2	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	aaab>bbb
+aaab	aaaa	CF	suffix<=0	exp 1.839	8,15,28	2	0	1	exp 1.839	1,1,1	29	aaab>aaaa
+aaba	1	nonCF	cross bb abb bb abb 1 1	n^1	2,2,2	2	0	0	n^1	2,2,2	2	aaab>1 ba>ab
+aaba	a	CF	monadic	exp 1.867	8,15,28	2	0	0	exp 1.867	8,15,28	2	aaba>a
+aaba	b	?		exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	aaba>b baba>aabb aaaabb>bba baaabb>aabbba
+aaba	aa	CF	suffix<=1	exp 1.867	8,15,28	2	0	0	exp 1.867	6,12,23	4	aaba>aa
+aaba	ab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+aaba	ba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+aaba	bb	?		exp 1.755	1,1,1	2	1	1	exp 1.755	1,1,1	2	aaba>bb bbaba>aabbb
+aaba	aaa	CF	suffix<=1	exp 1.867	7,13,24	2	0	0	exp 1.867	5,9,17	4	aaba>aaa
+aaba	aab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+aaba	aba	CF	rev:suffix<=0	exp 1.867	5,11,21	7	0	0	exp 1.867	8,15,28	2	aaba>aba
+aaba	abb	CF	suffix<=1	exp 1.618~	5,8,14	2	0	1	exp 1.618~	1,1,1	4	abb>aaba
+aaba	baa	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+aaba	bab	?		exp 1.812	1,1,1	2	1	1	exp 1.812	1,1,1	2	aaba>bab bababa>aabbab aaaabbab>babbaba baaabbab>aabbabba
+aaba	bba	CF	rev:suffix<=0	exp 1.618~	1,1,1	4	1	0	exp 1.618~	7,13,23	2	bba>aaba
+aaba	bbb	?		exp 1.812	1,1,1	2	1	1	exp 1.812	1,1,1	2	aaba>bbb bbbaba>aabbbb
+aaba	aaaa	CF	suffix<=1	exp 1.867	7,13,24	2	0	0	exp 1.867	5,9,17	4	aaba>aaaa
+aaba	aaab	nonCF	N2! a aab	exp 1.839	7,13,24	2	0	1	exp 1.839	1,1,1	3	aaab>aaba
+aabb	1	CF	special	exp 1.839	8,15,28	2	0	0	exp 1.839	8,15,28	2	aabb>1
+aabb	a	CF	monadic	exp 1.839	8,15,28	2	0	1	exp 1.839	4,8,15	3	aabb>a
+aabb	b	CF	monadic	exp 1.839	4,8,15	3	1	0	exp 1.839	8,15,28	2	aabb>b
+aabb	aa	CF	suffix<=1	exp 1.839	8,15,28	2	0	1	exp 1.839	1,5,11	7	aabb>aa
+aabb	ab	CF	suffix<=2	exp 1.839	6,11,20	2	0	0	exp 1.839	6,11,20	2	aabb>ab
+aabb	ba	?		exp 1.839	1,2,4	2	1	1	exp 1.839	1,2,4	2	aabb>ba
+aabb	bb	CF	rev:suffix<=1	exp 1.839	1,5,11	7	1	0	exp 1.839	8,15,28	2	aabb>bb
+aabb	aaa	CF	suffix<=1	exp 1.839	7,13,24	2	0	1	exp 1.839	1,1,1	7	aabb>aaa
+aabb	aab	CF	suffix<=0	exp 1.839	8,15,28	2	0	0	exp 1.839	5,11,20	7	aabb>aab
+aabb	aba	CF	suffix<=2	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aabb>aba
+aabb	abb	CF	rev:suffix<=0	exp 1.839	5,11,20	7	0	0	exp 1.839	8,15,28	2	aabb>abb
+aabb	baa	nonCF	rev:nonlin aa b a b l(i,1)=2,4,8	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aabb>baa
+aabb	bab	CF	rev:suffix<=2	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	aabb>bab
+aabb	bba	nonCF	nonlin bb a b a l(i,1)=2,4,8	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aabb>bba
+aabb	bbb	CF	rev:suffix<=1	exp 1.839	1,1,1	7	1	0	exp 1.839	7,13,24	2	aabb>bbb
+aabb	aaaa	CF	suffix<=1	exp 1.839	7,13,24	2	0	1	exp 1.839	1,1,1	7	aabb>aaaa
+aabb	aaab	CF	suffix<=1	exp 1.839	7,13,24	2	0	0	exp 1.839	5,9,16	2	aabb>aaab
+aabb	aaba	CF	suffix<=0	exp 1.839	8,15,28	2	0	1	exp 1.839	1,1,1	3	aabb>aaba
+abaa	1	nonCF	cross bb abb bb abb 1 1	n^1	2,2,2	2	0	0	n^1	2,2,2	2	aaab>1 ba>ab
+abaa	a	CF	monadic	exp 1.867	8,15,28	2	0	0	exp 1.867	8,15,28	2	abaa>a
+abaa	b	?		exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	abaa>b bbaa>abab
+abaa	aa	CF	rev:suffix<=1	exp 1.867	6,12,23	4	0	0	exp 1.867	8,15,28	2	abaa>aa
+abaa	ab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abaa	ba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abaa	bb	?		exp 1.755	1,1,1	2	1	1	exp 1.755	1,1,1	2	abaa>bb bbbaa>ababb
+abaa	aaa	CF	rev:suffix<=1	exp 1.867	5,9,17	4	0	0	exp 1.867	7,13,24	2	abaa>aaa
+abaa	aab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abaa	aba	CF	suffix<=0	exp 1.867	8,15,28	2	0	0	exp 1.867	5,11,21	7	abaa>aba
+abaa	abb	CF	suffix<=0	exp 1.618~	7,13,23	2	0	1	exp 1.618~	1,1,1	4	abb>abaa
+abaa	baa	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abaa	bab	?		exp 1.812	1,1,1	2	1	1	exp 1.812	1,1,1	2	abaa>bab babbaa>ababab
+abaa	bba	CF	rev:suffix<=1	exp 1.618~	1,1,1	4	1	0	exp 1.618~	5,8,14	2	bba>abaa
+abaa	bbb	?		exp 1.812	1,1,1	2	1	1	exp 1.812	1,1,1	2	abaa>bbb bbbbaa>ababbb
+abaa	aaaa	CF	rev:suffix<=1	exp 1.867	5,9,17	4	0	0	exp 1.867	7,13,24	2	abaa>aaaa
+abaa	aaab	nonCF	N2! aa ab	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aaab>abaa
+abaa	aaba	nonCF	N2! a aba	exp 1.867	5,9,17	2	0	0	exp 1.867	5,9,17	2	abaa>aaba
+abaa	aabb	CF	suffix<=2	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aabb>abaa
+abab	1	CF	special	exp 1.883	8,15,28	2	0	0	exp 1.883	8,15,28	2	abab>1
+abab	a	CF	suffix<=2	exp 1.466	5,8,12	2	0	1	exp 1.466	2,5,9	9	aba>aab aabb>a
+abab	b	nonCF	cross bb abb bb bba 1 1	exp 1.466	2,5,9	9	1	0	exp 1.466	5,8,12	2	bab>abb aabb>b
+abab	aa	nonCF	N2~ aa aab	exp 1.696	5,9,15	2	0	1	exp 1.696	1,1,2	4	abab>aa aaab>abaa
+abab	ab	CF	suffix<=1	exp 1.883	8,15,28	2	0	0	exp 1.883	8,15,28	2	abab>ab
+abab	ba	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+abab	bb	nonCF	N2~ bb abb	exp 1.696	1,1,2	4	1	0	exp 1.696	5,9,15	2	abab>bb abbb>bbab
+abab	aaa	nonCF	N2~ aaa aab	exp 1.794	5,9,16	2	0	1	exp 1.794	1,1,1	3	abab>aaa aaaab>abaaa
+abab	aab	?	KB failed	KBfail	-	-	0	0	KBfail	-	-	
+abab	aba	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abab	abb	?	KB failed	KBfail	-	-	0	0	KBfail	-	-	
+abab	baa	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+abab	bab	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abab	bba	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+abab	bbb	nonCF	N2~ abb bbb	exp 1.794	1,1,1	3	1	0	exp 1.794	5,9,16	2	abab>bbb abbbb>bbbab
+abab	aaaa	nonCF	rev:N2~ aab abab	KBfail	-	-	0	1	exp 1.839	1,1,1	3	
+abab	aaab	CF	rev:suffix<=1	exp 1.839	5,9,16	4	0	0	exp 1.839	7,13,24	2	aaab>abab
+abab	aaba	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abab	aabb	CF	suffix<=4	exp 1.839	5,9,16	2	0	0	exp 1.839	5,9,16	2	abab>aabb abaabb>aabbab
+abab	abaa	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abba	1	?	KB failed	KBfail	-	-	0	0	KBfail	-	-	
+abba	a	CF	monadic	exp 1.867	8,15,28	2	0	0	exp 1.867	8,15,28	2	abba>a
+abba	b	nonCF	N2! a bbb	exp 1.618	1,1,1	2	1	1	exp 1.618	1,1,1	2	abba>b bbba>abbb
+abba	aa	CF	suffix<=2	exp 1.867	6,11,21	2	0	0	exp 1.867	6,11,21	2	abba>aa
+abba	ab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abba	ba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abba	bb	nonCF	N2! a bbbb	exp 1.755	1,1,1	2	1	1	exp 1.755	1,1,1	2	abba>bb bbbba>abbbb
+abba	aaa	CF	suffix<=2	exp 1.867	5,9,17	2	0	0	exp 1.867	5,9,17	2	abba>aaa
+abba	aab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abba	aba	CF	suffix<=1	exp 1.867	7,13,24	2	0	0	exp 1.867	7,13,24	2	abba>aba
+abba	abb	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abba	baa	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abba	bab	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+abba	bba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+abba	bbb	nonCF	N2! ab babb	exp 1.812	1,1,1	2	1	1	exp 1.812	1,1,1	2	abba>bbb bbbbba>abbbbb
+abba	aaaa	CF	suffix<=2	exp 1.867	5,9,17	2	0	0	exp 1.867	5,9,17	2	abba>aaaa
+abba	aaab	?		exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aaab>abba
+abba	aaba	CF	suffix<=2	exp 1.867	5,9,17	2	0	0	exp 1.867	7,13,24	2	abba>aaba
+abba	aabb	nonCF	N2! a abb	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	aabb>abba
+abba	abaa	CF	suffix<=1	exp 1.867	7,13,24	2	0	0	exp 1.867	5,9,17	2	abba>abaa
+abba	abab	?	KB failed	KBfail	-	-	0	1	KBfail	-	-	
+abbb	1	CF	special	exp 1.839	8,15,28	2	0	0	exp 1.839	8,15,28	2	abbb>1
+abbb	a	CF	monadic	exp 1.839	8,15,28	2	0	1	exp 1.839	4,8,15	3	abbb>a
+abbb	b	CF	monadic	exp 1.839	4,8,15	3	1	0	exp 1.839	8,15,28	2	abbb>b
+abbb	aa	CF	suffix<=2	exp 1.839	6,11,20	2	0	1	exp 1.839	1,2,4	3	abbb>aa
+abbb	ab	CF	suffix<=1	exp 1.839	8,15,28	2	0	0	exp 1.839	6,12,22	4	abbb>ab
+abbb	ba	?		exp 1.839	1,2,4	2	1	1	exp 1.839	1,2,4	2	abbb>ba
+abbb	bb	CF	rev:suffix<=1	exp 1.839	1,6,13	8	1	0	exp 1.839	8,15,28	2	abbb>bb
+abbb	aaa	CF	suffix<=2	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	abbb>aaa
+abbb	aab	CF	suffix<=2	exp 1.839	5,9,16	2	0	0	exp 1.839	5,9,16	2	abbb>aab
+abbb	aba	CF	suffix<=1	exp 1.839	7,13,24	2	0	1	exp 1.839	1,1,1	3	abbb>aba
+abbb	abb	CF	suffix<=0	exp 1.839	8,15,28	2	0	0	exp 1.839	7,14,26	7	abbb>abb
+abbb	baa	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	abbb>baa
+abbb	bab	nonCF	rev:nonlin ba b ba b l(i,1)=2,4,8	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	abbb>bab
+abbb	bba	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	abbb>bba
+abbb	bbb	CF	rev:suffix<=0	exp 1.839	1,1,7	21	1	0	exp 1.839	8,15,28	2	abbb>bbb
+abbb	aaaa	CF	suffix<=2	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	abbb>aaaa
+abbb	aaab	CF	suffix<=2	exp 1.839	5,9,16	2	0	0	exp 1.839	5,9,16	2	abbb>aaab
+abbb	aaba	CF	suffix<=2	exp 1.839	5,9,16	2	0	1	exp 1.839	1,1,1	3	abbb>aaba
+abbb	aabb	CF	suffix<=2	exp 1.839	5,9,16	2	0	0	exp 1.839	7,13,24	2	abbb>aabb
+abbb	abaa	CF	suffix<=1	exp 1.839	7,13,24	2	0	1	exp 1.839	1,1,1	3	abbb>abaa
+abbb	abab	CF	suffix<=1	exp 1.839	7,13,24	2	0	0	exp 1.839	5,9,16	4	abbb>abab
+abbb	abba	CF	suffix<=0	exp 1.839	8,15,28	2	0	1	exp 1.839	1,1,1	3	abbb>abba
+baaa	aaaa	CF	rev:suffix<=0	exp 1.839	1,1,1	29	1	0	exp 1.839	8,15,28	2	baaa>aaaa
+baaa	aaab	nonCF	N2! b aaa	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	baaa>aaab
+baaa	aaba	nonCF	N2! aa ba	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	baaa>aaba
+baaa	aabb	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	baaa>aabb
+baaa	abaa	nonCF	N2! a baa	exp 1.839	1,1,1	3	1	0	exp 1.839	7,13,24	2	baaa>abaa
+baaa	abab	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	baaa>abab
+baaa	abba	?		exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	baaa>abba
+baaa	abbb	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	baaa>abbb
+baab	aaaa	nonCF	N2! ab aaba	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	baab>aaaa baaaaaa>aaaaaab
+baab	aaab	CF	rev:suffix<=0	exp 1.839	1,1,1	3	1	0	exp 1.839	8,15,28	2	aaab>baab
+baab	aaba	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+baab	aabb	nonCF	N2! b aab	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	aabb>baab
+baab	abaa	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+baab	abab	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+baab	abba	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+baba	aaaa	nonCF	N2~ aab abab	exp 1.839	1,1,1	3	1	0	KBfail	-	-	baba>aaaa baaaaa>aaaaba
+baba	aaab	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aaab>baba
+baba	aaba	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+baba	aabb	nonCF	N2! aab bab	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aabb>baba
+baba	abaa	?	KB failed	KBfail	-	-	1	0	KBfail	-	-	
+baba	abab	?	KB failed	KBfail	-	-	1	1	KBfail	-	-	
+babb	aaaa	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	babb>aaaa babaaaa>aaaaabb
+babb	aaab	CF	rev:suffix<=2	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	aaab>babb
+babb	aaba	nonCF	N2! aabbab babaab	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	aaba>babb aabbabb>babbaba
+babb	aabb	CF	rev:suffix<=0	exp 1.839	1,1,1	3	1	0	exp 1.839	8,15,28	2	aabb>babb
+babb	abaa	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	babb>abaa bababaa>abaaabb
+bbaa	aaaa	CF	rev:suffix<=1	exp 1.839	1,1,1	7	1	0	exp 1.839	7,13,24	2	bbaa>aaaa
+bbaa	aaab	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbaa>aaab
+bbaa	aaba	CF	rev:suffix<=2	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	bbaa>aaba
+bbaa	aabb	nonCF	N2! aa bb	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbaa>aabb
+bbab	aaaa	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbab>aaaa bbaaaaa>aaaabab
+bbab	aaab	CF	rev:suffix<=1	exp 1.839	1,1,1	3	1	0	exp 1.839	7,13,24	2	aaab>bbab
+bbab	aaba	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbab>aaba bbaaaba>aababab
+bbba	aaaa	CF	rev:suffix<=2	exp 1.839	1,1,1	3	1	0	exp 1.839	5,9,16	2	bbba>aaaa
+bbba	aaab	?		exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbba>aaab
+bbbb	aaaa	nonCF	N2! ab aaaa	exp 1.839	1,1,1	2	1	1	exp 1.839	1,1,1	2	bbbb>aaaa baaaa>aaaab

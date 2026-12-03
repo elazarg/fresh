@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\definecolor{ink}{HTML}{184B60}\definecolor{warm}{HTML}{AD5624}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\clamp}{\operatorname{clip}}
+\newcommand{\head}[1]{\par\bigskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\claim}[1]{\par\smallskip{\bfseries #1.}\enspace}
+\begin{document}
+{\huge\bfseries What the remaining input can repair}\par
+{\large Exact memory at a cut, from cancellation to directed Euler tours}
+
+\head{1. Two budgets and one observable question}
+A deterministic stream computation has read $t$ letters and will read exactly $h$
+more. The length and position are public. For a prefix $x$, form the row
+$y\mapsto f(xy)$ over all allowed suffixes $y$ of length $h$. Let $W(t,h)$
+denote the number of distinct rows. Each needs its own state. Conversely, one
+can store the row's index: after a letter, restrict the row to suffixes beginning
+with that letter. Thus $\lceil\log_2 W(t,h)\rceil$ is the exact fixed-length
+retained memory at this cut with free preprocessing and update computation.
+The maximum across cuts gives whole-stream memory with position-dependent
+codes. This is the deterministic, exact, one-pass model throughout.
+
+\claim{Cancellation law} Let letters act by multiplication in a group, and
+let the question be whether the final product is the identity. Let $A$ and $B$
+be the sets of products attainable in the past and future, respectively. The
+alphabets and lengths of the two parts may differ. Then
+\[
+ W=|A\cap B^{-1}|+\mathbf 1\{A\setminus B^{-1}\ne\varnothing\}.
+\]
+Indeed, the row of $a$ accepts exactly the suffixes with product $a^{-1}$.
+All nonempty rows have disjoint supports. All other rows coincide. Consequently
+the ordinary matrix rank over any field is the first term. Interchanging the
+two budgets preserves the number of nonempty rows when both stages use the
+same alphabet, by inversion. A code stores a repairable product or a single
+permanently rejecting state.
+
+With an idle letter and a common symmetric generating set, the repairable products form
+the word ball of radius $\min(t,h)$. Between equal budgets $k$, a counter
+with steps $0,\pm1$ has $2k+1$ states. Modulo $q$ it has $\min(q,2k+1)$.
+For reduced words in $r\ge2$ free generators the same question yields
+$1+\sum_{j=1}^k2r(2r-1)^{j-1}$ states. These count residues, integer
+positions, and reduced words. The interpretation of the logarithm as memory
+is the same in all three examples.
+
+\claim{Thresholds give a different algebra} With binary votes, ask whether
+the final yes count reaches $q$. A past count $j$ leaves a threshold $q-j$
+on the future count $0,\ldots,h$. All thresholds of zero or less give the
+always-yes row, and all above $h$ to the always-no row.
+With $c(x)=\max(0,\min(h+1,x))$, the exact count is
+$1+c(q)-c(q-t)$. The surviving rows form a chain under inclusion.
+
+Bounded-continuation distinguishability and its connection to group growth have
+antecedents in \href{https://arxiv.org/abs/1507.03393}{Schneider and Borchmann}.
+The development below uses separate past and future budgets, directional
+generators, and the connectivity requirement of an actual graph problem.
+
+\newpage
+\head{2. Directed edges turn the two budgets into geometry}
+Fix a strongly connected host digraph $H$ on $v\ge2$ labeled vertices. Each
+input letter inserts an allowed arc. Repetitions are legal, and every vertex
+also allows a loop. A directed Euler tour is a nonempty closed walk using every
+inserted arc exactly once. It exists precisely when all active vertices are
+weakly connected and every vertex has equal incoming and outgoing degree.
+This is the criterion used in Princeton's
+\href{https://algs4.cs.princeton.edu/code/edu/princeton/cs/algs4/DirectedEulerianCycle.java.html}{directed Euler tour implementation}.
+For now put a fixed directed closed walk visiting every vertex into the initial
+graph. Its balance is zero, and all future graphs stay weakly connected. Page 4
+removes this initial condition.
+
+An arc $i\to j$ contributes $e_i-e_j$ to the vector $b$ of outgoing minus
+incoming degrees. The vectors belong to the lattice
+$\Lambda=\{b\in\ZZ^v:\sum b_i=0\}$, of dimension $d=v-1$. Write
+\[
+ P=\operatorname{conv}\bigl(\{0\}\cup\{e_i-e_j:i\to j\in H\}\bigr),
+ \qquad K(t,h)=tP\cap(-hP).
+\]
+The body $P$ has the origin in its relative interior: directed paths give a
+positive multiple of every vertex difference in $P$, in both directions.
+
+\claim{Exact geometric law} From the fixed initial walk the number of
+nonempty rows is $|K(t,h)\cap\Lambda|$. There is one additional row precisely
+when $(tP\cap\Lambda)\setminus(-hP)$ is nonempty.
+
+\emph{Proof.} Write $D$ for the matrix of arc vectors. An integral vector $b$
+belongs to $tP$ precisely when $Dx=b$, $x\ge0$ is feasible with total flow
+at most $t$ over the reals. Minimize $\sum_e x_e$ subject to $Dx=b$, $x\ge0$.
+At an optimal vertex the positive columns are independent. Every square minor
+of $D$ is $0$ or $\pm1$: expand along any column with at most one nonzero, or,
+if every column has two, use the zero sum of the rows. A nonsingular minor on
+the independent columns therefore gives an integral solution for integral $b$.
+The optimum is attained (a finite objective sublevel is compact).
+Read its units as arcs and pad to exactly $t$ with loops. Hence the attainable
+balances are exactly $tP\cap\Lambda$. Apply the cancellation law. This argument
+uses incidence structure. Arbitrary integer increments can leave holes: with
+steps $0,\pm2,\pm3$ the one-step interval contains the unattainable values $\pm1$.
+
+\claim{A concrete distinction} On the one-way triangle $A\to B\to C\to A$,
+sending one unit from $A$ to $B$ costs one arc and sending it back costs two.
+With two slots left, a history containing one such imbalance has an accepting
+completion. A history containing two units has none. Any other unrepairable
+history has exactly the same answers to all remaining inputs.
+
+\claim{Online interpretation} At a cut with $h$ slots left, membership of
+$-b$ in $hP$ can be decided by a minimum-cost flow. If the system is already
+connected on all vertices, the representation is either the current feasible
+balance or the common rejecting state. Once a prefix reaches that state, every
+next letter leads to the next layer's rejecting state whenever a next letter
+exists. This gives a state description. The cost of testing membership or
+ranking lattice points is a separate implementation cost.
+
+\newpage
+\head{3. An exact period of three}
+In a lattice basis the three nonloop arcs of the directed triangle have
+increments $(1,0),(0,1),(-1,-1)$. For equal budgets $k$, the repairable balances
+satisfy
+\[
+ \max\bigl(|x+y|,|x-2y|,|y-2x|\bigr)\le k .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.46]
+\draw[step=1,gray!24,very thin] (-3.3,-3.3) grid (3.3,3.3);
+\fill[ink!16] (2,1)--(1,2)--(-1,1)--(-2,-1)--(-1,-2)--(1,-1)--cycle;
+\draw[ink,thick] (3,0)--(0,3)--(-3,-3)--cycle;
+\draw[warm,thick,dashed] (-3,0)--(0,-3)--(3,3)--cycle;
+\foreach \x in {-3,...,3} {\foreach \y in {-3,...,3} {
+\pgfmathtruncatemacro{\ok}{max(abs(\x+\y),max(abs(\x-2*\y),abs(\y-2*\x)))<=3}
+\ifnum\ok=1\fill (\x,\y) circle (2.2pt);\fi}}
+\end{tikzpicture}\\[-2pt]
+{\small At $k=3$ the solid triangle is reachable, the dashed triangle repairable.\\
+The intersection contains 13 integer balances.}
+\end{center}
+Let $L(k)$ be this lattice count. At unit scale the vertices are $\pm(2,1)/3$, $\pm(1,2)/3$ and $\pm(1,-1)/3$.
+By \href{https://arxiv.org/abs/math/0702242}{Ehrhart's theorem} $L$ is a
+degree-two quasipolynomial of period dividing three. Direct integer summation
+for $k=0,\ldots,8$ gives $1,1,7,13,19,31,43,55,73$. These are three points on
+each residue class, determining the quadratics exactly:
+\[
+ L(k)=k^2+k+\begin{cases}-1&k\equiv1\pmod3,\\1&k\equiv0,2\pmod3.\end{cases}
+\]
+For $k\ge1$ the initial-walk model also has a rejecting row (use the same
+nonloop arc $k$ times). The width is $L(k)+1$.
+
+\claim{Exact correction from the empty graph} On a one-way cycle of $s\ge2$
+vertices, for $t,h\ge s$, starting empty increases the initial-walk width by
+exactly $s+1$. To see this, a balanced collection containing any nonloop arc
+has equal positive counts on all $s$ cycle arcs, so is already spanning and
+connected. Every nonzero prefix balance therefore behaves just as before.
+At zero balance a prefix containing a whole cycle retains the original row.
+A loop-only prefix at a single vertex $i$ additionally requires a loop-only
+suffix to stay at $i$. A loop-only prefix using multiple vertices rejects
+every loop-only suffix. All these rows accept a suffix containing one full
+cycle padded with loops. The $s$ single-vertex rows and the one multi-vertex
+row are distinct and coexist with the original zero-balance row. They are
+distinguished by loop-only suffixes, and their nonempty supports are disjoint
+from those of the nonzero-balance rows. Thus the ordinary, empty-start triangle
+has width $L(k)+5$ for $k\ge3$. Its first six such widths are
+$18,24,36,48,60,78$. The period appears with only three vertices.
+
+\newpage
+\head{4. How much does connectivity cost on any host?}
+Use the same strongly connected host and start with the empty graph.
+Let $W_H(t,h)$ denote the width for ordinary directed Euler-tour existence.
+With $m=\min(t,h)$, the following estimate is uniform in both budgets:
+\[
+ \boxed{\displaystyle W_H(t,h)=\vol_\Lambda K(t,h)+O_H((1+m)^{d-1}).}
+\]
+Volume here assigns volume one to a lattice fundamental parallelepiped. Equivalently
+the leading term can be replaced by the exact lattice count in $K(t,h)$.
+
+\claim{Upper bound} A prefix has a balance and a partition of its active
+vertices into weak components. These data determine the row. Every nonempty
+row must have a balance in $K$. Unless the prefix has connected full support,
+its balance lies on a hyperplane $\sum_{i\in S}b_i=0$ for some nonempty proper
+$S$: choose a missing vertex, or choose a component. Each such hyperplane is
+proper in $\sum b_i=0$. There are finitely many for fixed $H$, with only
+$O_H((1+m)^{d-1})$ integer points in their intersection with $K$, since $K$ lies
+in a box of side $O_H(1+m)$. Each point allows only a bounded number of
+partitions and supports. All other balances supply at most one row each, and
+all failures to admit a continuation contribute at most one row in total.
+
+\claim{Lower bound} Fix a directed closed walk of length $c$ visiting all
+vertices. For $t\ge c$, histories beginning with this walk realize a distinct
+nonempty row for each point of $K(t-c,h)\cap\Lambda$. The removed portion of
+$K(t,h)$ lies in the union of constant-thickness slabs at the facets of $tP$.
+Use fixed integer facet normals. Each slab is a bounded number of integral
+hyperplane levels, each contributing $O_H((1+m)^{d-1})$ lattice points.
+For $t<c$ the estimate is absorbed in the constant. Finally, unit lattice cells
+crossing the boundary of $K(t,h)$ also lie in a fixed number of bounded-thickness
+facet slabs in an $O_H(1+m)$ box. This bounds the difference between lattice
+count and normalized volume by the same order, including degenerate endpoint cuts.
+
+\claim{Whole-stream peak} For a fixed total $N$ let $M_H(N)=\max_t W_H(t,N-t)$.
+Then
+\[
+ M_H(N)=\frac{\vol_\Lambda(P\cap(-P))}{2^d}\,N^d+O_H((1+N)^{d-1}).
+\]
+Indeed put $K=tP\cap(-hP)$ with $t+h=N$. By convexity,
+$(K-K)/2\subseteq (N/2)(P\cap(-P))$. Brunn--Minkowski gives
+$\vol((K-K)/2)\ge\vol(K)$. The middle cut attains the volume bound for even
+$N$, and for odd $N$ the middle integer cut contains
+$\lfloor N/2\rfloor(P\cap(-P))$. This proves the peak estimate and yields
+$d\log_2 N+O_H(1)$ peak bits. The statement locates the peak to leading order.
+All constants depend on the fixed host. The result allows arbitrarily many
+copies of each edge.
+
+On three vertices, allowing both orientations gives a symmetric hexagon of
+area $3$ in the same lattice basis. The one-way triangle has intersection area
+$1$. Permitting reverse arcs triples the leading state count at the middle cut.
+
+\newpage
+\head{5. Which hosts and which predicates?}
+\claim{Strong components act as alternatives} Let the host be arbitrary with
+a loop at each vertex. Take $t,h\ge1$. A prefix with any accepting continuation
+uses arcs entirely inside one strongly connected component (SCC) of the host:
+every arc of a closed walk can be followed around to its starting point.
+The same is true of each accepting suffix, in that same component. Nonempty
+rows from different SCCs thus have disjoint supports. Within one SCC, testing
+suffixes in other parts of the host adds only zeros. Consequently
+\[
+ W_H(t,h)=\sum_{C\text{ an SCC}}(\text{number of nonempty rows for }H[C])
+          +\mathbf 1\{\text{a prefix on }H\text{ has an empty row}\}.
+\]
+When the largest SCC has $s\ge2$ vertices, the peak width has degree $s-1$
+in the leading-order sense of page 4. The leading coefficients from all SCCs
+of size $s$ add, since their middle cuts simultaneously attain their leading
+peaks. The endpoint cuts have bounded width. If $s=1$ the width stays bounded.
+Thus adding arbitrarily many vertices outside the largest communicating
+components need not change the exponent.
+
+\claim{A symbolic counting theorem} Fix a finite alphabet of $a$ letters.
+Suppose the final yes/no predicate $F$ depends only on the vector of letter
+multiplicities and is definable in Presburger arithmetic (integer addition,
+order, constants and quantifiers). Then the exact cut width $W_F(t,h)$ is
+piecewise quasipolynomial in $(t,h)$, and its bivariate ordinary generating
+function is rational.
+
+\emph{Proof.} Write $|x|=\sum_i x_i$ for $x\in\mathbb N^a$. On vectors of size
+$t$, the equivalence relation at the cut is expressed by
+\[
+ x\sim_h x'\quad\Longleftrightarrow\quad
+ \forall y\in\mathbb N^a\;
+   (|y|=h\Longrightarrow [F(x+y)\leftrightarrow F(x'+y)]).
+\]
+Count precisely those $x$ with $|x|=t$ for which there exists no
+lexicographically smaller $x'$ of size $t$ satisfying $x\sim_h x'$.
+This is a Presburger formula with finite fibers. Apply the Presburger counting
+theorem of \href{https://arxiv.org/abs/1211.0020}{Kevin Woods}.
+The construction starts from the specification and counts one representative
+per observable behavior. Fixed-host Euler existence fits: degree balance is a
+system of linear equations and connectivity of the active support is a finite
+Boolean test of which arc counts are positive. The vote threshold on page 1
+gives an elementary case of the same theorem. Evaluation at integer multiples
+of a fixed pair $(t_0,h_0)$ gives an eventual quasipolynomial in that multiplier.
+
+The theorem gives a symbolic description for this class, with no general
+small cost guaranteed for constructing the formulas. Peak width involves a
+further maximization, which the geometric proof on page 4 controls here.
+
+\claim{Dependence on permitted continuations} In a three-vertex undirected path with
+loops, suppose an Euler-test history consists
+of loops at both endpoints. Adding a loop at the middle changes its active
+support. Every successful continuation already connects the endpoints through
+the middle, so the two histories have the same row. This explains why retaining
+every connectivity label can overcount states on a restricted host.
+
+\newpage
+\head{6. A symbolic calculation for every one-way cycle}
+Number the $s\ge2$ cycle arcs. If a prefix uses them $n_1,\ldots,n_s$ times,
+subtract $\min_i n_i$ from every count. This removes complete laps, leaving
+a profile $a$ with $\min a_i=0$. Two profiles give the same balance exactly
+when they coincide: the kernel of the cycle incidence matrix consists of
+constant vectors. Put $M=\max_i a_i$. The least past cost of the balance is
+$r=\sum_i a_i$. The least future cost is $q=\sum_i(M-a_i)$, because a closed
+lap uses every arc equally often. Loops pad either part to any larger budget.
+
+Write $S_j=\{i:a_i\ge j\}$ for $1\le j\le M$. These form nested nonempty
+proper subsets. A layer $S$ costs $|S|$ past arcs and $s-|S|$ future arcs.
+Consecutive equal sets repeat. Compress them to a strict chain $\mathcal C$;
+each member then has an independent positive repetition count. This gives the
+ordinary generating function for the numbers of repairable balances:
+\[
+ \boxed{\displaystyle
+ \sum_{t,h\ge0} L_s(t,h)x^t y^h =
+ \frac{1}{(1-x)(1-y)}
+ \sum_{\mathcal C}\;\prod_{S\in\mathcal C}
+ \frac{x^{|S|}y^{s-|S|}}{1-x^{|S|}y^{s-|S|}}.}
+\]
+The empty chain contributes one. The two outer factors permit unused budget.
+For the triangle, writing $u=xy^2$, $v=x^2y$, there are three singletons,
+three pairs, and six incident singleton--pair chains. The result simplifies to
+$(1+2u+2v+uv)/[(1-x)(1-y)(1-u)(1-v)]$. Extracting a coefficient computes
+an arbitrary pair of budgets. The two variables keep creation cost and repair
+cost separate all the way through the calculation. For example, $(3,1,0)$ has
+layers of sizes $2,1,1$. It takes four arcs to create and five to repair.
+
+\claim{Exact decision width from an empty graph at every cut}
+For $t,h\ge1$, let brackets stand for indicator functions. Then
+\begin{align*}
+ W(t,h)={}&L_s(t,h)-1+s+[t\ge s]+[t\ge2\ \text{and}\ h\ge s]\\
+          &+\bigl[h<(s-1)t\ \text{or}\ (t\ge2\ \text{and}\ h<s)\bigr].
+\end{align*}
+There are $L_s-1$ nonzero repairable balances. At zero balance, the $s$
+singleton loop histories give distinct nonempty rows. A history containing
+a complete lap occurs when $t\ge s$. A history with loops at several vertices
+occurs when $t\ge2$, and has a nonempty row precisely when $h\ge s$.
+The last indicator counts the common rejecting row. A nonzero balance can
+require as many as $(s-1)t$ arcs to undo, attained by repeating one arc $t$
+times. Each arc can be undone with $s-1$ others, proving this maximum.
+The multi-vertex loop history supplies the other way to obtain the rejecting
+row. As on page 3, loop-only suffixes separate the different nonempty
+zero-balance rows. At $t=0$ the width is one, and at $h=0<t$ it is two.
+This formula includes the transition from the short-budget regime to the
+constant connectivity correction on page 3.
+
+\newpage
+\head{7. Verification and scope}
+The included Python checker uses the standard library. Its independent
+calculation starts with full raw arc multiplicities. At the terminal layer it
+attempts an Euler traversal and checks closure, length, and the multiplicity of
+every edge in the resulting walk. It then works backwards. Two raw prefixes are
+merged exactly when the tuple of their successor classes, ordered by the next
+arc, agrees. Order invariance permits one raw representative per multiset at
+each layer. Neither geometric representation nor guessed minimal state
+descriptions are supplied to this minimization.
+\begin{center}
+\begin{tabular}{lr}
+\toprule Check & Coverage\\\midrule
+Initial-walk width on all strong three-vertex hosts &18 hosts, 504 cuts\\
+Lattice balls against independent dual inequalities &126 balls\\
+Empty-start exact width on cycles of sizes two, three, four &336 cuts\\
+Subset-chain coefficients against attainable charges &336 budget pairs\\
+Triangle polygon counts against the residue formula &$k=0,\ldots,60$\\
+Composition across two SCCs joined in one direction &28 cuts\\\bottomrule
+\end{tabular}
+\end{center}
+The host enumeration varies all six possible nonloop arcs, always supplying
+the three loops. Its length range is zero through six. For the empty-start
+tests, the respective maximum total lengths for cycles of sizes two, three and
+four are 12, 18 and 9. The integer counts verify small instances independently.
+The arbitrary-host estimate and symbolic counting theorem rest on their proofs.
+
+\claim{Context} Distinguishability by continuations is the classical Nerode
+principle. Its finite-continuation versions and growth for group word problems
+appear in \href{https://arxiv.org/abs/1507.03393}{Schneider and Borchmann}.
+Directed incidence integrality, the directed Euler criterion,
+\href{https://arxiv.org/abs/math/0702242}{Ehrhart quasipolynomiality},
+Brunn--Minkowski and \href{https://arxiv.org/abs/1211.0020}{Woods's
+Presburger counting theorem} are prior mathematics. Symmetric root polytopes
+and their lattice growth series are studied by
+\href{https://arxiv.org/abs/0809.5123}{Ardila, Beck, Ho\c{s}ten, Pfeifle and Seashore}.
+\href{https://www.cs.princeton.edu/~hy2/teaching/fall21-cos597J/files/cos597J-papers/sw15.pdf}{Sun and Woodruff}
+study graph insertion-stream lower bounds with the vertex set growing. Here
+the host is fixed, the stream length grows, and the observable is deterministic
+exact decision at a specified cut.
+
+The specific deductions in this note are the two-budget directed flow
+description, its transfer to an empty initial graph, the leading peak and
+strong-component laws, the explicit period-three ordinary triangle, the subset-chain series for every cycle, and the
+formulation of exact cut width as a Presburger counting function. No claim
+of bibliographic priority is needed for these deductions. They concern state
+retained between symbols. The time to update or decode an optimally compressed
+state and the cost of producing a tour are additional resource questions.
+\end{document}

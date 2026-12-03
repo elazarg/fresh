@@ -1,0 +1,19 @@
+\subsection*{Can the set of degrees be compressed to a cost?}
+
+Fix the unit weights, a single relevant output, and independent products that retain that output in each factor. Every finite $D\subseteq\mathbb Z_{\ge0}$ containing zero can occur as its degree set. For each $d\in D$ choose the prefix of length $d$ in a universe of size $\max D$. Give both inputs that family of prefixes and take $W=\varnothing$. In this output the two sets chosen must be equal. Their intersection sizes realize exactly $D$.
+
+Here is a loss of information that persists \emph{even when every pure batch size is measured}. Take $D=\{0,1,3\}$ and $E=\{0,2,3\}$. Reflection exchanges them. At every batch size $k$, reflecting each summand bijects $kD$ with $kE$, where $kD$ denotes the set of sums of $k$ elements of $D$. All exact pure-batch sample counts therefore agree. In the context of one additional $D$,
+\[
+ D+D=\{0,1,2,3,4,6\},\qquad E+D=\{0,1,2,3,4,5,6\}.
+\]
+One composite needs six evaluations and the other seven. Knowing the entire sequence of numerical costs of homogeneous powers still loses a distinction another computation can use.
+
+\begin{theorem}
+For finite degree sets containing zero, the minimum shared-sample count in every single-output independent context determines the whole degree set. Explicitly, if $D\ne E$, there exists a realizable degree set $B$ such that $|D+B|\ne|E+B|$.
+\end{theorem}
+\begin{proof}
+Different cardinalities are separated by $B=\{0\}$. Different maxima are separated by $B=[0,m]$, with $m$ at least both maxima. Here and below intervals mean integer intervals. The intervals translated by each element overlap and cover $[0,m+\max D]$, and likewise for $E$.
+
+Suppose the sets have equal cardinality and maximum $m$. Start with $[0,4m+2]$, and remove precisely the reflected shape $2m+1-D$ to obtain $B$. This preserves a buffer of at least $m$ entries at either end and leaves $0\in B$. For $X=D$ or $E$, and $m\le x\le 4m+2$, all the potential summands $x-X$ lie in the original interval. The sum $x$ is missing from $X+B$ precisely when $x-X\subseteq 2m+1-D$. The two sets have equal cardinality, so they must coincide. Their maxima force $x=2m+1$, and then coincidence forces $X=D$. For the remaining sums in $[0,5m+2]$ the preserved buffers supply a representation using either $0$ or $m$ from $X$. Hence $D+B$ misses exactly one position and $E+B$ fills the interval. The prefix construction above realizes $B$ as an input context.
+\end{proof}
+This gives a concrete minimality statement for an intermediate part of an algorithm. It accounts for the overlaps encountered by a specified representation and decoder. The weighted synthesis theorem changes the representation itself. A solver that directly inspects the original inputs has access to additional operations.

@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{15516C}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\head}[1]{\par\bigskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries #1.}\enspace}
+\newcommand{\ed}[2]{\href{https://atcoder.jp/contests/#1/editorial/#2?lang=en}{official editorial}}
+\begin{document}
+{\huge\bfseries Four problems and a blind test}\par
+{\large A field report on structural prediction in deterministic computation}
+
+\head{1. The hypothesis and the prospective test}
+Fix the output, what has already happened, and what the rest of the input may
+do. Keep the function from each possible continuation to the required output.
+A proposed representation of that function earns its place by predicting a
+distinction, merger, or decomposition before a reference calculation exposes it.
+This is the classical Nerode equivalence and deterministic one-way communication construction. For bounded continuations see \href{https://arxiv.org/abs/1507.03393}{Schneider and Borchmann}. Its ability to generate tractable symbolic
+representations across problems is the research question.
+
+For a finite Cartesian domain of prefixes and suffixes, two prefixes can
+share a deterministic state exactly when they induce equal functions. A suffix
+on which they differ proves necessity. Restricting a function to suffixes
+starting with the next letter gives the update and proves sufficiency. Every
+correct reachable state determines one such function. This proves minimality
+under lossless merging. It does not establish that a representation can be
+updated quickly. All bit bounds here count fixed-length retained state in one
+exact pass with the cut position known. Page 5 treats promised inputs.
+
+\sub{Blinding} An independent agent generated exactly 12 instances in each of
+three prescribed families using a fresh seed. It sealed the seed, fixtures,
+literal-word oracle, and targets by SHA-256. We locked the three prediction
+rules before opening the fixtures, computed the 36 numerical forecasts and
+sealed them before seeing the targets. The supplied files permit complete
+replay. A comparison to a convex hull fills lattice holes with all the integral
+points between its boundaries. A separate comparison keeps just letter
+multiplicities. These are deliberately simpler alternatives.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lccc}
+\toprule Family & Numerical triples correct & Width range & Simpler alternative\\
+\midrule
+Two-dimensional balance &12/12&1--12&Convex width correct 3/12\\
+Scalar threshold &12/12&1--8&Interval width correct 4/12\\
+Typed brackets with idle &12/12&4--16&Histograms sufficient 4/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each forecast specified the number of distinct nonempty rows, whether an empty
+row exists, and total width. The reference evaluated 733,724 prefix/suffix
+word pairs. Four balance draws had no accepting word. One threshold draw also
+had width one. All were retained.
+
+\sub{Why the formulas work} With reachable sets $A,B$ of past and future
+sums, a zero-sum row lives precisely for $a\in A\cap(-B)$, and different live
+sums accept disjoint continuations. For a threshold $q$ the row is identified
+by the first element of sorted $B$ at least $q-a$, with a sentinel above all
+of $B$. For brackets, each stack of depth at most $\min(t,h)$ has its own
+closing word padded by dots. A fixed successful suffix uniquely determines its
+initial stack by running it backwards from empty. Invalid and overdeep prefixes
+all reject. With positive budgets this gives $2^{\min(t,h)+1}$ states.
+
+\newpage
+\head{2. What the external draw contributed}
+A separate agent drew four distinct slots uniformly from the 20 labeled C and D
+slots in AtCoder Beginner Contests 390--399. It froze the ordered draw before
+fetching statements. We used the statements to form predictions, locked them,
+then consulted the editorials and ran the tests. The slot frame was chosen by
+us. These tasks are held out from this experiment. Historical exposure in
+training and priority of the deductions are unknown.
+
+\sub{Switch Seats (ABC399 D)}
+Each of $N$ labels occurs twice. Count pairs of originally separated couples
+that could simultaneously sit together by swapping the four occupants. For
+two labels, their sorted seat positions must split into two consecutive pairs,
+and both original couples must meet the separation condition. This recovers
+the local test in the \ed{abc399}{12570}.
+
+To prove a memory lower bound, use $2m$ real labels. List the pairs of an
+arbitrary perfect matching $M$ of these labels in the first half. After every
+pair insert two copies of a fresh dummy label. The second half independently
+encodes a matching $Q$ with its own fresh dummies. Every such input satisfies
+the promise, using $N=4m$ labels. The dummies are ineligible, and each real
+label occurs once per half. Two real labels qualify exactly when they are paired
+in both halves. The answer is $|M\cap Q|$. Testing with $Q=M$ distinguishes
+$M$ from every other prefix matching. Thus the exact width on the restricted
+family is $(2m-1)!!$, giving the original problem a lower bound of
+$\Omega(N\log N)$ bits. Storing the row achieves the matching upper bound.
+Extra ineligible adjacent dummy couples allow padding for other $N$.
+The reference tested legal swaps on all 116,017 labeled arrays through five
+couples and verified 11,260 ordered pairs of matching gadgets through $m=4$.
+
+\sub{Make it Simple (ABC393 C)}
+For $M$ undirected edges, the deletion count is $M$ minus the number of
+distinct nonloop pairs. The \ed{abc393}{12264} counts excess occurrences.
+Let $U=\binom N2$, with $t$ edges read and $h$ remaining. Any subset of at
+most $t$ of the $U$ pairs can be realized by inserting it and padding with loops.
+If $h\ge1$, a loop-only suffix reveals its size. For equal-sized distinct
+subsets, insert a pair in their difference and pad the suffix with loops. This
+reveals membership. Thus the exact number of necessary states is
+\[
+ W(t,h)=\begin{cases}
+ \displaystyle\sum_{i=0}^{\min(t,U)}\binom Ui & h\ge1,\\[2pt]
+ 1+\min(t,U) & h=0.
+ \end{cases}
+\]
+As long as one edge can still arrive, an adversary can ask a membership
+question about any pair. When the stream ends only the cardinality matters.
+A raw edge-deletion oracle and backward minimization verified 112 cuts.
+
+\newpage
+\head{3. A count for gravity, a composition rule for XOR}
+\sub{Gravity (ABC391 D)}
+Each tick deletes a full bottom row if present and then drops individual
+blocks in bottom-to-top order. The $j$th block in every column disappears at
+the maximum $d_j$ of their original heights, or never if a column lacks a
+$j$th block. The \ed{abc391}{12111} gives the recurrence including
+$d_{j-1}+1$. Whenever layer $j$ exists all sorted heights have strictly
+increased, so that extra term is already covered by their maximum.
+Two boards yield the same answers to all time-and-block queries exactly when
+each labeled block has the same deadline. A differing finite deadline is itself
+a distinguishing query time.
+
+With $N$ labeled blocks, $W\ge2$ columns, height cap $H\ge N$, and all times
+through $H$ queryable, the exact number of reusable summaries after the board is
+\[
+ \sum_{k=0}^{\lfloor N/W\rfloor}\binom Hk
+     \frac{N!}{(W!)^k(N-kW)!}.
+\]
+Choose $k$ increasing deadlines and an ordered sequence of $k$ disjoint sets
+of $W$ labels, one per vanishing row. All remaining labels survive. Every
+choice is realizable by putting one label of each layer in the first column at its
+prescribed deadline and distributing the other labels of that layer one per
+column at height $j$. Put survivors above the existing $k$ blocks of the
+second column. The first column has exactly $k$ blocks. With $W=1$ every block
+must vanish, giving $N!\binom HN$. Literal simulation and relabeling checked
+339,107 labeled boards. The solver's asymptotic query time already follows
+from the editorial. The added result counts how much information the entire
+query interface exposes.
+
+\sub{Stone XOR (ABC390 D)}
+A move pours a whole bag into another. Each terminal grouping is a set
+partition of the original labels, and every partition is realizable. XOR the
+group sums and count distinct answers. The \ed{abc390}{12048} enumerates
+partitions, reaching Bell number $B_{12}=4{,}213{,}597$ leaves at size 12.
+There is exactly one answer if and only if the input words are pairwise
+bit-disjoint. In that case all block sums have disjoint bits and XOR is fixed.
+Otherwise, merging two overlapping words changes their aggregate from $a\oplus b$
+to $a+b$, which remains different after XOR with the same other words.
+
+Cut at $b=2^j$. Write $a_i=l_i+bu_i$ and suppose $\sum_i l_i<b$.
+Let $S$ be the labels with both parts positive. For a partition $\pi$ of $S$,
+let $L_\pi$ and $U_\pi$ be the respective partial XOR sets from partitions
+of the low- and high-active labels whose restriction to $S$ is $\pi$. Then
+\[
+ X=\bigcup_{\pi}\{l+bu:l\in L_\pi,\ u\in U_\pi\}.
+\]
+There is no carry across the cut in any block. The restrictions must agree.
+Conversely the union of two agreeing equivalence relations, closed under
+transitivity, preserves both partitions because each excursion through the other side
+between shared labels can be replaced by an equivalence on the first side.
+This proves sufficiency. If $|S|\le1$ there is a single interface partition,
+and the answer count is the product of the two partial counts.
+
+\newpage
+\head{4. How much work does the factorization actually save?}
+Use six low counts $1,2,3,4,5,6$, and six high counts
+$32\cdot(2,3,4,6,9,11)$. The low counts sum to $21<32$. Each label belongs
+to only one part. An ordinary partition search and two independent smaller
+searches return exactly the same set of integers.
+\begin{center}
+\begin{tabular}{lrl}
+\toprule Search & Partition leaves & Outputs\\\midrule
+All 12 bags together & 4,213,597 & 176\\
+Six low bags & 203 & 11\\
+Six high bags after division by 32 & 203 & 16\\\bottomrule
+\end{tabular}
+\end{center}
+The factored count is $11\cdot16=176$. Testing set equality in our benchmark
+materializes 176 combined outputs. A count-only implementation can multiply
+the two partial counts. Both versions use the same partition DFS. The figures
+measure terminal partitions visited. The 12-bag illustration was deliberately
+constructed after finding the factorization.
+
+\sub{Negative control}
+Carry freedom alone does not imply independence. For $(5,5)$ at $b=4$, each
+side can attain either 0 or 2, giving four pairs if combined freely. The same
+two bags occur on both sides, so their grouping must agree. Only 0 and 10 are
+attainable. Exhaustive search over labeled bag configurations checked 486 input
+multisets and 297 usable thresholds. Eighteen thresholds had multiple shared
+labels, and free multiplication overcounted on eleven. The conditional partition
+rule agreed with the reference on all 297. The four sampled tasks also passed
+all nine official sample input/output files.
+
+\sub{Coverage prediction}
+After the four-task experiment we locked a new forecast for the inexpensive
+$|S|\le1$ split. We then generated fresh inputs. We count a reduction only if
+the two smaller Bell counts sum to less than the original. Both models have 12
+bags and we search every possible nontrivial bit boundary.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Input model & Forecast & Observed\\\midrule
+Independent uniform words from 1 to 1023 &0/128&0/128\\
+Six uniform low words 1--10, six uniform multiples of 64 &128/128&128/128\\\bottomrule
+\end{tabular}
+\end{center}
+The multiples have independently uniform quotients 1--15. The structured
+prediction follows from a cut at 64 for every possible draw. The measurement
+also checks the implementation. On this sample the iid shortcut never fired.
+These are specified input distributions, not estimates of real-world frequency.
+No general improvement to worst-case partition search follows.
+
+\sub{What to keep in the theory}
+Use a single observable object (the continuation response) for deterministic
+memory. Prove sufficiency by constructing the response from a proposed state,
+and necessity by finding a distinguishing future. To claim reduced work,
+exhibit a factorization of feasible choices and count or execute the work it
+avoids. The XOR experiment needs the shared-label condition for precisely
+this reason. A memory theorem by itself supplies no fast update rule.
+
+\newpage
+\head{5. A failed extension and an exact tradeoff}
+Switch Seats promises that each label occurs exactly twice. On an arbitrary promise the allowed futures can depend on the prefix.
+At a single cut join two prefixes by a conflict edge if some suffix legal for
+both requires different outputs. Distinct colors are necessary on each edge,
+and a proper coloring suffices at that cut, since each message has a consistent
+answer for every legal suffix. Thus the isolated optimum is the graph's
+chromatic number. This is the familiar zero-error communication construction.
+Compatible prefixes need not form equivalence classes.
+
+\sub{Exploratory stress test}
+It is tempting to minimize independently at every cut. Consider instead three
+successive inputs $a\in\{0,1\}^m$, $x\in[m]$, $y\in[m]$, with $m\ge2$ and
+promise $a_x=[x=y]$. Output $[x=y]$. At the first cut all prefixes are
+compatible because any common legal suffix already determines equality.
+At the second cut two messages suffice by sending $a_x$. Some valid prefixes
+disagree on a common $y$, so one message is insufficient.
+Nevertheless, discarding all advice at the first cut forces $m$ messages at
+the second cut because distinct $x$ define distinct equality tests on $y$.
+
+More precisely, if the first stage has at most $s$ states, the minimum number
+of second-stage states is
+\[
+ \min\{m,\ m-\min(m,\lfloor\log_2s\rfloor)+2\}.
+\]
+Every second state induces a total Boolean answer function of $y$ (fill
+don't-care values arbitrarily). Write $K$ for the coordinates $x$ whose
+singleton acceptance function $[y=x]$ occurs in none of these states. In every
+first-state class, every bit $a_x$ for $x\in K$ is fixed. Otherwise the common
+transition on $x$ must accept at $x$ and reject at every other $y$, forcing
+the missing singleton. Thus $2^{|K|}\le s$. If $K$ is empty, all $m$ singletons
+occur. Otherwise an advice vector with $a_x=0$ forces a state whose acceptance
+set is contained in $\{x\}$, hence empty. Some advice with $a_x=1$ forces a
+further state accepting at that missing $x$. Together with the existing
+singletons this costs at least $m-|K|+2$. For the upper bound store $k$ specified
+bits, $k=\min(m,\lfloor\log_2s\rfloor)$. Use two constant responses on those
+known coordinates and singleton responses on the others. Alternatively discard
+all advice and store $x$.
+
+The optimum peak is therefore $\Theta(m)$ states even though each isolated
+cut needs at most two. This is a counterexample to using the maximum isolated
+coloring count as a streaming width. The compatibility and transition-closure
+issues in partial automata and decision diagrams are classical, as in
+\href{https://doi.org/10.1109/43.543775}{minimizing incompletely specified OBDDs}.
+This tradeoff was developed after the prospective trials. It should count as
+an exploratory result. The included verifier also examines fixed-alphabet
+serial encodings. A rectangular promised subfamily, as in the Switch Seats
+lower bound, avoids this issue because every selected suffix is legal after
+every selected prefix.
+\end{document}

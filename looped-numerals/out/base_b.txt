@@ -1,0 +1,4 @@
+base  3: residues = exact iteration in 9314 cases; 185 pairs in one block agree, 2118 pairs in different blocks separated by some modulus tried (2118 of them by b^n - 1, n = 60, 420, 2520); towers ok (118 equal pairs of 400)
+base  6: residues = exact iteration in 9008 cases; 189 pairs in one block agree, 2132 pairs in different blocks separated by some modulus tried (2130 of them by b^n - 1, n = 60, 420, 2520); towers ok (120 equal pairs of 400)
+base 10: residues = exact iteration in 8973 cases; 168 pairs in one block agree, 2304 pairs in different blocks separated by some modulus tried (2304 of them by b^n - 1, n = 60, 420, 2520); towers ok (131 equal pairs of 400)
+x = 10^x: residue 104668 modulo 7^6, and 0 modulo 10^9

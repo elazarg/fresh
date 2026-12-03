@@ -1,0 +1,20 @@
+K=2 THP (T,L): reachable states 4, distinct observations 2, bare observation composes: True
+    syntactic classes: 2
+    merged: [([0], [0]), ([0], [0, 1])]
+    merged: [([1], [1]), ([1], [0, 1])]
+K=3 THP (T,L): reachable states 19, distinct observations 7, bare observation composes: False
+    witness: equal observation [1] for 1 and *1(1,0) ; after *0 with 2 -> [1, 2] vs [1]
+    syntactic classes: 19
+K=4 THP (T,L): reachable states 65, distinct observations 15, bare observation composes: False
+    witness: equal observation [1] for 1 and *1(1,0) ; after *0 with 2 -> [1, 2] vs [1]
+    syntactic classes: 65
+K=5 THP (T,L): reachable states 211, distinct observations 31, bare observation composes: False
+    witness: equal observation [1] for 1 and *1(1,0) ; after *0 with 2 -> [1, 2] vs [1]
+    syntactic classes: 211
+K=2 admissible SPE (Omega,L): reachable states 6, distinct observations 2, bare observation composes: True
+    syntactic classes: 2
+K=3 admissible SPE (Omega,L): more than 1500 reachable states
+
+real	0m3.446s
+user	0m3.202s
+sys	0m0.037s

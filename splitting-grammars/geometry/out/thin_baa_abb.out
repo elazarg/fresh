@@ -1,0 +1,7 @@
+(1) words of length <= 15: violations of the cascade claim: 0; differences seen: {'1': 672264, 'b^-1 a': 155388, 'a b^-1': 155388}
+(2) live states: 5; transition function well defined: True; live pairs followed: 10140; wrong verdicts: 0
+    equal pairs of length <= 9: 3792; pairs leaving the live states: 0
+(3) right Cayley ball of radius 14: 4163 elements; ends estimate after removing radius r=2..7: [1, 1, 1, 1, 1, 1]; max in-degree 2
+    common right multiples for all 1081 pairs of elements of length <= 5: missing 954 (search depth 8), max extra length needed 2
+(4) elements of length <= 16 commuting with ba, other than powers of ba: 0 []
+(5) explicit table agrees with computed states to length 9: True; accepts the relation both ways: True; transitive: True (47 reachable triples)

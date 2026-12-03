@@ -1,0 +1,21 @@
+id	seed	prompt	reader	rank	decision	reason
+D05	arrive	premise	A	1	fund	An endpoint can hide order dependence until an exponentially large family of prefix states has been explored. Reversibility turns state collisions into a structural constraint, and the gap between the bounds leaves room for a sharp theorem.
+D04	leftover	open	A	2	investigate	The missing middle length is an arresting feature of a tiny rewrite rule. The jump from one skipped length to an arbitrarily large isolated pair asks how far local erasures can coordinate.
+D03	borrow	open	A	3	investigate	An independent separator introduces a genuine mobility constraint. Whether backtracking buys a smaller separator is a crisp question with consequences for how to model the optimum.
+D07	twice	open	A	4	investigate	Two mod-two differences give an unexpectedly spare proposed test for a hole. This is a beautiful small question, although a small hole-free counterexample would leave the larger program unclear.
+D02	leftover	premise	A	5	investigate	Temporary vacancies measure something the support size of a tiling relation does not determine. The restriction to straight trominoes and simply connected boards makes the separation worth testing.
+D01	beside	open	A	6	explore	The option to choose perfect matchings makes trivial holonomy an interesting routing question. The geometric framing may carry little additional structure when the successive matching graphs can be prescribed freely.
+D10	beside	premise	A	7	explore	The expected minimum of overlapping intervals exposes a clean loss of information under averaging. The strongest question is how much the poset constrains that loss.
+D09	arrive	open	A	8	decline	Grouping arcs by winner changes the repair objective, but the proposal remains close to a cycle packing and covering problem. The interval restriction needs a concrete unexpected phenomenon.
+D06	twice	premise	A	9	decline	Sparse third-order measurements are a natural next question after pair-count ambiguity. Universal separation first needs to rule out pairs that agree on the entire third-order deck.
+D08	borrow	premise	A	10	decline	When each deadline introduces a forest, taking its bipartition as the bit indexed by that deadline meets every requirement with zero delay. The proposed stress test collapses.
+D04	leftover	open	B	1	fund	One local deletion choice may suppress an entire range of terminal lengths. The gap spectrum is a stronger and stranger invariant than ordinary nonconfluence.
+D07	twice	open	B	2	investigate	Connectivity of two parity differences may detect a hole in the original patch. The question has a striking geometric form and a small example that makes the surprise visible.
+D05	arrive	premise	B	3	investigate	Reversible moves make delayed order sensitivity consume exponentially many states. The explicit cube and counting lower bound give a concrete extremal problem.
+D08	borrow	premise	B	4	investigate	Even colorable cumulative graphs can fail to admit compatible prefix colorings. Forest increments make the potential delay obstruction particularly clean.
+D02	leftover	premise	B	5	investigate	Peak vacancy measures the physical cost of threading one tiling through another. Restricting to simply connected tromino boards may expose a genuine geometric obstruction.
+D03	borrow	open	B	6	investigate	The independent separator makes graph-search monotonicity a pointed question. Its payoff depends on whether the restriction produces behavior beyond standard search variants.
+D10	beside	premise	B	7	reserve	Averaging hides which pairwise intersection achieves the minimum. The interesting challenge is realizing a large loss with actual poset insertion intervals.
+D01	beside	open	B	8	reserve	Choice-dependent holonomy is a natural extension of fixed transport. The existing forced seam illustrates ordinary holonomy, so the proposed certificate question still needs a distinctive example.
+D09	arrive	open	B	9	reserve	Room labels introduce a concrete structured cycle-packing problem. The interval restriction needs a reason to suspect a sharp packing theorem.
+D06	twice	premise	B	10	reserve	The pair-count collision illustrates familiar homometry. The menu problem first needs a class of rhythms on which the complete third-order data separates all relevant collisions.

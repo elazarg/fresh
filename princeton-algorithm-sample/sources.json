@@ -1,0 +1,11 @@
+{
+  "algs4.jar": "93da0b384974fd75692be1642700ebd2010bb64998e7fc3b12b5f2a9c46ac21c",
+  "BruteIndexMinPQ.java": "4ccd7ae75425a78a7f2e5ccac14eba12b6577efc07cc656b16b205aecd2e4401",
+  "Bubble.java": "be576de0c0e9f8a568efcf63cecd605051f75be4b600596da16b594436115647",
+  "Cycle.java": "fbbfd6160c5095cce140aed4d7303ee88041126826f7a35cbf6f5d739f4634bb",
+  "EulerianCycle.java": "32ba1210b2f7df57dd2e2209697a06888f293b540d5daa4303f9b4ab1543b185",
+  "HopcroftKarp.java": "2fe3c4fb122c40f0cd7c24d1a0f5b4d4329e7d5cd4863edb78ec030dba6e60ca",
+  "Merge.java": "f3c3c17f1b7982ece771839b33cce7b2fc3368e31395320a5449905e2c6d9599",
+  "PrimMST.java": "148fbd4719b097a49aa458facb7dd7bae44e9d83523d55bf90ed2ea4f0d291cc",
+  "Quick.java": "0e1ae73acca764f9528f7e1e6ab49aabb1ff4447afafc30893afcb2c775cecf6"
+}

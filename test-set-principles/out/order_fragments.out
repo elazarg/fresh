@@ -1,0 +1,37 @@
+(O1) explicit congruences, widths 2..5
+   width 2, wrap negation: 1 congruences, intersection = equality, D = [-2, -1, 0, 1] meets every class: OK
+   width 2, sat  negation: 2 congruences, intersection = equality, D = [-2, 0, 1] meets every class: OK
+   width 3, wrap negation: 3 congruences, intersection = equality, D = [-4, -3, 0, 3] meets every class: OK
+   width 3, sat  negation: 4 congruences, intersection = equality, D = [-4, 0, 3] meets every class: OK
+   width 4, wrap negation: 7 congruences, intersection = equality, D = [-8, -7, 0, 7] meets every class: OK
+   width 4, sat  negation: 8 congruences, intersection = equality, D = [-8, 0, 7] meets every class: OK
+   width 5, wrap negation: 15 congruences, intersection = equality, D = [-16, -15, 0, 15] meets every class: OK
+   width 5, sat  negation: 16 congruences, intersection = equality, D = [-16, 0, 15] meets every class: OK
+(O2) two-bit principle: |Clo_n| at widths 2, 3, 4 (equal sizes + C_2 is a quotient of C_w)
+   smin,smax,neg[wrap]      consts=none             arity 1: |Clo_n| at widths 2,3,4 = [4, 4, 4]  OK
+   smin,smax,neg[wrap]      consts=none             arity 2: |Clo_n| at widths 2,3,4 = [2050, 2050, 2050]  OK
+   smin,smax,neg[wrap]      consts=MIN,MIN+1,0,MAX  arity 1: |Clo_n| at widths 2,3,4 = [45, 45, 45]  OK
+   smin,smax,neg[wrap],sgn  consts=none             arity 1: |Clo_n| at widths 2,3,4 = [12, 48, 48]  DIFFERENT
+   smin,smax,neg[wrap],sgn  consts=MIN,MIN+1,0,MAX  arity 1: |Clo_n| at widths 2,3,4 = [45, 211, 211]  DIFFERENT
+   smin,smax,neg[sat]       consts=none             arity 1: |Clo_n| at widths 2,3,4 = [6, 6, 6]  OK
+   smin,smax,neg[sat]       consts=none             arity 2: |Clo_n| at widths 2,3,4 = [156, 156, 156]  OK
+   smin,smax,neg[sat]       consts=MIN,MIN+1,0,MAX  arity 1: |Clo_n| at widths 2,3,4 = [16, 16, 16]  OK
+   smin,smax,neg[sat]       consts=MIN,MIN+1,0,MAX  arity 2: |Clo_n| at widths 2,3,4 = [327, 327, 327]  OK
+   umin,umax,bitwise not    consts=none             arity 1: |Clo_n| at widths 2,3,4 = [4, 4, 4]  OK
+   umin,umax,bitwise not    consts=none             arity 2: |Clo_n| at widths 2,3,4 = [82, 82, 82]  OK
+(O3) negation together with bitwise not (x -> -x-1): minimal uniform test domains (Theorem CD)
+   width 2: ['{-2,-1,0,1}']  (all 4 values: True)
+   width 3: ['{-4,-3,-2,-1,0,1,2,3}']  (all 8 values: True)
+(O4) intervals over [-k,k] with min, max, neg, hull
+   k=1: 6 intervals; 1 congruences with 6 classes each, intersection = equality; D = [-k,-k],[-k,k],[0,0],[k,k] has 4 distinct classes in each: True
+   k=2: 15 intervals; 2 congruences with 6 classes each, intersection = equality; D = [-k,-k],[-k,k],[0,0],[k,k] has 4 distinct classes in each: True
+   k=3: 28 intervals; 3 congruences with 6 classes each, intersection = equality; D = [-k,-k],[-k,k],[0,0],[k,k] has 4 distinct classes in each: True
+   |Clo_1| for k = 1,2,3: [9, 9, 9]
+   without hull, |Clo_2| for k = 1,2: [166, 166]
+   k=1: minimal uniform test domains (Theorem CD): ['{[-1,-1],[-1,1],[0,0],[0,1]}', '{[-1,-1],[-1,1],[0,0],[1,1]}', '{[-1,0],[-1,1],[0,0],[0,1]}', '{[-1,0],[-1,1],[0,0],[1,1]}']
+   k=1 with every interval as a constant: ['{[-1,-1],[-1,1],[0,0],[1,1]}']
+hash collisions met (resolved by exact comparison of rows): 0
+
+real	0m17.273s
+user	0m14.988s
+sys	0m1.467s

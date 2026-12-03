@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\impl}[2]{\href{https://algs4.cs.princeton.edu/#1.java.html}{#2}}
+\begin{document}
+{\Large\bfseries Eight algorithms, drawn before analysis}\par
+{\large What determines the memory a problem needs and the work a program does?}
+
+\paragraph{The sample.} The four performance tables in Sedgewick and Wayne's
+\href{https://algs4.cs.princeton.edu/cheatsheet/}{Algorithms and Data Structures Cheatsheet}
+link 44 distinct Java implementations. We sorted the absolute URLs and drew eight
+successive positions uniformly from the remaining entries using Python's
+\texttt{secrets.randbelow}. Every draw was retained. The ordered draws were
+Hopcroft--Karp, array indexed minimum queue, Prim, bubble sort, Eulerian cycle,
+quicksort, mergesort, and undirected cycle detection. Uniformity applies to these
+44 links. The choice of book, operation for multi-operation classes, and test
+inputs was deliberate. Java assertions were disabled for the operation counts.
+
+\section*{1. What can a later edge still reveal?}
+Fix $v\ge1$ labeled vertices. An input is a finite sequence of undirected edges.
+Loops and parallel edges are allowed. An observer may append any finite
+continuation, including the empty one, then ask a yes/no question. Histories are
+equivalent if all continuations give the same answer. Each equivalence class is
+one necessary and sufficient deterministic state between edges.
+
+\paragraph{Does the graph contain any cycle?}
+Once a cycle exists, all continuations answer yes. Every other history is a
+forest. Its components form a partition $\pi$ of the vertices. An edge within
+one block creates a cycle, and an edge across two blocks merges them. Forests
+realize every partition. Two different partitions disagree on whether some
+pair is in the same block, so appending that edge distinguishes them. Stopping
+separates every forest from the cyclic state. Thus the exact count is $B_v+1$,
+where $B_v$ is the Bell number. On a forest with $E$ edges the published
+\impl{41graph/Cycle}{Cycle} program makes $6E$ adjacency-entry visits:
+two passes per vertex in the parallel-edge precheck and one in depth-first
+search, each over $2E$ incidences. Its API can also return a cycle witness.
+
+\paragraph{Can one closed walk use every edge exactly once?}
+Require at least one edge. A history is summarized by its active vertices $S$
+(those incident to an edge), their component partition, and the set $O$ of
+odd-degree vertices. Each component contains an even number of odd vertices.
+Under gluing, active sets take union, connectivity takes the partition join
+(after adding missing vertices as singletons), and odd sets take symmetric
+difference. Acceptance requires nonempty support, one active component, and
+empty odd set. This gives an explicit update law for any pair of histories.
+
+\paragraph{Every summary occurs.} Within each desired block, double the edges
+of a spanning tree, using a loop for a singleton. Pair up the desired odd
+vertices in each block and add an edge for each pair. This also constructs a
+connected full-support probe with any prescribed even set of odd vertices.
+The empty history realizes empty support.
+
+\newpage
+\section*{2. Exactly how many memories?}
+The following completion tests prove that each part of the Euler-tour summary
+is necessary.
+\begin{itemize}
+\item Different odd sets are distinguished by a connected spanning probe whose
+odd set equals the first history's odd set. Gluing cancels precisely that set.
+\item Extend the component partitions to all vertices by inserting unused
+vertices as singletons. For different partitions, choose a cut that splits no
+block of one partition and splits a block of the other, interchanging the
+histories if necessary. With equal odd sets, each side contains an even number
+of odd vertices. Build a probe with one active connected component per side and
+the prescribed odd vertices. Only the history crossing the cut joins the two
+components.
+\item If the extended partitions and odd sets agree but the supports differ,
+some singleton $x$ is active in only one history. On all remaining vertices
+build a connected active probe canceling the common odd set. Leaving $x$
+untouched makes exactly the history with the extra active singleton disconnected.
+For $v=1$ the empty continuation distinguishes a loop from empty support.
+\end{itemize}
+Hence a labeled state consists of unused vertices and an unordered set of active
+blocks. A block of size $k$ admits $2^{k-1}$ choices of an even subset of odd
+vertices. Taking the exponential generating function for a labeled set gives
+\[
+ \sum_{v\ge0} D_v\frac{z^v}{v!}
+ =\exp\!\left(z+\sum_{k\ge1}2^{k-1}\frac{z^k}{k!}\right)
+ =\exp\!\left(z+\frac{e^{2z}-1}{2}\right).
+\]
+These counts coincide with the order-two Dowling numbers
+(\href{https://arxiv.org/abs/1212.0954}{Rahmani, \emph{Some results on Whitney numbers of Dowling lattices}}).
+The derivation identifies what each state means for an algorithm. Fixed-length
+storage takes the ceiling of the base-two logarithm of the state count.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Number of vertices & 1&2&3&4\\ \midrule
+Any cycle &2&3&6&16\\
+Closed tour of all edges &2&6&24&116\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{An implementation check.}
+The published \impl{41graph/EulerianCycle}{EulerianCycle} builds two queue
+entries per edge on inputs passing the degree check. Its traversal consumes
+each entry in the starting component and claims each corresponding edge once.
+A six-cycle and two disjoint triangles both build 12 entries. The algorithm
+dequeues 12 and 6, respectively. The linked source also initializes its tour
+stack before its degree check. On a graph with one edge between distinct vertices
+it returns early, reports \texttt{hasEulerianCycle() == true}, and supplies an
+empty iterable. The theorem concerns the specified nonempty tour. On four
+vertices the checker formed all $116^2$ history/continuation pairs, checked the
+mathematical answer by connectivity and parity, checked agreement with existence
+of a nonempty returned witness, and found 116 distinct answer rows.
+
+\newpage
+\section*{3. Three sorts with the same output requirement}
+Assume distinct keys. A comparison sort must distinguish $n!$ possible orders.
+This gives the familiar $\lceil\log_2(n!)\rceil$ worst-case lower bound on binary
+comparisons. Each of the sampled implementations organizes its work differently.
+
+\paragraph{\impl{21elementary/Bubble}{Bubble sort}.}
+For each key $i$ let $d_i$ count smaller keys initially to its right. In a
+right-to-left pass the suffix has brought its smallest key to the comparison
+with $i$. If $i$ has any smaller key on its right it therefore crosses exactly
+one. Otherwise it crosses none as the larger partner. The sorted prefix only
+contains keys with no such obligations left. Pass $p$ consequently makes
+$\#\{i:d_i\ge p\}$ swaps. With $D=\max_i d_i$, the productive passes number
+$D$, the swaps total $\sum_i d_i$, and the comparisons total
+$\sum_{p=1}^{\min(n,D+1)}(n-p)$. The last term accounts for the pass certifying
+completion. Moving the largest key to the front of a sorted eight-key array
+costs 28 comparisons. Moving the smallest to the back costs 13. Each costs seven swaps.
+
+The inversion digits at successive positions have ranges $0,\ldots,n-i$ for
+one-based positions $i$. Every allowed vector specifies one permutation by
+choosing the $(d_i+1)$-st smallest remaining key. The polynomial
+\[
+   \prod_{j=0}^{n-1}(1+z+\cdots+z^{\min(j,d)})
+\]
+therefore counts the permutations sortable in at most $d$ productive passes,
+by total swaps. At $z=1$ its value is $(d+1)!\,(d+1)^{n-d-1}$ for
+$0\le d<n$. One description supports three different cost questions.
+
+\paragraph{\impl{22mergesort/Merge}{Mergesort}.}
+At each merge, write L or R for the source half of every output key. The final
+run comes from the only half still containing keys. For an interleaving word
+of length $m$ with final run $t$, the merge makes exactly $m-t$ comparisons.
+LLLLRRRR costs four comparisons and LRLRLRLR costs seven. Sum over internal
+nodes of the fixed splitting tree. At a node with child sizes $a,b$, all
+$\binom{a+b}{a}$ words are possible. Their counts multiply over the tree
+and telescope to $n!$.
+
+\paragraph{\impl{23quicksort/Quick}{Quicksort}.}
+After the shuffle, partitioning makes a tree of pivot ranks, with singleton
+leaves included. At a node of size $m$, its pivot must place $m-1$ other keys
+on a side. Summing $m-1$ counts ancestor--descendant pairs in the tree.
+For ranks $i<j$ at distance $d$, a pair occurs when one endpoint is the first
+pivot from $[i,j]$. Its probability is $2/(d+1)$ because the shuffled
+subproblems have uniform relative order. Thus the expected sum is
+$\sum_{d=1}^{n-1}(n-d)2/(d+1)=2(n+1)H_n-4n$.
+The Java scans add stopping tests. Their per-node work is $\Theta(m)$,
+so the count gives expected $\Theta(n\log n)$ time. The checker enumerated
+all 40,320 post-shuffle orders of eight keys and counted 682,272 pairs in total.
+
+\newpage
+\section*{4. A scan, a moving minimum, and disjoint paths}
+\paragraph{\impl{24pq/BruteIndexMinPQ}{Array indexed minimum queue}.}
+The operation studied is \texttt{minIndex()} on a nonempty queue. Separate
+the array of addressable slots from the occupied subset. The implementation
+visits each of the $C$ slots. Its first occupied slot initializes the best key.
+Each of the remaining $k-1$ occupied slots compares once. Three keys at indices
+3, 25 and 63 in a capacity-64 queue therefore take 64 slot visits and two key
+comparisons. Withdrawing all $k$ keys by repeated \texttt{delMin()} costs $kC$
+slot visits and $\binom{k}{2}$ comparisons. The latter count is one comparison
+per pair over the entire drain in aggregate; the compared pairs themselves may repeat.
+
+\paragraph{\impl{43mst/PrimMST}{Eager Prim minimum spanning forest}.}
+As vertices join the forest, each outside vertex receives a sequence of offers
+from incident crossing edges. The stored offer is the lightest so far.
+For finite weights, the first offer inserts the vertex. Every subsequent strict
+record low causes one decrease-key. Component roots enter separately.
+All vertices leave the queue once and adjacency scans visit $2E$ entries.
+For two vertices joined by $k$ distinct-weight parallel edges, scanning weights
+in increasing order causes zero decreases. Decreasing order causes $k-1$.
+Both encounter the same graph and return precisely the same lightest edge.
+Uniformly permuting the scan order gives $H_k-1$ expected decreases, since
+offer $j$ is a record with probability $1/j$.
+
+\paragraph{\impl{65reductions/HopcroftKarp}{Hopcroft--Karp bipartite matching}.}
+A phase packs vertex-disjoint shortest augmenting paths. Flipping any one path
+increases the matching size by exactly one. A maximal packing makes the next
+shortest augmenting path longer. If the shortest length is $L$, compare with a
+maximum matching. Their symmetric difference contains at least as many disjoint
+augmenting paths as the remaining deficit. Each consumes at least $L+1$
+vertices, bounding the deficit by $V/(L+1)$. There are $O(\sqrt V)$ phases
+before the shortest length exceeds $\sqrt V$ and at most $O(\sqrt V)$ further
+successful phases. With one layered search and monotonically advanced adjacency
+iterators per phase, time is $O((V+E)\sqrt V)$. This is the classical
+\href{https://doi.org/10.1137/0202019}{Hopcroft--Karp bound}. On $k$ disjoint
+squares there are $2^k$ perfect matchings, yet every maximal first-phase
+packing matches all squares. Thus one successful phase suffices, followed by
+a search certifying completion.
+
+\paragraph{Scope of the experiment.}
+The decision-state counts measure memory between arrivals under arbitrary
+continuations. They apply to deciding existence. Returning the edges of a
+witness is a different demand. The operation counts describe named events in
+the linked implementations. The draw is independent of the analyses, while the
+examples exposing these mechanisms were chosen after the draw. The bundled
+checker downloads hash-pinned Java sources and instruments the relevant statements.
+\end{document}

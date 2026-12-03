@@ -1,0 +1,178 @@
+\section{Which observations can finish a neighboring task?}\label{sec:probes}
+
+Give each vertex $v$ of a graph a hidden bit $x_v$. A probe on edge $uv$
+returns $x_u+x_v$ modulo two. Suppose we need this parity for a specified
+list of terminal pairs. The inclusion-minimal recipes are exactly the
+inclusion-minimal edge sets connecting each pair. Summing along a path
+gives the desired answer. Flipping all bits in one connected component of
+the probed graph preserves every observed answer and changes the parity
+across its boundary. This argument applies to the probes on each individual
+path of an adaptive algorithm.
+
+Giving the edges nonnegative prices now produces the minimum-cost Steiner
+forest problem. For example, let a trunk of $m$ edges lead from the root to
+a hub with $s$ leaf edges. Each root-to-leaf parity takes $m+1$ unit probes
+in isolation. Asking for all of them takes precisely $m+s$. The recipe keeps
+the names of edges, so the common trunk appears only once.
+
+\subsection*{The hidden linear problem}
+
+Let $V$ be a finite-dimensional vector space of observable forms over a
+finite field $\mathbb F_q$. The hidden assignment is any $h\in V^*$.
+A probe $v$ returns $h(v)$, and the task requests the values on a basis of a
+target subspace $T$. Once the purchased probes span $U$, all assignments in
+the affine space $h+U^\perp$ produce the same observations. They agree on
+the target exactly when $T\subseteq U$. This proves an adaptive-to-static
+principle for these tasks. Every successful transcript contains a spanning
+recipe, and a fixed cheapest recipe works on every assignment. For general
+coset observations the same reasoning uses intersections. If the observed
+answers are left cosets $gH_i$ and the target is $gK$, a set $S$ of probes
+suffices exactly when $\bigcap_{i\in S}H_i\subseteq K$.
+
+The minimum spanning recipe is the established
+\href{https://arxiv.org/abs/1710.02300}{Space Cover problem of Fomin,
+Golovach, Lokshtanov and Saurabh}. For a single target the predicate on
+enabled probes is a
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KW93/proc.pdf}{monotone
+span program in the sense of Karchmer and Wigderson}. We derive what a
+partially assembled recipe must communicate to another such recipe.
+
+\subsection*{Two subspaces summarize a choice}
+
+Let $V_1,V_2$ be the observable spaces of two pieces, embedded in a common
+space with $I=V_1\cap V_2$. Each piece has its own targets $T_i\subseteq V_i$.
+Fix a selected set of probes on each side and write $U_i$ for its span.
+A local choice can participate in some successful completion precisely when
+$T_i\subseteq U_i+I$. Necessity follows because the other side can contribute
+to $V_i$ only through $I$. Sufficiency follows by adjoining a piece that
+supplies a basis of $I$ for free and asks for nothing.
+
+For each such viable choice keep the nested pair, or flag,
+\[
+ A_i=U_i\cap I,\qquad C_i=(U_i+T_i)\cap I,\qquad A_i\subseteq C_i .
+\]
+The first space consists of interface observations the piece already
+supplies. To understand the second, take any $t\in T_i$ and write it as
+$u+c$ with $u\in U_i$, $c\in I$. Then $c\in C_i$, and its possible values
+form a coset of $A_i$. The quotient $C_i/A_i$ records exactly the remaining
+requirements after local observations. Keeping both spaces identifies the
+part of the shared interface in which each requirement lies.
+
+\begin{theorem}
+Two viable choices complete all their targets if and only if
+\[
+                  A_1+A_2=C_1+C_2.
+\]
+Two viable local choices give the same success outcome against every
+exterior piece with interface $I$ if and only if they have the same flag.
+\end{theorem}
+\begin{proof}
+First, $(U_1+U_2)\cap I=A_1+A_2$. Indeed, if $u_1+u_2\in I$, then
+$u_1=(u_1+u_2)-u_2\in V_2$, and likewise $u_2\in V_1$.
+Viability gives $U_i+T_i=U_i+C_i$. Thus $U_1+U_2$ covers all targets
+exactly when it contains $C_1+C_2$. Intersecting with $I$ gives the
+displayed equality.
+
+Every exterior flag $(B,D)$ can be realized on $I$ by selecting a basis of
+$B$ and requiring a basis of $D$. For each hyperplane $H\subset I$, test the
+local flag $(A,C)$ against $(H,I)$. The equality holds exactly when
+$A\not\subseteq H$. Intersecting the hyperplanes where the test fails
+recovers $A$. Among the hyperplanes containing $A$, the test $(H,H)$ succeeds
+exactly when $C\subseteq H$. Intersecting these recovers $C$. An empty
+intersection is understood as $I$. Equal flags have identical behavior by
+the first assertion.
+\end{proof}
+
+This yields an exact count for deterministic summaries of a \emph{selected}
+recipe that must answer every exterior completion test. For an interface of
+dimension $k$ the number of viable types is
+\[
+ N_q(k)=\sum_{0\le a\le c\le k}
+ \genfrac{[}{]}{0pt}{}{k}{c}_{q}\genfrac{[}{]}{0pt}{}{c}{a}_{q} ,
+\]
+where the Gaussian binomial counts subspaces of a fixed dimension.
+One additional failure state suffices for all nonviable choices. Every flag
+occurs already on $V=I$ by taking $U=A$ and $T=C$. For fixed $q$, the
+summand has size within a constant factor of $q^{c(k-c)+a(c-a)}$, by the
+product formula for Gaussian binomials. The exponent is largest when
+$a,c-a,k-c$ are as equal as possible, yielding
+$N_q(k)=q^{k^2/3+O(\log(k+2))}$. This is a count of distinguishable behaviors.
+It makes no running-time lower bound for an algorithm working on a particular
+closed instance.
+
+\subsection*{Computing with the flags}
+
+Place each available probe and each required basis vector at a leaf of a
+binary tree. For any subtree $X$, let $V_X$ span all its forms, with
+$I_X=V_X\cap V_{\overline X}$ across the cut. A selected subset determines
+its purchased span $U_X$ and its subtree has target span $T_X$.
+At a probe leaf one may skip or select the probe. At a target leaf its
+form is required. Initialize each choice by the viability and flag
+definitions above.
+
+\begin{proposition}
+For viable choices at children $L,R$ of $X$, put $A=A_L+A_R$ and
+$C=C_L+C_R$, using their embeddings in the common space. The parent is
+viable exactly when $C\subseteq A+I_X$. Its flag in that case is
+$(A\cap I_X,C\cap I_X)$.
+\end{proposition}
+\begin{proof}
+Write $U=U_L+U_R$ and $T=T_L+T_R$. Child viability gives $U+T=U+C$.
+Each vector in $I_L+I_R+I_X$ lies in both outside-child spaces
+$V_{\overline L},V_{\overline R}$. Indeed $I_L$ is in $V_{\overline L}$
+by definition and in $V_L\subseteq V_{\overline R}$, and the other cases
+follow from the same inclusions.
+Consequently any $u_L+u_R$ in this sum, with $u_i\in U_i$, has
+$u_L\in I_L$ and $u_R\in I_R$ by subtracting the other summand.
+It follows that $C\subseteq U+I_X$ is equivalent to $C\subseteq A+I_X$,
+and that $U\cap I_X=A\cap I_X$. Applying the same subtraction to the
+spaces $U_i+T_i$ gives $(U+T)\cap I_X=C\cap I_X$. A failed child cannot
+be repaired after joining, since its entire exterior was already allowed
+in its viability test.
+\end{proof}
+
+Build a shared Boolean circuit with one input variable per probe. At each
+tree node store a reference to the circuit gate for each flag. Selecting a
+probe contributes its variable, skipping it contributes true, and an
+unreachable state contributes false. For each compatible pair, create an
+AND gate with wires from the two child gates. For each parent flag, take
+the OR of the pair gates that produce it. Every later use of a child gate
+shares its existing subcircuit. At the root $I_X=0$ and the gate for the
+viable flag accepts exactly the sets of enabled probes from which all
+targets can be recovered. Its minimal satisfying sets are the desired
+recipes. With a distinct probe at each leaf, disjoint subtrees permit
+direct minimum-cost evaluation by adding child costs and taking the
+minimum over alternatives.
+
+For a supplied binary tree with $n$ leaves and interface dimensions at
+most $k$, there are $O(nN_q(k))$ state references. At most $N_q(k)^2$
+child pairs are examined per internal node, each by ordinary subspace
+operations. Each compatible pair feeds a single parent flag, so even with
+binary OR gates the circuit has $O(nN_q(k)^2)$ gates and wires. This gives
+a polynomial construction at fixed field and fixed width. The width
+is the established
+\href{https://arxiv.org/abs/1711.01381}{branch-width of a subspace arrangement}.
+Contextual signatures for matroid decomposition and tests for independence
+appear in \href{https://arxiv.org/abs/0908.4499}{Strozecki} and
+\href{https://doi.org/10.1007/s00453-022-00939-7}{Funk, Mayhew and Newman}.
+Here the two-subspace rule gives explicit states, transitions and
+distinguishing experiments for target coverage.
+
+For the graph parity example, suppose two pieces meet at $b\ge 1$ named
+vertices and any exterior graph on them is allowed. Use as ambient spaces
+all even-parity forms on each side. Their common interface is then the
+even-parity space on the shared vertices. The actually selected probes may
+span a smaller space. Purchased edges induce a
+partition $\alpha$ of the boundary by connectivity. Adding the terminal
+pairs as virtual edges gives a coarser partition $\gamma$. The two
+corresponding subspaces consist of vectors of even parity in each block.
+This follows because the span of edge vectors in a connected component is
+its entire even-parity space. Sums of these spaces join their partitions.
+Every nested pair of partitions is realized by forests on the boundary.
+Moreover each hyperplane of its even-parity space imposes even parity on
+both sides of a bipartition, so graph contexts realize the distinguishing
+tests used above. The exact number of viable types is therefore
+$\sum_{j=1}^b \genfrac{\{} {\}}{0pt}{}{b}{j}\,\mathrm{Bell}(j)$, choosing the finer partition
+first. This lies between $\mathrm{Bell}(b)$ and $\mathrm{Bell}(b)^2$ and
+hence grows as $2^{\Theta(b\log b)}$. The set of interactions that graph
+probes can generate determines this smaller state space.

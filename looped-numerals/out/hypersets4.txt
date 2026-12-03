@@ -1,0 +1,3 @@
+524 hypersets with at most 4 names get 520 different numbers; 2 numbers are shared, by 6 hypersets
+  1 + [[2]]  (2 hypersets), e.g. 0={0,1}  1={}  |  0={1,2,3}  1={}  2={0}  3={2,3}
+  0 + [[2]]  (4 hypersets), e.g. 0={1}  1={1,2}  2={}  |  0={1}  1={0,2,3}  2={}  3={0,3}  |  0={0,1}  1={2}  2={0,1,3}  3={}

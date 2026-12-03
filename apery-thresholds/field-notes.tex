@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Detecting large reduction numbers},pdfsubject={Numerical-semigroup ideals and weighted abelian Cayley digraphs}}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\red}{\operatorname{r}}
+\newcommand{\cyc}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\Large\bfseries Detecting large reduction numbers}\\[3pt]
+{\large Numerical-semigroup ideals and weighted paths on finite abelian groups}
+
+\section{Which sum makes an ideal stabilize late?}
+Let $S\subseteq\N$ be an additive submonoid with finite complement and
+smallest positive element $m\ge3$. A normalized ideal $I\subseteq\N$ contains $0$ and
+satisfies $I+S=I$. Its reduction number $\red(I)$ is the first $h$ with
+$hI=(h+1)I$, where $hI$ consists of sums of $h$ elements of $I$ and
+$0I=S$. The bound $\red(I)\le m-1$ and the Ap\'ery-coordinate formula for
+adding two ideals are known. The question here is how to recognize the upper
+half of this range directly from the generators.
+\href{https://www.iris.unict.it/retrieve/776ddf4a-1888-4293-8aae-8e6625360e91/s00009-023-02550-8.pdf}{Casabella, D'Anna and Garc\'ia-S\'anchez, Propositions 4.8 and 4.12(2)}.
+
+Put $T=\langle I\rangle$. In each residue modulo $m$ choose a sum of
+elements of $I$ minimizing first its integer value $w$, then its number of
+positive summands $L$. Call this an optimal sum. The $m$ values $w$ comprise
+$\Ap(T,m)$. For $k\ge2$, $\red(I)\ge k$ exactly when some $L\ge k$.
+Indeed, a positive power equals $T$ precisely when it contains all $m$
+minima, since it is closed under adding $m$. Once two successive powers
+agree, all subsequent powers agree. The zero residue uses the empty sum.
+
+\begin{lemma}
+For $m/2<k<m$, let $x$ be the least element of $I$ outside $m\N$.
+Then $\red(I)\ge k$ if and only if $\gcd(x,m)=1$ and $k$ copies of $x$
+form an optimal sum in their residue. Every optimal sum of length at least
+$k$ consists entirely of copies of this same $x$.
+\end{lemma}
+
+\begin{proof}
+An optimal sum uses no positive multiple of $m$, since deletion lowers its
+value in the same residue. Every subsum is optimal in its residue, by
+replacement. Thus subsums of different sizes occupy disjoint sets of
+residues. The $L+1$ possible sizes in a length-$L$ optimum give $L+1\le m$,
+which also recovers $\red(I)\le m-1$. Suppose a length-$L$ optimum uses
+two different values. They have different residues
+by singleton optimality. At every size $1\le i<L$, take $i-1$ of the other
+$L-2$ terms and append either distinguished term. This gives two residues.
+Including the empty and full sums gives at least $2L$ residues. Hence an
+optimum of length $L>m/2$ is $L$ copies of one value $b$. The first $k+1$
+prefixes occupy distinct residues, so $b$ has order greater than $m/2$ and
+generates $\cyc/m$.
+
+Write $d=m-k$. A smaller positive $y\in I$ outside $m\N$ cannot have residue
+$jb$ for $1\le j\le k$, since it would improve $jb$. In any remaining residue
+write $y\equiv-hb$, $1\le h<d$, and take $t=\lceil d/h\rceil$.
+Here $th\le d+h-1$ and $t\le d+1-h$, the latter following from
+$h(d+1-h)\ge d$. Thus $t+th\le2d<m$. The integer $j=m-th$ satisfies
+$t<j\le k$, yet $ty<jb$ in the same residue. This contradiction gives
+$b=x$. Conversely, an optimal $kx$ of length $k$ certifies $\red(I)\ge k$.
+\end{proof}
+
+\newpage
+\section{A recognition test using the generators}
+Two input formats give the same test. With binary generators write
+$S=\langle B\rangle$ and $I=A+S$ for finite sets $B\subseteq\N\setminus\{0\}$
+and $A\subseteq\N$ with $0\in A$.
+Use the moves $U=A\cup B$ and mark the elements of $B$ as free. Alternatively,
+given the Ap\'ery table $a_i=\min(I\cap(i+m\cyc))$, use
+$U=\{a_1,\ldots,a_{m-1}\}$ with no marked moves. In the table format each
+summand can be replaced by its residue minimum. In the generator format,
+any element of $I$ outside $m\N$ has a move outside $m\N$ no larger than
+itself in its expansion into a shift and base generators. Thus in either
+format the smallest move outside $m\N$ is the $x$ of Lemma 1. In the
+generator format, the same argument using $B$ alone shows that $x$ is free
+exactly when $x\in S$.
+
+\begin{theorem}
+Fix $m/2<k<m$ and put $d=m-k$. Then $\red(I)\ge k$ if and only if
+all three conditions hold.
+\begin{enumerate}
+\item $x$ generates $\cyc/m$, and $x$ is not marked free.
+\item For every move $a\equiv jx\pmod m$ with $2\le j\le k$, one has $a>jx$.
+\item From each remaining residue $a\equiv-hx\pmod m$ with $1\le h<d$,
+form an item of size $h$ and cost $c_h=(a+hx)/m$, keeping the least cost per
+size. Every multiset of items whose total size reaches $d$ costs more than $x$.
+An empty list of items satisfies this condition.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity, Lemma 1 gives that $x$ generates $\cyc/m$ and that $kx$ is
+optimal. If $x$ is free, $kx\in S\subseteq I$ gives one summand. Each move
+lies in $I$, so a replacement uses at most as many summands as moves. Free
+moves in a replacement can also be absorbed into an existing summand by
+$I+S=I$.
+An $a\le jx$ in condition 2 can replace $j$ copies of $x$.
+For condition 3, take the first items that reach $d$ in any cover of cost
+$C\le x$. Their size $D$ lies between $d$ and $2d-2<m$, and their integer
+sum is $W=mC-Dx\le(m-D)x$. Both sides have the same residue, with
+$1\le m-D\le k$. Each item has value greater than $x$, so an equality
+uses fewer than $m-D$ terms. These replacements contradict Lemma 1.
+
+Conversely, expand a sum in the residue of $kx$ into moves. In the generator
+format each original summand supplies one shift in $A$, possibly zero,
+and terms from $B$. Drop positive multiples of $m$. Replace a move in
+class $jx$, $1\le j\le k$, by $j$ copies of $x$. This strictly reduces
+the value except for $x$ itself. As long as the outside items reach $d$,
+take a first crossing as above and replace it by $m-D$ copies of $x$.
+Condition 3 makes every such replacement a strict decrease.
+The remaining outside size $D'$ is less than $d$. If there are $u$ copies
+of $x$, then $u\equiv k+D'\pmod m$, hence $u\ge k+D'$.
+The resulting sum is at least $kx$, and equality in the original sum
+requires exactly $k$ copies of $x$ with no other positive moves. Each $x$
+must have come from a separate summand because it is a paid shift.
+The table format has one move per positive summand at a residue minimum.
+Lemma 1 now applies.
+\end{proof}
+
+Compute condition 3 by setting $F(0)=0$ and, for $t=1,\ldots,d$, taking
+$F(t)=\min_h(c_h+F(\max(0,t-h)))$, with an empty minimum equal to $+\infty$.
+Removing one item proves the recurrence.
+Accept if $F(d)>x$. With $s$ input entries, one modular inverse and a scan
+give the items. The remaining work uses $O(d\min(s,d))$ arithmetic operations
+and $O(d)$ auxiliary entries. With a full table this gives $O(m+d^2)$
+arithmetic operations. The binary input length also accounts for the size
+of each integer operation.
+
+\newpage
+\section{Examples that distinguish the conditions}
+
+\textbf{The last two thresholds.}
+At $k=m-1$, the test consists of the generator check and the single-move
+inequalities. At $k=m-2$ with $m\ge5$, there is only one outside size.
+If $b$ is the cheapest integer move in residue $-x$, its additional
+inequality is $2b>(m-2)x$. The inequality is vacuous when the residue is
+absent. Both thresholds can therefore be recognized in one scan after the
+modular inverse.
+
+\textbf{A genuinely mixed obstruction.}
+Take $m=11$, $S=11\N\cup[66,\infty)_{\mathbb Z}$ and the following two
+ideals specified by their least representatives modulo 11. Each table defines
+$I=\bigcup_i(a_i+11\N)$ and contains the entire tail from 66.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+i &0&1&2&3&4&5&6&7&8&9&10\\\hline
+a_i &0&23&46&36&26&5&17&51&41&31&21\\
+a'_i&0&34&46&36&26&5&17&51&41&31&21
+\end{array}
+\]
+For $k=8$, $x=5$, $d=3$, all the single-move inequalities pass.
+In the first table the outside steps $17$ and $23$ have sizes $1$ and $2$
+and costs $2$ and $3$. Using only one type costs at least $6$ to cover $3$.
+Using one of each costs $5$, since $17+23=8\cdot5$. In the second table the
+cost of the size-two step rises to $4$, and the minimum cover costs $6$.
+The first ideal has reduction number $7$, the second $8$. These values follow
+by checking adjacent thresholds or by direct ideal powers.
+
+\textbf{Why the half-way cutoff is strict.}
+Let $m=2k$, $k\ge2$, $S=\{0\}\cup[m,\infty)_{\mathbb Z}$ and
+$I=\{0,1,k\}+S$. All residues have their ordinary least representative in
+$\langle I\rangle$. The residue $2k-1$ requires one $k$ and $k-1$ ones in a
+shortest sum. Every residue below $k$ takes at most $k-1$ ones, and every
+higher residue takes one $k$ and at most $k-1$ ones. Thus $\red(I)=k$ even
+though $k$ copies of the smallest move can be shortened to one.
+The equality case already admits mixed sums for every even $m\ge4$.
+
+\section{Two routes that closed against the literature}
+\textbf{Interval topology.} In the divisibility order of a pointed affine
+semigroup, translating an interval to start at zero turns the M\"obius
+recursion into $\sum_{s\in S}\mu(n-s)=\mathbf1_{n=0}$. Its generating
+series is the reciprocal of the semigroup Hilbert series. This recovers
+published inversion formulas. Passing from Euler characteristic to the
+homotopy type under a one-relation gluing also reaches a published
+decomposition. \href{https://imag.umontpellier.fr/~ramirez/Mobius-Hilbert.pdf}{Chappelon et al., \S3} and
+\href{https://arxiv.org/abs/1410.1388}{Tounai, Theorem 3.2}.
+
+\textbf{Iterated addition.} For $I=\{0,g\}+S$ with $g$ a gap, successive powers add the
+translates $jg+S$ one at a time. The first equality occurs one step before
+the first positive multiple of $g$ in $S$. The companion program computes
+powers by iterating the minimum-plus Ap\'ery addition formula.
+\href{https://www.iris.unict.it/retrieve/776ddf4a-1888-4293-8aae-8e6625360e91/s00009-023-02550-8.pdf}{Casabella et al., Propositions 4.8 and 4.14}.
+For sums of possibly different normalized ideals, Zhang bounds the number
+of summands needed to preserve the full sum by the number of Ap\'ery
+coordinates in which it differs from $S$.
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7429139}{Zhang, abstract}.
+
+\newpage
+\section{A converse construction and a complexity consequence}
+The covering problem in Theorem 2 can carry actual arithmetic information.
+For a target $d\ge2$ and any $A\subseteq\{1,\ldots,d\}$, write
+$M=\max(\langle A\rangle\cap[0,d])$, allowing $M=0$. Put
+\[
+ m=3d+1,\qquad y=m-d,\qquad S=\langle m,md+1\rangle,\qquad
+ I=(\{0,d\}\cup\{ay:a\in A\})+S.
+\]
+
+\begin{theorem}
+For this two-generator base semigroup, $\red(I)=m-1-M$. In particular,
+$\red(I)\ge 2d+1$ exactly when $d$ is absent from $\langle A\rangle$.
+\end{theorem}
+
+\begin{proof}
+The smallest move outside $m\N$ is $d$, and it is coprime to $m$.
+For $m/2<j<m$, consider a competing sum $z\le jd$ in the residue of $jd$.
+The second base generator exceeds $jd$, since $md+1>(m-1)d\ge jd$.
+Consequently
+\[
+ z=ud+vy+tm,\qquad u,t\in\N,\quad v\in\langle A\rangle .
+\]
+Here $v$ is the total of the indices $a$ of the shifts $ay$ used, so there
+are at most $v$ such shifts.
+We have $u\le j$ and $v<m$ since $vy\le jd<my$. The congruence reads
+$u-v\equiv j\pmod m$. If $u-v=j$, the only possibility is $u=j$, $v=t=0$,
+which requires exactly $j$ positive shifts. Otherwise $u-v=j-m$, giving
+\[
+ v\ge m-j,\qquad z=jd+m(v+t-d).
+\]
+This alternative requires $m-j\le v\le d$. Conversely, for any attainable
+$v$ in that interval, take $u=j-m+v$ and $t=0$. If $v<d$ the value strictly
+decreases. If $v=d$ the sum uses at most $u+d=j-m+2d<j$ shifts.
+Thus by Lemma 1 the threshold $j$ passes exactly when $j<m-M$.
+Since $m-1-M\ge2d>m/2$ and $\red(I)\le m-1$, the formula follows.
+\end{proof}
+
+\textbf{Binary-generator decision problem.}
+Given $(B,A,k)$ in binary with $S=\langle B\rangle$, $I=A+S$ and the promise
+$m/2<k<m$ for $m=\min B$, deciding $\red(I)\ge k$ is coNP-complete, even
+for $|B|=2$. In this encoding, Theorem 3 maps the complement of unbounded
+subset sum to the decision problem in polynomial bit length. Coins above
+the target can be discarded and targets below two handled directly.
+Unbounded subset sum is NP-hard, and binary coin multiplicities give an NP
+certificate. \href{https://arxiv.org/abs/2407.05435}{Aggarwal et al., introduction}.
+
+For coNP membership, compute $x$ from the generator lists. Failure of the
+unit or free-move check is immediately verifiable. Otherwise a negative
+certificate gives binary multiplicities of shifts and base generators with
+sum $z\equiv kx\pmod m$, $0<z\le kx$. For $z=kx$ require fewer than $k$
+positive shifts. Any base contribution can be absorbed into a shift, or
+treated as one summand when there are no shifts. Conversely Lemma 1 supplies
+such a competitor for every negative answer. All positive multiplicities
+are at most $kx$, so the certificate has polynomial bit length.
+This binary complexity statement is compatible with the short computation
+for small $m-k$ and with polynomial time for an explicitly listed Ap\'ery
+table.
+
+\textbf{Example.} For $d=11$ and $A=\{4,7\}$, the best attainable sum is
+$11$ and $\red(I)=22$. Changing $A$ to $\{4,6\}$ gives best sum $10$ and
+$\red(I)=23$. Both instances have $S=\langle34,375\rangle$.
+
+\newpage
+\section{Hop counts in weighted abelian Cayley digraphs}
+Let $G=C_{n_1}\oplus\cdots\oplus C_{n_r}$ with $n_{i+1}\mid n_i$. Give
+each allowed move a positive real cost, constant across vertices. Assume
+the moves generate $G$ as a group. They also generate it as a monoid, since
+the inverse of a move is a nonnegative multiple of that move. Among
+minimum-cost routes to $g$ from $0$, let $H(g)$ be the least hop count.
+
+\begin{theorem}
+For every set of generating moves and every cost assignment,
+$H(g)\le\sum_{i=1}^r(n_i-1)$. Each group attains equality.
+\end{theorem}
+
+\begin{proof}
+Choose a route minimizing, lexicographically, its cost, its hop count and
+finally its move-count vector. If its counts are $b_i$, all subvectors in
+$\prod_i[0,b_i]_{\mathbb Z}$ have distinct group sums. Indeed, were two to
+coincide, one could replace the worse by the better inside the chosen route.
+The comparison is additive and the final tie-break distinguishes any two
+different vectors. This injection is Gomory's irreducible-solution argument.
+
+Sort the $b_i$ in decreasing order, pad missing counts by zero and missing
+$n_i$ by one. For every $j$, the box on the first $j$ moves maps into the
+subgroup $K$ they generate (zero sides may be dropped). Write $q=n_j$.
+Multiplication by $q$ has kernel $K[q]$ on $K$, so
+$|K|=|K[q]|\,|qK|\le q^j|qG|$. A group with at most $j$ generators has at
+most $q^j$ elements killed by $q$, by its cyclic decomposition. For $i\le j$,
+multiplication by $q$ has image of order $n_i/q$ in $C_{n_i}$, and it kills
+the remaining factors. Thus $|qG|=\prod_{i\le j}n_i/q^j$, so
+\[
+  \prod_{i\le j}(1+b_i)\le\prod_{i\le j}n_i\quad\text{for every }j.
+\]
+Put $u_i=\log(1+b_i)$, $v_i=\log n_i$. The prefix inequalities imply
+$\sum_i(u_i-t)_+\le\sum_i(v_i-t)_+$ for every $t\ge0$, by maximizing
+the prefix sum less $jt$ over $j\ge0$. Integrating against $e^t$ and adding
+the prefix inequality for the full sums gives
+$\sum_i(e^{u_i}-1)\le\sum_i(e^{v_i}-1)$. This proves the bound.
+With just the cyclic basis moves, the target $(-1,\ldots,-1)$ realizes it.
+\end{proof}
+
+For example, allow every nonzero move in $C_2\oplus C_6$. Give the two
+basis moves cost 1 and all others cost 7. The target $(1,5)$ is one edge
+away, but a cheapest route takes six hops. The invariant factors certify
+that six is the worst possible minimum hop count under any positive costs
+on this group.
+
+\textbf{Literature boundary.} The full-box inequality is classical in
+integer programming. For equal costs, the upper bound in Theorem 4 is the
+upper bound for the unweighted positive diameter. The argument above obtains
+the weighted hop bound by applying
+the box inequality separately to each support prefix and using weak
+majorization. The weighted formulation and the semigroup recognition and
+encoding theorems have proofs here. Their publication priority remains
+unverified. \href{https://ralphgomory.org/wp-content/uploads/2023/02/37.pdf}{Gomory, Theorem 1} and
+\href{https://arxiv.org/abs/0911.2966}{Klopsch and Lev, Theorem 2.1}.
+
+\textbf{Reproduction.} Run \texttt{python3 check.py} beside this note.
+Ideal powers computed by minimum-plus convolution of Ap\'ery tables agreed
+on 53,448 threshold decisions for 11,578 tables, including all height vectors
+in $\{0,1,2\}^{m-1}$ for $3\le m\le9$. The same oracle agreed on 7,850
+generator decisions for 1,500 further ideals and on the exact subset-sum
+formula for all 1,020 choices with $2\le d\le9$.
+Lexicographic Dijkstra confirmed the hop bound on 606 weighted graphs in
+six groups.
+\end{document}

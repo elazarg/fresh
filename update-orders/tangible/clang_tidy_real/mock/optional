@@ -1,0 +1,32 @@
+// Minimal std::optional mock (same idea as clang-tidy's own unit-test mock headers),
+// so that the same input parses identically under clang-tidy 17..22.
+#pragma once
+namespace std {
+struct nullopt_t { constexpr explicit nullopt_t(int) {} };
+constexpr nullopt_t nullopt(0);
+template <class T> class optional {
+ public:
+  constexpr optional() noexcept;
+  constexpr optional(nullopt_t) noexcept;
+  optional(const optional &);
+  optional(optional &&);
+  template <class U = T> constexpr optional(U &&v);
+  optional &operator=(nullopt_t) noexcept;
+  optional &operator=(const optional &);
+  optional &operator=(optional &&);
+  template <class U = T> optional &operator=(U &&v);
+  ~optional();
+  constexpr const T &operator*() const &;
+  constexpr T &operator*() &;
+  constexpr const T *operator->() const;
+  constexpr T *operator->();
+  constexpr explicit operator bool() const noexcept;
+  constexpr bool has_value() const noexcept;
+  constexpr T &value() &;
+  constexpr const T &value() const &;
+  template <class U> constexpr T value_or(U &&v) const &;
+  template <class... Args> T &emplace(Args &&...args);
+  void reset() noexcept;
+  void swap(optional &rhs) noexcept;
+};
+}  // namespace std

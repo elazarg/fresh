@@ -1,0 +1,91 @@
+\section{A degree boundary for memory}\label{sec:degree}
+
+Suppose the input is a sparse Boolean polynomial, given as a sum of squarefree monomials over $\mathbb F_2$, and a division of its variables into past and future. This is an economical way to specify an exponentially large continuation table. We ask for the number $W$ of different rows, hence the exact amount of persistent memory at this cut. For a polynomial of degree two we can construct the description using Gaussian elimination. Allowing a third factor in a monomial suffices to make the same calculation complete for a counting class.
+
+\subsection*{Quadratic tasks have a linear part and one offset}
+Write the polynomial as
+\[
+  F(x,y)=q(x)+x^{\mathsf T}Ay+b(y),\qquad q(0)=0.
+\]
+The row of $x$ is identified by its slope $A^{\mathsf T}x$ and its offset $q(x)$. Distinct slopes give different functions even after adding constants. Put $r=\operatorname{rank} A$, $K=\ker A^{\mathsf T}$, and let $B(x,k)=q(x+k)+q(x)+q(k)$ be the polar bilinear form. Each of the $2^r$ slopes permits either one or both offsets. The whole question is which cosets of $K$ have constant $q$.
+
+\begin{theorem}[Exact quadratic cut]
+If $B$ is nonzero on $K\times K$, every slope has both offsets. Otherwise $\ell=q|_K$ is linear, and $T(x+K)=B(x,-)|_K$ is a linear map to $K^*$. The number $u$ of slopes with a single offset is
+\[
+ u=\begin{cases}
+ 2^{r-\operatorname{rank}T} & \ell\in\operatorname{im}T,\\
+ 0 & \ell\notin\operatorname{im}T .
+ \end{cases}
+ \qquad W=2^{r+1}-u .
+\]
+The same formula for $W$ applies in the first case with $u=0$. All the data can be computed in polynomial time.
+\end{theorem}
+\begin{proof}
+On the coset of $x$, the change at $k\in K$ is $q(k)+B(x,k)$. If the restriction of $B$ to $K\times K$ is nonzero, $q|_K$ cannot equal any linear functional, so this change takes both binary values. If the restriction vanishes, $q|_K$ is linear and $T$ is independent of the representative. The offset is constant precisely on the solutions of $T(x+K)=\ell$. A consistent linear system has the stated number of solutions.
+\end{proof}
+
+The state has an efficient update. Keep the $r$ coordinates of the slope in a cut basis and the prefix offset when needed. On reading the next bit $t$ at position $v$, add $t(\lambda_v+\ell_v)$ to the offset, where $\lambda$ is the old slope and $\ell_v$ is the linear coefficient at $v$. Restrict the slope to the remaining suffix, add $t$ times the future neighborhood of $v$, and re-express in the new basis. If every slope has a single offset, omit that bit and recover it when needed by evaluating $q$ on any linear lift of the slope. Thus the exact rounded memory is attainable with polynomial preprocessing and polynomial work per update in the model that counts persistent bits between inputs.
+
+For a graph $G$, take $F_G(z)=\sum_{uv\in E(G)}z_u z_v$ modulo two. Now $A$ is exactly the binary adjacency matrix across the cut. Its rank is the graph's \emph{cut-rank}. Minimizing the peak cut-rank over vertex orders gives linear rank-width. Minimizing it over trees splitting the vertices gives rank-width. At each cut the exact message uses $r$ or $r+1$ bits, so the optimal peak for the corresponding stream or bottom-up tree is within one bit of the respective width. This concerns layered computation in which the cut position is known. Cut-rank also controls Schmidt rank for graph states. Recent decision-diagram work for quadratic phase functions explicitly keeps the cut coordinates and the prefix phase. The formula above determines exactly when each phase is attainable in the binary case. \href{https://arxiv.org/abs/1311.2618}{Jeong, Kwon and Oum on linear rank-width}. \href{https://arxiv.org/abs/quant-ph/0307130}{Hein, Eisert and Briegel on graph states}. \href{https://arxiv.org/abs/2510.06775}{Quadratic phase functions in decision diagrams}.
+
+Both bit bounds are attained. A single edge needs one bit. A triangle at its two-vertex prefix realizes exactly the three residuals $0,1,y$, so it needs two despite cut-rank one. A matching with at least two edges has linear rank-width one and optimal peak streaming memory two bits. If an order opens two edges before their partners arrive, the cut has rank at least two. Otherwise edges close in pairs. Once one closes and a later edge opens, the past can set the completed parity and the open endpoint independently. These give four different rows. Reading by pairs attains two bits. A tree that computes each edge product locally and then combines their parities needs just one bit per wire.
+
+\subsection*{Cubic tasks can count distinct witnesses}
+One extra factor already makes a familiar counting problem visible. Give each edge $ij$ of a graph an independent past switch $s_{ij}$ and take
+\[
+       F_G(x,s,y)=\sum_i x_i y_i+\sum_{ij\in E(G)}s_{ij}x_ix_j .
+\]
+Each vertex subset $x$ gives a distinct slope. Its offset can be flipped exactly when it contains an edge. Thus the width is $2^{|V|+1}$ minus the number of independent vertex sets. The switches turn a graph constraint directly into a count of distinguishable remaining tasks. The next result identifies the full complexity class and also handles rounding to bits.
+
+The function class $\mathrm{SpanP}$ counts distinct outputs of a nondeterministic polynomial-time transducer on its accepting runs. Equivalently, given a Boolean formula with visible bits $a$ and witness bits $w$, count the different $a$ for which \emph{some} $w$ satisfies it. This is projected model counting. A machine can guess $(a,w)$ and print just $a$. Conversely one can encode an accepting computation with a prescribed, canonically padded output as a satisfiability witness. The projection keeps just that output. Circuit-to-CNF gate variables can all be witnesses. \href{https://doi.org/10.1007/BF00276023}{K\"obler, Sch\"oning and Tor\'an on counting distinct outputs}. \href{https://arxiv.org/abs/1507.07648}{Aziz et al. on projected model counting}.
+
+\begin{theorem}[Cubic cut width]
+The exact number of rows at a specified cut of an explicit degree-at-most-three Boolean polynomial is $\mathrm{SpanP}$-complete under polynomial-time metric reductions. Hardness holds for a scalar polynomial linear in all its future variables collectively. Even computing the optimal \emph{rounded bit cost} on this family is polynomial-time Turing-equivalent to projected model counting.
+\end{theorem}
+A metric reduction uses a single call for the exact integer width and polynomial-time postprocessing. The statement for rounded bits allows several calls.
+
+\begin{proof}
+For membership, guess the past and print the canonical squarefree polynomial remaining in the future variables. It takes polynomial time to substitute, cancel duplicate terms modulo two and sort the result. Different such polynomials define different Boolean functions, so the number of distinct printed strings is $W$.
+
+For hardness take a CNF $\varphi(a,w)$ with $p$ visible bits and $m\ge1$ clauses. Pick $L=p+\lfloor\log_2m\rfloor+1$, so that $2^L>2^p m$. For each clause $C_j$ make a block of $L$ bits. For each position $k$ in it and each literal occurrence $t$ in the clause introduce an independent past switch $s_{jkt}$. The block bits are
+\[
+       z_{jk}=\sum_{t\in C_j}s_{jkt}\,t(a,w)
+              \quad\text{over }\mathbb F_2 .
+\]
+A positive literal is a variable and a negative literal is one plus its variable. Use the coefficient vector
+\[
+       V=(a,z_{1,1},\ldots,z_{m,L}),\qquad F(a,w,s;y)=\langle V,y\rangle .
+\]
+Here the coordinates $z_{jk}$ are listed in block order. The construction is polynomial-size and $F$ has degree at most three. Its distinct rows are exactly the attainable vectors $V$, separated by unit-vector futures.
+
+For fixed $(a,w)$, a true clause permits its entire block to vary freely. A false clause forces its entire block to zero. Hence a satisfiable projection $a$ contributes exactly $2^{Lm}$ distinct rows, regardless of how many witnesses it has. For an unsatisfiable projection, the attainable rows lie in the union of the $m$ sets in which one specified block is zero. Its contribution is at most $m2^{L(m-1)}$, even though different witnesses can fail different clauses. The visible header $a$ keeps different projections disjoint. Writing $P$ for the projected model count gives
+\[
+       W=P\,2^{Lm}+E,\qquad
+       0\le E\le 2^p m 2^{L(m-1)}<2^{Lm}.
+\]
+Thus $P=\lfloor W/2^{Lm}\rfloor$. The construction can start from projected 3-CNF, using witness variables for the customary conversion. In that case each quadratic block coordinate expands to at most six monomials.
+
+For rounded bits let $1\le t\le2^p$ be a threshold. Build a new formula with a visible branch bit. The first branch accepts the original projected solutions. The second accepts precisely the $2^p-t$ integers $a<2^p-t$. A binary comparator has a polynomial-size circuit, and its extra variables may be witnesses. The padded projected count is $P'=P+2^p-t$. At least one projection in the second branch is rejected. Recompute $L'$ and $m'$ for this formula and put $H=L'm'$. Its remainder satisfies $0<E'<2^H$, since a rejected projection can always produce the all-zero blocks. Consequently
+\[
+        P\ge t \quad\Longleftrightarrow\quad
+        W'>2^{H+p}\quad\Longleftrightarrow\quad
+        \lceil\log_2W'\rceil>H+p .
+\]
+Binary search recovers $P$ in $O(p+1)$ queries. In the other direction a projected count oracle computes $W$ by the membership construction, after which rounding is immediate.
+\end{proof}
+
+For example, project $a$ in $(a\lor w)\land(a\lor\neg w)$. With $L=3$, the $a=1$ fiber attains all $64$ pairs of three-bit blocks. At $a=0$ one block or the other must vanish, giving $8+8-1=15$ rows. The exact width is $79$, whose quotient by $64$ recovers the single satisfiable projection. This example shows why counting runs or individual witnesses would give the wrong quantity. The complexity result concerns \emph{computing the width from its succinct description}. Evaluation of the polynomial on a fully given assignment remains straightforward. Related work studies image size for sparse high-degree univariate polynomials over growing fields. \href{https://arxiv.org/abs/1111.1224}{Cheng, Hill and Wan}.
+
+\begin{corollary}[A whole stream in a specified order]
+For degree at most three, computing the exact peak alphabet size over a given stream order is equivalent to projected model counting under polynomial-time single-call metric reductions. Computing the exact peak number of persistent bits is equivalent under polynomial-time Turing reductions.
+\end{corollary}
+\begin{proof}
+To expose any chosen cut $h\mid y$ of a scalar Boolean task $F$, insert $k=N+1$ fresh pairs of bits at that position, where $N$ is the total number of original bits. Read all $u_1,\ldots,u_k$ and then all $v_1,\ldots,v_k$. Use
+\[
+                  F'(h,u,v,y)=F(h,y)+\sum_{j=1}^k u_jv_j .
+\]
+At the middle of this block the distinct slopes on $v$ and the old residual on $y$ can be recovered independently, giving exactly $2^k W$ rows. While reading $u$ there are at most that many. Once $j\ge1$ of the $v$'s have arrived, at most one extra accumulated parity and $k-j$ remaining slopes accompany an old row, giving at most $2^{1+k-j}W$. Before or after the inserted block there are at most $2^{N+1}$ possibilities from original prefix assignments and the accumulated parity. The peak is therefore exactly $2^k W$. This adds only degree-two monomials and adds exactly $k$ bits to the original cut cost.
+
+For the converse every cut width $W_i$ can be counted by printing its residual. All counts for a given $N$-variable polynomial can even be put into one $\mathrm{SpanP}$ value. Guess the cut $i$, print its tag and a canonical residual, and append $(N+1)i$ free bits. The resulting count $\sum_i 2^{(N+1)i}W_i$ has disjoint base-$2^{N+1}$ digits because $W_i\le2^N$. Each string has polynomial length. Extract the digits, take their maximum and round if required. This proves the upper reductions. The cut embedding and the theorem give the lower reductions.
+\end{proof}
+The order is supplied to the algorithm throughout. The peak counts the memory retained between successive input positions, with position-dependent deterministic transitions.

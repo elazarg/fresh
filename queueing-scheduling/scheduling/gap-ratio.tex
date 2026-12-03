@@ -1,0 +1,90 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Constant-gap SRPT has an unbounded approximation ratio}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Constant-gap SRPT has an unbounded approximation ratio}
+\author{Working note for review}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two sizes suffice for the best-tuned constant preemption gap to have an unbounded stationary mean-response ratio in an M/G/1. Each instance has raw load $3/4$ and bounded job sizes. A fixed gap can limit interruptions only by protecting a long terminal service segment, which forces Poisson arrivals to wait. Using a service quantum and latest-arrival dispatch gives a causal comparison policy with bounded mean response across the family. An arrival-triggered version gives the same separation. The claim concerns a fixed pause delay and free dispatch after completion; priority in the literature remains to be verified.
+\end{abstract}
+
+\section*{Question and model}
+Scully asks whether shortest remaining processing time (SRPT) with a constant preemption gap is competitive with the optimal policy when interruption delays consume actual server time \cite{scully}. We take competitiveness to mean an upper bound on the ratio of stationary mean response times, uniform over input laws. Gaps may be tuned separately to each law.
+
+A single unit-speed server gets Poisson arrivals with independent positive size marks, revealed on arrival. Pausing an unfinished job blocks the server for a deterministic time $v$ and preserves its progress. Dispatching after a completion and resuming are free. The gap rule $G_g$ pays for a pause when the incumbent has more than $g\ge0$ extra residual work over the shortest waiting job. It chooses a shortest remaining job on completion or at the end of overhead. Ties may be broken arbitrarily. The response of a job includes its wait, service and any delays spent interrupted. Write $J(\pi)$ for the arrival-average mean response in stationarity, assigning infinite cost to instability or infinite mean. The optimal cost is the infimum over causal policies serving the same input with the same overhead. All constructed policies regenerate from empty.
+
+\begin{theorem}
+For each $L>2$, give jobs of size $1$ Poisson rate $a=1/2$ and jobs of size $L$ independent Poisson rate $b=1/(4L)$. Take $v=4$. Then
+\[
+  \inf_{g\ge0} J(G_g)\ \ge\ L/32,\qquad
+  \inf_{\pi\ \mathrm{causal}}J(\pi)\ \le\ 238.
+\]
+Consequently even the best-tuned gap has approximation ratio at least $L/7616$. If all policies may initiate pauses only on arrivals, the corresponding ratio is at least $L/8128$.
+\end{theorem}
+
+\section*{The lower bound}
+The superposition has rate $\lambda=a+b$ and raw load $\rho=a+bL=3/4$. Fix any $g$ of finite cost and put $h=\min(L,1+g)$. Each arriving long job contributes $L-h$ units of service that will be consumed while its residual exceeds $h$. This work is bounded per job, and finite mean response implies finite mean job count by Little's law. The expectation of the outstanding stock is therefore finite. Stationary conservation gives a fraction $b(L-h)$ of time in such high-residual service. Likewise the total fraction of useful service time is $\rho$.
+
+Every short arrival during high-residual service forces a pause. The state just before an arrival is predictable, so Poisson sampling gives a pause initiation rate of at least $ab(L-h)$. Each such pause occupies a disjoint interval of length $v$. The time budget forces
+\[
+  \rho+vab(L-h)\le1,\qquad h\ge L/2.                 \tag{1}
+\]
+All pauses in this two-size model are of this type. The inequality alone suffices.
+
+Once a long job enters its final $h$ units, it completes uninterrupted. Neither an arrival of size 1 nor one of size $L$ meets the gap test there. A waiting job with previous service was paused above $h$, and any fresh waiting job has size at least 1. Let $R(t)$ be the current remaining work during such a protected segment and zero otherwise. Each segment contributes $h^2/2$ to the time integral of $R(t)$. These disjoint segments end at long-job completions, of stationary intensity $b$ by flow conservation. Thus $\E R=b h^2/2$. For example one can sum over all segments ending in a time interval of length $t$; the two endpoint truncations have bounded combined area at most $h^2$. The arrival process sees $\E R$ by PASTA. Every arrival, including every long arrival, waits at least $R$ as seen immediately before its arrival. Consequently,
+\[
+  J(G_g)\ge\E S+\frac{b h^2}{2}\ge\frac{L}{32}.  \tag{2}
+\]
+Infinite-cost gaps already satisfy the bound. Finite-cost gaps exist at every $L$: $g\ge L$ gives a nonpreemptive work-conserving policy with the ordinary stable workload and bounded job sizes. The workload has finite stationary mean by the M/G/1 workload formula, and the mean time from a tagged arrival until it next empties is finite by the busy-period identity.
+
+\paragraph{An entire tail, including short arrivals.}
+The protected intervals give a stronger conclusion than the mean bound. At a stationary time the measure of points in one such interval with residual strictly above $x\ge0$ is $(h-x)_+$. Both the aggregate arrivals and the size-one Poisson stream see this time distribution. Thus, even conditional on a size-one arrival,
+\[
+ \Pr(T_g>x\mid S=1)\ \ge\ b(h-x)_+\ \ge\ \frac{(L/2-x)_+}{4L}.
+\]
+The same bound holds unconditionally. It applies to every stable gap with a proper stationary queue, including a possible infinite-mean queue: the stationary stock of unconsumed high-residual service is finite almost surely, so its change divided by $t$ tends to zero in probability by tightness. The high-service fraction is bounded by one, allowing passage to expectations in the flow balance. The count of long jobs yet to enter their protected segment gives the segment-start rate $b$ in the same way; disjoint starts are at least $h$ apart. In particular the 99th percentile of response, even for short jobs alone, is at least $0.46L$. The comparison below gives unconditional 99th percentile at most $23{,}800$ by Markov's inequality; its conditional bound for size one is also below $23{,}800$. Thus optimizing the gap specifically for p99 does not remove the divergence.
+
+\section*{A bounded-cost causal scheduler}
+At dispatch select the unfinished job with latest original arrival time. After $q=24$ contiguous service units, pause if a newer job waits; otherwise run a fresh quantum. Completion always causes immediate dispatch. Choose the next job at the end of overhead, so arrivals during the pause are included. Each pause charges a distinct $q$ units to its incumbent. A job of size $x$ consequently consumes at most $B(x)=(1+v/q)x$ units including its charged overhead. A busy period starting from empty ends no later than the corresponding busy period of a queue with the same Poisson arrivals and service marks $B(S)$. Until it empties, all elapsed time consists of service or overhead chargeable to jobs already present or arrived. Thus it cannot stay busy past exhaustion of those virtual budgets. Since $\lambda\E B(S)=7/8$, mean regeneration time is finite.
+
+Tag a job at arrival. From that point at most $q+v$ time can be spent on an older incumbent before the tag or a newer job gets a dispatch. If it arrives in overhead it waits at most that remaining overhead until dispatch. From that dispatch until the tag finishes, only the tag and newer jobs can be selected. With $S=x$, its response is bounded by a virtual busy period of initial work $q+v+B(x)$ and future service marks $B(S_i)$. The virtual workload has unit drain speed. Its mean time to empty from work $z$ is $z/(1-\lambda\E B(S))$; for example, exposing the arriving work in generations gives the geometric series with first term $z$ and ratio $\lambda\E B(S)$. Since $\E S=\rho/\lambda\le3/2$, the comparison policy satisfies
+\[
+  J(\pi)\le\frac{q+v+\E B(S)}{1-\lambda\E B(S)}
+       \le\frac{28+(7/6)(3/2)}{1-7/8}=238.          \tag{3}
+\]
+Combining (2) and (3) proves the unrestricted claim. For example at $L=761600$, each stable gap leaves a protected segment of at least $380800$ units, so its mean response is at least $23800$ and its ratio is at least $100$.
+
+\paragraph{Arrival-triggered comparator.}
+Protect each dispatched incumbent for $q$ contiguous service units, then pause at the first new arrival, unless completion occurs first. Choose the latest unfinished arrival at dispatch as before. The marks $B(S)$ still dominate all charges. From a tagged arrival at epoch 0, let $U$ be the time from $q$ until the next Poisson arrival, of mean $1/\lambda$. The time spent on an older incumbent or its overhead until dispatch is at most $q+U+v$: any still-running older incumbent at $q$ is eligible for interruption by that next arrival. After the first dispatch only the tag and newer jobs can run until the tag is complete. Writing $T$ for the response of the tag of size $x$, we have for every $t>0$
+\[
+ T\wedge t\le q+v+U+B(x)+\sum_{0<A_i\le T\wedge t}B(S_i).
+\]
+The marked Poisson sum has expectation $\lambda\E B(S)\E[T\wedge t]$ by compensation at a bounded stopping time. The upper bound does not require $U$ to be independent of this sum. Average over $x$ and let $t$ increase to get
+\[
+ J(\pi)\le\frac{q+v+1/\lambda+\E B(S)}{1-\lambda\E B(S)}\le254.
+\]
+Together with (2) this proves the arrival-triggered claim.
+
+\paragraph{Small interruption delays.}
+More generally take a short size $s$ at rate $a$, a long size $L$ at rate $\beta/L$, and load $\rho=as+\beta<1$. Let $h=\min(L,s+g)$. The time budget gives
+\[
+ h/L\ge1-(1-\rho)/(va\beta).
+\]
+When the right-hand side is positive, each finite-mean gap has $J(G_g)\ge\beta h^2/(2L)$ of order $L$. Any $q>\rho v/(1-\rho)$ in the same comparator gives a uniform upper bound since $\lambda\ge a$ and $\E S\le\rho/a$. For every prescribed $v/s>0$, take $a=1/(2s)$ and choose $\beta<1/2$ sufficiently close to $1/2$. The load then stays fixed throughout that $L$-indexed family. Thus a pause shorter than the smallest job also admits a separating family.
+
+\paragraph{Prior work and scope.}
+G\"org analyzed SRPT with overhead \cite{goerg}, and Scully distinguished optimizing a constant gap from competing with the general optimum \cite{scully}. A sufficient safe quantum from an augmented-work budget appears in Scully and Harchol-Balter \cite{safe}. The tagged-job argument above uses that accounting with latest-arrival dispatch. Ramakrishna, Peng and Scully study response distributions for priority classes with pause and resume costs \cite{prio}. Here the separating mechanism is the combination of forced overhead while a long residual exceeds the gap and residual blocking throughout its protected end. This establishes worst-case approximation failure in the specified stochastic model. Universally good state-dependent alternatives, optimal policies, and improvements on production workloads require separate results.
+
+\begin{thebibliography}{9}
+\bibitem{goerg} C.~G\"org, \href{https://doi.org/10.1109/TCOM.1986.1096548}{Evaluation of the Optimal SRPT Strategy with Overhead}, IEEE Transactions on Communications 34, 338--344 (1986).
+\bibitem{scully} Z.~Scully, \href{https://doi.org/10.1287/stsy.2019.0047}{Open Problem---M/G/1 Scheduling with Preemption Delays}, Stochastic Systems (2019).
+\bibitem{safe} Z.~Scully and M.~Harchol-Balter, \href{https://ziv.codes/scully_how_2021/scully_how_2021.pdf}{How to Schedule Near-Optimally under Real-World Constraints}, section 5 and Appendix B (2021).
+\bibitem{prio} S.~Ramakrishna, E.~Peng and Z.~Scully, \href{https://arxiv.org/abs/2605.01522}{Priority Scheduling in the M/G/1 with Preemption Overhead} (2026).
+\end{thebibliography}
+\end{document}

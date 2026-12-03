@@ -1,0 +1,90 @@
+\section{What makes disjointness expensive?}
+
+Suppose two teams can each take a subset of $[m]=\{1,\ldots,m\}$. Their scores are rational arrays $f$ and $g$, supported on specified families $F$ and $G$. For each requested set $W$ in a family $\mathcal T$, we want
+\[
+ h(W)=\sum_{U\sqcup V=W} f(U)g(V).
+\]
+The symbol $\sqcup$ requires disjointness. With all sets allowed and all outputs requested, the direct sum has $3^m$ products. Each element belongs to the first team, the second team, or neither. A different computation allows both teams to take an element and keeps the evidence of overlap until the last step.
+
+Choose positive integer weights $a_i$ and write $a(C)=\sum_{i\in C}a_i$. Introduce a formal parameter $s$ and let $x_i^2=s^{a_i}$ in a commutative algebra over $\mathbb Q[s]$. Its basis elements $e_U=\prod_{i\in U}x_i$ obey
+\[
+ e_Ue_V=s^{a(U\cap V)}e_{U\mathbin\triangle V}.
+\]
+In the product of the input arrays, the coefficient of $e_W$ is a polynomial $H_W(s)$. Its constant term is $h(W)$. At a nonzero rational square $s=t^2$, evaluating each $x_i$ at the two roots $\pm t^{a_i}$ changes basis invertibly. The entire product becomes pointwise multiplication at $2^m$ points. The two-point transforms along successive coordinates and their inverses cost $O(m2^m)$ field operations per sample, given the scalar constants. This marked construction with unit weights has a published antecedent. The classical fast subset convolution algorithm works over arbitrary rings. \href{https://codeforces.com/blog/entry/92153?locale=en}{Marked subset products, updates 3 and 4}. \href{https://arxiv.org/abs/cs/0611101}{Bj\"orklund, Husfeldt, Kaski and Koivisto}.
+
+\paragraph{The information a decoder needs.}
+For each requested output retain the family of possible overlaps and its image under the weights,
+\[
+ \mathcal I_W=\{U\cap V\mid U\in F,\ V\in G,\ U\mathbin\triangle V=W\},
+ \qquad E_W=\{a(C)\mid C\in\mathcal I_W\}.
+\]
+An output is relevant if $0\in E_W$. Every other requested value is identically zero. A sample returns all $H_W(s)$ at one common positive rational square. A decoder for $W$ receives only the samples for $W$, with the supports and weights known in advance. It must work for every assignment of rational input values on those supports. Nodes are chosen before reading the values.
+
+\begin{theorem}
+The minimum number of shared samples in this model is
+\[
+ K=\max_{W\in\mathcal T,\ 0\in E_W}|E_W|,
+\]
+with maximum zero for an empty family of relevant outputs.
+\end{theorem}
+
+\begin{proof}
+Use the squares $s_j=4^j$ for $0\le j<K$. For a relevant output put
+\[
+ P_W(z)=\prod_{d\in E_W\setminus\{0\}}\frac{z-4^d}{1-4^d}
+       =\sum_{j=0}^{K-1}w_{W,j}z^j .
+\]
+Writing $H_W(s)=\sum_{d\in E_W}c_ds^d$ gives
+$\sum_j w_{W,j}H_W(4^j)=\sum_d c_d P_W(4^d)=c_0$.
+
+For the converse, every coefficient vector $(c_d)_{d\in E_W}$ occurs at a fixed output. Choose one input pair per degree. On the fiber $U\mathbin\triangle V=W$, the mate of $U$ is uniquely $U\mathbin\triangle W$. Set the selected $f$ entries to one and their respective $g$ entries to $c_d$, with all other entries zero. Cross-pairs cannot contribute to this output.
+
+Suppose $r<|E_W|$ distinct positive squares are sampled. Choose $r$ positive degrees in $E_W$. Their monomials evaluated at the nodes give an invertible square matrix. Indeed a nonzero polynomial with $r$ terms has at most $r-1$ distinct positive roots, by dividing out the lowest power, differentiating and applying Rolle's theorem inductively. We can therefore set $c_0=1$ and choose rational coefficients on those $r$ degrees to cancel it at all sampled nodes. The zero polynomial gives the same observations and a different answer. The case $r=0$ uses the constant polynomial alone.
+\end{proof}
+
+The same lower bound holds for fixed linear decoders that mix outputs. Testing a single input pair with XOR $W$ makes every other output vanish. Correctness then forces the weights on $W$ to recover the constant monomial and annihilate every positive degree in $E_W$, which the same invertibility argument excludes with fewer samples.
+
+The sample bound counts passes through this particular transformed product. Once the supports, weights and decoder constants have been processed, the algorithm uses $K2^m$ input-dependent scalar products and $O(K(m+1)2^m)$ field operations on dense arrays. Constructing the overlap families from explicit supports can require scanning $|F||G|$ pairs. Field-operation counts omit coefficient bit lengths.
+
+\paragraph{Algebra of independent blocks.}
+With disjoint universes and Cartesian input supports, the overlap at $(W_1,W_2)$ is a disjoint union. Consequently
+\[
+ E_{(W_1,W_2)}=E_{W_1}+E_{W_2}
+              =\{d_1+d_2\mid d_i\in E_{W_i}\}.
+\]
+This rule can distinguish computations with identical local sample counts. Take $b$ disjoint nonempty blocks $B_i$. Each team can take the whole of each block or leave it, independently. For unit weights the empty output sees all subset sums of the block sizes. Every other output sees a subset of these sums. Thus the local counts are all two, while the combined count is $b+1$ for blocks of size one and $2^b$ for sizes $1,2,4,\ldots,2^{b-1}$. The distinction concerns the fixed unit-weight evaluation model. These particular inputs can also be represented directly on a universe of $b$ blocks. The calculus also finds the optimal positive marking for this family. Choose $M=\max_i |B_i|$ and give each block total weight $M$ by placing weight one on all its elements and adding $M-|B_i|$ to one designated element. The global degrees become $0,M,\ldots,bM$. Any positive marking gives at least $b+1$ levels, since successively including whole blocks gives a strictly increasing chain of sums. Thus $b+1$ is optimal, including for the powers-of-two example.
+
+Another immediate simplification arises when $F$ consists of $p$-element sets and $G$ of $q$-element sets. At output $W$ the overlap size is forced to be $(p+q-|W|)/2$. All relevant outputs then share a single sample.
+
+\paragraph{A galactic algorithm in miniature.}
+For unrestricted supports with unit weights, $E_\varnothing=\{0,\ldots,m\}$. The result gives $(m+1)2^m$ bilinear products, beating the direct count $3^m$ from $m=4$ onward. In one coordinate the bilinear rank of the desired multiplication is exactly three. Its two output slices span the matrices
+\[
+ \begin{pmatrix}p&q\\ q&0\end{pmatrix}.
+\]
+The determinant $-q^2$ leaves just one rank-one direction in this plane. A two-product algorithm would have to span the plane with two rank-one directions. Three products suffice by the direct formula. Yet the $m$-fold product has asymptotic rank base exactly two. Fixing one input to the unit gives the identity on a $2^m$-dimensional space, so its bilinear rank is at least $2^m$. Taking $m$th roots of the lower and upper bounds proves the claim. Here a principle from fast matrix multiplication has a finite witness. A family of easy products specializes to the desired hard product, and many tensor factors share the same interpolation parameter. \href{https://epubs.siam.org/doi/10.1137/0209053}{Bini, Lotti and Romani on approximate bilinear computation}. \href{https://doi.org/10.4230/LIPIcs.CCC.2026.11}{Bilinear rank and tensor powers of subset convolution}.
+
+\paragraph{Can weights be synthesized?}
+For $F=G=\{\varnothing,\{1\},\{2,3\}\}$ the empty output has unit-weight degrees $0,1,2$. Reweighting the elements by $(2,1,1)$ puts the two collisions at the same degree. The maximum drops from three samples to two. Choosing weights automatically has a precise computational boundary.
+
+\begin{theorem}
+Given explicitly listed bit-mask families $F,G$ and either a list of requested masks or a request for all outputs, deciding whether some positive integral weights permit at most two samples is in polynomial time. Deciding whether some such weights permit at most three samples is NP-complete. Both statements use the sampling and decoding model above.
+\end{theorem}
+
+\begin{proof}
+At a relevant output write $\mathcal H_W=\mathcal I_W\setminus\{\varnothing\}$. For two samples all sets in $\mathcal H_W$ must have the same weight. This is a rational linear feasibility problem, with equations $a(C)=a(D)$ within each family and inequalities $a_i\ge1$. Clearing denominators preserves feasibility. Pair enumeration constructs all constraints in polynomial time for either encoding, since only outputs reached by a pair can be relevant. For three samples, guess at most two classes in each family, then apply the same feasibility test within each class. This proves membership in NP.
+
+For hardness reduce from positive one-in-three satisfiability with three distinct variables per clause. We first realize an arbitrary list of gadgets, each a family $\mathcal H_j$ of nonempty subsets of data coordinates. Give gadget $j$ a private coordinate $t_j$. Give each distinct data set $C$ occurring anywhere, including $\varnothing$, a private selector $q_C$. Let $Q$ be the set of selectors and $\mathcal D=\{\varnothing\}\cup\bigcup_j\mathcal H_j$. Use
+\[
+ \begin{aligned}
+ F&=\{C\cup\{q_C\}\mid C\in\mathcal D\},\\
+ G&=\bigcup_j\{C\cup\{t_j\}\cup(Q\setminus\{q_C\})
+                 \mid C\in\mathcal H_j\cup\{\varnothing\}\}.
+ \end{aligned}
+\]
+A pair with matching data sets $C$ has XOR output $Q\cup\{t_j\}$ and overlap $C$. With mismatched data sets $C,D$, the selector $q_C$ belongs to both inputs and disappears from the XOR. Hence these pairs are never disjoint and never reach an output with all selectors present. The only relevant outputs are the intended gadget outputs, even if all outputs are requested. Thus three samples allow exactly the constraint we need, at most two distinct positive weights among the sets of each gadget.
+
+To impose $a(A)=a(B)$ for two nonempty sets, use the gadget
+$\{A,B,A\cup\{z\},B\cup\{z\}\}$ with a fresh coordinate $z$. If the two weights differ, their two values together with their translates by $a_z>0$ occupy at least three levels. If they agree there are just two. Use these equality constraints to give four distinguished coordinates the same weight $u$, and a fifth coordinate weight $2u$ by equating its singleton with a pair of unit coordinates. For each variable $x$, a gadget containing its singleton and one singleton of each distinguished weight forces $a_x\in\{u,2u\}$. For each clause, equate the set of its three variables with the set of four unit coordinates. The sum is $4u$ precisely when exactly one variable has weight $2u$. A satisfying assignment supplies integral weights by taking $u=1$ and giving all auxiliary coordinates positive unit weight unless already specified. Conversely the coordinates of weight $2u$ among the variables give a satisfying assignment. The construction has polynomial size. \href{https://arxiv.org/abs/math/0003039}{Moore and Robson, Section 3.1}.
+\end{proof}
+
+The hardness belongs to the search for a common additive marking of specified outputs. Evaluating one displayed marking and checking its symbolic certificate are separate operations with explicit costs.

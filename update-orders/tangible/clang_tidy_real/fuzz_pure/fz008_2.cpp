@@ -1,0 +1,32 @@
+#include <optional>
+int g(int);
+bool c(int);
+void use(int);
+int f0(int x, std::optional<int> o0, std::optional<int> o1, std::optional<int> p) {
+  std::optional<int> s; use(*s); // S
+  bool ok0 = o0.has_value(); bool ok1 = o1.has_value();
+  for (;;) { if (!c(x)) break;
+    o0.reset();
+    for (;;) { if (!c(x)) break;
+      o1 = 1;
+    }
+    if (!o0) return 0;
+  }
+  do {
+  for (int i1 = 0; c(i1); ++i1) {
+  ok1 = false;
+  }
+  use(*o1); // A1
+  if (c(x)) {
+    o1 = p;
+  } else {
+    o0 = o1;
+  }
+  } while (c(x));
+  o0 = o1;
+  if (!o0) return 0;
+  if (ok0) use(*o0); // A2
+  if (ok1) use(*o1); // A3
+  use(*o0); // A4
+  return 0;
+}

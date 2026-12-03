@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\claim}[1]{\par\smallskip\textbf{#1.} }
+\newcommand{\head}[1]{\medskip{\Large\bfseries #1}\par}
+\begin{document}
+{\huge\bfseries One bit at every cut can take more than one bit in a stream}\par
+{\large An exploratory test of composition under a promise}\medskip
+
+\head{1. The obstruction in three symbols}
+In a deterministic one-pass computation, the position is public and the
+program must be correct on every legal input. Consider the graph on prefixes
+at a given cut. Two prefixes are adjacent if a common legal suffix requires
+opposite answers. A one-way message across this cut requires exactly the
+chromatic number in distinct messages. Each color class has a consistent
+partial response to every suffix. At a second consecutive cut, the chosen
+messages must also support a deterministic transition from the previous cut.
+
+Use alphabet $\{0,1,2\}$ and read $(b,x,y)$. For $b=0,1$, promise
+$b=[x=y]$ and output $b$. For $b=2$, allow every pair and output $[x=0]$.
+There are 18 legal words.
+\begin{itemize}
+\item At the first cut, tags 0 and 1 have disjoint legal futures. Tag 2
+conflicts with tag 0 on $(0,1)$ and with tag 1 on $(1,1)$. The unique
+two-coloring, up to color names, puts tags 0 and 1 together.
+\item At the second cut, access to the entire prefix determines the answer:
+take $b$ for the first two tags or $[x=0]$ for tag 2. A common suffix can
+require either answer on different prefixes, so two messages are necessary.
+\item If a streaming machine uses only two states at the first cut, tags 0
+and 1 have merged. From that state it must distinguish all three choices of
+$x$. For $x\ne x'$, the suffix $y=x$ accepts the legal word $(1,x,x)$ and
+rejects $(0,x',x)$. Three states at the first cut suffice: store the tag, then
+compute and retain the answer upon reading $x$.
+\end{itemize}
+The optimal peak is three although the largest single-cut minimum is two.
+
+\claim{What has to compose}
+A simultaneous design consists of colorings $c_i$ of prefix layers such that
+if $c_i(p)=c_i(p')$ and extensions $pa,p'a$ are both feasible, then
+$c_{i+1}(pa)=c_{i+1}(p'a)$. This is necessary by determinism. It is sufficient
+because the common successor color defines an update whenever at least one
+extension is feasible, and the final color defines the required output.
+The closure issue has antecedents in classical minimization of incompletely
+specified state machines and its compatible closed covers.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf}{Kam et al.,
+\emph{State Minimization of FSM's with Implicit Techniques}}. The example
+gives a quantitative test of what goes wrong if one optimizes the colorings
+independently.
+
+\newpage
+\head{2. An exact tradeoff}
+Let $m\ge2$. Read an advice word $a\in\{0,1\}^m$, followed by two indices
+$x,y\in[m]$. The promise is $a_x=[x=y]$ and the required output is $[x=y]$.
+For this section each of the three items is one input symbol. At the first cut
+any shared legal suffix fixes equality, so one message suffices. At the second
+cut $a_x$ is known, so two suffice and are necessary. The conflict between
+these two ways of computing equality becomes arbitrarily large.
+
+\claim{Theorem}
+Given a cap $s\ge1$ on first-cut states, the smallest achievable number of
+second-cut states equals
+\[
+w(m,s)=\min\!\left\{m,\,m-\min\{m,\lfloor\log_2s\rfloor\}+2\right\}.
+\]
+
+\emph{Upper bound.} Ignoring all advice and storing $x$ uses $m$ singleton
+response functions $\delta_x(y)=[y=x]$. Alternatively retain the first
+$k=\min(m,\lfloor\log_2s\rfloor)$ advice bits. At the next cut, a stored
+coordinate determines the answer immediately. The remaining $m-k$
+coordinates each use their singleton response. The two constant Boolean
+responses serve the remembered coordinates.
+
+\emph{Lower bound.} Each second-cut state specifies a total Boolean function
+of $y$ (assign arbitrary answers outside its promise). Let $K$ consist of
+coordinates $x$ whose singleton function $\delta_x$ is absent from this pool.
+Inside any first-cut state class of advice words, each coordinate $x\in K$
+must have a fixed advice bit. Indeed, if both values occur, a common state
+after reading $x$ must accept $y=x$ on one legal history and reject every
+$y\ne x$ on legal histories having the other advice bit. This forces the
+missing singleton response. Hence the first cut has at least $2^{|K|}$ states.
+If $K$ is empty the pool already has size at least $m$. Otherwise fix $x\in K$.
+On some advice with $a_x=0$ its response can be positive only at $x$. Absence
+of $\delta_x$ therefore forces the all-zero response. On advice with $a_x=1$
+some response must accept $x$. It is distinct from the all-zero function and
+all $m-|K|$ singleton responses already present. Thus $w\ge m-|K|+2$, proving
+the displayed bound.
+
+For instance, at $m=8$, ignoring advice takes eight second-cut states.
+A reduction to seven requires retaining at least three chosen bits, yielding
+eight states at the first cut. Asymptotically the best peak is
+$m-\log_2m+O(1)$ states. Indeed an optimum has peak $P\le m$ and the theorem
+implies $P\ge m-\log_2m$. Using $k=\lfloor\log_2 m\rfloor-1$ yields an
+upper bound within a constant. The binary encoding on the next page realizes
+the same peak throughout the stream.
+
+\newpage
+\head{3. A fixed binary alphabet}
+Encode $a$ in $m$ ordinary bits. Encode each of $x,y$ by $m$ bits containing
+exactly one 1, at that index. The stream length is $3m$. The promise includes
+the two one-hot conditions and the same equality condition. Its largest
+individual cut chromatic number is exactly two.
+\begin{itemize}
+\item During the advice block the suffix contains both indices, so all pasts
+are compatible.
+\item During $x$, prefixes which have seen its 1 know the answer $a_x$.
+Color by this answer. Prefixes awaiting the 1 can compute equality solely
+from the suffix because that remaining part identifies $x$ and all of $y$.
+They share one compatible row on their legal futures. Their legal suffixes
+have a 1 in the remaining $x$ block, whereas the other prefixes require
+only zeros there. Their entire class may share either color.
+\item During $y$ the prefix contains $a$ and $x$. Two colors given by $a_x$
+suffice. Both final answers occur.
+\end{itemize}
+
+\claim{Peak width}
+The exact binary peak in states is
+\[
+ \min\left(m,\,\min_{1\le k\le m}\max\{2^k,m-k+2\}\right).
+\]
+Block-boundary states obey the preceding theorem since the sequence of
+updates on an index block is a deterministic transition. For the converse,
+the strategy ignoring advice needs at most $m$ states during $x$: after $j<m$
+positions it remembers an observed index among $j$ choices or waits. At the
+end only an observed index remains. During $y$, a zero leaves the stored
+index unchanged. On the unique 1, map it to one of two designated answer
+states depending on whether the position matches. Later zeros preserve the
+answer. The same state names may serve as indices before a 1 and parked
+answers afterward.
+
+For the other strategy, keep $k\ge2$ initial advice bits. After $1\le j\le k$
+positions of $x$, a prefix still waiting for the 1 keeps at most $k-j$ advice
+bits. A prefix that has seen the 1 remembers one bit of answer. This costs at
+most $2^{k-j}+2\le2^k$ states. During the remaining part of $x$, a prefix can
+await its 1, remember one of the indices already observed there, or hold a
+known answer. Before the last position there are at most $m-k-1$ such indices.
+At the last position the waiting case disappears. Hence at most $m-k+2$ states
+suffice. During $y$ the two known answers and the remaining singleton responses
+can be evaluated by keeping the state on a zero and using the bit indicated by
+the state on the single 1. The case $k=1$ cannot improve the first strategy.
+Thus the model has peak retained memory $\log_2m+O(1)$ bits while every
+separate cut permits just one bit.
+
+\claim{Independent checks}
+The accompanying standard-library Python program enumerates all 512 width-two
+transition choices in the ternary example. For $2\le m\le4$ it enumerates
+all pools of up to $m$ total last-letter responses, their transition choices,
+and exact covers of all advice words, verifying every first-cut cap through
+$2^m$. It colors the observed binary conflict graphs at every cut for
+$2\le m\le5$. This is an exploratory counterexample and an exact deterministic
+resource law for the stated promise.
+\end{document}

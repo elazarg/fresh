@@ -1,0 +1,45 @@
+{
+  "source": "AtCoder Beginner Contests 390 through 399, tasks C and D. C precedes D in each contest, ordered by ascending contest number.",
+  "rule": "Four draws without replacement. At each step use secrets.randbelow on remaining entries. Indices start at zero.",
+  "frozen_at": "2026-12-03T09:26:49.150055+00:00",
+  "slots": [
+    "abc390_c",
+    "abc390_d",
+    "abc391_c",
+    "abc391_d",
+    "abc392_c",
+    "abc392_d",
+    "abc393_c",
+    "abc393_d",
+    "abc394_c",
+    "abc394_d",
+    "abc395_c",
+    "abc395_d",
+    "abc396_c",
+    "abc396_d",
+    "abc397_c",
+    "abc397_d",
+    "abc398_c",
+    "abc398_d",
+    "abc399_c",
+    "abc399_d"
+  ],
+  "draw": [
+    {
+      "index": 3,
+      "task": "abc391_d"
+    },
+    {
+      "index": 18,
+      "task": "abc399_d"
+    },
+    {
+      "index": 5,
+      "task": "abc393_c"
+    },
+    {
+      "index": 1,
+      "task": "abc390_d"
+    }
+  ]
+}

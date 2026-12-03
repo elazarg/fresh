@@ -1,0 +1,44 @@
+\documentclass[border=13pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\renewcommand*\familydefault{\sfdefault}
+\definecolor{ink}{HTML}{24303C}
+\definecolor{teal}{HTML}{12675D}
+\definecolor{rust}{HTML}{A33E26}
+\begin{document}
+\begin{tikzpicture}[text=ink,font=\sffamily,
+  wire/.style={draw=ink!56,line width=.8pt},
+  tie/.style={draw=ink!70,line width=.9pt,dashed},
+  site/.style={circle,draw=#1,fill=white,thick,minimum size=6.3mm,inner sep=0pt,font=\small},
+  cap/.style={rectangle,draw=#1,fill=#1!9,thick,minimum size=6.3mm,inner sep=0pt,font=\small}]
+\node[anchor=west,font=\Large\bfseries] at (-6.3,3.95) {All 60 sensors read zero};
+\node[anchor=west] at (-6.3,3.35) {Numbers give integer heights in one of the three fields, up to translation.};
+\draw[ink,line width=2.3pt] (-.8,0)--(.8,0);
+\node[font=\small\bfseries,align=center] at (0,.55) {jump\\4};
+\foreach \sgn/\tone/\rt/\ch/\bt/\tp in {-1/teal/2/4/5/6,1/rust/-2/-4/-5/-6}{
+  \begin{scope}[xscale=\sgn]
+    \foreach \y in {-1.4,1.4}{
+      \draw[wire] (.8,0) -- (2.15,\y);
+      \draw[tie] (3.65,\y-.7) -- (3.65,\y+.7);
+      \foreach \offset in {-.7,.7}{
+        \draw[wire] (2.15,\y)--(3.65,\y+\offset)--(4.95,\y+\offset);
+      }
+    }
+    \draw[tie] (2.15,-1.4) -- (2.15,1.4);
+    \node[site=\tone] at (.8,0) {\rt};
+    \foreach \y in {-1.4,1.4} \node[site=\tone] at (2.15,\y) {\ch};
+    \foreach \y in {-2.1,-.7,.7,2.1}{
+      \node[site=\tone] at (3.65,\y) {\bt};
+      \node[cap=\tone] at (4.95,\y) {\tp};
+    }
+  \end{scope}
+}
+\node[anchor=west,font=\small] at (-6.3,-2.95)
+  {Each circle represents two sensors at the same height. Each square represents four.};
+\node[anchor=west,font=\small] at (-6.3,-3.39)
+  {Dashed wires link siblings. Each drawn link between circles represents four physical wires.};
+\node[anchor=west,font=\small] at (-6.3,-3.83)
+  {The other possibilities are a flat field and this field with all signs reversed.};
+\end{tikzpicture}
+\end{document}

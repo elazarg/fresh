@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=.93in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={What a noisy observer can distinguish}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\T}{T_\sigma}
+\begin{document}
+{\Large\bfseries What a noisy observer can distinguish}
+
+Let $\mu$ be the probability distribution of observers. To inspect target $x$,
+observer $z$ receives one reading from $N(d(x,z),\sigma^2)$. For two possible
+targets $x,y$, write $u=d(x,z)-d(y,z)$. There are two natural ways to score
+the distinction.
+
+\textbf{Guess the target.}
+With equal prior odds the optimal test puts its threshold halfway between
+the two means, giving success probability $\Phi(|u|/(2\sigma))$, where
+$\Phi$ is the standard normal cumulative distribution function. Score a guess
+by its advantage over chance, scaled to $[0,1]$. The new distance is
+\[
+ D_{\mathrm{guess}}(x,y)=\int \left[2\Phi\!\left(\frac{|u|}{2\sigma}\right)-1\right]d\mu(z).
+\]
+This is the total variation distance between the joint laws of observer
+identity and reading under the two targets, as one sees by integrating the
+absolute difference of their densities. It obeys the triangle inequality
+and tends exactly to $\mu\{z:u\ne0\}$ as $\sigma\downarrow0$.
+
+\textbf{Measure the overlap of the readings.}
+Use a smooth, even vote in the signed difference $u$,
+$q_\sigma(u)=1-\exp(-u^2/(8\sigma^2))$. A gap of one noise standard deviation
+earns a vote of 0.118, a gap of two earns 0.393 and a gap of four earns 0.865.
+Use the square root after averaging,
+\[
+ (\T d)(x,y)=\left[\int q_\sigma(d(x,z)-d(y,z))\,d\mu(z)\right]^{1/2}.
+\]
+Let $p_x(z,s)$ be the joint density relative to
+$\mu(dz)\,ds$. Completing the square gives
+\[\int\sqrt{p_x(z,s)p_y(z,s)}\,ds=e^{-u^2/(8\sigma^2)}.\]
+Hence $\T d=\|\sqrt{p_x}-\sqrt{p_y}\|_2/\sqrt2$, the Hellinger distance.
+This proves the triangle inequality. Both updates separate any pair for
+which a positive mass of observers has different mean readings. A Borel
+probability of full support on a metric space ensures this condition by
+looking in a small neighborhood of $x$.
+
+As the noise tends to zero, $(\T d)^2$ tends to the original fraction of
+distinguishing observers. The square root preserves all equalities between
+entries, so the limiting update has the same sequence of comparison patterns
+as the hard rule. At high noise, $1-e^{-s}\le s$ and $|u|\le d(x,y)$ give
+$\T d\le d/(\sqrt8\,\sigma)$. In the units of this update, every bounded
+starting metric contracts uniformly to zero if $\sigma>1/\sqrt8$.
+
+\textbf{A connected stationary example for a different grading.}
+Observers can also report the difference of their squared range readings
+and pool these reports by root mean square. On a Euclidean sphere of radius
+$R$ in $\mathbb R^p$ with uniform observers, squared ranges differ by
+$2\langle y-x,z\rangle$. Since $\mathbb E[zz^\top]=(R^2/p)I$, their RMS
+difference is $(2R/\sqrt p)\|x-y\|$. Thus $R=\sqrt p/2$ gives an exactly
+stationary sphere with chord distance. In dimension $p=2$ it has rectifiable
+arcs. The computation reduces to isotropic covariance and shows why the
+no-rectifiable-path theorem for binary votes depends on the choice of vote.
+The connected stationary question for the binary witness rule remains open here.
+For the Gaussian Hellinger formula see
+\href{https://pure-oai.bham.ac.uk/ws/files/24933929/Lyon_ICPR14.pdf#page=4}{Lyon et al., section V, equation (2)}.
+
+\newpage
+{\Large\bfseries Persistence of the eleven-point clock}
+
+For uniform observers on $n$ points, write $H(d)_{xy}=n^{-1}\#\{z:d(x,z)\ne
+d(y,z)\}$, and let $T_0=\sqrt{H}$ entrywise. The following concerns the
+smooth-overlap update $\T$.
+
+\textbf{Persistence principle.}
+Every finite periodic orbit of $T_0$ on labelled metrics has an attracting
+periodic orbit of $\T$ of the same least period, converging to it as
+$\sigma\downarrow0$. Distinct
+nonisometric phases stay distinct. Relations between phases given by a
+relabeling also persist.
+
+\textit{Proof.}
+The one-point case is immediate. The same formula defines $\T$ on all
+real symmetric zero-diagonal matrices. Use the entrywise maximum norm
+on this space, so the following bounds apply to the whole balls. Let
+$g>0$ be the smallest nonzero gap in compared readings over the orbit,
+and $b>0$ the minimum off-diagonal entry of its centers. Use closed
+balls of radius $r=\sigma^3$ about the centers. At a center the displacement
+from the next hard center is $O(e^{-g^2/(8\sigma^2)})$. Throughout a ball,
+each formerly zero gap has magnitude at most $2r$, and each other gap has
+magnitude at least $g-2r$. The derivative magnitude of a vote is
+\[
+ |q'_\sigma(u)|=\frac{|u|}{4\sigma^2}e^{-u^2/(8\sigma^2)}.
+\]
+It is $O(\sigma)$ on the first range and tends uniformly to zero on the
+second. Off-diagonal outputs stay above $b/2$ for small $\sigma$ because
+all originally unequal readings retain votes tending uniformly to one.
+Thus $\T$ has Lipschitz constant $o(1)$ on each ball: changing the input
+by $\eta$ moves each gap by at most $2\eta$, and the final square root has
+bounded derivative there. For sufficiently small noise each ball maps into
+the interior of the next. The return map is a contraction on the first ball,
+and its fixed point is a metric since it is an output with positive off-diagonal
+distances. The balls about distinct labelled centers are disjoint for
+sufficiently small $\sigma$, so the least period is preserved. The same
+separation for nonisometric centers holds after any of the finitely many
+relabelings, so their perturbed phases remain nonisometric.
+Equivariance and local uniqueness transfer any relabeling relation between
+orbit phases to the perturbed orbit. $\square$
+
+\textbf{Explicit noise level.}
+On the eleven residues modulo 11, use the symmetric row with values
+$\sqrt{j/11}$ for $j=(6,8,8,10,10)$ at differences $1,\ldots,5$.
+The next hard row uses $j=(6,8,10,10,8)$, and the row after that is the
+initial one relabelled by $i\mapsto3i$. All ten labelled phases therefore
+use the same entry alphabet. Its least gap is
+$g=(\sqrt{10}-\sqrt8)/\sqrt{11}>0.10065$.
+
+Take $\sigma=0.01$ and $r=2\cdot10^{-6}$. Distinct centers are separated by
+at least $g>2r$. At a center each nonzero vote is at
+least $1-3.2\cdot10^{-6}$, giving center displacement below
+$1-\sqrt{1-3.2\cdot10^{-6}}<1.61\cdot10^{-6}$.
+On the ball $|q'_\sigma|\le0.01$ on the near range and $|q'_\sigma|<0.001$
+on the far range. Each off-diagonal output exceeds $0.73$, so the map has
+Lipschitz constant below $0.01/0.73<0.014$. Since
+$1.61\cdot10^{-6}+0.014r<r$, the contraction applies at this explicit noise
+level. Edges longer than $0.9$ form zero triangles in one phase and eleven
+in the other, exactly as determined by the edges of original length ten.
+
+\textbf{What changes under smoothing.}
+The two limiting shapes have different shortest distances. Applying one
+smooth tick to the appropriate hard centers gives shortest entries
+$0.7385489358$ and $0.7385485470$ (rounded). These are direct evaluations of
+the finite eleven-term formula. Each limiting minimum is within
+$0.014r=2.8\cdot10^{-8}$ of its one-step estimate. The intervals are disjoint.
+Thus two-point sampling laws can distinguish the smoothed phases in principle.
+Run \texttt{python3 smooth.py} for the numerical orbit and triangle counts.
+\end{document}

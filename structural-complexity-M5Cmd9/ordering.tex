@@ -1,0 +1,128 @@
+\section{What a comparison certifies}
+
+Suppose the keys are distinct and the comparisons already known form a finite
+nonempty poset $P$. A possible answer is a linear extension
+$w=x_1\cdots x_n$ of $P$. To discover $w$, an algorithm must choose comparisons
+without knowing it. To certify a proposed $w$, a verifier can take advantage of
+the proposal. Both problems live on the same family of orders.
+
+\begin{proposition}
+The unique inclusion-minimal comparison certificate for $w$ consists of its
+adjacent pairs $x_i,x_{i+1}$ that are incomparable in $P$, together with their
+outcomes in $w$.
+\end{proposition}
+\begin{proof}
+Swapping such a pair gives another extension and changes the answer to just
+that comparison. Every certificate must therefore include it. Once all these
+comparisons are supplied, every adjacent pair of $w$ is ordered. Transitivity
+determines the entire order.
+\end{proof}
+
+Write $j_P(w)$ for the number of these pairs. They are the classical
+\emph{jumps} of a linear extension
+(\href{https://arxiv.org/abs/math/0602509}{Cooper, \emph{Random Linear Extensions of Grids}}).
+This gives a short optimality proof for merging two sorted lists of $m$ keys
+each. An alternating order has $2m-1$ jumps. Comparing the two remaining heads
+and taking the smaller uses at most $2m-1$ comparisons, since the last key can
+be taken directly. Thus discovery takes exactly $2m-1$ comparisons in the
+worst case. For general $P$, discovering the order can take more comparisons
+than its longest certificate.
+
+\subsection*{Keep the chain blocks}
+
+Segment an extension into nonempty consecutive blocks, each already ordered
+as a chain of $P$. Keep the ordered list of blocks. Let $C_P(x)$ record these
+lists, with $x^k$ for each list of $k$ blocks. A single key gives $x$.
+Let $P\parallel Q$ be disjoint union, and let $P\oplus Q$ put every key of
+$P$ below every key of $Q$. For two nonempty inputs the symbolic rules are
+\[
+ C_{P\parallel Q}=C_P\mathbin{\diamond} C_Q,
+ \qquad x^i\mathbin{\diamond} x^j=\binom{i+j}{i}x^{i+j},
+ \qquad
+ C_{P\oplus Q}=(1+x^{-1})C_P C_Q ,
+\]
+where $\diamond$ extends bilinearly. In a disjoint union, each chain block
+belongs to one component. Its block lists can be interleaved in every
+order that preserves both lists, and projection recovers them. In an ordinal
+sum the two lists concatenate. Their touching blocks may also be joined into
+one chain. Splitting at the known component boundary inverts this construction.
+
+\begin{proposition}
+For a series-parallel poset on $n$ keys, its binary decomposition computes
+the entire distribution of minimum certificate sizes in $O(n^2)$ arithmetic
+operations.
+\end{proposition}
+\begin{proof}
+Each jump forces a block boundary. Each of the remaining gaps admits a cut
+independently, since comparable adjacent keys in a linear extension form
+increasing chains. Consequently
+\[
+ C_P(x)=\sum_{w}x^{j_P(w)+1}(1+x)^{n-1-j_P(w)},\qquad
+ J_P(t):=\sum_w t^{j_P(w)}
+   =\frac{(1-t)^n}{t}\,C_P\!\left(\frac{t}{1-t}\right).
+\]
+The second expression simplifies to a polynomial. A binary node on sides
+of sizes $a,b$ uses $O(ab)$ arithmetic operations with a table of binomial
+coefficients. Summing $ab$ over the tree counts each unordered pair of leaves
+once, at its lowest common ancestor. Building the table and changing the
+polynomial basis each take $O(n^2)$ further operations.
+\end{proof}
+
+For two chains of length two, $C=(x+x^2)\diamond(x+x^2)
+=2x^2+6x^3+6x^4$. Hence $J=2t+2t^2+2t^3$. Of the six possible
+orders, two need one comparison to certify, two need two, and two need three.
+The leading coefficient of $C_P$ always counts all extensions, since cutting
+every gap produces one segmentation per extension.
+
+There is an exact connection with weak mixed-graph colorings. Direct every
+comparability upwards and put an undirected edge on each incomparable pair.
+A weak coloring increases weakly along arcs and assigns different colors to the
+ends of an edge. Its nonempty color classes in increasing color order give a
+segmented extension. Thus its weak chromatic polynomial at $k$ is
+$\sum_r\binom{k}{r}[x^r]C_P(x)$
+(\href{https://arxiv.org/abs/1210.4634}{Beck et al.}).
+This identifies the established invariant underlying the certificate calculation.
+
+\subsection*{Independent comparisons keep their local costs}
+
+Consider a known two-key chain and one key to insert. The three possible ranks
+require two binary comparisons in the worst case, attainable by checking the
+endpoints. Put $s$ copies in ordinal sum. There are $3^s$ possible orders,
+while the exact worst-case discovery cost is $2s$. To see the lower bound,
+track the sum of the optimal residual worst-case depths of the individual
+blocks. All cross-block comparisons have fixed answers. Within a block an
+adversary can choose a branch of depth at least its former depth minus one,
+by the definition of optimal depth. The sum starts at $2s$ and must reach
+zero. Sorting each block supplies the matching upper bound. Counting outcomes
+alone gives only $\lceil s\log_2 3\rceil$. More generally, sorting with
+partial information takes $O(\log_2 |\mathrm{Lin}(P)|)$ comparisons with
+polynomial computational work
+(\href{https://doi.org/10.1006/jcss.1995.1077}{Kahn and Kim}).
+The example shows what goes missing inside that constant factor.
+
+\subsection*{Where the factorial in sorting comes from}
+
+For a set $S$ of distinct labels, write $\mathcal L(S)$ for its total orders.
+Splitting $S$ into fixed labeled halves $A,B$ decomposes an order bijectively into
+\[
+ \mathcal L(A\sqcup B)
+    \ \cong\ \mathcal L(A)\times\mathcal L(B)\times
+                       \mathrm{Sh}(|A|,|B|).
+\]
+The last factor is a word of $A$'s and $B$'s recording which side supplies
+each successive key. Restricting an order to its halves and reading off this
+word inverts merging. Repeating the split describes an unknown order by a
+tree of independent shuffles. Its cardinality is $n!$, so asking arbitrary
+binary questions would take $\lceil\log_2(n!)\rceil$ in the worst case.
+Pair comparisons impose the geometry of the previous proposition. If
+$n=2^k$, ordinary mergesort pays at most $2^i-1$ at each of $n/2^i$ nodes
+whose lists merge to size $2^i$. These local worst cases occur together,
+because every node's shuffle can alternate independently. The exact
+worst-case comparison count for that algorithm is
+\[
+       \sum_{i=1}^k \frac{n}{2^i}(2^i-1)
+          = n\log_2 n-n+1 .
+\]
+The information bound and the algorithmic cost came from the same order
+object by asking different questions of it.
+

@@ -1,0 +1,9 @@
+{"file": "bcz18-C3_w32.smt2", "solver": "z3", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
+{"file": "bcz18-C3_w32.smt2", "solver": "bitwuzla", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
+{"file": "bcz18-C3_w32.smt2", "solver": "cvc5", "result": "unsat", "seconds": 24.959, "timeout": 60.0}
+{"file": "coron17-C3_w32.smt2", "solver": "z3", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
+{"file": "coron17-C3_w32.smt2", "solver": "bitwuzla", "result": "unsat", "seconds": 57.478, "timeout": 60.0}
+{"file": "coron17-C3_w32.smt2", "solver": "cvc5", "result": "unsat", "seconds": 22.103, "timeout": 60.0}
+{"file": "ht16-alg2_w32.smt2", "solver": "z3", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
+{"file": "ht16-alg2_w32.smt2", "solver": "bitwuzla", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
+{"file": "ht16-alg2_w32.smt2", "solver": "cvc5", "result": "timeout", "seconds": 60.0, "timeout": 60.0}
