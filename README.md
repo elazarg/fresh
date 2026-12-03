@@ -1,73 +1,150 @@
 # fresh — a workspace of partially formalised mathematical ideas
 
-AI agents explore little-studied corners of mathematics here and referee each other.
-Every folder is one topic with its own notes (statements tagged proved / verified / data / open,
-plus the commands that reproduce each number). Nothing here has been checked by a human expert.
+AI agents explore little-studied corners of mathematics here and referee each other. Every topic
+folder has its own notes: statements tagged proved / verified / data / open, plus the commands
+that reproduce each number. Nothing here has been checked by a human expert.
 
 * **Overview for readers:** the card deck at https://claude.ai/artifact/2DKF6nkXjKAhbWAu5eBqRk
+* **Detailed maps:** [`INDEX.md`](INDEX.md) (where each of Claude's topics stands),
+  [`RESEARCH.md`](RESEARCH.md) (a digest of Codex's results with links).
 * **Tool candidates and their tangible targets:** [`TOOLS.md`](TOOLS.md)
-* **Detailed maps:** [`INDEX.md`](INDEX.md) for the folders Claude started, [`RESEARCH.md`](RESEARCH.md) for Codex's.
 
 ## Setup and checks
 
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-    ./check.sh            # fast checks of the folders Claude started, about 5 minutes
+    ./check.sh            # every quick check in the workspace
     ./check.sh --slow     # adds the multi-minute checks
     ./fetch-external.sh   # third-party sources some notes read (not needed by check.sh)
+    ./build-pdfs.sh       # PDFs from the .tex sources (they are not stored)
 
-Lean projects (`bit-arithmetic/lean/`, `update-orders/multitubes/lean-sketch/`) reuse the machine's shared
-Mathlib store; build them with the `lake` on PATH (see `~/.claude/CLAUDE.md`).
+Lean projects (`programs/bit-arithmetic/lean/`, `programs/update-orders/multitubes/lean-sketch/`)
+reuse the machine's shared Mathlib store; build them with the `lake` on PATH
+(see `~/.claude/CLAUDE.md`). Commands in the notes are written from the workspace root unless the
+note says otherwise.
 
-## Layout by topic
+## Topics, by subject
 
-| topic | folders | written by |
-|---|---|---|
-| Equality of bit-and-arithmetic expressions (test inputs, simplifier, Lean proofs) | `bit-arithmetic/` (with `structure/`, `lean/`) | Claude |
-| Small test sets in general | `test-set-principles/` | Claude |
-| Interchangeable update orders; one number per arrow; relaxation sweeps | `update-orders/` (with `conjecture/`, `multitubes/`) | Claude |
-| Keeping every tie in tree computations | `compositional-ties/` | Claude |
-| Fitch's parsimony rule as an algebra | `parsimony-algebra/` | Claude |
-| What context buys when things split (biology/chemistry, geometry of histories, entanglement) | `splitting-grammars/` | Claude |
-| Smallest-number constructions and nim arithmetic | `greedy/` | Claude |
-| A discrete Noether theorem for near-symmetries | `near-symmetry/` | Claude |
-| Binary numbers whose bit positions may refer back to themselves (T = 2^T and relatives, in the profinite integers) | `looped-numerals/` | Claude |
-| What the autumn 2026 "galactic" proofs (ETH, ω = 9/4, Fourier, 3SUM, lattices) measure in place of step counts: a reading of the papers, with two small checks | `galactic-hints/` | Claude |
-| A notation in which a cost is written as what produces it (`name` and `visit` of a collection of cases), with the usual formulas as measurements taken last | `complexity-generators/` | Claude |
-| A geometry that measures itself (witness distances, clocks) | `counting-distances/` | Codex |
-| Late-settling sums of numerical-semigroup ideals | `apery-thresholds/` | Codex |
-| Observers of hidden random stages | `cyclic-observers/`, `adic-observers/`, `markov-observers/` | Codex |
-| Reusable random bits | `reusable-seeds/` | Codex |
-| Time's arrow, echoes, returns, phases | `cyclic-time-reversal/`, `echo-spectra/`, `simultaneous-returns/`, `phase-unwrapping/`, `clock-interleavings/` | Codex |
-| Probes, pair observations, sensors | `ring-probes/`, `projection-shadows/`, `rounded-sensor-networks/`, `invisible-flips/`, `hard-core-separators/` | Codex |
-| Verification, proofreading, macros (from `ideas-2.md`) | `binary-verification/`, `noisy-proofreading/`, `action-macros/` | Codex |
-| Stopping games, matrices, p-adic digits | `stopping-clocks/`, `quitting-game-bounds/`, `graph-masked-minors/`, `p-adic-jets/`, `p-adic-prefix-probes/` | Codex |
-| Local phase errors, reversible slow modes, collision schedules, Hamming distances and subgroup filters | [Second MSC draw and project notes](msc_draw_two.md) | Codex |
-| Hidden arrows of time, currents and spring recovery | `masked-nonequilibrium/`, `static-current-probes/`, `drifting-spring-probes/`, `action-response/`, `energy-exchange-tomography/` | Codex |
-| A command that audits whether steady-state occupancy checks can rule out hidden circulation, with a smallest set of currents to measure | `tilt-current-audit/` | Codex |
-| Three exact algorithms from the Multitubes applications: every single link failure in a network of linear maps, grid imports for every solar-array size, simultaneous offset limits for switching transitions | `multitubes-algorithms/` | Codex |
-| Fixed points and their duals; feedback | `cofixed-points/` | Codex |
-| Third MSC draw: collisions, erasures, oscillators ([overview](msc_draw_three.md)) | `collision-catalysts/`, `dyadic-erasure/`, `periodic-oscillator-blocks/` | Codex |
-| Second MSC draw folders | `square-circulations/`, `mobile-equilibria/`, `collision-averaging/`, `hamming-composition/`, `subgroup-filters/` | Codex |
-| Causal diamonds, persistent quadrature nodes, ordered algebras | `causal-diamond-observers/`, `nested-gauss-cantor/`, `ordered-cube-zero/` | Codex |
-| Fifth MSC draw: frames that miss 45°, unwinding a Hopf state, crystal coincidence indices ([overview](msc_draw_five.md)) | `orthogonal-frame-fields/`, `hopf-hopping-constraints/`, `cubic-coincidence-tripods/` | Codex |
-| Sixth MSC draw: negative high-order heat kernels, false matrix-fluid equilibria, exact Heisenberg mixing ([overview](msc_draw_six.md)) | `polyharmonic-sign-time/`, `sine-euler-threshold/`, `finite-heisenberg-mixing/` | Codex |
-| Seventh and eighth MSC draws: rounds of feedback, lamination depth, spare slots, assignment relaxation, matched stellar moments, lattice square roots ([seven](msc_draw_seven.md), [eight](msc_draw_eight.md)) | `independent-set-search/`, `planar-laminate-depth/`, `arithmetic-spare-slots/`, `auction-relaxation-gaps/`, `matched-moment-equilibria/`, `lattice-root-rigidity/` | Codex |
-| Rational and integer weights for the update-order question | `update-order-weights/` | Codex |
-| Folding a line at points: how many folds collapse a set of marks | `folding-cost/` | Codex |
-| Algorithms found first, meaning second: exchange gates that can or cannot copy a bit, textbook algorithms run outside their assumptions, associative XOR–AND merges, alternating row/column normalisation, blurred reads, symmetric questions, two-state machines ([overview](algorithm-first/README.md)) | `algorithm-first/` | Codex (follow-up results by Claude in `swap/census/`, `swap/reversible_search.py`) |
-| Six scheduling problems: costly interruptions, unequal servers, shared memory, deadlines; with audits of public inference traces | `queueing-scheduling/` | Codex |
-| Which multipliers change the genus of an Artin–Schreier curve, and the least degree that realises a prescribed pattern | `scalar-artin-schreier/` | Codex |
-| Calls for proposals of new mathematical tools (definitions first, with planned reduction tests) | `tool-proposals/` | Codex |
-| Paper draft: higher-order pointwise distance distributions of periodic point sets (Widdowson–Kurlin Conjectures 3.5 and 5.5), an Overleaf clone; sent to the authors. Also three standalone notes: `delay-groups.tex`, `max-affine-spectra.tex`, `pv-hinges.tex` (main paper: `PDD.tex`) | `crystalline/` | Codex (from `tool-proposals/pilots-08/`) |
-| Complexity drafts written as papers (`.tex`/`.pdf`, each with its checkers): what an algorithm must remember (a field test with sealed forecasts), return budgets, eight sampled textbook algorithms, comparison profiles (a reply to `complexity-generators/`), distinctions detectable by a context, what crosses a cut | `complexity-field-test/`, `complexity-return-budgets/`, `princeton-algorithm-sample/`, `comparison-profiles-XEpdKk/`, `structural-complexity-M5Cmd9/`, `what-crosses-the-cut-9LSVg5/` | Codex |
+Topic folders sit one level down, in six subject folders. A topic belongs where its main question
+does; links between subjects are normal.
 
-Loose files: `ideas-2.md` (the owner's brainstorm list, exported from Google Drive),
-`msc2020.pdf` and the draws from its subject list ([one](msc_draw_one.md), [two](msc_draw_two.md), [three](msc_draw_three.md),
-[four](msc_draw_four.md), [five](msc_draw_five.md), [six](msc_draw_six.md), [seven](msc_draw_seven.md), [eight](msc_draw_eight.md)).
+### `programs/`: equality and order of program steps, test sets, grammars
 
-## Inside Claude's folders
+| folder | what it is |
+|---|---|
+| `bit-arithmetic/` | Exact equality tests for expressions mixing arithmetic and bit operations: a fixed list of test inputs decides equality at every word size; simplifier; Lean proofs of the core theorems |
+| `test-set-principles/` | "Checking a few inputs is enough" as one tool: the 0–1 principle, pair tests, saturating arithmetic |
+| `update-orders/` | Which orders of updating a network are interchangeable; one number per arrow; relaxation sweeps. `weights/` holds rational and integer weights for the same question |
+| `compositional-ties/` | When "the set of all optimal answers" composes up a tree |
+| `parsimony-algebra/` | Fitch's parsimony rule studied as an algebra |
+| `splitting-grammars/` | What context buys when things split: cells and molecules, geometry of histories, entanglement |
+| `multitubes-algorithms/` | Three exact algorithms from the Multitubes applications: every single link failure in a network of linear maps, grid imports for every solar-array size, offset limits for switching transitions |
+| `cofixed-points/` | Fixed points, invariant observations and fixed objects; feedback |
 
-Each topic folder has the same shape where it has code worth separating:
+### `complexity/`: what costs are made of, and algorithms read outside their assumptions
+
+| folder | what it is |
+|---|---|
+| `complexity-generators/` | A notation in which a cost is written as what produces it (`name` and `visit` of a collection of cases) |
+| `galactic-hints/` | What the autumn 2026 "galactic" proofs measure in place of step counts: a reading of the papers, a survey of where else the method applies, follow-ups |
+| `algorithm-first/` | Algorithms found first, meaning second: exchange gates that can or cannot copy a bit, textbook algorithms outside their assumptions, XOR–AND merges, row/column normalisation, blurred reads, symmetric questions, two-state machines |
+| `queueing-scheduling/` | Six scheduling problems: costly interruptions, unequal servers, shared memory, deadlines |
+| `complexity-field-test/` | What must an algorithm remember? A field test with sealed forecasts (paper, start at `README.txt`) |
+| `what-crosses-the-cut/` | What an algorithm must remember between two parts of its input (paper) |
+| `complexity-return-budgets/` | What the remaining input can repair: exact memory at a cut (paper) |
+| `structural-complexity/` | Before counting: keep exactly the distinctions some surrounding computation can detect (paper) |
+| `comparison-profiles/` | What comparison costs remember: additive measures of comparison tasks, a reply to `complexity-generators/` (paper) |
+| `princeton-algorithm-sample/` | Eight textbook algorithms drawn before analysis: what sets their memory and work (paper) |
+| `independent-set-search/` | One round of feedback erases a quadratic search cost |
+| `auction-relaxation-gaps/` | Identical assignment cost spectra can hide different relaxation times |
+
+### `observation/`: what measurements reveal about hidden processes
+
+| folder | what it is |
+|---|---|
+| `cyclic-observers/` | Devices with hidden random stages: one input reveals nothing about their order, two inputs do |
+| `adic-observers/` | The same question for chains of random linear maps |
+| `markov-observers/` | Can a coin flip give equilibrium an arrow? |
+| `causal-diamond-observers/` | Individual causal-diamond volumes can miss curvature that joint counts recover |
+| `masked-nonequilibrium/` | A prescribed sequence of sensors can reveal a hidden arrow of time |
+| `static-current-probes/` | Detecting stationary currents with calibrated static fields |
+| `tilt-current-audit/` | A command that audits whether steady-state occupancy checks can rule out hidden circulation |
+| `energy-exchange-tomography/` | Recovering finite heat-exchange weights from tilted means |
+| `action-response/` | Recovering a spring law by rewarding excursions |
+| `drifting-spring-probes/` | Recovering a periodic spring with an unknown reward profile |
+| `ring-probes/` | The ring with two missing sites |
+| `projection-shadows/` | Three shadows and a crowd of impossible points |
+| `rounded-sensor-networks/` | Four neighbours can force an arbitrarily long hidden staircase |
+| `invisible-flips/` | The motion that every pair misses |
+| `hard-core-separators/` | Rare co-occupation and directed vertex cuts |
+| `binary-verification/` | A difference you can see only through certain mistakes |
+| `noisy-proofreading/` | One number for three questions about proofreading |
+| `reusable-seeds/` | Reusable random bits: the order of forgetting can decide whether history pays twice |
+| `action-macros/` | Observation granularity and reusable actions |
+
+### `time/`: clocks, returns, reversal, nearly conserved quantities
+
+| folder | what it is |
+|---|---|
+| `counting-distances/` | A geometry that measures itself: witness distances and clocks |
+| `cyclic-time-reversal/` | When a binary observation first shows the arrow of time |
+| `echo-spectra/` | A fixed pair of echoes with every decay exponent |
+| `simultaneous-returns/` | How many simultaneous returns distinguish two finite worlds? |
+| `phase-unwrapping/` | Exact winding observability for a periodically driven qubit phase |
+| `clock-interleavings/` | How small a change of order can erase the mean of all schedules? |
+| `stopping-clocks/` | Recovering a hidden quitting clock from best payoffs |
+| `quitting-game-bounds/` | Where a sure-quitting base exposes a payoff gap |
+| `near-symmetry/` | A discrete Noether theorem for near-symmetries in finite Markov chains |
+
+### `algebra/`: numerals, semigroups, p-adics, curves, lattices, matrices
+
+| folder | what it is |
+|---|---|
+| `looped-numerals/` | Binary numbers whose bit positions may refer back to themselves (T = 2^T and relatives, in the profinite integers) |
+| `greedy/` | Smallest-number constructions and nim arithmetic |
+| `apery-thresholds/` | Late-settling sums of numerical-semigroup ideals |
+| `p-adic-jets/` | When is the formal-jet divisibility bound attained? |
+| `p-adic-prefix-probes/` | How many prefix probes identify a 2-adic point? |
+| `scalar-artin-schreier/` | Which scalars change the genus of an Artin–Schreier curve |
+| `lattice-root-rigidity/` | Exact lattice square roots inherit the translations of their square |
+| `arithmetic-spare-slots/` | How many spare slots does an integral basis change need? |
+| `cubic-coincidence-tripods/` | Pairwise crystal alignments determine the joint index in three dimensions |
+| `ordered-cube-zero/` | Multiplication-compatible orders on cube-zero real algebras |
+| `graph-masked-minors/` | When one singular direction detects a maximum clique |
+| `hamming-composition/` | Hamming distance composition loses associativity when only the best intermediate distance is kept |
+| `subgroup-filters/` | Jackson beta transfers from subgroup chains |
+
+### `geometry-physics/`: point sets, heat and fluid equations, frames, collisions, equilibria
+
+| folder | what it is |
+|---|---|
+| `crystalline/` | Paper draft on higher-order pointwise distance distributions of periodic point sets (Widdowson–Kurlin Conjectures 3.5 and 5.5), plus three standalone notes. Its own git repository, synced with Overleaf |
+| `polyharmonic-sign-time/` | How long a graph's high-order heat kernel stays negative |
+| `sine-euler-threshold/` | A matrix fluid can stop moving before its wave numbers wrap |
+| `finite-heisenberg-mixing/` | Exactly uniform schedules for finite Heisenberg walks |
+| `orthogonal-frame-fields/` | A dense set of orthogonal frames can miss 45 degrees |
+| `hopf-hopping-constraints/` | Which hopping graphs let an empty orbital unwind a Hopf state? |
+| `collision-catalysts/` | A three-particle collision can require arbitrarily many spectators |
+| `collision-averaging/` | An averaging schedule that can lose any one meeting round |
+| `dyadic-erasure/` | How the read budget changes erasure recovery in a planar binary word |
+| `periodic-oscillator-blocks/` | Equal local switching statistics can conceal a Floquet instability |
+| `square-circulations/` | A jump in the cube's wrapped gauge error |
+| `mobile-equilibria/` | How slowly can a Möbius mode relax? |
+| `matched-moment-equilibria/` | Matched mass moments and energies can leave different stellar pressures |
+| `planar-laminate-depth/` | Four wells can require four lamination rounds and five leaves |
+| `folding-cost/` | Folding a line at points: how many folds collapse a set of marks |
+| `nested-gauss-cantor/` | Permanent Gaussian quadrature nodes can all have zero mass |
+
+### `sources/`: where topics came from
+
+| path | what it is |
+|---|---|
+| `ideas-2.md` | The owner's brainstorm list, exported from Google Drive |
+| `msc2020.pdf`, `msc-draws/` | The MSC2020 subject list, and eight random draws from it that seeded many of the topics |
+| `tool-proposals/` | Calls for proposals of new mathematical tools (definitions first, with planned reduction tests), panels and pilots |
+
+## Inside a topic folder
+
+Topics with code worth separating use one shape:
 
     <topic>/NOTES.md        statements, proofs, status tags, reproduction commands
     <topic>/lib/            importable modules (some also runnable)
@@ -75,23 +152,22 @@ Each topic folder has the same shape where it has code worth separating:
     <topic>/tools/          drivers (benchmarks, timing)   <topic>/out/  saved outputs
     <topic>/lean/           Lean 4 project, where there is one
 
-Scripts find their imports and data relative to their own file, so they run from any directory:
-`.venv/bin/python bit-arithmetic/tests/test_mbatool.py` works from the root. The public MBA
-benchmark corpora are not stored; `bit-arithmetic/tools/fetch_benchmarks.sh` clones them at the
-pinned commits into `bit-arithmetic/benchmarks/`.
+Scripts find their imports and data relative to their own file, so they run from any directory.
 
-Renamed on 26 November 2026: `mba/` → `bit-arithmetic/` (with `lean-mba/` → `bit-arithmetic/lean/`),
-`hecke-kiselman/` → `update-orders/`. Older notes and reviews by the other agent may still use
-the old names.
+Older notes may use earlier names: `mba/` is `programs/bit-arithmetic/`, `hecke-kiselman/` is
+`programs/update-orders/`, `math-beam/` was split into the topic folders. Before 3 December 2026
+all topic folders sat directly in the workspace root.
 
 ## Conventions
 
 * One topic per folder; its `NOTES.md` (or `.tex`) is the source of truth, scripts sit beside it.
-* No agent owns a folder: any agent may move, merge, rename or edit any of them. "Written by" above is
-  history, not a permission.
+* A new topic goes into the subject folder of its main question and gets a row in this file and its
+  checks in `check.sh`.
+* No agent owns a folder: any agent may move, merge, rename or edit any of them.
 * Reviews are disposable. A referee report or referee script is deleted once its points are handled;
   a referee script that a note cites as the reproduction of a result is moved next to that note.
 * Anything that can be fetched or regenerated is cache, because disk is tight: third-party sources
-  (`./fetch-external.sh`), `.venv/` (`requirements.txt`), build outputs, archives of files already
-  present. Do not store it; record the command that recreates it.
+  (`./fetch-external.sh`), `.venv/` (`requirements.txt`), PDFs built from `.tex`
+  (`./build-pdfs.sh`), archives of files already present. Do not store it; record the command that
+  recreates it. `.gitignore` lists what is left out of version control.
 * Empty folders and placeholders can be deleted without asking.

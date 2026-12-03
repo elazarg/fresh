@@ -27,79 +27,79 @@ lean() {                      # lean <project folder>   (lake must run inside th
 }
 
 echo "bit-and-arithmetic expressions"
-py 60  bit-arithmetic/tests/test_mbatool.py
-py 120 bit-arithmetic/tests/test_bitserial.py
-py 120 bit-arithmetic/tests/test_xorlin.py
-py 120 bit-arithmetic/tests/test_hygiene.py
-py 180 bit-arithmetic/tests/test_simplify.py
-py 60  bit-arithmetic/lib/universal.py
-py 60  bit-arithmetic/structure/lexgreedy.py 12
-py 60  bit-arithmetic/structure/mba_digit_certificate.py 2 8 --table
-lean   bit-arithmetic/lean
+py 60  programs/bit-arithmetic/tests/test_mbatool.py
+py 120 programs/bit-arithmetic/tests/test_bitserial.py
+py 120 programs/bit-arithmetic/tests/test_xorlin.py
+py 120 programs/bit-arithmetic/tests/test_hygiene.py
+py 180 programs/bit-arithmetic/tests/test_simplify.py
+py 60  programs/bit-arithmetic/lib/universal.py
+py 60  programs/bit-arithmetic/structure/lexgreedy.py 12
+py 60  programs/bit-arithmetic/structure/mba_digit_certificate.py 2 8 --table
+lean   programs/bit-arithmetic/lean
 
 echo "update orders (Hecke-Kiselman)"
-py 120 update-orders/lib/hk_terms.py 4 20
-py 60  update-orders/conjecture/independent_check.py
-py 60  update-orders/conjecture/collide.py
-py 60  update-orders/conjecture/family.py
-py 60  update-orders/conjecture/certify.py
-py 60  update-orders/multitubes/accumulate.py edge
-lean   update-orders/multitubes/lean-sketch
+py 120 programs/update-orders/lib/hk_terms.py 4 20
+py 60  programs/update-orders/conjecture/independent_check.py
+py 60  programs/update-orders/conjecture/collide.py
+py 60  programs/update-orders/conjecture/family.py
+py 60  programs/update-orders/conjecture/certify.py
+py 60  programs/update-orders/multitubes/accumulate.py edge
+lean   programs/update-orders/multitubes/lean-sketch
 
 echo "smallest-number constructions"
-py 30  greedy/nim.py
+py 30  algebra/greedy/nim.py
 
 echo "second wave"
-py 60  compositional-ties/orchestrator_check.py
-py 120 parsimony-algebra/topfree.py 3 4 20000
-py 60  test-set-principles/saturating_widths.py
-py 60  test-set-principles/self_injective.py
-py 60  splitting-grammars/bio-chem/orchestrator_check.py
-py 60  splitting-grammars/bio-chem/testset.py
-py 30  near-symmetry/tests/check_fast.py
+py 60  programs/compositional-ties/orchestrator_check.py
+py 120 programs/parsimony-algebra/topfree.py 3 4 20000
+py 60  programs/test-set-principles/saturating_widths.py
+py 60  programs/test-set-principles/self_injective.py
+py 60  programs/splitting-grammars/bio-chem/orchestrator_check.py
+py 60  programs/splitting-grammars/bio-chem/testset.py
+py 30  time/near-symmetry/tests/check_fast.py
 
 echo "looped numerals"
-py 60  looped-numerals/tests/test_looped.py
-py 60  looped-numerals/experiments/pictures.py 4
-py 120 looped-numerals/experiments/primes.py 200000
-py 60  looped-numerals/experiments/census.py 4
-py 60  looped-numerals/experiments/base_b.py
-py 60  looped-numerals/experiments/hypersets.py 4
+py 60  algebra/looped-numerals/tests/test_looped.py
+py 60  algebra/looped-numerals/experiments/pictures.py 4
+py 120 algebra/looped-numerals/experiments/primes.py 200000
+py 60  algebra/looped-numerals/experiments/census.py 4
+py 60  algebra/looped-numerals/experiments/base_b.py
+py 60  algebra/looped-numerals/experiments/hypersets.py 4
 
 echo "galactic hints"
-py 60  galactic-hints/tests/test_crossing_identity.py
-py 60  galactic-hints/experiments/amplification.py
-py 60  galactic-hints/experiments/crack.py
-py 60  galactic-hints/experiments/survey_probes.py
-py 120 galactic-hints/followups/zeta-transfer/verify.py
-py 60  galactic-hints/followups/c7-ptolemy/verify_graph_results.py
-py 60  galactic-hints/followups/growing-parameters/check.py
-py 120 galactic-hints/followups/external-memory-transforms/check.py
-py 120 galactic-hints/followups/two-direction-width/check.py
-py 120 galactic-hints/followups/coding-price-set/check.py
-py 120 galactic-hints/followups/function-computation-prices/check.py
-py 120 galactic-hints/followups/memory-over-time/check.py
-py 120 galactic-hints/followups/price-geometry-six-points/check.py
-py 120 galactic-hints/followups/locc-spectrum-wires/check.py
-py 120 galactic-hints/followups/architecture-cuts/check.py
+py 60  complexity/galactic-hints/tests/test_crossing_identity.py
+py 60  complexity/galactic-hints/experiments/amplification.py
+py 60  complexity/galactic-hints/experiments/crack.py
+py 60  complexity/galactic-hints/experiments/survey_probes.py
+py 120 complexity/galactic-hints/followups/zeta-transfer/verify.py
+py 60  complexity/galactic-hints/followups/c7-ptolemy/verify_graph_results.py
+py 60  complexity/galactic-hints/followups/growing-parameters/check.py
+py 120 complexity/galactic-hints/followups/external-memory-transforms/check.py
+py 120 complexity/galactic-hints/followups/two-direction-width/check.py
+py 120 complexity/galactic-hints/followups/coding-price-set/check.py
+py 120 complexity/galactic-hints/followups/function-computation-prices/check.py
+py 120 complexity/galactic-hints/followups/memory-over-time/check.py
+py 120 complexity/galactic-hints/followups/price-geometry-six-points/check.py
+py 120 complexity/galactic-hints/followups/locc-spectrum-wires/check.py
+py 120 complexity/galactic-hints/followups/architecture-cuts/check.py
 
 echo "complexity written as what produces it"
-py 60  complexity-generators/tests/test_laws.py
-py 60  complexity-generators/experiments/readings.py
-py 60  complexity-generators/experiments/spectrum.py
-py 60  complexity-generators/experiments/copies.py
-py 60  complexity-generators/tools/read.py --selftest
-py 120 complexity-generators/experiments/maintain_use.py
+py 60  complexity/complexity-generators/tests/test_laws.py
+py 60  complexity/complexity-generators/experiments/readings.py
+py 60  complexity/complexity-generators/experiments/spectrum.py
+py 60  complexity/complexity-generators/experiments/copies.py
+py 60  complexity/complexity-generators/tools/read.py --selftest
+py 120 complexity/complexity-generators/experiments/maintain_use.py
 
 if [ $SLOW = 1 ]; then
   echo "slow checks"
-  py 900 looped-numerals/experiments/census.py 5
-  py 600 bit-arithmetic/tests/test_nested.py
-  py 300 parsimony-algebra/verify.py
-  py 300 parsimony-algebra/certify.py
-  py 600 test-set-principles/orchestrator_check.py
-  py 120 splitting-grammars/bio-chem/census.py 4 10
-  py 300 splitting-grammars/entanglement/langstates.py
+  py 900 algebra/looped-numerals/experiments/census.py 5
+  py 600 programs/bit-arithmetic/tests/test_nested.py
+  py 300 programs/parsimony-algebra/verify.py
+  py 300 programs/parsimony-algebra/certify.py
+  py 600 programs/test-set-principles/orchestrator_check.py
+  py 120 programs/splitting-grammars/bio-chem/census.py 4 10
+  py 300 programs/splitting-grammars/entanglement/langstates.py
 fi
 
 rm -f "$LOG"

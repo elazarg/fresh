@@ -18,26 +18,26 @@ fetch() {   # fetch <name> <dir> <url> <commit> [sparse pattern...]
   echo "$name: $rel at $(git -C "$dir" rev-parse --short HEAD)"
 }
 
-fetch bitwuzla bit-arithmetic/external/bitwuzla https://github.com/bitwuzla/bitwuzla.git 376c6c0d9bb93ba1084bf29f166b171ba49c3099 \
+fetch bitwuzla programs/bit-arithmetic/external/bitwuzla https://github.com/bitwuzla/bitwuzla.git 376c6c0d9bb93ba1084bf29f166b171ba49c3099 \
   '/src/rewrite/' \
   '/src/preprocess/'
 
-fetch alive bit-arithmetic/external/alive https://github.com/nunoplopes/alive.git d32f848ef2117be301a3a3f17cf0bf1cbc056e1c \
+fetch alive programs/bit-arithmetic/external/alive https://github.com/nunoplopes/alive.git d32f848ef2117be301a3a3f17cf0bf1cbc056e1c \
   '/tests/instcombine/' \
   '/tests/unit/*.opt' \
   '/tests/skip/' \
   '/llvm-pass/suite.opt' \
   '/tests/announcement_examples/'
 
-fetch z3 bit-arithmetic/external/z3 https://github.com/Z3Prover/z3.git a2cc0c789289300da6c5296b71de245c0b6dffec \
+fetch z3 programs/bit-arithmetic/external/z3 https://github.com/Z3Prover/z3.git a2cc0c789289300da6c5296b71de245c0b6dffec \
   '/src/ast/rewriter/bv*' \
   '/src/tactic/bv/' \
   '/src/ast/simplifiers/'
 
-fetch cvc5 bit-arithmetic/external/cvc5 https://github.com/cvc5/cvc5.git 23caf9a43114822ead2e59b7aba2b7f0a0d83119 \
+fetch cvc5 programs/bit-arithmetic/external/cvc5 https://github.com/cvc5/cvc5.git 23caf9a43114822ead2e59b7aba2b7f0a0d83119 \
   '/src/theory/bv/'
 
-fetch ruler bit-arithmetic/external/ruler https://github.com/uwplse/ruler.git 7ed456de94df26fdddc0c15417a987d101dc57b5 \
+fetch ruler programs/bit-arithmetic/external/ruler https://github.com/uwplse/ruler.git 7ed456de94df26fdddc0c15417a987d101dc57b5 \
   '/baseline/' \
   '/tests/*.rs' \
   '/tests/recipes/' \
@@ -50,7 +50,7 @@ fetch ruler bit-arithmetic/external/ruler https://github.com/uwplse/ruler.git 7e
   '/src/lib.rs' \
   '/src/enumo/rule.rs'
 
-fetch llvm-uo update-orders/external/llvm https://github.com/llvm/llvm-project.git d3b54ce43f8c887787e977ffb5e406b90829c9e0 \
+fetch llvm-uo programs/update-orders/external/llvm https://github.com/llvm/llvm-project.git d3b54ce43f8c887787e977ffb5e406b90829c9e0 \
   '/clang/include/clang/Analysis/FlowSensitive/DataflowWorklist.h' \
   '/clang/include/clang/Analysis/FlowSensitive/*.h' \
   '/clang/lib/Analysis/FlowSensitive/TypeErasedDataflowAnalysis.cpp' \
@@ -66,11 +66,11 @@ fetch llvm-uo update-orders/external/llvm https://github.com/llvm/llvm-project.g
   '/clang/include/clang/Analysis/*.h' \
   '/clang/unittests/Analysis/*'
 
-fetch zlib update-orders/external/zlib https://github.com/madler/zlib.git 617e19a81f38c15ff04de9f86882f42ad8a8ffd1
+fetch zlib programs/update-orders/external/zlib https://github.com/madler/zlib.git 617e19a81f38c15ff04de9f86882f42ad8a8ffd1
 
-fetch lua update-orders/external/lua https://github.com/lua/lua.git c42d820bc0c3bc4f2ad536e19d2f05405af10387
+fetch lua programs/update-orders/external/lua https://github.com/lua/lua.git c42d820bc0c3bc4f2ad536e19d2f05405af10387
 
-fetch llvm-tsp test-set-principles/external/llvm https://github.com/llvm/llvm-project.git a64589166b566f3d5ce0b064664ee55341c0e67c \
+fetch llvm-tsp programs/test-set-principles/external/llvm https://github.com/llvm/llvm-project.git a64589166b566f3d5ce0b064664ee55341c0e67c \
   '/llvm/lib/Transforms/InstCombine/InstCombineCalls.cpp' \
   '/llvm/lib/Transforms/InstCombine/InstCombineAddSub.cpp' \
   '/llvm/lib/Analysis/InstructionSimplify.cpp' \

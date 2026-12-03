@@ -7,6 +7,6 @@ networkx==3.7
 python-flint==0.9.0
 libsemigroups_pybind11==1.4.4
 z3-solver==5.4.1.0
-# SMT solvers timed against the bit-arithmetic tool (bit-arithmetic/MASKING.md §7)
+# SMT solvers timed against the bit-arithmetic tool (programs/bit-arithmetic/MASKING.md §7)
 bitwuzla==0.11.0
 cvc5==1.4.2
