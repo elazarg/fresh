@@ -1,5 +1,11 @@
 # Mathematical search notes
 
+## 12 December 2026 · Can topology rank theories in any order?
+
+Three finite gauge theories can have the same number of states on every closed surface, agree on the trace of every motion through genus three, then rank A above B above C at genus four, B above C above A at genus seven and C above A above B at genus ten. Each motion fixes integral homology. The construction realizes any finite table of rankings. Within the family, winning or tying in every column is equivalent to having at least as large a partition function on every closed oriented three-manifold. A pair of groups of order $3^{14}$ first separates in genus four with a gap of $4368\cdot 3^{66}$ fixed states. [Proof, precise scope and checks](geometry-physics/gauge-orders/NOTES.md)
+
+An independent AI review checked all 387,420,489 terms of the genus-four example by symmetry. A follow-up gives a single motion whose consecutive powers realize any prescribed finite sequence of rankings. Another shows that the fusion rules recover the group within the family. [Cyclic covers](geometry-physics/gauge-orders/covers.md) · [Particle fusion](geometry-physics/gauge-orders/fusion.md)
+
 ## An equation solver measures graph genus
 
 Fit vertex potentials by repeatedly correcting one measured edge difference. At equilibrium, reversing the sweep changes some of the edge corrections. The number of independent ways they can change is twice the genus of the surface specified by the update order. After subdividing every edge once, the smallest attainable rank is twice the ordinary orientable genus of the graph. Two coin debiasers in series have an exact region of possible output rates for all finite hidden jump processes obeying ordinary detailed balance. An explicit time-reversal-invariant binary record crosses its boundary even though all its two-time statistics match a telegraph process. [Equation solver and genus](complexity/algorithm-first/off-contract/kaczmarz.md) · [The two-counter equilibrium test](complexity/algorithm-first/off-contract/debiaser-hidden.md)

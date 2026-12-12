@@ -231,6 +231,16 @@ py 60  algebra/scalar-artin-schreier/check_parameters.py
 py 60  algebra/scalar-artin-schreier/check_sums.py
 py 60  algebra/subgroup-filters/check.py
 echo "geometry and physics"
+py 120 geometry-physics/gauge-orders/check.py
+py 60  geometry-physics/gauge-orders/covers.py
+# Reuse the existing pinned Mathlib environment for a standalone proof.
+start=$(date +%s)
+if (cd programs/bit-arithmetic/lean && timeout 120 lake env lean \
+    ../../../geometry-physics/gauge-orders/GaugeOrder.lean > "$LOG" 2>&1); then
+  report ok "$start" "geometry-physics/gauge-orders/GaugeOrder.lean"
+else
+  report FAIL "$start" "geometry-physics/gauge-orders/GaugeOrder.lean"
+fi
 py 60  geometry-physics/collision-averaging/check.py
 py 60  geometry-physics/collision-catalysts/check.py
 py 60  geometry-physics/dyadic-erasure/check.py
@@ -284,6 +294,7 @@ py 60  sources/tool-proposals/pilots-11/gateway_check.py
 py 60  sources/tool-proposals/pilots-10/check_proposals.py
 
 if [ $SLOW = 1 ]; then
+  py 300 geometry-physics/gauge-orders/orbits.py
   echo "programs: equality and order of program steps (slow)"
   py 600 programs/bit-arithmetic/tests/test_nested.py
   py 300 programs/parsimony-algebra/verify.py

@@ -120,6 +120,7 @@ does; links between subjects are normal.
 | `crystalline/` | Paper draft on higher-order pointwise distance distributions of periodic point sets (Widdowson–Kurlin Conjectures 3.5 and 5.5), plus three standalone notes. Its own git repository, synced with Overleaf |
 | `polyharmonic-sign-time/` | How long a graph's high-order heat kernel stays negative |
 | `sine-euler-threshold/` | A matrix fluid can stop moving before its wave numbers wrap |
+| [`gauge-orders/`](geometry-physics/gauge-orders/NOTES.md) | Surface motions can rank finite gauge theories in any prescribed order, with a sharp genus bound and a finite test for inequalities on all closed oriented three-manifolds |
 | `finite-heisenberg-mixing/` | Exactly uniform schedules for finite Heisenberg walks |
 | `orthogonal-frame-fields/` | A dense set of orthogonal frames can miss 45 degrees |
 | `hopf-hopping-constraints/` | Which hopping graphs let an empty orbital unwind a Hopf state? |
