@@ -87,6 +87,7 @@ function describe(id){
  const actions=make("div",null,"actions");actions.append(doc("Read note",r.url,"primary"),doc("Literature",r.literature));
  if(["ER53","ER54","ER55","ER56","ER57","ER58","ER59","ER60","ER61"].includes(id))actions.append(doc("Plot bounds","erasure/critical-curve.html"));
  if(["ER69","ER70","ER71","ER72","ER73"].includes(id))actions.append(doc("Explore return error","erasure/return-width.html"));
+ if(["ER77","ER78","ER79","ER80","ER84","ER85"].includes(id))actions.append(doc("Compare snapshots","erasure/two-times.html"));
  if(id.startsWith("IS"))actions.append(doc("Explore delays","independent-set-search/delay.html"));
  if(id.startsWith("IS"))actions.append(doc("Two-bit schedules","independent-set-search/stages.html"));
  if(r.check)actions.append(doc("View check",r.check));el.append(actions);
@@ -141,8 +142,8 @@ function read(url,push=true){
  if(push){if(stack.length)stack.at(-1).top=dlg.scrollTop;stack.push({url,top:0})}
  $("path").textContent=path;$("back").disabled=stack.length<2;el.replaceChildren();
  let anchor;
- if(path==="erasure/return-width.html"||path==="erasure/critical-curve.html"||path==="independent-set-search/delay.html"||path==="independent-set-search/stages.html"){
-   const chart=make("iframe");chart.title=path==="erasure/return-width.html"?"Borrowing random memory":path.startsWith("erasure/")?"Bounds on the critical curve":path.endsWith("stages.html")?"Two bits, 101 schedules":"The cost of a delayed instruction";
+ if(path==="erasure/two-times.html"||path==="erasure/return-width.html"||path==="erasure/critical-curve.html"||path==="independent-set-search/delay.html"||path==="independent-set-search/stages.html"){
+   const chart=make("iframe");chart.title=path==="erasure/two-times.html"?"Which observations expose the input?":path==="erasure/return-width.html"?"Borrowing random memory":path.startsWith("erasure/")?"Bounds on the critical curve":path.endsWith("stages.html")?"Two bits, 101 schedules":"The cost of a delayed instruction";
    chart.setAttribute("sandbox","allow-scripts");chart.style.cssText="width:100%;border:0;height:75vh";
    chart.srcdoc=text;el.append(chart);
  }else if(!path.endsWith(".md"))el.append(make("pre",text));
@@ -169,5 +170,5 @@ function read(url,push=true){
 }
 $("close").onclick=()=>$("reader").close();$("reader").onclose=()=>stack=[];
 $("back").onclick=()=>{if(stack.length>1){stack.pop();read(stack.at(-1).url,false)}};
-render(location.hash.slice(1)||"ER73",true);
+render(location.hash.slice(1)||"ER84",true);
 </script></html>

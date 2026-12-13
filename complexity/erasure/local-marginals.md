@@ -273,3 +273,9 @@ one charges for reading coordinates.
 density deviation by $F_0$ gives a Boolean polynomial of degree at
 most two. Its possible images need no longer be orthogonal.
 Can this additional freedom change the exponent $2/3$?
+
+**Resolved.** [ER77–80](integer-vectors.md) prove that the
+exponent is unchanged for every fixed number of missing bits
+from two upward. [ER81–83](exchangeable.md) bound a class of
+swap constructions. [ER84–85](two-times.md) show what happens
+when the observer can also inspect one bit a tick later.

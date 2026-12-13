@@ -2007,3 +2007,36 @@ of the loss from shrinking quantile bets. The finite ER71 bound
 now keeps the shrinkage factor. The asymptotic proof uses separate
 arguments for interior and small fractions. The three new scripts
 and their dependency checks passed. The claims are proof drafts.
+
+## 13 December 2026 · A terminal test and a second look
+
+**ER77–80.** [The prediction exponent](../complexity/erasure/integer-vectors.md)
+stays at two thirds for every fixed number of missing bits from
+two upward, optimizing over physical width. Terminal uniformity
+alone gives the upper bound. Separate shared components in
+integer Fourier vectors by rounding their average. The key
+check is that inner products of the pieces persist even when
+the two histories are extended by different prefixes before
+the common tail. The mass spent on splitting is bounded.
+
+**ER81–85.** [Families admitting every adjacent swap](../complexity/erasure/exchangeable.md)
+have size linear in physical width for fixed hiding. Separately,
+a [comparison across one update](../complexity/erasure/two-times.md)
+can rule out any response to the input. The boundary is
+$2w=3(s+1)$ when $s$ old bits and one new bit are inspected.
+[Three-bit example](../complexity/erasure/two-times.html).
+The two-thirds threshold has a static correlation-immunity
+precedent, tracked in the literature guide.
+
+**DT103–107.** [Exponential witness sizes](../complexity/structural-complexity/threshold-witnesses.md)
+settle the singleton-history question. A single challenge path
+checks a whole level of a proposed binary tree. For the upper
+bound round rare literals in assignments missing just one pin,
+then charge new violations against the original ones. The exact
+base is open.
+
+**Checks.** All 16 dependency scripts passed. New cases include
+12,946 Boolean signs, 256 correlated vectors, 29,904 two-time
+observations, 349,504 pairs of truth columns and minimal merge
+failures through 32 histories. These are finite checks on proof
+drafts, with no priority claim.

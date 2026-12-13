@@ -2,6 +2,9 @@
 
 [A movable repeat](one-repeat.md) · [The original merge question](continuations.md) · [Finite checks](check_path_witnesses.py)
 
+**Update.** [DT103–106](threshold-witnesses.md) tighten the
+branching singleton case below to single exponential bounds.
+
 At a cut, all histories face the same explicit tree of requests.
 A request offers one or two banks and all replies remain possible.
 The controller must use a single policy for the family and cannot
@@ -201,7 +204,6 @@ already used after the guesses. Both requests would be excess
 uses. The test works because there is only one physical past
 bank in that clause.
 
-All $p$ histories are necessary. The gap between this linear
-lower bound and the upper bound is open. In particular, does
-a polynomial number of singleton histories always witness a
-failure?
+All $p$ histories are necessary here. [DT103–106](threshold-witnesses.md)
+give a stronger construction forcing $2^p$ histories and an
+upper bound of $2(1+e)^p$.

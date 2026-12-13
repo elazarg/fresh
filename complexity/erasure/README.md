@@ -21,6 +21,11 @@ from its distribution. [Vary the width and return error](return-width.html).
 [ER74–76](local-marginals.md) study a different restriction.
 Every set of a given number of physical bits must stay uniform
 on every snapshot. The machine may still use global correlations.
+[ER77–80](integer-vectors.md) settle the best exponent for
+each fixed number of hidden bits. [ER81–83](exchangeable.md)
+study the additional cost of being able to swap any two hidden
+directions. [ER84–85](two-times.md) add one comparison across
+time. [Choose the observed bits](two-times.html).
 
 What if the answer can sometimes be wrong? At 10% error per request,
 the optimal leading cost drops to **0.531 bits per input bit**.

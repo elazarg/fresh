@@ -4,6 +4,13 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**When is one more look decisive?** [ER77–80](../complexity/erasure/integer-vectors.md)
+settle the prediction exponent for every fixed number of hidden
+bits. [ER84–85](../complexity/erasure/two-times.md) find a sharp
+threshold when a reader compares two moments. [DT103–106](../complexity/structural-complexity/threshold-witnesses.md)
+show that a merge can require exponentially many histories to
+certify failure.
+
 **What can the next user detect?** [ER69–73](../complexity/erasure/return-error.md)
 give separate prices for changing borrowed memory and disturbing
 its distribution. [ER74–76](../complexity/erasure/local-marginals.md)
@@ -373,7 +380,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT100 | proof | DT96 | [With one repeat on a fixed future path, two singleton pasts suffice to witness failure. Pasts of size two have no finite witness bound.](../complexity/structural-complexity/path-witnesses.md#dt100--one-fixed-path) | path_witnesses |
 | DT101 | proof | DT99 | [When added unary constraints break a multi-budget 2-CNF problem, a subset bounded in the total budget suffices.](../complexity/structural-complexity/path-witnesses.md#dt101--a-small-set-of-pins) | path_witnesses |
 | DT102 | proof | DT100,DT101 | [Leaf count bounds witness size for singleton pasts and parameterizes the merge algorithm for arbitrary past sets.](../complexity/structural-complexity/path-witnesses.md#dt102--how-many-pasts-are-needed) | path_witnesses |
-| DT103 | ready | DT102 | [Does a polynomial in the number of leaves bound the number of singleton pasts needed to witness an incompatible family?](../complexity/structural-complexity/path-witnesses.md#a-linear-lower-bound) | - |
+| DT103 | proof | DT106 | [No polynomial in the leaf count bounds the number of singleton histories needed to witness a failed merge.](../complexity/structural-complexity/threshold-witnesses.md) | threshold_witnesses |
+| DT104 | proof | DT101 | [A minimal incompatible family of unary constraints has size at most twice exp(k) for any downward closed rule allowing at most k binary clause violations.](../complexity/structural-complexity/threshold-witnesses.md#dt104--rounding-almost-unanimous-choices) | threshold_witnesses |
+| DT105 | proof | DT104 | [With k disjoint clause budgets of one, 2^(k+1) unary constraints can all be indispensable.](../complexity/structural-complexity/threshold-witnesses.md#dt105--exponential-lower-bound-for-pins) | threshold_witnesses |
+| DT106 | proof | DT102,DT104,DT105 | [For p future paths the maximum minimal obstruction with singleton histories is between 2^p and 2(1+e)^p.](../complexity/structural-complexity/threshold-witnesses.md#dt106--from-colors-to-histories) | threshold_witnesses |
+| DT107 | ready | DT106 | [Are the binary tree witnesses extremal for unary constraints and singleton histories?](../complexity/structural-complexity/threshold-witnesses.md#dt106--from-colors-to-histories) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -475,7 +486,17 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER74 | proof | ER63,ER51 | [Uniformity on every set missing one bit forces parity. Missing two permits just the signed full parity and its single omissions.](../complexity/erasure/local-marginals.md#er74--what-can-remain-hidden) | local_marginals |
 | ER75 | proof | ER74 | [When every set missing two bits is uniform, total bias is bounded by both physical width and a constant times the cube root of time.](../complexity/erasure/local-marginals.md#er75--a-bound-independent-of-the-number-of-physical-bits) | local_marginals |
 | ER76 | proof | ER75 | [Two touched bits per tick attain the optimal order. Affine updates attain the leading coefficient below the cube root threshold.](../complexity/erasure/local-marginals.md#er76--one-operation-per-tick-suffices-for-the-order) | local_marginals |
-| ER77 | ready | ER76 | [If every set missing three bits is uniform, can quadratic Boolean functions change the bias exponent?](../complexity/erasure/local-marginals.md#er76--one-operation-per-tick-suffices-for-the-order) | - |
+| ER77 | proof | ER76,ER79 | [Every fixed number of hidden bits from two upward gives optimal bias of order n to the power minus two thirds over all widths.](../complexity/erasure/integer-vectors.md) | integer_vectors |
+| ER78 | proof | ER74 | [A common component of many integral vectors can be split off across all continuations while preserving their inner products.](../complexity/erasure/integer-vectors.md#er78--separating-a-common-component-across-every-continuation) | integer_vectors |
+| ER79 | proof | ER78,ER75 | [The total mass spent on splits is bounded. Rank and quadratic potentials then bound the total bias independently of width.](../complexity/erasure/integer-vectors.md#er79--paying-for-every-split) | integer_vectors |
+| ER80 | proof | ER77,ER65 | [The exponent persists up to doubly logarithmic hiding. A parity block with logarithmically many hidden bits reaches the walk bound.](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | integer_vectors |
+| ER81 | proof | ER74 | [With a fixed number of hidden bits, a family of directions admitting all swaps up to signs has size at most linear in physical width.](../complexity/erasure/exchangeable.md#er81--orbit-size-from-a-snapshot) | exchangeable |
+| ER82 | proof | ER81 | [With three bits hidden, a freely rearrangeable family has at most physical width plus half its binary logarithm plus a constant.](../complexity/erasure/exchangeable.md#er82--three-hidden-coordinates) | exchangeable |
+| ER83 | proof | ER82,ER76 | [On such a family with three bits hidden, the leading total prediction bias below the cube root scale equals the growing physical width.](../complexity/erasure/exchangeable.md#er83--a-cost-bound-for-arbitrary-schedules-on-the-family) | exchangeable |
+| ER84 | proof | ER74 | [Inspect s bits before a step and one after. Hiding the input permits a response exactly when 2w ≥ 3(s+1) for w physical bits.](../complexity/erasure/two-times.md#er84--exactly-when-a-response-is-possible) | two_times |
+| ER85 | proof | ER84,ER65 | [Alternating two parity masks sustains near-optimal global prediction with logarithmic extra width under the comparison test.](../complexity/erasure/two-times.md#er85--sustained-prediction-just-above-the-threshold) | two_times |
+| ER86 | ready | ER80 | [How many unseen bits suffice to change the snapshot prediction exponent?](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | - |
+| ER87 | ready | ER79,ER83 | [With three missing bits, can arbitrary reversible updates earn superlinear total bias in the physical width?](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS7 | [How do staggered arrivals change query cost when the number of instruction bits grows with adaptive depth?](../complexity/independent-set-search/stages.md#what-remains) | - |

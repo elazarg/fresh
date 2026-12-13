@@ -8,17 +8,19 @@ no longer depends on the past. [DT91](structural-complexity/last-level.md)
 shows that the memory rate survives unrestricted read order.
 Separately, [DT92–94](structural-complexity/one-repeat.md)
 pinpoint a change in feasibility with one extra unit of capacity.
-We now have sharp changes in prediction under different tests
-of borrowed memory, and a bound on how many histories suffice
-to reject a merge. The following questions isolate what remains.
+A comparison across time can expose responses that every
+allowed snapshot hides. Even a single past use per history
+can require exponentially many histories to reject a merge. The following questions isolate what remains.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
 | [DT98](structural-complexity/bank-updates.md) · What does it cost to update the controller? | Slowly growing circuits suffice at the limiting rate. Any fixed excess rate needs only a constant gate budget. | Can a fixed number of gates attain the limit itself? Compare with [the spare-bit examples](update-cost/README.md). |
-| [ER77](erasure/local-marginals.md#er76--one-operation-per-tick-suffices-for-the-order) · What if an observer misses three bits? | Missing two forces signed parities and an order $n^{-2/3}$ ceiling even with unlimited width. | For three missing bits, understand which families of quadratic Boolean functions a common permutation can transport. |
-| [DT103](structural-complexity/path-witnesses.md#a-linear-lower-bound) · How many pasts witness merge failure? | With one prior use per history the witness size depends only on leaf count. Two prior uses remove any bound even on one path. | Close the gap between a linear lower bound and an exponential upper bound for singleton pasts. |
+| [ER86](erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) · How many missing bits change the prediction exponent? | Every fixed number from two upward gives $n^{-2/3}$ over widths. A logarithmic number can attain order $n^{-1/2}$. | Improve the common component bound or build a construction between doubly logarithmic and logarithmic hiding. |
+| [ER87](erasure/exchangeable.md) · How much can three hidden bits use physical width? | Freely rearrangeable directions give at most linear total bias in width. General reversible programs have a quadratic upper bound. | Look for a family that changes with the tick or admits a restricted group of permutations. |
+| [ER84–85](erasure/two-times.md) · What does a third observation buy? | Comparing $s$ bits before and one after already prevents a response if $2w<3(s+1)$. | Test two consecutive comparisons with a shared middle state. The alternating masks can be reused after two steps. |
+| [DT107](structural-complexity/threshold-witnesses.md) · How many singleton pasts can a merge need? | The maximum minimal witness for $p$ future paths lies between $2^p$ and $2(1+e)^p$. | Can a direct rounding argument handle all assignments of the repeat at once? Is the binary tree construction optimal? |
 | [ER73](erasure/return-error.md#er73--how-many-labels-must-be-available) · What sets the next term in prediction gain? | At error $1/\sqrt{n\ln n}$ the leading gain saturates as the label count reaches exponent one. | Identify the logarithmic width needed to attain the second term. Separate the costs of lending slots and rounding stakes. |
 | [DT99](structural-complexity/path-budgets.md) · How many future paths matter? | The movable repeat now takes $2^{O(p^2\log(p+1))}$ times polynomial work for $p$ leaves. | Can the laminar sets of leaves below nodes give a singly exponential dependence, as for [DT97](structural-complexity/continuations.md)? |
 | [ER68](erasure/one-clean-bit.md#er68--how-fast-does-the-penalty-disappear) · How much does finite memory cost above the threshold? | One known bit and $m$ uniform labels approach the prediction ceiling exactly when $m/\sqrt n$ diverges. | Determine the relative error for $\sqrt n\ll m\ll n$. Exact equality needs exponentially many labels. |

@@ -141,7 +141,7 @@ def explorer(output, items, folders):
     notes = {p.relative_to(HERE).as_posix(): p.read_text()
              for p in sorted(HERE.rglob("*")) if p.suffix in {".md", ".txt", ".tex", ".py"}
              and p.is_file() and not p.is_symlink() and not p.name == "index_results.py"}
-    for filename in ("return-width.html", "critical-curve.html", "curve-lower.json", "curve-upper.json"):
+    for filename in ("two-times.html", "return-width.html", "critical-curve.html", "curve-lower.json", "curve-upper.json"):
         notes["erasure/" + filename] = (HERE / "erasure" / filename).read_text()
     notes["independent-set-search/delay.html"] = (HERE / "independent-set-search/delay.html").read_text()
     notes["independent-set-search/stages.html"] = (HERE / "independent-set-search/stages.html").read_text()

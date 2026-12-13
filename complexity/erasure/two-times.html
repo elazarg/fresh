@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which observations expose the input?</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;color:#193934;background:#f8f9f5;margin:0}
+main{max-width:810px;margin:auto;padding:clamp(14px,4vw,30px)}
+h1{font:500 clamp(26px,5vw,40px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:10px 0}
+small{font-weight:bold;letter-spacing:.12em;color:#007567;font-size:12px}
+p{margin:10px 0}strong,output{font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:1px solid #abc6be;background:white;color:#1a4f44;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:15px}
+button[aria-pressed=true]{background:#006457;color:white;border-color:#006457}
+fieldset{padding:6px;border:1px solid #bbccc5;min-width:0;border-radius:8px;text-align:center}
+fieldset button{font:18px monospace;min-width:29%;height:40px}
+legend{font-size:14px;padding:0 6px}
+table{width:100%;border-collapse:collapse;background:white;text-align:center}
+td{font:19px/1.55 monospace;border-top:1px solid #dce6e2}
+th{font-size:14px;padding:6px;background:#eaf1ee}
+td b{display:inline-block;width:1.25em;font-weight:400}
+td .seen{background:#b0e6d9;color:#004737;font-weight:bold}
+output{margin-top:14px;display:block;padding:10px 14px;background:#daeee6;border-left:4px solid #087464}
+output.visible{background:#ffead9;border-color:#a94605}
+#dist{font:15px/1.5 monospace;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:14px;border-top:1px solid #cbd9d4;margin-top:14px;padding-top:10px}
+</style>
+<main>
+<small>ER84 &nbsp; / &nbsp; TWO MOMENTS IN TIME</small>
+<h1>Which observations expose the input?</h1>
+<p>Two fair bits <i>a</i> and <i>b</i> initialize the register to <b>(a, a, b)</b>. After one reversible update it holds <b>(a, b, a ⊕ b ⊕ input)</b>. The XOR of the three new bits gives the input.</p>
+<p>Choose which bits to inspect. Each row below is equally likely.</p>
+<section>
+<fieldset id="old"><legend>Before</legend></fieldset>
+<fieldset id="now"><legend>After</legend></fieldset>
+</section>
+<p><button id="reset">One each</button> <button id="extra">Add a prior bit</button> <button id="all">Read all new bits</button></p>
+<section id="tables"></section>
+<output id="summary" aria-live="polite"></output>
+<div id="dist"></div>
+<footer>The observer sees only the highlighted columns. Its best success rate assumes the two inputs are equally likely. One bit before and one after always give identical distributions. Adding a bit can reveal a correlation across time.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let seen=[true,false,false,false,false,true];
+for(let i=0;i<6;i++){
+ const button=document.createElement("button");
+ button.textContent=i%3+1;
+ button.setAttribute("aria-label",(i<3?"Before":"After")+" bit "+button.textContent);
+ button.onclick=()=>{seen[i]=!seen[i];show()};
+ el(i<3?"old":"now").appendChild(button)
+}
+function show(){
+ document.querySelectorAll("fieldset button").forEach((b,i)=>b.setAttribute("aria-pressed",String(seen[i])));
+ const counts=[new Map(),new Map()];
+ const render=(row,start)=>"<td>"+row.map((v,j)=>"<b class='"+(seen[start+j]?"seen":"")+"'>"+v+"</b>").join("")+"</td>";
+ el("tables").innerHTML=counts.map((dist,input)=>{
+  let s="<table><thead><tr><th colspan='2'>Input "+input+"</th></tr><tr><th>Before</th><th>After</th></tr></thead><tbody>";
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){
+    const old=[a,a,b],now=[a,b,a^b^input];
+    s+="<tr>"+render(old,0)+render(now,3)+"</tr>";
+    const view=old.concat(now).filter((v,i)=>seen[i]).join("")||"∅";
+    dist.set(view,(dist.get(view)||0)+1)
+  }
+  return s+"</tbody></table>"
+ }).join("");
+ const views=Array.from(new Set(counts.flatMap(d=>[...d.keys()]))).sort();
+ const right=views.reduce((s,v)=>s+Math.max(...counts.map(d=>d.get(v)||0)),0);
+ el("summary").className=right>4?"visible":"";
+ el("summary").textContent=(right===4?"Identical distributions. ":"Different distributions. ")+"Best prediction accuracy is "+(right*12.5)+"%.";
+ el("dist").textContent=counts.map((d,i)=>"Input "+i+"  "+Array.from(d.keys()).sort().map(v=>v+"×"+d.get(v)).join("  ")).join("\n")
+}
+el("reset").onclick=()=>{seen=[true,false,false,false,false,true];show()};
+el("extra").onclick=()=>{seen=[true,false,true,false,false,true];show()};
+el("all").onclick=()=>{seen=[false,false,false,true,true,true];show()};
+show()
+</script></html>

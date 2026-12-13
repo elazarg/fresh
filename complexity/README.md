@@ -6,6 +6,15 @@
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**What does a second look reveal?** [Try a three-bit register](erasure/two-times.html).
+The input can be stored in a correlation between the past and
+the present. [ER84–85](erasure/two-times.md) find exactly when
+a response is possible if an observer sees several bits before
+an update and just one after. For a single observation,
+[ER77–80](erasure/integer-vectors.md) prove that hiding any
+fixed number of bits from two upward gives the same optimal
+prediction exponent, even with unlimited width.
+
 **What can the next user detect?** [Almost returning a register](erasure/return-error.md)
 gives a sharp tradeoff between changing its contents and changing
 its distribution. [Explore the width threshold](erasure/return-width.html).
@@ -25,6 +34,9 @@ pair of histories can miss the obstruction to sharing a state.
 [DT100–102](structural-complexity/path-witnesses.md) find a
 sharp change on a single fixed future path when each history
 has used two banks instead of one.
+With just one prior use per history, [DT103–106](structural-complexity/threshold-witnesses.md)
+show that $p$ possible paths can require $2^p$ histories to
+witness a conflict.
 
 **What does one extra read change?** [DT91](structural-complexity/last-level.md)
 removes the clock from the leading memory bound. [DT92–94](structural-complexity/one-repeat.md)

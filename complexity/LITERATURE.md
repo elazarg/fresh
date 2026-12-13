@@ -20,6 +20,13 @@ This is a targeted comparison of theorem statements and models. The recent work 
 
 ### Rereads and conditional placement
 
+[DT104](structural-complexity/threshold-witnesses.md#dt104--rounding-almost-unanimous-choices)
+gives a direct witness bound by rounding rows of assignments.
+It only uses downward closure and a cardinality bound on
+violations. The earlier algorithmic cut arguments below are
+still needed for deciding feasibility. The new upper bound
+on witness size has no algorithmic assumption.
+
 [DT100–102](structural-complexity/path-witnesses.md) use a
 standard inconsistent cycle of binary constraints to exhibit a
 large minimal family. The bounded case with one prior use per
@@ -161,6 +168,24 @@ Two recent examples clarify why the legal future belongs in the model.
 [Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
 
 ## Reversibility and noise
+
+**One observation or two.** [ER77–80](erasure/integer-vectors.md)
+use the Fourier characterization of snapshot uniformity discussed
+below. Their further step is a decomposition into integer vectors
+that respects every future continuation. [ER81–83](erasure/exchangeable.md)
+ask when a common set of directions admits all swaps. For
+[ER84](erasure/two-times.md) the fraction two thirds has an
+important static precedent. The [bound discussed by Krotov and
+Vorob'ev](https://arxiv.org/abs/1812.02166) limits the strength
+of a nonconstant unbalanced correlation-immune Boolean function
+on $w$ bits to $2w/3-1$. In the special case that a new bit is
+fair and independent of every allowed old view, restricting the
+initial half-cube to one value of that bit gives exactly a
+quarter-cube of the required strength. ER84 allows a new bit to be
+correlated with previous observations, requiring only that its
+joint law with them be the same for both inputs. The proof
+uses the signed difference of the two responses. ER85 constructs
+a sequence of reversible updates. Priority is unverified.
 
 [ER69–73](erasure/return-error.md) use the clipped probability
 bounds of [ER52](erasure/threshold.md) twice. In reverse time a
