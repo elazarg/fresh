@@ -1,8 +1,10 @@
-# A strict improvement to the seven-cycle graph-tensor upper bound
+# A Ptolemy certificate for the seven-cycle graph tensor
 
 Working research note, 1 December 2026. This is a newly derived consequence of published/preprint inputs, not a claim of independently verified literature novelty. The external spectral curvature theorem is used as stated; its proof has not been audited here. The finite linear algebra below is checked with exact rational arithmetic by `verify_graph_results.py`.
 
 ## Statement
+
+**Literature update, 8 December 2026.** Wang, Cao, Li and Gao's 27 November preprint gives the exact exponent $121/20$ for the unit-weight seven-cycle over every field. It predates the certificate below. The certificate remains a shorter argument for a weaker upper bound. [Exact value in §5.3](https://arxiv.org/html/2611.37796v1#S5.SS3.p4) · [Dated literature note](../../../../sources/public-results-2026-12-08.md#graph-tensors--a-closed-numerical-target-and-an-open-conversion-problem)
 
 Let P be the distance matrix of seven points in a CAT(0) space, allowing repeated points. Suppose J−2P is copositive. Then
 
@@ -22,7 +24,10 @@ Consequently, using the spectral curvature theorem and the graph-tensor spectral
 \leq \frac{802815}{131072}<\frac{49}{8}.
 \]
 
-The known lower bound remains 121/20=6.05. This is a small improvement over Zhou's 49/8 upper bound, not an exact determination of the exponent and not an explicit fast tensor decomposition.
+For historical comparison, this improves Zhou's $49/8$ upper bound.
+[Wang et al., Corollary 17](https://arxiv.org/pdf/2611.37796#page=21)
+already give the stronger equality $121/20=6.05$. The point of the
+calculation below is the short certificate for the weaker inequality.
 
 ## External inputs and their scope
 

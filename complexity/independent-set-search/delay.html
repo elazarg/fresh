@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cost of a late instruction</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vh 4vw;max-width:900px;background:#f6f6f1;color:#133337;font:16px/1.5 system-ui,sans-serif}
+header{font:600 13px monospace;color:#086757;letter-spacing:.09em}h1{font:normal clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:12px 0}
+section{border:1px solid #d9dfd8;border-radius:12px;padding:18px 22px;background:white}p{margin:8px 0 14px}label,output{font-weight:600}output{float:right;color:#086757}
+input,svg{display:block;width:100%}input{accent-color:#067b68;margin:7px 0 15px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:5px 2px;border-bottom:1px solid #d9dfd8}td:first-child,th:first-child{text-align:left}
+text{fill:#385053;font:18px system-ui,sans-serif}button{font:inherit;padding:5px 12px;background:white;border:1px solid #78948d;border-radius:8px;color:#085b4b;cursor:pointer}
+small{display:block;margin:10px 0}#legend{font-size:14px}#summary{font-weight:600;color:#006b5a}
+@media(max-width:540px){section{padding:12px}body{font-size:14px}text{font-size:23px}}
+</style>
+<header>FRESH &nbsp; / &nbsp; FEEDBACK AND RECALL &nbsp; / &nbsp; IS4–5</header>
+<h1>What does a late instruction cost?</h1>
+<p>Find a hidden vertex by asking whether it belongs to an independent set. The first batch of answers can send one bit to choose the remaining tests. Only the final decoder can read the archive.</p>
+<section>
+<label for="d">Fully adaptive depth <output id="depth"></output></label><input id="d" type="range" min="2" max="150" value="100">
+<label for="b">Archive labels <output id="labels"></output></label><input id="b" type="range" min="1" max="100" value="1">
+<label for="l">Tests before the bit arrives <output id="late"></output></label><input id="l" type="range" min="0" max="100" value="25">
+<div id="legend"><span style="color:#00715e">━ Selected archive</span> &nbsp; <span style="color:#a34e23">┄ Full archive</span></div>
+<svg id="plot" viewBox="0 0 680 238" role="img" aria-label="Optimal total tests versus waiting slots. The dotted vertical line marks the chosen delay."></svg>
+<table><thead><tr><th>Archive</th><th>Immediate</th><th>Delayed</th><th>Extra</th></tr></thead><tbody id="table"></tbody></table>
+<p id="summary" aria-live="polite"></p>
+<button id="reset">Depth 100 example</button> <button id="tiny">32 vertices</button>
+</section>
+<small>The curves use the exact worst case over graphs of the selected depth. A label count of one means no archive. The bit is calculated from the first batch. Tests issued while waiting are fixed in advance, and their answers reach the decoder. A one-batch strategy is also allowed.</small>
+<script>
+const $=id=>document.getElementById(id),tri=x=>x*(x+1)/2;
+function cost(d,b,l,split=true){
+ let best=tri(d);
+ for(let m=0;m<=Math.floor(d/2);m++){
+  const top=split?Math.min(l,Math.max(0,m-b)):0;
+  for(let a=0;a<=top;a++)best=Math.min(best,m+Math.max(l,tri(d-m)+a,Math.ceil((tri(d)+l-Math.min(m,b+a))/2)));
+ }
+ return best;
+}
+function render(){
+ const d=+$('d').value;
+ $('b').max=$('l').max=d;
+ const b=+$('b').value,l=+$('l').value;
+ $('depth').value=d;$('labels').value=b===1?'1 (none)':b;$('late').value=l;
+ const series=[b,d].map(n=>Array.from({length:d+1},(_,i)=>cost(d,n,i)));
+ const lo=Math.min(...series.flat()),hi=Math.max(lo+1,...series.flat()),X=i=>76+575*i/d,Y=v=>188-160*(v-lo)/(hi-lo);
+ let g='';
+ for(const v of new Set([lo,Math.floor((lo+hi)/2),hi]))g+='<path stroke="#cddad6" d="M76 '+Y(v)+'H651"/><text x="66" y="'+(Y(v)+6)+'" text-anchor="end">'+v+'</text>';
+ g+='<path stroke="#647974" stroke-dasharray="3 4" d="M'+X(l)+' 15V195"/><text x="76" y="222">0</text><text x="360" y="222" text-anchor="middle">Waiting slots</text><text x="651" y="222" text-anchor="end">'+d+'</text>';
+ const colors=['#00715e','#ae5120'];
+ $('table').innerHTML=series.map((a,i)=>{
+  const points=a.map((v,j)=>X(j)+','+Y(v)).join(' ');
+  g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" stroke-dasharray="'+(i?'8 6':'none')+'" points="'+points+'"/><circle cx="'+X(l)+'" cy="'+Y(a[l])+'" r="6" fill="'+colors[i]+'"/>';
+  return '<tr><td>'+(i?'Full':'Selected')+'</td><td>'+a[0]+'</td><td>'+a[l]+'</td><td>+'+(a[l]-a[0])+'</td></tr>';
+ }).join('');
+ $('plot').innerHTML=g;
+ const delta=cost(d,b,l,false)-series[0][l];
+ $('summary').textContent=delta?'Splitting a group in the first batch saves '+delta+(delta===1?' test.':' tests.'):'Whole-group tests can attain the optimum in the first batch.';
+}
+function example(d,l){$('d').value=d;$('b').value=1;$('l').max=d;$('l').value=l;render()}
+$('reset').onclick=()=>example(100,25);$('tiny').onclick=()=>example(5,1);
+document.querySelectorAll('input').forEach(el=>el.oninput=render);render();
+</script></html>

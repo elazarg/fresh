@@ -18,6 +18,9 @@ CYCLIC = ((0, 1, 2, 8, 9, 12), (0, 3, 4, 5, 8, 12),
 EXTRA = {
     2: (3,),
     6: tuple(map(mask_of, SIX)),
+    # Nonsingleton columns of the rebased Chubenko–Kurz generator, in paper order.
+    10: (23, 59, 843, 173, 467, 803, 573, 269, 581, 202, 114, 412, 212,
+         868, 808, 670, 674, 496, 960),
     19: tuple(mask_of((i + shift) % 19 for i in support)
               for support in CYCLIC for shift in range(19)),
 }

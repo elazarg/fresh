@@ -1,0 +1,57 @@
+# What survives when one device replaces another?
+
+[Resources and composition](../RESOURCES.md) · [Complexity map](../README.md) · [DT results and dependencies](../RESULTS.md#dt) · [Literature](../LITERATURE.md#composition) · [Original framing](before-counting.tex)
+
+A device has a hidden input, a menu of questions and a label determined by that input. Several different inputs may have the same label. A caller may also consult an independent helper. Correctness depends on the label and helper, while probe replies can depend on the hidden representation.
+
+Start with [the loop](composition.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
+
+## From a deadline to an interaction
+
+| What the caller may do | What determines cost | Where the description breaks |
+|---|---|---|
+| Return the entire path through fresh calls | [DT1–5](calls.md) keep deadlines achievable **together**. For a binary label the worst time suffices. | [DT3](masked.md) gives equal all-prior means but different loop costs with three labels. [DT8](deadlines.md) is a finite example. |
+| Spend only one phase on each input | [DT6–7](partial-return.md) let the caller accept a set of possible labels. | [DT9](returning.md) makes a preview useful if the caller can return later. |
+| Interleave at will, exact worst-case cost | [DT10](online.md) gives the exact additive replacement price by online simulation. | [DT13–18](replacement-cost.md) study the size and output of a witnessing client. [Total tests](unrestricted.md) can encode a search task at an extra cost. |
+| Forget timing detail | [DT42–44 and DT51](forgetting.md) give a sharp quadratic envelope and bounds on the bits needed to estimate cost. | These bits estimate optimal costs. They need not encode a strategy. |
+| Meet multiple additive budgets | [DT80–82](prices.md) compare fixed prices and dynamic choices. | Every scalar optimum can agree while the peak cost grows by the number of resources. |
+| Assign one read per bank | [DT85–89](bank-games.md) study a fixed function family with varying replica lists. | A two-replica rule composes on explicit request graphs. Three replicas permit PSPACE-complete feasibility. |
+| Reuse some banks | [DT90](bank-memory.md) measures the state needed to remember past bank use. | [DT91](last-level.md) preserves the leading rate even with every available extra read. [DT92–94](one-repeat.md) study the cost of deciding feasibility with one repeat. |
+| Measure information under all priors | [DT83–84 and DT87](entropy-menus.md) compare whole-input guessing and Shannon scores without private rows. | Exact Shannon measurements recover the menu. Near equality can hide linear cost for a single bit. |
+
+## Which standalone tests suffice?
+
+The distinction is between **what we tested on the device alone** and **what the caller must produce**. A function has a unique correct output. A search relation may allow several. A binary probe has two possible replies even when the label alphabet is enormous.
+
+| Standalone information | Joint requirement and assumptions | Conclusion |
+|---|---|---|
+| Polynomial transfer for exclusion tests | Any search task, polynomially many labels | [DT45](exclusion.md) is a complete test. For unique outputs use Boolean tests [DT46](exclusion.md#dt46--the-answer-changes-for-single-valued-tasks). |
+| Exact agreement on all search costs | Equality, arbitrary reply sizes | [DT52](gates.md) costs at most four versus at least $N$. One reply can carry a whole label. |
+| Constant-factor transfer for all search costs | Unique output, binary replies, any number of independent replacements | [DT78](many-devices.md) gives cubic cost, quadratic if output deadlines transfer. [DT79](branch-search.md) separates these hypotheses. |
+| Constant-factor transfer for all search costs | Unique output, binary replies, one replacement | [DT50 and DT58](rectangle-transfer.md) bound B by $O(t^2)$. [DT56](private-paths.md) and [DT57](compact-lists.md) attain that order with exact agreement. |
+| Exact agreement on all search costs | Either bit can be legal, binary replies | [DT54 and DT56](private-paths.md) permit exponential loss. [DT58](rectangle-transfer.md#dt58--what-if-the-output-is-ambiguous) counts regions forcing an answer. |
+| Exact agreement on all functions | Unique bit, binary replies, unrestricted addresses | [DT55](functions-only.md) permits exponential loss even for equality. [DT59](functions-only.md#dt59--why-a-short-address-changes-this-example) explains why the addresses matter. |
+| Polynomial transfer for functions | Short B addresses, equality or cheaply recognized rows | [DT61–62](short-equality.md) recover polynomial transfer. |
+| Polynomial transfer even just for Boolean functions | Short B addresses, unique output, short helper description or full cube | [DT64](helper-size.md), [DT65 and DT67](helper-cube.md) and [DT68](conflict-core.md) give polynomial transfer, including certain mixed promises. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, many independent small-description blocks or arbitrary 2-CNF constraints | [DT69](patches.md) uses partial assignments that can be imposed on a common base. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, sparse affine probes on hidden unrestricted bits | [DT70](graph-helper.md) measures the linear combinations that surviving paths can check. Includes graph edge parities and products with DT69. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, any affine helper promise | [DT71](affine-helper.md) needs only the original depth for standalone tests. The mixed extension keeps the larger vector budget. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, orders, partitions or downward-closed promises | [DT72](relational-helper.md) combines agreeing descriptions, or varies hidden comparisons when some tests are missing. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, short hidden choice of products on a fixed partition with short block descriptions | [DT73–74](hidden-choice.md) mix completions or combine solvers. [DT75](matching-barrier.md) gives a limitation when the partition changes. |
+| Polynomial transfer for Boolean functions | Short B addresses, unique output, union of 2-CNF promises with short choice and cheap tests of forced outputs | [DT76–77](path-tests.md) permit different completions on different paths, including fixed-degree answers on changing matchings. |
+
+Short means polynomial in $t$. An address of $L$ bits permits $2^L$ distinct questions. **DT60** asks about [large promised helpers](helper-cube.md#remaining-question). **DT63** asks about [polynomial menu sizes](menu-size.md#dt63-remains-open), a logarithmic address bound. [DT66](menu-size.md) already rules out a constant factor for some such families. [DT49](exclusion.md#dt49--a-complete-test-with-no-alphabet-bound) supplies a different universal test using abandoned paths.
+
+## Private randomness with zero error
+
+Here the input is fixed before the coins and the cost is the worst **expected** number of probes. The client always has to be correct. These are different hypotheses from the [recent bounded-error block-composition work](../LITERATURE.md#composition).
+
+1. [DT19–20](private-coins.md) require a common distribution of simulated inputs across experiments. [Order reversal](erasures.md) becomes possible.
+2. [DT21](unattained.md) gives a supremum of $1/8$ with no finite maximizer. [DT22–23](rate.md) bound the deficit and give the product law. [DT24–25](attainment.md) decide attainment.
+3. [DT26–27](accessibility.md) give a high budget for exact attainment and [force a first-question distribution](forced-law.md). [DT29](shared-budget.md) shows that independent replacements can share work when one joint certificate suffices.
+4. [DT30–33](intrinsic.md) remove the helper. [A noisy address](noisy-address.md) can locate evidence. [The experiment formula](experiment-ratio.md) needs symmetry, and [DT37](prior-gap.md) separates two optimization orders.
+5. [DT38–40](defect-search.md) obtain a unique Boolean witness at nine positions. The [eight-position obstructions](boolean-barriers.md) leave the general question open.
+
+## Other entry points
+
+[Order contexts](order-context.tex) and [collision contexts](collision-context.tex) use other ways of surrounding a problem. [Reservations](reservations.tex) asks which reads can share capacity reserved in advance. [The directory index](../RESULTS.md#dt) links the registered questions to checks and direct follow-ups. Some earlier papers predate that register.

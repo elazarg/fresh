@@ -1,10 +1,30 @@
-"""Exhaustive intersection certificates and parity-recovery checks for the two bases."""
+"""Exhaustive intersection certificates and parity-recovery checks."""
 from collections import Counter
 from random import Random
 
 from check_exact_appearances import EXTRA, exact_batch, tensor_columns
 from check_partition_volume import decode, partition_masks, response
 from check_partitions import partitions
+
+
+def check_published_rows():
+    # Chubenko and Kurz, arXiv:2312.00885v3, first generator on page 17.
+    rows = (
+        '11111111100000000001000000000', '01110000011111111000100000000',
+        '11101100011100000100010000000', '10010011100011100100001000000',
+        '01110011010010010100000100000', '11001010001011001100000010000',
+        '11011100110110100010000001000', '00000101111011010010000000100',
+        '11100010110010101110000000010', '00101000001110011110000000001',
+    )
+    masks = (1, 4, 8, 16, 32, 38, 288, 356, 416, 772)
+    columns = []
+    for bits in zip(*rows, strict=True):
+        old = sum(int(bit) << i for i, bit in enumerate(bits))
+        columns.append(sum(((old & mask).bit_count() % 2) << j
+                           for j, mask in enumerate(masks)))
+    assert sorted(col for col in columns if col.bit_count() == 1) == [1 << i for i in range(10)]
+    assert tuple(col for col in columns if col.bit_count() > 1) == EXTRA[10]
+    assert Counter(col.bit_count() for col in columns) == {1: 10, 4: 9, 5: 6, 6: 4}
 
 
 def certify(base, cyclic=False):
@@ -65,20 +85,30 @@ def verify_batch(n, cap, base):
 
 
 def check():
+    check_published_rows()
     certify(6)
+    certify(10)
     certify(19, cyclic=True)
-    pools = verify_batch(7, 4, 6)
-    records = {tuple(response(p, partition_masks(labels)) for p in pools)
-               for labels in partitions(7) if max(labels) < 3}
-    assert len(records) == 365
-    print('365 distinct seven-item transcripts at cap 4.')
+    for n, cap, base, count in [(7, 4, 6, 365), (11, 6, 10, 29525)]:
+        pools = verify_batch(n, cap, base)
+        records = set()
+        for labels in partitions(n):
+            if max(labels) < 3:
+                groups = partition_masks(labels)
+                record = sum(response(p, groups) << i for i, p in enumerate(pools))
+                assert record not in records
+                records.add(record)
+        assert len(records) == count
+        print(f'{count:,} distinct {n}-item transcripts at cap {cap}.')
     rng = Random(12547)
-    for base, size, width in [(6, 15, 4), (19, 76, 6)]:
+    for base, size, width in [(6, 15, 4), (10, 29, 6), (19, 76, 6)]:
         for power in (1, 2):
             n = base**power + 1
             pools = verify_batch(n, width**power, base)
             assert len(pools) == size**power
             assert max(p.bit_count() for p in pools) == width**power
+            groups = partition_masks([rng.randrange(3) for _ in range(n)])
+            assert decode(n, {p: response(p, groups) for p in pools}) == frozenset(groups)
             print(f'n={n}: {len(pools):,} queries, {n*(n-1):,} appearances, cap {width**power}.')
         for n in (base + 2, 2 * base + 3, base**2 + base + 2):
             for cap in (2, 2*width-1, 2*width, min(n, 2*width**2)):
@@ -86,7 +116,7 @@ def check():
                 labels = [rng.randrange(3) for _ in range(n)]
                 groups = partition_masks(labels)
                 assert decode(n, {p: response(p, groups) for p in pools}) == frozenset(groups)
-    print('24 additional capped mixed-block batches verified against the decoder.')
+    print('36 additional capped mixed-block batches verified against the decoder.')
 
 
 if __name__ == '__main__':

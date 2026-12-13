@@ -1,6 +1,6 @@
 # A finite LP planner for the clearance proof
 
-In each pair of blocks the scheduler sees a histogram \(N_p\) of new prompt lengths and an integer \(L\) of unit decode placeholders supplied by the pilot. The working paper optimizes a finite batch schedule for these data. The following procedure attains the same clearance theorem using a linear program and deterministic rounding. The constants below concern modeled service time. They do not bound wall-clock scheduler latency on an inference engine. [Model and block algorithm](adaptive-capacity.pdf)
+In each pair of blocks the scheduler sees a histogram \(N_p\) of new prompt lengths and an integer \(L\) of unit decode placeholders supplied by the pilot. The working paper optimizes a finite batch schedule for these data. The following procedure attains the same clearance theorem using a linear program and deterministic rounding. The constants below concern modeled service time. They do not bound wall-clock scheduler latency on an inference engine. [Model and block algorithm](adaptive-capacity.tex)
 
 ## Deterministic statement
 

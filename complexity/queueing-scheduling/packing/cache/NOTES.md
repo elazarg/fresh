@@ -2,7 +2,7 @@
 
 **Result.** On the 24-token machine in the preceding [capacity note](../adaptive-capacity.tex), assume the scheduler sees a request's prompt and each end-of-output signal. Eviction, recomputation and discarding are unavailable. With the boundary release rule below, the exact supremal stable rate of the variable-length workload is **11/43 requests per slot**. The earlier 8/9 cache-area upper bound applies even with advance knowledge of lengths. Uncertainty about which request will need the entire cache imposes a stronger bound on a causal scheduler. Reserving each final token before releasing completed requests gives a different exact rate, **1/6**. The two rules describe different accounting conventions.
 
-[Standalone paper with the general capacity program, support-learning theorem and recovery example](finite-cache.pdf) · [Exact primal and dual solver](occupancy.py)
+[Standalone paper with the general capacity program, support-learning theorem and recovery example](finite-cache.tex) · [Exact primal and dual solver](occupancy.py)
 
 ## Model and theorem
 

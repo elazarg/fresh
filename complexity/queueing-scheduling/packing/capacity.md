@@ -4,7 +4,7 @@
 
 **Model.** Each request has a bounded positive integer prompt length \(P\) and output length \(D\). The pair is i.i.d. across requests and independent of the i.i.d. number of arrivals per slot, of finite mean \(\lambda\). Prompt length is visible at arrival. A batch uses at most \(K\) distinct requests and \(B\) tokens. One selected prompt contributes a positive chunk no larger than its remaining length. One selected decoder contributes one token, starting only in a batch after prompt completion. Requests may sit out any iteration. Batch duration \(t(b)\) for \(b\) tokens is a positive, nondecreasing integer. Idling for a slot is allowed. The per-batch request cap here permits more than \(K\) unfinished requests to retain state between batches. A persistent KV-memory limit would require a different model.
 
-A subsequent construction obtains the same capacity when the scheduler also lacks the length law. It gives a finite-cohort clearance bound, an extension to integrable unbounded outputs, and a comparison with persistent cache occupancy. [Standalone proof (PDF)](adaptive-capacity.pdf) · [TeX source](adaptive-capacity.tex)
+A subsequent construction obtains the same capacity when the scheduler also lacks the length law. It gives a finite-cohort clearance bound, an extension to integrable unbounded outputs, and a comparison with persistent cache occupancy. [Standalone proof (TeX source)](adaptive-capacity.tex) · [TeX source](adaptive-capacity.tex)
 
 ## The linear program
 

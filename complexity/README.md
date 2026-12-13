@@ -1,0 +1,84 @@
+# What makes a computation expensive?
+
+[Resources and composition](RESOURCES.md) · [Research priorities](FRONTIERS.md) · [Results and dependencies](RESULTS.md) · [Literature and priority](LITERATURE.md) · [Detailed reading guide](READING.md) · [Earlier review](REVIEW.md) · [Research queue](../research/README.md)
+
+**Start with a choice the machine will have to make later.** Two histories can be merged if no legal future distinguishes them. Two devices can be exchanged if no allowed caller detects the difference at the chosen cost. In both questions, changing what the future is allowed to do can change the answer.
+
+For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
+
+**What does one extra read change?** [DT91](structural-complexity/last-level.md)
+removes the clock from the leading memory bound. [DT92–94](structural-complexity/one-repeat.md)
+show that with only two replicas, a single repeat suffices for
+PSPACE-complete feasibility on a compact request graph.
+
+**What must a controller remember?** [DT90](structural-complexity/bank-memory.md)
+finds a linear memory cost for obeying capacity limits even after
+the earlier data have ceased to affect the output. Read alongside
+[the assignment problem](structural-complexity/bank-games.md)
+and [what entropy measurements identify](structural-complexity/entropy-menus.md).
+
+**What composes?** [A guide across seven resources](RESOURCES.md)
+connects state, updates, erasure, feedback, timing, interruption
+and capacity. [DT78](structural-complexity/many-devices.md)
+transfers polynomial search bounds on individual devices to a
+unique answer using any number of them. [DT79](structural-complexity/branch-search.md)
+isolates the price of late replies. [DT80–82](structural-complexity/prices.md)
+compare every fixed price list with simultaneous capacity limits.
+
+**Other experiments.** [Two instruction bits](independent-set-search/stages.md)
+give different search costs even with the same total number of available
+tests across branches. [Explore all 101 schedules](independent-set-search/stages.html).
+[Path-by-path agreement](structural-complexity/path-tests.md) bypasses
+the hidden matching obstruction for several classes of outputs.
+
+## How the results fit together
+
+| Starting observation | Change one rule | Consequence in the notes |
+|---|---|---|
+| [Distinct remaining functions count the states](what-crosses-the-cut/architecture.tex) | Allow only some suffixes | [TM1](complexity-field-test/promise/timing.md) gives one bit at each isolated cut and linear memory in one pass. |
+| The residual determines the next residual | Charge for the update, or require it to be reversible | [RU1–4](update-cost/README.md) price the gates saved by slack. [ER1](erasure/README.md#counting-copies) counts extra copies needed to recover predecessors. |
+| [Counting states](what-crosses-the-cut/degree.tex) and evaluating an input are different tasks | Describe a Boolean polynomial succinctly | At a specified cut, degree two admits linear algebra. At degree three the draft reduces projected model counting to exact width. |
+| [A caller reports a full path](structural-complexity/calls.md) | Forget all branch times except the worst | [DT42](structural-complexity/forgetting.md) takes optimum $T$ to at most $T(T+1)/2$. The polynomial closure statement needs its budget assumptions. |
+| [A caller can interleave probes](structural-complexity/online.md) | Keep only costs of standalone tasks | [The replacement table](structural-complexity/README.md#which-standalone-tests-suffice) separates functions, relations, address length and helper promises. |
+| A bit can be observed more than once | Change who retains a random choice or a previous reply | [TM2–3](complexity-field-test/promise/private.md), [ES5–9](equilibrium-storage/addresses.md) and [IS1–2](independent-set-search/feedback.md) separate shared randomness, private state, feedback and recall. |
+
+One comparison links all three questions about information, timing and reversibility. [A single reversible bit](erasure/small-width.md) can predict the current input bit at any requested tick with optimal success $1/2+1/(2n)$ over $n$ ticks. A one-bit encoding made after seeing the whole word can achieve $1/2+\Theta(1/\sqrt n)$ for any requested position. Both models get free shared randomness.
+
+[ER52](erasure/threshold.md) measures the additional reversible memory required as success approaches chance. [DT69](structural-complexity/patches.md) and [DT70](structural-complexity/graph-helper.md) study the opposite resource tradeoff. A caller can sometimes work with hidden information it could never recover in full. For example, a connected graph of parity probes leaves every individual vertex bit undetermined.
+
+At the transition, [integer wagers](erasure/wagers.md) give an exact finite optimization for reversible memory. [The limit](erasure/scaling.md) exists with [explicit bounds](erasure/unit-starts.md). On the composition side, [DT71](structural-complexity/affine-helper.md) removes the sparsity assumption for all affine helper promises.
+
+[Two rational surfaces](erasure/curve-certificate.md) narrow the scaled bias at $a=1$ to a band of width 0.001226. [The finite correction](erasure/long-horizon.md) holds even for arbitrarily long horizons. [A stopped walk](erasure/terminal.md) gives the limit of that correction and proves $F(a)=a-\kappa a^3+O(a^5)$. [DT72](structural-complexity/relational-helper.md) extends transfer to unknown orders and partitions with missing comparisons.
+
+These are conceptual connections. The [index](RESULTS.md) gives the actual recorded prerequisites. In particular an exponential change in **peak gates per update** says little about total time on a long stream. A bound on **probes** allows free computation between probes unless the note explicitly charges it.
+
+## Fifteen projects
+
+Six projects have two-letter codes that link their results to the research register through the index. The other nine projects keep their results and checks in their own directories. Each row gives an entry point and a comparison to read alongside it.
+
+| Project | Question and main result | Read alongside |
+|---|---|---|
+| [Complexity generators](complexity-generators/NOTES.md) | What produces a cost? A synthesis distinguishing naming, visiting and combining possibilities. | [Comparison profiles](comparison-profiles/comparison-profiles.tex) |
+| [Comparison profiles](comparison-profiles/comparison-profiles.tex) | Which factors of independent gap searches can be recovered from weighted depth costs? | [All-prior depth measurements](structural-complexity/calls.md#dt5--when-all-priors-really-do-suffice) |
+| [Structural complexity](structural-complexity/README.md) | DT · What distinguishes devices inside a caller? Deadlines, online simulation and polynomial replacement. | [Composition literature](LITERATURE.md#composition) |
+| [What crosses the cut](what-crosses-the-cut/README.md) | How many states are necessary, and how hard is it to find that number? | [Counting and representation](LITERATURE.md#counting-and-representation) |
+| [Return budgets](complexity-return-budgets/return-budgets.tex) | Which histories can the remaining input still repair? Irreparable histories can merge. | [Finite horizons](LITERATURE.md#streams-and-promises) |
+| [Field test](complexity-field-test/README.md) | TM · Sealed forecasts and a separate theory of compatible memory schedules on promised inputs. | [Repetition with private coins](complexity-field-test/promise/ordered.md) |
+| [Princeton algorithm sample](princeton-algorithm-sample/eight.tex) | What state does familiar code keep beyond what its future outputs require? | [Residual states](what-crosses-the-cut/architecture.tex) |
+| [Update cost](update-cost/README.md) | RU · How many gates or table reads can a spare persistent bit save? | [Short streams](update-cost/short.md) |
+| [Erasure](erasure/README.md) | ER · What survives injectivity, bounded mergers or noisy readout? | [Reversibility and noise](LITERATURE.md#reversibility-and-noise) |
+| [Independent-set search](independent-set-search/NOTES.md) | IS · What is the price of delayed questions when only independent sets are legal tests? | [One bit of feedback](independent-set-search/one-bit.md) |
+| [Equilibrium storage](equilibrium-storage/README.md) | ES · Which queries can a game realize, and what does independent noise cost? | [Group testing](LITERATURE.md#group-testing-and-feedback) |
+| [Algorithm first](algorithm-first/README.md) | Which exchanges can copy, which normalizations compute, and what does a projection sweep reveal? | [Algorithms and dynamics](LITERATURE.md#algorithms-and-dynamics) |
+| [Auction relaxation gaps](auction-relaxation-gaps/NOTES.md) | Equal matching-cost histograms can have different relaxation exponents. Which connectivity information is missing? | [Alternating projections](algorithm-first/off-contract/kaczmarz.md) |
+| [Queueing and scheduling](queueing-scheduling/NOTES.md) | When can a causal policy realize a capacity bound with pauses or persistent memory? | [Scheduling evidence](LITERATURE.md#scheduling) |
+| [Galactic hints](galactic-hints/SURVEY.md) | Which information-routing bounds survive changes in the model? Includes conditional transfers and finite certificates. | [The superseded seven-cycle target](LITERATURE.md#tensor-prices) |
+
+[Physical computation](physical-computation.md) treats effective simulation, universality and efficiency separately. [Five selected results](TOP5.md) is an earlier cross-section. [The review](REVIEW.md) records longer arguments for and against research priorities.
+
+## Use and maintain the map
+
+- [Results](RESULTS.md) links each registered claim to its note, its prerequisites, direct follow-ups and available checks. **Proof** means a written argument. **Exact** means a finite result. Neither label establishes novelty or independent verification.
+- [Literature](LITERATURE.md) distinguishes consequences of prior work, comparable theorems in other models and outstanding checks. It is a dated comparison.
+- The [register](../research/README.md#work-register) is the editable source for the six tracks. After changing it or the project table, run `.venv/bin/python -B complexity/index_results.py --write` from the repository root. Use `--check` to detect drift. Use `--html /tmp/complexity.html` to build a searchable local explorer with prerequisite and follow-up views.
+- To replay one result and its prerequisites use `.venv/bin/python -B research/track.py --check DT68`, substituting the desired ID. A check can be shared by a group of notes. For unregistered projects see the scripts in their folders and the [workspace checks](../check.sh).

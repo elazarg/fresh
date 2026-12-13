@@ -4,7 +4,7 @@
 
 The same family defeats tuning for a percentile objective. Among size-one arrivals alone, each stable gap has 99th percentile at least $0.46L$, while a single causal comparison policy has conditional and unconditional 99th percentiles at most 23,800 for all $L$. The proof uses the residual time in the final uninterrupted part of each long job.
 
-[Standalone proof (PDF)](gap-ratio.pdf) · [TeX source](gap-ratio.tex)
+[Standalone proof (TeX source)](gap-ratio.tex) · [TeX source](gap-ratio.tex)
 
 ## Model and workload
 

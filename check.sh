@@ -60,6 +60,7 @@ py 60  programs/update-orders/weights/check_integer_product_test.py
 py 60  programs/update-orders/weights/check.py
 py 60  programs/cofixed-points/inventory_check.py --check
 echo "complexity"
+py 30  complexity/index_results.py --check
 py 60  complexity/galactic-hints/tests/test_crossing_identity.py
 py 60  complexity/galactic-hints/experiments/amplification.py
 py 60  complexity/galactic-hints/experiments/crack.py
@@ -99,6 +100,7 @@ py 60  complexity/algorithm-first/off-contract/check_hull_rules.py
 py 60  complexity/algorithm-first/off-contract/check_greedy.py
 py 60  complexity/algorithm-first/off-contract/check_majority.py
 py 60  complexity/algorithm-first/off-contract/check_kaczmarz.py
+py 60  complexity/algorithm-first/off-contract/check_kaczmarz_quasitrees.py
 py 60  complexity/algorithm-first/off-contract/check_matching.py
 py 60  complexity/algorithm-first/off-contract/check_pivot_laws.py
 py 60  complexity/algorithm-first/off-contract/check_majority_reset.py
@@ -123,8 +125,38 @@ py 60  complexity/complexity-field-test/contest/check_gravity_seats.py
 py 60  complexity/complexity-field-test/contest/check_simple_stones.py
 py 60  complexity/complexity-field-test/primer/check_example.py
 py 60  complexity/complexity-field-test/promise/check.py
+py 60  complexity/complexity-field-test/promise/check_timing.py
+py 60  complexity/complexity-field-test/promise/check_comparisons.py
+py 60  complexity/complexity-field-test/promise/check_repetition.py
+py 60  complexity/complexity-field-test/promise/check_ordered.py
+py 60  complexity/equilibrium-storage/check_storage.py
+py 60  complexity/equilibrium-storage/check_addresses.py
+py 60  complexity/update-cost/check.py
+py 60  complexity/update-cost/check_short.py
+py 60  complexity/update-cost/check_local.py
+py 60  complexity/erasure/check.py
+py 60  complexity/erasure/check_small_width.py
+py 60  complexity/erasure/check_threshold.py
+py 90  complexity/erasure/check_wagers.py
+py 60  complexity/erasure/check_smoothing.py
+py 60  complexity/erasure/check_curve.py
+py 60  complexity/erasure/check_terminal.py
+py 60  complexity/erasure/check_er9_review.py
+py 60  complexity/erasure/check_five.py
+py 60  complexity/erasure/check_tape.py
+py 60  complexity/erasure/check_source.py
+py 60  complexity/erasure/check_audit.py
+py 60  complexity/erasure/check_order.py
+py 60  complexity/erasure/check_envelope.py
+py 60  complexity/erasure/check_sharp.py
+py 60  complexity/erasure/check_integral.py
+py 60  complexity/erasure/check_portfolio.py
 py 60  complexity/complexity-return-budgets/check.py
 py 60  complexity/independent-set-search/check.py
+py 60  complexity/independent-set-search/check_feedback.py
+py 60  complexity/independent-set-search/check_delay.py
+py 120 complexity/independent-set-search/check_stages.py
+py 60  complexity/independent-set-search/check_loads.py
 py 60  complexity/queueing-scheduling/deadlines/check.py
 py 60  complexity/princeton-algorithm-sample/check.py
 py 60  complexity/queueing-scheduling/packing/check.py
@@ -140,6 +172,33 @@ py 60  complexity/queueing-scheduling/scheduling/check_optimal_dyadic.py
 py 60  complexity/queueing-scheduling/scheduling/check_depth_quantum.py
 py 60  complexity/structural-complexity/check_collisions.py
 py 60  complexity/structural-complexity/check_contexts.py
+py 60  complexity/structural-complexity/check_calls.py
+py 60  complexity/structural-complexity/check_forgetting.py
+py 60  complexity/structural-complexity/check_exclusion.py
+py 60  complexity/structural-complexity/check_rectangles.py
+py 60  complexity/structural-complexity/check_transfer.py
+py 60  complexity/structural-complexity/check_helpers.py
+py 60  complexity/structural-complexity/check_patches.py
+py 60  complexity/structural-complexity/check_projection_rank.py
+py 60  complexity/structural-complexity/check_relational.py
+py 60  complexity/structural-complexity/check_hidden_choice.py
+py 60  complexity/structural-complexity/check_path_tests.py
+py 60  complexity/structural-complexity/check_many.py
+py 60  complexity/structural-complexity/check_prices.py
+py 60  complexity/structural-complexity/check_entropy_menus.py
+py 60  complexity/structural-complexity/check_bank_games.py
+py 60  complexity/structural-complexity/check_last_level.py
+py 60  complexity/structural-complexity/check_one_repeat.py
+py 120 complexity/structural-complexity/check_online.py
+py 60  complexity/structural-complexity/check_composition.py
+py 60  complexity/structural-complexity/expected_cost.py
+py 120 complexity/structural-complexity/attainment.py
+py 60  complexity/structural-complexity/check_accessibility.py
+py 60  complexity/structural-complexity/check_shared_budget.py
+py 60  complexity/structural-complexity/check_noisy_address.py
+py 60  complexity/structural-complexity/check_experiment_ratio.py
+py 60  complexity/structural-complexity/check_prior_gap.py
+py 60  complexity/structural-complexity/check_boolean_barriers.py
 py 60  complexity/structural-complexity/check_ordering.py
 py 60  complexity/structural-complexity/check_reservations.py
 py 60  complexity/what-crosses-the-cut/check_aggregation.py
@@ -148,6 +207,14 @@ py 60  complexity/what-crosses-the-cut/check_probes.py
 py 60  complexity/what-crosses-the-cut/check_degree.py
 py 60  complexity/what-crosses-the-cut/check_wiring.py
 echo "observation: hidden processes"
+py 60  observation/emergent-observability/tests/check.py
+py 60  observation/emergent-observability/tests/check_coins.py
+py 60  observation/emergent-observability/tests/check_memory.py
+py 60  observation/emergent-observability/tests/check_persistent.py
+py 60  observation/emergent-observability/tests/check_four.py
+py 60  observation/emergent-observability/tests/check_gap.py
+py 60  observation/emergent-observability/tests/check_ramsey.py
+py 60  observation/emergent-observability/experiments/seven.py
 py 60  observation/action-macros/action_macros_check.py
 py 60  observation/adic-observers/verify.py
 py 60  observation/action-response/check.py
@@ -197,6 +264,10 @@ py 60  time/counting-distances/verify.py
 py 60  time/counting-distances/zoom_rigidity_check.py
 py 60  time/counting-distances/scripted_distance_gap_check.py
 py 60  time/cyclic-time-reversal/arrow_check.py
+py 60  time/blind-sampling/check.py
+py 60  time/blind-sampling/check_rotation.py
+py 60  time/blind-sampling/check_contrast.py
+py 60  time/blind-sampling/check_waits.py
 py 60  time/quitting-game-bounds/quitting_punishment_rate_check.py
 py 60  time/stopping-clocks/quitting_clock_recovery_check.py
 py 60  time/cyclic-time-reversal/arrow_check.py --extended
@@ -262,7 +333,16 @@ py 60  geometry-physics/sine-euler-threshold/check.py
 py 60  geometry-physics/square-circulations/check_mesh.py
 py 60  geometry-physics/square-circulations/check_real.py
 py 60  geometry-physics/square-circulations/check_phase.py
-echo "sources: tool-proposal pilots"
+echo "sources: classification survey and tool-proposal pilots"
+py 60  research/track.py
+py 60  sources/missing-fields/check.py
+py 60  sources/missing-fields/second/check.py
+py 60  sources/missing-fields/second/check_digits.py
+py 60  sources/missing-fields/second/check_cost.py
+py 60  sources/missing-fields/second/check_growth.py
+py 60  sources/missing-fields/second/check_fixed_length.py
+py 60  sources/missing-fields/second/check_ratio.py
+py 60  sources/missing-fields/second/check_layers.py
 py 60  sources/tool-proposals/pilots-01/all_knots_check.py
 py 60  sources/tool-proposals/pilots-03/tree_check.py
 py 60  sources/tool-proposals/pilots-04/ash_check.py

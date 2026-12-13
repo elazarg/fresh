@@ -1,0 +1,214 @@
+# How the complexity results compare with the literature
+
+**Checked 13 December 2026** · [Map](README.md) · [Results by dependency](RESULTS.md) · [Earlier review](REVIEW.md)
+
+This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
+
+## What changes the assessment
+
+| Local target | Assessment | Practical consequence |
+|---|---|---|
+| [Seven-cycle bound](galactic-hints/followups/c7-ptolemy/c7_ptolemy_bound.md) | **Superseded numerical target.** The exact exponent is already in [Wang et al., Corollary 17](https://arxiv.org/pdf/2611.37796#page=21). | Retain the Ptolemy argument as a short certificate. Drop the pursuit of the numerical improvement. |
+| [ES2](equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | **Lower bound follows from earlier work.** See [Hintze et al., Theorem 3](https://arxiv.org/pdf/2411.03839#page=6). | Credit the threshold. Review the game reduction, the finite layer inequality and multiple occurrences separately. |
+| [DT2](structural-complexity/calls.md) | **Established special case in the overlapping model.** [Montanaro](https://arxiv.org/abs/1302.4207) handles general outer relations with Boolean inner relations. | Lead with the multi-answer timing obstruction, the observation rule and the interleaved comparison. |
+| [DT19–29](structural-complexity/private-coins.md) | **Close new comparison.** [Suruga](https://arxiv.org/abs/2608.04152) identifies a zero-error quantity inside an amortized bounded-error product. | A fixed independent output product is an external benchmark. DT29 allows one joint output obligation. |
+| [DT50–68](structural-complexity/README.md#which-standalone-tests-suffice) | **Different quantifiers.** Recent randomized composition bounds compare a block composition with a product of costs. | Test whether a simulation works for every caller, including arbitrary private representations, before transferring such a bound. |
+| [TM1](complexity-field-test/promise/timing.md) | **Established mechanism, stronger quantitative question.** Compatibility and transition closure are old in incomplete-machine minimization. | Focus review on realization of arbitrary monotone schedules with one-bit isolated cuts. |
+| [RU1–4](update-cost/README.md) and [ER38–47](erasure/integral.md) | **Model-sensitive comparisons.** Gate counts, cell probes and reversible state counts charge different operations. | Keep the nonuniform stream length, treatment of randomness and uniformity of asymptotic error estimates visible. |
+
+## Composition
+
+### Rereads and conditional placement
+
+[DT91](structural-complexity/last-level.md) uses the DT90
+covering upper bound. Its lower bound compares two suffixes
+beginning just before the last previously untouched routing
+level. [DT92–94](structural-complexity/one-repeat.md) encode
+quantified exact-one and not-all-equal constraints. Hardness
+of quantified Boolean constraints has an established
+[classification, Theorem 4.1](https://eccc.weizmann.ac.il/report/2005/024/download/#page=5).
+The feature to compare is the representation by requests with
+at most two possible locations, one allowed repeat, and a total
+function forcing the required order. The proofs include direct
+reductions. There has been no independent priority audit.
+
+### Entropy, feedback and capacity
+
+[DT83–84 and DT87](structural-complexity/entropy-menus.md)
+use the [guessing interpretation of min-entropy](https://arxiv.org/abs/0807.1338).
+[Alvim et al.](https://homepages.dcc.ufmg.br/~msalvim/publications/2012-CSF.pdf)
+explain why a task-specific gain can differ from whole-secret
+recovery. The local question varies the available binary menu
+and optimizes anew at every prior and budget. The quantitative
+argument to check is the uniform approximation by affine grouping
+and a short list of exceptions.
+
+[DT85–89](structural-complexity/bank-games.md) build on the
+[decision tree degree bound](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf).
+[Two-stage robust matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.12/LIPIcs.APPROX-RANDOM.2021.12.pdf#page=19)
+already uses three-dimensional matching with two scenarios.
+For three replicas we use [Döcker et al., Corollary 8.3](https://arxiv.org/pdf/2611.31145#page=33)
+from a November 2026 preprint. The feature to compare separately
+is the forced order in an unrestricted Boolean computation,
+including the repeated-choice construction and the two-replica
+closure rule. [DT90](structural-complexity/bank-memory.md)
+uses classical [binary covering code bounds](https://pure.tue.nl/ws/files/2274131/425174.pdf#page=52)
+after deriving the prediction requirement. Priority for these
+reductions and bounds in this exact model has not been established.
+
+### Where the recent composition arguments overlap
+
+[DT78](structural-complexity/many-devices.md) concerns a single
+outer task and any number of simultaneous replacements. A direct
+sum would require all component answers. [DT79](structural-complexity/branch-search.md)
+uses partial answers with deadlines and multiple legal outputs.
+Both arguments still require independent review.
+
+[DT80 and DT82](structural-complexity/prices.md) use the grouping
+construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
+Online Scheduling via Learned Weights, `6.1](https://www.andrew.cmu.edu/user/moseleyb/papers/weights.pdf).
+The online rounding obstruction and its logarithmic scale have
+precedent. Here a fixed Boolean function must force a comparable
+load even when the algorithm can look ahead and inspect arbitrary
+entries of an input table. The first read of each entry determines
+a consistent adversarial choice. Independent data bits enforce the
+reads. The upper bound is an exponential potential argument. A
+broader priority search remains open.
+
+### Four different experiments
+
+For the new helper results see [DT69](structural-complexity/patches.md)
+and [DT70](structural-complexity/graph-helper.md). The 2-CNF
+extension uses classical [majority closure](https://users.soe.ucsc.edu/~kolaitis/bio11/papers11/siamjc09.pdf#page=5).
+The linear extension uses the [span criterion for observations](what-crosses-the-cut/probes.tex).
+The comparison to assess separately is the use of these facts to
+transfer an arbitrary unique task by buying a few observations and
+applying standalone Boolean tests across private representations.
+
+[DT71](structural-complexity/affine-helper.md) replaces the
+sparse representation by the [projection rank of an almost
+affine code](https://arxiv.org/pdf/1601.01504#page=3).
+The new argument to review is the choice of conditioning set
+and the use of integral deficits to obtain a common helper
+input for sampled paths on both sides of the color split.
+
+[DT72](structural-complexity/relational-helper.md) applies the
+classical [strong amalgamation property](https://sites.math.rutgers.edu/~cherlin/Paper/HOG-MHG_I.pdf#page=32)
+to common extensions of sampled paths. With missing comparisons,
+it instead uses several hidden structures agreeing on the
+available probes. Distinguish the structural property from the
+transfer of query costs.
+
+- **A direct sum** requires every answer on independent inputs. [Jain, Klauck and Santha](https://arxiv.org/abs/1004.0105) give deterministic and randomized decision-tree results. [DT15](structural-complexity/replacement-cost.md) and [DT23](structural-complexity/rate.md) ask about the change in optimal cost when devices are replaced. The client class and the supremum matter.
+- **Block composition** asks for an outer function or relation on inner answers. [Montanaro](https://arxiv.org/abs/1302.4207) gives the deterministic Boolean-inner theorem. The [loop](structural-complexity/masked.md) retains a full path with three-valued components, and [DT1](structural-complexity/calls.md) tracks which branch times a single tree can achieve together.
+- **Comparison of experiments** asks whether one observation can simulate another across decision problems. [De Oliveira on Blackwell's theorem](https://www.sciencedirect.com/science/article/abs/pii/S0899825617302270) is a close conceptual precedent. In [DT10](structural-complexity/online.md) the caller chooses probes and may interrupt. [DT19](structural-complexity/private-coins.md) adds adversarial private rows, a common trace law and a price in maximum expected probes under exact correctness.
+- **Polynomial transfer** asks which cheap standalone tests suffice to control all joint tasks. [DT64–68](structural-complexity/conflict-core.md) use the number of available probe addresses and the helper promise. Compare the certificate argument for total functions in the [Buhrman–de Wolf survey](https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf) with [DT65](structural-complexity/helper-cube.md). There, touching an opposite leaf decreases its unread positions, but a separate argument must obtain the needed vector of tests on the replacement.
+
+### Recent query results
+
+| Source | Statement to compare | Boundary of the comparison |
+|---|---|---|
+| [Al-Dhalaan and Ben-David, 12 Jan 2026](https://arxiv.org/abs/2601.08073) | Under recursive composition of a Boolean function, the zero-error composition limit is the maximum of the bounded-error and certificate limits. | The limit takes roots as recursion depth grows. [DT21](structural-complexity/unattained.md) takes a supremum of additive differences over finite clients. |
+| [Suruga, 4 Aug 2026](https://arxiv.org/abs/2608.04152) | Expected randomized cost per copy at joint error $\varepsilon$ converges to $(1-\varepsilon)$ times the one-copy zero-error expected cost for a fixed total relation. | See the fixed-client deduction below. Do not interchange the limit and a supremum over clients. |
+| [Meiburg, 22 Oct 2026, Theorem 1.1](https://arxiv.org/pdf/2610.31638#page=1) | On some total Boolean families, bounded-error $R(f\circ g)$ is smaller than $R(f)R(g)$ by a factor of order $\log R(g)$. | This contradicts a constant-factor lower product rule. It does not contradict the deterministic Boolean result or exact expected-cost additivity for separate tasks. |
+| [Pednekar and Podder, 5 Nov 2026, Theorem 15 and Corollary 2](https://arxiv.org/pdf/2611.08574#page=15) | The preprint claims $\Omega(R(f)R(g)/\log(n+1))$ for possibly partial Boolean functions, with $n$ the outer arity. | Both claims can hold. The two logarithms use different parameters. Neither paper compares two implementations agreeing on all standalone relations. |
+| [Kothari, 2 Dec 2026, Theorem 1](https://arxiv.org/pdf/2612.04325#page=1) | The preprint gives $D(f)=O(R(f)^{2.943})$ for total Boolean functions, improving the classical cubic estimate. | The same function is evaluated under two randomness conventions. [DT57](structural-complexity/compact-lists.md) compares two deterministic devices. Its promised representations are substantive. |
+| [Dektiarev, 2 Dec 2026](https://arxiv.org/abs/2612.04697) | Ordered fooling sets yield exact costs for equality, disjointness and greater-than in adversarial half-duplex communication. | Compare the crossed inputs of [DT58](structural-complexity/rectangle-transfer.md#dt58--what-if-the-output-is-ambiguous). Communication rounds and local probes have different prices. |
+
+**A consequence for a fixed client.** Suppose A, B and the helper all use binary probes, and the helper's full reply vector determines its input. Encode each input by its whole legal reply vector. Distinct device representations with identical vectors have the same label by [DT10](structural-complexity/online.md#model). The helper assumption prevents hidden differences in legal output sets from disappearing when error is allowed. On this finite domain the allowed outputs of a fixed client $C$ form a total relation, in the sense of [Suruga's definition](https://arxiv.org/pdf/2608.04152#page=7). Every legal input has an allowed output. Under those conventions let $E_X(k,\varepsilon)$ be the maximum expected cost optimized over algorithms for $k$ independent copies using device $X$, with all answers required and joint failure at most $\varepsilon$. Applying the paper's limit separately and subtracting gives
+
+$$
+\lim_{k\to\infty}\frac{E_B(k,\varepsilon)-E_A(k,\varepsilon)}{k}
+=(1-\varepsilon)(R_B(C)-R_A(C)).
+$$
+
+Here $R_X(C)$ denotes the [DT19 zero-error price of the fixed task](structural-complexity/private-coins.md). The table uses $R$ for bounded error. This deduction from the preprint applies to binary reply vectors. Counting a multi-valued reply as one bit would change it. In [DT29](structural-complexity/shared-budget.md) the task itself may change with $k$ and one coordinate can discharge several obligations.
+
+## Streams and promises
+
+[Residual states](what-crosses-the-cut/architecture.tex) are the finite-horizon version of distinguishing states by suffixes. For partial behavior, [Villa, Kam, Brayton and Sangiovanni-Vincentelli, Theorem 2.1](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf#page=8) relate implementations to closed covers. The relevant old distinction is between compatibility of a group and a choice of groups closed under transitions. [The three-symbol example](complexity-field-test/promise/tradeoff.tex) displays it. TM1 makes position public and varies the allowed width across layers. [Du et al.](https://theoryofcomputing.org/articles/v019a010/) separate numbers of players in one-way communication for streaming applications. Their partition model supplies another reason to specify the boundary being priced.
+
+[Brody and Verbin](https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf) and [Steinberger](https://doi.org/10.1109/CCC.2013.33) study discrimination of product distributions by bounded-width programs. [TM6–10](complexity-field-test/promise/repetition.md) explicitly invoke this machinery. Here the changing words agree on a value, the machine gets fresh private coins, and the lower bound must hold against arbitrary legal words. Use [TM10](complexity-field-test/promise/ordered.md) for the improved three-state exponent $2/7$ rather than the earlier $1/4$.
+
+Two recent examples clarify why the legal future belongs in the model.
+
+* [He and Yu, 7 Dec 2026](https://arxiv.org/abs/2612.10650) study histories with equal current softmax output but different partition mass. A bounded common suffix can expose that difference. Compare [return budgets](complexity-return-budgets/return-budgets.tex), where the suffix can only repair some balances. The attention result uses approximation and a specified dictionary.
+* [Cheung, Tsai and Yen, 1 Dec 2026](https://arxiv.org/abs/2612.02143) give a one-pass DFS-tree space separation between insertion-only and turnstile streams. This is a useful stress test for the [algorithm sample](princeton-algorithm-sample/eight.tex). The output is a tree and the updates are graph operations. It does not establish the one-bit cut assertion.
+
+## Counting and representation
+
+[Projected model counting](https://arxiv.org/abs/1507.07648) counts visible assignments admitting a witness. This supplies the counting target in [degree.tex](what-crosses-the-cut/degree.tex). What needs checking in that draft is the bounded-degree encoding, the one-call reduction for exact width and the multiple calls for rounded bits. [Cheng et al.](https://arxiv.org/abs/2510.06775) use decision diagrams to simulate quantum circuits. Compare quadratic cut coordinates and retained phases. An exact count of distinct Boolean residuals at one fixed cut is a more specific question.
+
+[Hu, Kuszmaul, Liang and Zhou, 27 Nov 2026](https://arxiv.org/abs/2611.36873) obtain a redundancy lower bound for dynamic values on a fixed key set. [Blelloch et al., 6 Aug 2026](https://arxiv.org/abs/2608.06077) study dynamic dictionaries measured against gap entropy. The [update model](update-cost/README.md) prices peak fan-in-two gates with free position-specific wiring. Its hard examples use long nonuniform streams. [RU8–16](update-cost/probes.md) instead limit access to a table. Check the denominators before comparing the words “one extra bit”.
+
+[Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
+
+## Reversibility and noise
+
+[Reversible ordered branching programs](https://arxiv.org/pdf/quant-ph/0403164) and [Kıyak and Say on energy complexity](https://arxiv.org/abs/2204.06025) provide predecessors for the injectivity and merger models. [ER1–3](erasure/README.md#counting-copies) vary the machine with the horizon and allow a different merger cap at each public tick. [ER9](erasure/ER9-review.md) and [ER49](erasure/five.md) optimize the number of reversible states under ordinary width caps with terminal garbage charged. [Palazzo and Roversi, 6 Dec 2026](https://arxiv.org/abs/2612.09705) study a zero-garbage reversible programming model for bijections. Its cleanup obligation is quite different.
+
+The leading rate in [ER4](erasure/noisy.md) for the last bit is the familiar binary information expression. [Nayak's random access bound](https://arxiv.org/abs/quant-ph/9904093) gives relevant information-theoretic background. The additional obligation is to answer immediately while each update remains invertible given the current input. [ER43](erasure/integral.md) explicitly uses the [classical crossing integral](https://arxiv.org/abs/1408.1790) for a separate random walk. The proposed quantitative link to storage excess, especially the uniform estimates across scales, is where review should concentrate. Neither the crossing test nor a logical state count predicts physical heat.
+
+[ER51](erasure/small-width.md) changes the regime to a slowly growing number of states. The sum of the latest-bit prediction biases is at most $W-1$ at width $W$. Reverse the program and apply [Braverman et al., Lemma 4](https://www.math.ias.edu/files/Braverman_Rao_Raz_Yehudayoff.pdf#page=6) to the start-state indicator. The note uses random adjacent swaps and randomly shifts the schedule to approach that bound **uniformly** over ticks when $W=o(\sqrt n)$. Its two-state case separates reversible updates from a classical [random access code](https://arxiv.org/abs/0810.2937), even if we give the latter [feed-forward information](https://www.eecs.umich.edu/techreports/systems/cspl/cspl-351.pdf#page=1) in reverse order. The weight bound and the ordinary code are established ingredients.
+
+[ER52](erasure/threshold.md) splits probabilities at a cutoff before
+applying the dispersion bound to the large part and an entropy bound
+to the small part. It also constructs a walk on levels with increasing
+numbers of states. [Cohen, Doron and Goldgraber, July 2026](https://arxiv.org/abs/2607.18168)
+use branching-program weights in pseudorandom generator analysis.
+Their target is the seed length for fooling a final test. ER52 allows a
+free random program and prices simultaneous guarantees for individual
+readout times. A priority search for the sharp weak-bias regime
+remains outstanding.
+
+[Mertens and Zamir](https://www.cambridge.org/core/journals/advances-in-applied-probability/article/abs/maximal-variation-of-a-bounded-martingale/6658F899F9792EA2516A39854317B6FA)
+and [Neyman](https://arxiv.org/abs/1208.3164) give the relevant
+martingale variation background. [ER55](erasure/wagers.md)
+uses time weights, symmetric integer stakes and one initial coin.
+[ER53](erasure/scaling.md) keeps the clock independent of the bet
+to transfer guarantees at each time. Compare the simultaneous
+per-tick objective, the reversible implementation and the
+growing cap separately when checking priority.
+
+[ER59](erasure/curve-certificate.md) tests two polynomial surfaces
+directly against discrete games. The Bernstein bounds use the
+usual nonnegative partition of unity. The simultaneous treatment
+of arbitrary tick prices in the lower certificate and the
+[uniform horizon argument](erasure/long-horizon.md) are points
+for independent review. [ER61](erasure/terminal.md) uses the
+same renewal weights as ER57 with a different stopping level.
+The main comparison to check there is between one starting
+capital and affordability from every capital at the cut.
+
+## Group testing and feedback
+
+[Hintze, Krieg, Scheftelowitsch and Zhu, COLT 2025](https://proceedings.mlr.press/v291/hintze25a.html) give exact linear-regime noisy group-testing thresholds. Their [Theorems 1 and 3](https://arxiv.org/pdf/2411.03839#page=5) imply lower bounds for the all-subsets experiment by choosing a suitable fixed density. [The local deduction](equilibrium-storage/README.md#what-the-group-testing-thresholds-already-imply) spells out the quantifiers and also gives the nonadaptive comparison. Key local issues are [ES1](equilibrium-storage/README.md#es1--a-public-choice-removes-every-unwanted-law), which constrains every allowed game context, and [ES4](equilibrium-storage/README.md#es4--charging-for-repeated-uses), which bounds the number of sensitive deletions. [ES5–9](equilibrium-storage/addresses.md) measure storage before a query arrives, a different experiment.
+
+[Katona on search in rounds](https://drops.dagstuhl.de/entities/document/10.4230/DagSemProc.09281.6) is a starting point for batching. In [independent-set search](independent-set-search/NOTES.md) the graph is known, the vertex is hidden and tests must be independent sets. In [Black, Roy and Soriano, 8 Dec 2026](https://arxiv.org/abs/2612.13902), a nearest-neighbor query returns an entire point of a hidden set, with adversarial ties. Both trade adaptive rounds against total queries. The reply alphabets and reconstruction goals differ.
+
+## Algorithms and dynamics
+
+- [Cook, Filmus and Le](https://arxiv.org/abs/1208.2721) provide the comparator-circuit baseline. The [swap library](algorithm-first/swap/mixed.md) allows rules on larger alphabets and specific resources for constants and unused outputs. The [normalization embedding](algorithm-first/normalization/interior-periods.md) uses a different instruction set. Neither makes a class separation follow from a copying gadget.
+- [The Kaczmarz priority note](algorithm-first/off-contract/kaczmarz.md#evidence-and-priority) distinguishes the classical [inconsistent-system analysis](https://math.haifa.ac.il/yair/numermath1983reprint.pdf) from the proposed equality of correction rank and twice the genus of the **sweep-induced** surface. The [quasi-tree extension](algorithm-first/off-contract/kaczmarz-quasitrees.md) concerns the same response. A specialist comparison with prior cycle-space formulas remains outstanding.
+- [Cameron's spanning-tree analysis](https://arxiv.org/abs/1402.2869) supplies a low-temperature spectral precedent for [auction gaps](auction-relaxation-gaps/NOTES.md). The local comparison fixes the walk construction, changes the law producing the marginals and exhibits equal cost histograms with distinct relaxation exponents. The matrix normalization project above has different update rules.
+
+## Scheduling
+
+[Scully's 2019 question, p. 2](https://ziv.codes/scully_open_2019/scully_open_2019.pdf#page=2) asks about finite mean response across subcritical loads. The [local proof draft](queueing-scheduling/scheduling/depth-quantum.tex) gives a size-blind construction under fixed pause cost. It does not prove optimality or analyze the particular policy conjectured in that paper. [Ramakrishna, Peng and Scully, May 2026](https://arxiv.org/abs/2605.01522) derive response distributions for class-based priority with stochastic preemption costs. Distinguish a guarantee for one policy class from the existence question.
+
+[Ni and Tripathi, October 2026](https://arxiv.org/abs/2610.33923) treat dynamic inference memory and state-dependent preemption. The [local finite-cache model](queueing-scheduling/packing/cache/finite-cache.tex) constrains eviction and release timing. [Trace replay](queueing-scheduling/packing/headroom/NOTES.md) uses specified timing fits. Bounds conditional on a timing model and an input trace should stay separate from queueing theorems or direct hardware measurements.
+
+## Tensor prices
+
+[Wang, Cao, Li and Gao, 27 Nov 2026](https://arxiv.org/pdf/2611.37796#page=21) give $m-1+1/(4(m-2))$ for a unit odd cycle. At $m=7$ this is $121/20$, below the [local conditional upper bound](galactic-hints/followups/c7-ptolemy/c7_ptolemy_bound.md) of $49/8-2^{-17}$. The [8 December review](../sources/public-results-2026-12-08.md#graph-tensors--a-closed-numerical-target-and-an-open-conversion-problem) already caught this. The [finite audit](galactic-hints/followups/c7-ptolemy/AUDIT.md) concerns the rational certificate and explicitly leaves external premises unaudited.
+
+For a more recent comparison see [Bronder, 6 Dec 2026](https://arxiv.org/abs/2612.10117). A four-point metric inequality on the Petersen graph and its conditional tensor consequence are distinct claims. For the [five-site conversion question](galactic-hints/followups/price-geometry-six-points/README.md), controlling a ratio on the **same** prices is stronger than optimizing the numerator and denominator separately. An exact rank formula for either graph alone does not give that ratio.
+
+## How to update this comparison
+
+1. Start from a registered question or a specific theorem. Record the domain, quantifier over inputs, allowed output, error model, unit of cost and asymptotic parameter. For comparisons of devices, also specify whether the client is fixed before taking a limit.
+2. Check the [complexity](https://arxiv.org/list/cs.CC/recent), [algorithms](https://arxiv.org/list/cs.DS/recent) and [information theory](https://arxiv.org/list/cs.IT/recent) listings, [ECCC](https://eccc.weizmann.ac.il/) and the corresponding proceedings. Check revisions and withdrawals on the primary record. Search older work by the mathematical object as well as by the local name.
+3. Link the theorem or page, give the parameter substitution or the missing hypothesis, and update the affected note. Distinguish a result that implies the local claim from one that only shares a technique.
+4. Keep the history in the [decision log](../research/LOG.md). Update [the register](../research/README.md#work-register) only when the actual work status changes. Regenerate the index after register edits.
+
+Coverage is strongest for query composition, group testing and the specific tensor correction. All sections are selective. External statements have not been independently proof-checked here.

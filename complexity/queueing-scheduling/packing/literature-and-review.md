@@ -1,6 +1,6 @@
 # Referee notes on the batching capacity argument
 
-**Scope, 30 November 2026.** I checked the statements and proofs in the five-page working note against the sources below. The per-batch model, the examples, and the clearance argument support the stated strict-interior capacity theorem. I found a direct antecedent for the implication from clearance to stability. I did not find a source establishing the paper's particular prompt-partition LP and measured-placeholder construction for simultaneous prompt/decode batches. Priority remains unverified. [Working note](adaptive-capacity.pdf)
+**Scope, 30 November 2026.** I checked the statements and proofs in the five-page working note against the sources below. The per-batch model, the examples, and the clearance argument support the stated strict-interior capacity theorem. I found a direct antecedent for the implication from clearance to stability. I did not find a source establishing the paper's particular prompt-partition LP and measured-placeholder construction for simultaneous prompt/decode batches. Priority remains unverified. [Working note](adaptive-capacity.tex)
 
 ## Theorem-level overlap
 

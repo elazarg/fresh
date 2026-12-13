@@ -27,6 +27,14 @@ Consider an independent source with probability $1/4$ of one. Each pair is kept 
 
 The second filter uses the emitted bits internally. The observer only counts its outputs.
 
+### How many retained bits reveal the difference?
+
+Suppose the observer sees the first filter's entire keep/discard history for free and can inspect individual retained bits. For these two sources, **two inspections are necessary and sufficient** for some observable event to have different probabilities.
+
+Condition on any finite timing history and select one of its keeps using that history alone. For the independent source, the pairs are independent and $01$ and $10$ have the same probability, so the selected bit is fair. For the symmetric Markov source, complementing the entire raw path preserves its probability and every timestamp, and exchanges the two values of the selected bit. Its conditional law is fair as well. Since timing itself has the same law, even choosing which keep to inspect after seeing the history cannot distinguish the sources with one inspection.
+
+For two inspections, consider the event that the first two input pairs are both kept and both emit zero. The only raw string is $0101$. Its probability is $(3/4)^2(1/4)^2=9/256$ under independence and $(1/2)(3/8)^3=27/1024$ under the symmetric chain. This is a difference of observable laws; a single occurrence is possible under both sources. [Weighted-automata calculation](../../../programs/bit-arithmetic/experiments/fingerprint_extensions/theory_trials.json)
+
 ## Why the inversion works
 
 The stationary probabilities of 01 and 10 are each $ab/(a+b)$. Dividing their sum by two input bits gives $r_1=ab/(a+b)$. To get the second rate one needs the law of *successive emissions*, which may be separated by discarded pairs.

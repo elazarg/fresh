@@ -1,0 +1,462 @@
+# Research program · MSC2020 transfers and follow-ups
+
+[Founding survey](../sources/missing-fields/README.md) · [Second survey](../sources/missing-fields/second/README.md) · [Workspace digest](../RESEARCH.md) · [Decision log](LOG.md) · [Status tool](track.py)
+
+[Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
+
+**What if the controller can reread?** [DT91](../complexity/structural-complexity/last-level.md)
+removes the time limit from the leading memory law. [DT92–94](../complexity/structural-complexity/one-repeat.md)
+find a sharp change in feasibility with one extra unit of capacity.
+
+**What has to be remembered after computing a bit?** [DT90](../complexity/structural-complexity/bank-memory.md)
+prices the memory of earlier resource use. [DT85–89](../complexity/structural-complexity/bank-games.md)
+study the difficulty of making the choices. [DT83–84 and DT87](../complexity/structural-complexity/entropy-menus.md)
+separate exact recovery scores from the ability to answer a particular question.
+
+**What composes?** [Seven resources](../complexity/RESOURCES.md)
+and four different substitution guarantees. [DT78–79](../complexity/structural-complexity/many-devices.md)
+separate search cost from search deadlines. [DT80 and DT82](../complexity/structural-complexity/prices.md)
+separate prices fixed in advance from choices that can be
+revised as a computation runs. DT81 is the open exponent question.
+
+**When is early feedback worth more?** [IS6–7](../complexity/independent-set-search/stages.md)
+give different optimal costs to arrival schedules with equal
+total capacity. [DT76–77](../complexity/structural-complexity/path-tests.md)
+let a simulated input depend on the path taken, provided a
+standalone test can detect when a set of inputs forces one answer.
+
+**What is worth keeping for later?** [Current priorities](../complexity/FRONTIERS.md)
+pair the [delayed bit](../complexity/independent-set-search/delay.md)
+with [hidden choices](../complexity/structural-complexity/hidden-choice.md).
+The [matching example](../complexity/structural-complexity/matching-barrier.md)
+distinguishes disagreement on raw probes from disagreement that
+matters to the answer.
+
+**A cost measured in extra ticks.** [Rational certificates](../complexity/erasure/curve-certificate.md)
+place the scaled reversible prediction bias at width $\sqrt n$
+between 0.914018 and 0.915244. For $n\ge W^2$ and growing $W$,
+[ER60](../complexity/erasure/long-horizon.md) gives nearly the
+same penalty throughout, equivalent to about $0.093W^2$ extra
+ticks in the denominator. [ER61](../complexity/erasure/terminal.md)
+proves convergence to one constant as both $W$ and $n/W^2$
+diverge. A schedule for the final part of the game determines it.
+
+**Which hidden information can change during a simulation?**
+[DT72](../complexity/structural-complexity/relational-helper.md)
+handles orders and partitions even when many pairs cannot be
+compared, plus downward-closed families with arbitrary exclusions.
+
+**Why does a reversible register have a critical curve?**
+[The exact wager equivalence](../complexity/erasure/wagers.md)
+turns the cost into a fair game with integer stakes. It gives
+[a common limit](../complexity/erasure/scaling.md) at square-root
+width, [certified approximation](../complexity/erasure/scaling-upper.md)
+and [explicit bounds](../complexity/erasure/unit-starts.md).
+
+**Do dense parity constraints defeat transfer?** [DT71](../complexity/structural-complexity/affine-helper.md)
+handles every affine promise. After measuring a small set of
+shared dependencies, one legal word can meet many paths at once.
+The standalone test stays within the original depth.
+
+**How much memory goes into maintaining a prediction?** With $W$
+reversible states and $L=\ln(W/\sqrt n)$ diverging sublinearly,
+[ER52](../complexity/erasure/threshold.md) gives optimal latest-bit
+bias asymptotic to $\sqrt{2L/n}$. Near chance, reversible storage
+can exceed the information needed for the answers by a growing factor.
+
+**When can the helper be very large?** [DT69](../complexity/structural-complexity/patches.md)
+gives polynomial transfer for products of small-description
+blocks and 2-CNF constraints. [DT70](../complexity/structural-complexity/graph-helper.md)
+adds sparse parity observations. A caller can measure the constraints
+that matter even if it can never read the hidden variables.
+
+**When do yes-or-no tests suffice?** With polynomial-length
+addresses on the replacement, preserving polynomial costs for
+standalone Boolean functions preserves every unique joint output
+if the independent helper has [a short description](../complexity/structural-complexity/helper-size.md)
+or supplies [independent coordinates](../complexity/structural-complexity/helper-cube.md), even
+arbitrarily many. [DT68](../complexity/structural-complexity/conflict-core.md)
+combines them. A short projection need only preserve the constraints
+that prevent conflicting outputs. Separately, [menu sizes](../complexity/structural-complexity/menu-size.md)
+have a sharp linear threshold for a constant replacement factor.
+
+**What does a probe address buy?** Two binary devices can
+[agree on every standalone function](../complexity/structural-complexity/functions-only.md)
+while equality with an independent input costs $t$ versus
+$2^{\Theta(t)}$. [Polynomial address length](../complexity/structural-complexity/short-equality.md)
+rules out that jump for equality. A [quadratic gap](../complexity/structural-complexity/compact-lists.md)
+survives even with short addresses, polynomial private storage
+and exact agreement on every standalone search task.
+
+**How much does uniqueness buy?** With binary probes, devices
+that agree on every standalone search cost can differ
+[quadratically for a unique bit](../complexity/structural-complexity/rectangle-transfer.md) and
+[exponentially for a choice between two bits](../complexity/structural-complexity/private-paths.md).
+[DT51](../complexity/structural-complexity/forgetting.md#dt51--growing-the-alphabet-and-the-cost-together)
+bounds how much timing information a caller needs as the number
+of answers grows.
+
+**Which resources survive composition?** [DT42–44](../complexity/structural-complexity/forgetting.md) give the sharp cost of forgetting branch times and the bits needed to estimate costs. [DT45–46 and DT49](../complexity/structural-complexity/exclusion.md) test polynomial replacement with and without a bound on the number of answers. [DT47–48](../complexity/structural-complexity/commitment.md) exhibit an interaction invisible to every standalone search task.
+
+**Can a guess help compute a unique bit?** [DT39–40](../complexity/structural-complexity/defect-search.md) give a total monotone Boolean example at nine positions and prove the cutoff for ORs of disjoint ANDs. [DT38](../complexity/structural-complexity/boolean-barriers.md) narrows the search at eight. Independently, [DT37](../complexity/structural-complexity/prior-gap.md) separates the optimization orders for devices lacking symmetry.
+
+**Can noisy information be useful on its own?** [DT31](../complexity/structural-complexity/noisy-address.md) settles the intrinsic comparison on search relations. A cheap guess locates an exact certificate. [DT32–33](../complexity/structural-complexity/experiment-ratio.md) reduce the optimal relative cost under symmetry to a single-device experiment. [Exact optimizer](../complexity/structural-complexity/check_experiment_ratio.py).
+
+**What belongs to the problem itself?** [DT30–31](../complexity/structural-complexity/intrinsic.md) vary how much external information can enter the task. [DT29](../complexity/structural-complexity/shared-budget.md) separates joint budgets from independent ones. In a separate [check of the review](../complexity/erasure/five.md), five-state reversible memory has a limit neither finite bound ever attains.
+
+**How expensive is it to use a constant advantage?** [One eighth of a query](../complexity/structural-complexity/accessibility.md) is attained but requires a surrounding computation exponentially expensive in the number of probes. [Every maximizer](../complexity/structural-complexity/forced-law.md) induces the same first-question distribution on hard inputs. [Finite checks](../complexity/structural-complexity/check_accessibility.py).
+
+**Can a finite computation realize the entire price?** [DT24](../complexity/structural-complexity/attainment.md) gives a decision procedure. A final bill with two possible values suffices to test attainment. [DT25](../complexity/structural-complexity/attainment-size.md) gives a single-exponential time upper bound on explicit tables. [Decision code](../complexity/structural-complexity/attainment.py).
+
+**Can a worse device be better for every task?** [Private coins](../complexity/structural-complexity/private-coins.md) force a common distribution of simulated inputs. They can [reverse the comparison across all tasks](../complexity/structural-complexity/erasures.md). A [one-eighth surcharge](../complexity/structural-complexity/unattained.md) is approached by longer and longer computations but never attained. The [rate](../complexity/structural-complexity/rate.md) is sharp. [Exact solver](../complexity/structural-complexity/expected_cost.py).
+
+**When can one device replace another?** [Online simulation](../complexity/structural-complexity/online.md) computes the sharp extra query budget for all interleaved clients. [One bit on a polynomial-length unrestricted input](../complexity/structural-complexity/short-test.md) can expose the whole cost. [Independent replacements](../complexity/structural-complexity/replacement-cost.md) add exactly. [Converting search into a bit](../complexity/structural-complexity/unrestricted.md) is the key step. A [separate note](../complexity/physical-computation.md) explores what physical assumptions support effective computation.
+
+**Which running times survive composition?** [Full returns](../complexity/structural-complexity/calls.md) require a finite set of output deadlines. [Two loops](../complexity/structural-complexity/masked.md) take linear and quadratic time despite identical standalone worst-case and all-prior mean costs. [Partial returns](../complexity/structural-complexity/partial-return.md) need a richer description. [One preview bit](../complexity/structural-complexity/returning.md) separates even that description once a client may return to a device.
+
+**Games as storage.** [ES1–4](../complexity/equilibrium-storage/README.md) settle the noisy reconstruction order for KFOL's one-use experiments. [ES5–6](../complexity/equilibrium-storage/addresses.md) give a sharp change at one additional state when the game is an input symbol. [TM10](../complexity/complexity-field-test/promise/ordered.md) improves the three-state lower exponent to $2/7$. [ER45–46](../complexity/erasure/portfolio.md) extend the recurrence integral to vector inputs and show why different alphabets can work better together. [ER47](../complexity/erasure/switching.md) allows the weaker direction to change infinitely often.
+
+**From a crossing test to a memory cost.** [The critical schedule](../complexity/erasure/integral.md) needs order $(\ln\ln n)^{3/2}$ extra bits. [The register](../complexity/erasure/critical-register.md) attains the cost integral through the next threshold and its iterated refinements. ER44 asks for a leading constant.
+
+**Time for one bit.** [Agreeing comparisons](../complexity/complexity-field-test/promise/comparisons.md) take order $2^N/N$ pairs at two-thirds success with one bit and fresh private coins. The alphabet size is $N$. [Any fixed number of states](../complexity/complexity-field-test/promise/repetition.md) still requires superpolynomial time. [Polynomial time](../complexity/complexity-field-test/promise/amplifiers.md) needs order $\log\log N$ bits. TM9 asks for the three-state exponent.
+
+**The exact threshold and a different use of memory.** [ER38](../complexity/erasure/sharp.md) matches the necessary coefficient for regular trit supply on the two strict sides. [ER40](../complexity/erasure/endpoint.md) shows the excess diverges at equality. [Feedback and recall](../complexity/independent-set-search/feedback.md) have different prices. With one bit of feedback, [an exact formula](../complexity/independent-set-search/one-bit.md) covers every archive size.
+
+**How often can the machine recover?** [One register across many scales](../complexity/erasure/bridge.md) closes ER34. [Bounds for arbitrary schedules](../complexity/erasure/envelope.md) locate the threshold for bounded excess within constant factors. [ER39](../complexity/erasure/coefficient.md) gives a necessary coefficient above 21.6409 at quarter error.
+
+**When does information arrive?** With a free random program, [two independent jobs](../complexity/erasure/order.md) can cost a factor of order √n more states in one order. [A trit at every square](../complexity/erasure/squares.md) still costs logarithmic excess. [A criterion across scales](../complexity/erasure/scales.md) characterizes all schedules with smaller order of growth. The [binary construction](../complexity/erasure/quota.md) leaves ER7 open for a private seed.
+
+**The cost of remembering how you answered.** With opposing drifts, [half a logarithm is hidden](../complexity/erasure/hidden.md) even given the final state and the random program. An [exact report](../complexity/erasure/audit.md) costs precisely that much up to a constant with a free tape. [Nonuniform schedules](../complexity/erasure/balance.md) explain why optimizing error frequencies alone misses this obstruction.
+
+**When randomness runs out.** A [short random beginning](../complexity/erasure/prefix.md) suffices for an arbitrary fixed continuation, and probability rounding forces its length to grow. ER22 also separates uniform seeds from free programs at an explicit irrational tolerance.
+
+**Randomness from input.** [Seventeen states](../complexity/erasure/first.md) show what uniform earlier letters can buy. [A fully deterministic register](../complexity/erasure/bootstrap.md) attains iterated logarithmic overhead in the opposing-drift case. ER21 asks if the correction can be bounded. ER14 keeps the stronger pointwise requirement.
+
+**Regulating fluctuations.** [Equality with a free random tape](../complexity/erasure/equality.md) admits constant excess memory exactly when two optimal answer strategies have opposite drifts. With four letters just one tolerance in the open interval from zero to one half needs logarithmic excess. ER14 asks what happens when the tape is charged.
+
+**The cost of forgetting.** [Exact computations](../complexity/erasure/README.md) have a memory requirement for every interval. [A reversible register](../complexity/erasure/last-bit.md) with an error allowance has a sharp leading rate and a necessary logarithmic correction. The [upper bound extends to every finite question table](../complexity/erasure/flat.md). ER12 asks whether all positive rates need that correction.
+
+**Probe budgets and numbering.** [Preprocessing versus peak reads](../complexity/update-cost/advice.md) now has matching bounds up to constants. [Sharing a probe budget](../complexity/update-cost/pooled.md) changes the leading rate of success. [Exact numbering with membership queries](../complexity/update-cost/oracle-numbering.md) needs growing quantifier depth, leaving RU10 open for visible circuits.
+
+**Short streams.** With read-only table access, [one bit for one tick](../complexity/update-cost/probes.md) replaces an exponential search with one probe. In the ordinary gate model [two static problems](../complexity/update-cost/short.md) characterize when a spare bit can always be eliminated efficiently.
+
+**Extra memory and work.** [One spare bit](../complexity/update-cost/README.md) can lower peak update work exponentially. RU4 gives a sharp removal theorem. RU5 gives a conditional short-stream result.
+
+**Computation and information.** The [complexity map](../complexity/README.md) connects the projects. TM1–TM3 show how one-bit cuts can hide linear memory, which times need it, and what changes if coins can be consulted again.
+
+**XOR barriers.** The [first worst distance](../sources/missing-fields/second/thue_morse.md) encodes the Thue–Morse sequence. A countable family of tests has [jointly algebraically independent limiting distances and barriers](../sources/missing-fields/second/independence.md). Varying one probability gives [dense rational switches](../sources/missing-fields/second/switches.md).
+
+**Random clocks.** With waiting times discarded, [two exponential stages always retain a visible arrow, but three can erase it](../time/blind-sampling/gamma.md). [Mixing two safe clocks](../time/blind-sampling/mixture.md) can also erase it. The general comparison in BS10 is a test on Laplace transforms.
+
+**Fixed clocks.** [Three clocks share one arrow of time](../time/blind-sampling/README.md). The same integers can control which observers learn each parameter of [a random rotation](../time/blind-sampling/rotation.md). The [short-window calculation](../time/blind-sampling/contrast.md) improves the signal by over 125 orders of magnitude, but it remains small.
+
+**BR4, BR6 and RG4 are solved.** [Every fixed history length](../sources/missing-fields/second/fixed_length.md) has the same leading degree cost. At length two the [extra cost relative to divisor counting](../sources/missing-fields/second/surcharge.md) has a sharp asymptotic. The [experimental thresholds](../sources/missing-fields/second/ratio.md) have unbounded ratio even on planar graphs. [Four neighbors suffice and three do not](../sources/missing-fields/second/layers.md) for bounded pair threshold with unbounded readout threshold. The next questions are BR8 and RG7.
+
+**CO14 is solved.** [Eight symmetric states](../observation/emergent-observability/eight.md) suffice for the first autonomous binary observation to have nonzero memory and appear at any prescribed power. The matrices are rational, strictly positive and invertible. A [second family](../observation/emergent-observability/eight.md#keeping-all-eigenvalues-apart) even keeps the eigenvalues uniformly separated.
+
+**Start with CO18.** [Eight is minimal for the construction using disjoint groups](../observation/emergent-observability/four.md#eight-is-minimal-for-constructions-using-disjoint-groups-of-states). The [three-state classification](../observation/emergent-observability/memory.md) leaves the unrestricted symmetric invertible minimum between four and eight. A four-state example after two copies must leak information to some proper subset of inputs. With a rational eigenbasis it also needs distinct counts giving the same spectral product.
+
+**CO19 has two partial answers.** At a fixed row-distance cap the [full-degree memory bound is sharp](../observation/emergent-observability/gap.md). For readouts invariant under reordering the copies, an exponential upper bound follows by reducing to a binary alphabet. The unrestricted memory question remains open.
+
+The primary experiment is to decide finiteness for individual rational chains. Ramsey theory is the companion project because it studies the maps used in that decision. Random reconstruction and clocks are the next independent bets. Games, incentives and arithmetic have explicit return points. This register covers both surveys, while [INDEX.md](../INDEX.md) and [RESEARCH.md](../RESEARCH.md) cover earlier projects.
+
+## Work register
+
+Each ID is permanent. Follow its link for definitions, proof or experiment. The last column names the computation that exercises the entry's examples. A successful run never promotes a claim to a proof. Review scope is recorded in the decision log. Written proofs remain drafts.
+
+| ID | State | Needs | Claim or next test | Check |
+|---|---|---|---|---|
+| CO1 | proof | - | [Biased prime cycles first admit a binary readout at p−1 copies. Generic positive chains on at least three letters never do.](../sources/missing-fields/copies.md) | survey |
+| CO2 | proof | CO1 | [Classify positive symmetric rational three-state chains outside two residual families using constant configurations.](../observation/emergent-observability/NOTES.md#three-states) | chains |
+| CO3 | exact | CO2 | [Compare the classifier with exhaustive one- and two-copy tests on two rational grids. CO6 completes the six outstanding relabellings.](../observation/emergent-observability/NOTES.md#census) | chains |
+| CO4 | proof | CO2 | [Kernel divisibility excludes the first six powers of the outstanding chain. The bound grows with the kernel coefficients.](../observation/emergent-observability/NOTES.md#a-lower-bound-at-fixed-alphabet-size) | chains |
+| CO5 | exact | CO4 | [At seven copies the layer and subset-sum tests leave only size 875 up to complement.](../observation/emergent-observability/NOTES.md#the-first-outstanding-instance) | chains |
+| CO9 | exact | CO5 | [Aggregating the 128 equations by letter counts admits an integer solution. This shortcut cannot rule out size 875.](../observation/emergent-observability/NOTES.md#count-relaxation) | seven |
+| CO6 | proof | CO3,CO5,CO9 | [The two-block table satisfies all 128 constraints and all 2,187 original rows. The threshold is exactly seven.](../observation/emergent-observability/NOTES.md#seven-copies-suffice) | seven |
+| CO7 | proof | CO2 | [The three-state collision at weights one and two gives no binary readout at any power.](../observation/emergent-observability/memory.md#the-original-collision) | memory |
+| CO8 | proof | CO1 | [With a positive memory floor, mixed differences give a finite decision procedure and tolerate small uniform errors.](../observation/emergent-observability/NOTES.md#memory-floor) | chains |
+| CO10 | proof | CO4 | [A forced probability mass excludes the first nine powers for kernel (2,5,−7).](../observation/emergent-observability/NOTES.md#the-next-kernel) | chains |
+| CO11 | ready | CO6,CO10 | [Test the surviving sizes 42875 and 49049 at ten copies, or find a uniform obstruction.](../observation/emergent-observability/NOTES.md#the-next-kernel) | - |
+| CO12 | proof | CO1 | [Every finite threshold occurs on four states and on five reversible states at fixed spectrum with entries bounded below.](../observation/emergent-observability/fixed-size.md#two-chains) | coins |
+| CO13 | proof | CO12 | [Determine all output probabilities for both families by a minimal-polynomial test.](../observation/emergent-observability/fixed-size.md#the-entire-set-of-attainable-probabilities) | coins |
+| CO14 | proof | CO8,CO12 | [Every finite first appearance with nonzero memory occurs on eight symmetric invertible states. Every first bit in the family is balanced.](../observation/emergent-observability/eight.md) | eight |
+| CO15 | ready | CO6,CO12 | [Do three states or four reversible states realize arbitrarily late finite thresholds?](../observation/emergent-observability/fixed-size.md#scope-and-next-test) | - |
+| CO16 | proof | CO7 | [For strictly positive real symmetric three-state chains, persistent observations appear at one or two copies or never.](../observation/emergent-observability/memory.md#classification) | memory |
+| CO17 | proof | CO14 | [Nonintegral costs give unbounded thresholds with simple, uniformly separated spectra.](../observation/emergent-observability/eight.md#keeping-all-eigenvalues-apart) | eight |
+| CO18 | active | CO14,CO16 | [Determine the least dimension for unbounded finite thresholds on strictly positive rational symmetric invertible chains.](../observation/emergent-observability/eight.md#next-tests) | - |
+| CO19 | ready | CO8,CO14 | [Bound the best memory at onset under fixed contraction. Is exponential decay necessary?](../observation/emergent-observability/eight.md#next-tests) | - |
+| CO20 | proof | CO14,CO16 | [Four states cannot delay an observation independent of all proper subsets beyond two copies.](../observation/emergent-observability/four.md#no-late-onset-with-independence-from-proper-subsets) | four |
+| CO21 | proof | CO16 | [On four states with a rational eigenbasis, a later bit requires distinct eigenvector counts yielding one spectral product.](../observation/emergent-observability/four.md#one-spectral-count-vector-cannot-work) | four |
+| CO22 | proof | CO14 | [Eight states are necessary when the expansion uses one centered group-supported eigenvector per position.](../observation/emergent-observability/four.md#eight-is-minimal-for-constructions-using-disjoint-groups-of-states) | four |
+| CO23 | proof | CO8,CO14 | [At full degree the supremum of onset memory is the row-distance cap raised to the threshold.](../observation/emergent-observability/gap.md#a-sharp-bound-when-all-inputs-interact) | gap |
+| CO24 | proof | CO8 | [For permutation-invariant observations on any alphabet, the degree deficit is bounded by the largest binary deficit up to that length.](../observation/emergent-observability/gap.md#an-exponential-upper-bound-when-copy-order-is-irrelevant) | gap |
+| RA1 | proof | - | [Quadratic observations on noisy bits have Ramsey degree 13 at unit speed for at least four intermediate outputs.](../sources/missing-fields/ramsey.md) | survey |
+| RA2 | proof | RA1 | [Classify all integer speeds and final levels via the influence identity, including overlapping supports.](../observation/emergent-observability/ramsey.md#counting-colors) | overlap |
+| RA3 | exact | RA2 | [Verify the identity and count ordered pullback types on two overlapping eight-bit maps.](../observation/emergent-observability/ramsey.md#overlapping-example) | overlap |
+| RA4 | proof | CO8,RA2 | [Sufficiently accurate single and pair marginals force the entire quotient to be exact, uniformly in dimension.](../observation/emergent-observability/ramsey.md#an-error-gap-independent-of-dimension) | overlap |
+| RA5 | proof | RA4 | [Overlapping majorities improve the parity upper bound for every integer speed. The example is optimal from three bits to two at speed one and correlation 1/2.](../observation/emergent-observability/ramsey.md#an-error-gap-independent-of-dimension) | overlap |
+| RA6 | ready | RA5 | [Is the majority example optimal over all dimensions? Start with a single output at speed one.](../observation/emergent-observability/ramsey.md#an-error-gap-independent-of-dimension) | - |
+| LA1 | proof | - | [Random cell revelation forces a group law when at most one label remains unseen, with high probability.](../sources/missing-fields/tables.md) | survey |
+| LA2 | ready | LA1 | [Extend the elementary abelian reconstruction algorithm to unknown abelian type. Test the ambiguity of invariant factors first.](../sources/missing-fields/tables.md#why-this-might-be-a-subject) | - |
+| CL1 | proof | - | [Universal finite-clock comparison with a one-sample term forces polynomial divisibility with nonnegative quotient.](../sources/missing-fields/clocks.md) | survey |
+| CL2 | ready | CL1 | [Separate the displayed quadratic and cubic clocks by rational devices or prove universal inclusion.](../sources/missing-fields/clocks.md#the-next-problem) | - |
+| GA1 | proof | - | [Affine binary games realize the product of two symmetric groups on all their equilibria.](../sources/missing-fields/games.md) | - |
+| GA2 | numeric | GA1 | [Track five roots on three generating loops. Numerical continuation tests the example only.](../sources/missing-fields/games.md#1-two-inverse-functions) | survey |
+| GA3 | parked | GA1 | [Bound rational coefficient bit lengths while retaining regularity and logarithmic player count.](../sources/missing-fields/games.md#what-the-inverse-problem-adds) | - |
+| IN1 | proof | - | [Planar hidden circulation scales with area. In higher dimension dust can conceal failure of convexity alone.](../sources/missing-fields/holes.md) | survey |
+| IN2 | parked | IN1 | [Compare the circulation per area of an ellipse with the disk calibration.](../sources/missing-fields/holes.md#neighbors-and-tests) | - |
+| AR1 | proof | - | [Known rank reductions give linear additive local gaps, while exponential rates of powers agree.](../sources/missing-fields/arithmetic.md) | survey |
+| AR2 | parked | AR1 | [Bound or separate the rational to worst-local rank ratio on powers of a single tensor. Track the fields of definition.](../sources/missing-fields/arithmetic.md) | - |
+| BR1 | proof | - | [Two complete histories can have an arbitrarily large length gap at degree within a factor eight of the lower bound.](../sources/missing-fields/second/gaps.md) | second |
+| BR2 | proof | - | [Prescribe any finite nonempty multiset of atomic generation counts at least two with full support.](../sources/missing-fields/second/generations.md) | second |
+| BR3 | proof | BR1,BR2 | [The minimum degree for r two-stage histories has log asymptotic to log r times log log r divided by log 2.](../sources/missing-fields/second/cost.md) | cost |
+| BR4 | proof | BR3,BR6 | [The extra degree over the divisor-count minimum exceeds every polylogarithmic factor, with a sharp log asymptotic.](../sources/missing-fields/second/surcharge.md) | length |
+| BR5 | proof | BR2 | [A near-identity quadratic adds exactly one compulsory generation at either end.](../sources/missing-fields/second/extension.md) | cost |
+| BR6 | proof | BR3,BR5 | [Every fixed length at least two has the same leading degree cost for r histories.](../sources/missing-fields/second/fixed_length.md) | length |
+| BR7 | exact | BR3 | [Certify a million two-stage histories by counting divisors in an explicit interval.](../sources/missing-fields/second/cost.md) | cost |
+| BR8 | ready | BR6 | [Determine the leading cost for length equal to the ceiling of the square root of log r.](../sources/missing-fields/second/fixed_length.md) | - |
+| RG1 | proof | - | [Connected experiments have exact thresholds on trees and cycles.](../sources/missing-fields/second/regions.md) | second |
+| RG2 | exact | RG1 | [Pair separation first fails to predict the threshold on seven vertices.](../sources/missing-fields/second/regions.md) | second |
+| RG3 | proof | RG2 | [The deficit grows linearly on planar graphs, even at maximum degree three. A two-hub family has exact thresholds t+2 and 2t+2.](../sources/missing-fields/second/graph_growth.md) | growth |
+| RG4 | proof | RG3 | [Two blocks separate every matching on a planar family with readout threshold t+2 on 5t+2 vertices.](../sources/missing-fields/second/ratio.md) | ratio |
+| RG5 | proof | RG4 | [Planar two-vertex layers keep pair threshold two at maximum degree four and give an exact linear readout threshold.](../sources/missing-fields/second/layers.md) | layers |
+| RG6 | proof | RG5 | [At maximum degree three the pair threshold must diverge, at least linearly for planar graphs.](../sources/missing-fields/second/layers.md) | layers |
+| RG7 | ready | RG6 | [Is the readout to pair threshold ratio bounded on all connected graphs of maximum degree three?](../sources/missing-fields/second/layers.md) | - |
+| XB1 | proof | - | [One path minimizes the rejection profile for every mixture of binary XOR tests.](../sources/missing-fields/second/barriers.md) | second |
+| XB2 | ready | XB1 | [Can a ternary path minimize both the three-input and four-input barriers?](../sources/missing-fields/second/barriers.md) | - |
+| XB3 | proof | XB1 | [The Thue–Morse constant gives the exact first worst step by rounding. A digit substitution handles infinitely many mixtures.](../sources/missing-fields/second/thue_morse.md) | digits |
+| XB4 | proof | XB3 | [All the limiting positions and heights of this family are jointly algebraically independent.](../sources/missing-fields/second/independence.md) | digits |
+| XB5 | proof | XB3 | [Two dense sets of rational mixtures give corners and rational unique maxima respectively. An exact grid criterion resolves the corners.](../sources/missing-fields/second/switches.md) | digits |
+| XB6 | ready | XB4,XB5 | [Is there a dense set of rational mixing probabilities with jointly algebraically independent limiting positions and heights?](../sources/missing-fields/second/switches.md) | - |
+| CT1 | proof | - | [Equal-sum incidence ranks characterize recovery and a nine-player trade defeats the disjoint collision test.](../sources/missing-fields/second/coalitions.md) | second |
+| CT2 | ready | CT1 | [Can the largest weight of a recovering schedule be $o(2^n)$?](../sources/missing-fields/second/coalitions.md) | - |
+| CT3 | proof | CT1 | [A binary base admits at most two small extra weights. Two work exactly when their trailing zero counts agree.](../sources/missing-fields/second/coalitions.md) | second |
+| BS1 | proof | - | [Blind sampling intervals of a visible arrow form a finite union of positive multiple sets.](../time/blind-sampling/classification.md) | sampling |
+| BS2 | proof | BS1 | [Independent reciprocal periods and the first visible order jointly bound the number of hidden states.](../time/blind-sampling/classification.md#how-many-hidden-states) | sampling |
+| BS3 | proof | BS1,BS2 | [Prescribe every blind period and the first distinguishing order within a constant factor of the state bound for independent periods.](../time/blind-sampling/construction.md) | sampling |
+| BS4 | proof | BS3 | [Any monotone authorization rule for pooling periodic observations can be realized with a single fixed binary sensor.](../time/blind-sampling/sharing.md) | sampling |
+| BS5 | ready | BS4,BS9 | [Optimize the remaining coefficient in the best span-eight experiment under the three-clock rule.](../time/blind-sampling/contrast.md#bs5--what-remains) | - |
+| BS6 | proof | BS4 | [One angle carries a distinct parameter for each nonsingleton coalition, hidden from all moments through any prescribed degree.](../time/blind-sampling/rotation.md) | rotation |
+| BS7 | ready | BS6 | [Optimize the leading constant for power budgets at fixed coalition count and growing moment depth.](../time/blind-sampling/rotation.md) | - |
+| BS8 | exact | BS6 | [The least possible largest power is 240 in the four-parameter example with blindness through degree 18.](../time/blind-sampling/rotation.md#a-small-optimal-example) | rotation |
+| BS9 | proof | BS4 | [An exact integer generator improves the four-reading signal. The optimal rate-floor exponent is 64.](../time/blind-sampling/contrast.md) | contrast |
+| BS10 | proof | - | [Random-clock blindness implies blindness for another clock universally exactly when every Laplace transform collision persists.](../time/blind-sampling/random-waits.md) | waits |
+| BS11 | proof | BS10 | [Gamma clocks have a sharp safety threshold at shape two and an exact minimum state count for erasure.](../time/blind-sampling/gamma.md) | waits |
+| BS12 | proof | BS10,BS11 | [For an unsafe gamma clock, only integer shape multiples at the same rate always preserve blindness.](../time/blind-sampling/gamma.md) | waits |
+| BS13 | proof | BS10 | [All mixtures of two-stage clocks are safe precisely up to rate ratio 7 plus 4 times the square root of 3.](../time/blind-sampling/mixture.md) | waits |
+| BS14 | proof | BS11,BS13 | [A fair coin mixing two safe clocks erases the arrow in a fourteen-state chain.](../time/blind-sampling/mixture.md) | waits |
+| BS15 | ready | BS14 | [Determine the minimum state count for erasure by a mixture of two-stage exponential clocks.](../time/blind-sampling/mixture.md#bs15--how-many-states-does-mixing-need) | - |
+| TM1 | proof | - | [Any monotone memory schedule is realizable. Without a mandatory block, every isolated cut costs exactly one bit.](../complexity/complexity-field-test/promise/timing.md) | timing |
+| TM2 | proof | TM1 | [Fractional hitting sets characterize the state budgets for public randomness up to constants.](../complexity/complexity-field-test/promise/fractional.md) | timing |
+| TM3 | proof | TM1,TM2 | [Arbitrarily many agreeing blocks with private coins reduce to weak one-block computation within two states.](../complexity/complexity-field-test/promise/private.md) | timing |
+| TM4 | ready | TM3 | [Can constant-width table lookup on agreeing blocks use m plus a constant public seed bits? The current upper bound adds log m.](../complexity/complexity-field-test/promise/private.md) | - |
+| TM5 | proof | TM3 | [With two states and fresh coins, comparison at error e takes order ((1−e)/e)^N divided by N agreeing pairs.](../complexity/complexity-field-test/promise/comparisons.md) | comparisons |
+| TM6 | proof | TM5,TM8 | [Three states still require at least exp(Ω(N^(1/4))) agreeing comparisons for two-thirds success.](../complexity/complexity-field-test/promise/repetition.md) | repetition |
+| TM7 | proof | TM6 | [The memory in bits for polynomially many comparisons is of order log log N. Four states suffice for exp(O(√N)) pairs.](../complexity/complexity-field-test/promise/amplifiers.md) | repetition |
+| TM8 | proof | TM3 | [The deterministic one-word width gives a private repetition lower bound via a spanning tree and Steinberger’s theorem.](../complexity/complexity-field-test/promise/repetition.md#matching-the-effect-of-a-transition) | repetition |
+| TM9 | ready | TM7,TM10 | [Can three states beat exponential time, and what is the sharp exponent at each width?](../complexity/complexity-field-test/promise/amplifiers.md#the-remaining-gap) | - |
+| TM10 | proof | TM8 | [Mixing earlier inputs improves the three-state comparison lower exponent to 2/7 and gives 2/(w²−2) at fixed width w.](../complexity/complexity-field-test/promise/ordered.md) | ordered |
+| DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
+| DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
+| DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
+| DT4 | proof | DT3 | [A gap g hidden from exponential costs of base z needs at least z to the g inputs. Three replies per question attain the leading exponent.](../complexity/structural-complexity/sensitivity.md) | calls |
+| DT5 | proof | DT1 | [For binary identification questions all-prior mean measurements recover every reduced depth vector.](../complexity/structural-complexity/calls.md#dt5--when-all-priors-really-do-suffice) | calls |
+| DT6 | proof | DT2 | [Every function of a trit has the same optimal depth under both menus. Excluding one possible answer takes one probe versus n−1.](../complexity/structural-complexity/partial-return.md) | calls |
+| DT7 | proof | DT6 | [Partial deadlines give a finite complete invariant when probing one input must finish before the next begins.](../complexity/structural-complexity/partial-return.md#dt7--a-finite-test-for-using-partial-information) | calls |
+| DT8 | exact | - | [Seven inputs hide a feasible deadline vector from all optimal mean measurements.](../complexity/structural-complexity/deadlines.md) | calls |
+| DT9 | proof | DT7 | [A preview bit invisible to every single-phase test saves h−1 queries with one return to the device.](../complexity/structural-complexity/returning.md) | calls |
+| DT10 | proof | DT9 | [The least initial credit for online simulation equals the maximum extra cost of replacement over all interleaved clients.](../complexity/structural-complexity/online.md) | online |
+| DT11 | ready | DT4 | [Can binary replies achieve the sharp exponent for hiding a deadline from exponential penalties?](../complexity/structural-complexity/sensitivity.md#open-issue) | - |
+| DT12 | proof | DT9 | [If the required answer fixes every probe reply, testing each question separately suffices for arbitrary interleaving.](../complexity/structural-complexity/returning.md#dt12--a-case-where-even-unlimited-returns-are-easy) | - |
+| DT13 | proof | DT10 | [One Boolean client with a polynomial-length promised binary input exposes the entire cost of replacement.](../complexity/structural-complexity/boolean-test.md) | online |
+| DT14 | proof | DT13,DT6 | [A one-bit task attains the full gap of n−1 probes for the trit menus, with costs 3n and 2n+1.](../complexity/structural-complexity/replacement-cost.md) | online |
+| DT15 | proof | DT13 | [Replacement costs add under independent products. An unchanged helper cancels.](../complexity/structural-complexity/replacement-cost.md#dt15--additivity-and-cancellation) | online |
+| DT16 | proof | DT10,DT18 | [A single total Boolean test of polynomial length detects every positive replacement cost.](../complexity/structural-complexity/short-test.md) | composition |
+| DT17 | proof | DT14 | [Two independent parities already realize the optimal trit gap with a total Boolean task.](../complexity/structural-complexity/replacement-cost.md#dt17--two-unrestricted-parities) | online |
+| DT18 | proof | DT10 | [Adding a fixed offset to any finite search cost gives a Boolean cost. One total Boolean test per source detects every positive replacement cost.](../complexity/structural-complexity/unrestricted.md) | online |
+| DT19 | proof | DT10 | [With private coins and zero error, simulation must explain every experiment by the same distribution of source inputs. A finite linear program gives the exact supremum.](../complexity/structural-complexity/private-coins.md) | expected |
+| DT20 | proof | DT19 | [The replacement order can reverse for all callers when private coins become available and cost is measured in worst expectation.](../complexity/structural-complexity/erasures.md) | composition |
+| DT21 | proof | DT19,DT20 | [Two finite devices have replacement price 1/8, unattained by every finite client. Approaching it to within ε costs order 1/ε.](../complexity/structural-complexity/unattained.md) | composition |
+| DT22 | proof | DT19,DT21 | [At source budget r the general deficit is at most a pair-dependent constant divided by r. This order is sharp.](../complexity/structural-complexity/rate.md) | - |
+| DT23 | proof | DT19,DT15 | [Independent randomized replacement costs add even when the supremum is unattained.](../complexity/structural-complexity/rate.md#dt23--independent-prices-still-add) | - |
+| DT24 | proof | DT22 | [Finite attainment is decidable using a game with two terminal charges and rational linear inequalities.](../complexity/structural-complexity/attainment.md) | attainment |
+| DT25 | proof | DT24 | [Deciding attainment on explicit tables takes at most singly exponential time. A double exponential bounds the external menu of some attaining client.](../complexity/structural-complexity/attainment-size.md) | - |
+| DT26 | proof | DT19,DT20,DT21 | [With O(n) rows and probes, a fixed gap of 1/8 requires order F_n queries to realize fully and order 1/(ε+1/F_n) to within ε.](../complexity/structural-complexity/accessibility.md) | accessibility |
+| DT27 | proof | DT26 | [Every maximizer induces the same Fibonacci distribution of first probes under hard inputs. Its optimal budget is pinned within five queries.](../complexity/structural-complexity/forced-law.md) | accessibility |
+| DT28 | ready | DT26,DT25 | [Can the minimum attaining cost reach an exponential in the dense table bit length?](../complexity/structural-complexity/accessibility.md#what-grows-exponentially) | - |
+| DT29 | proof | DT23,DT27 | [For k copies of one fixed pair, a constant total deficit costs order k jointly and order k² separately. The Fibonacci family gives the analogous separation at exact attainment.](../complexity/structural-complexity/shared-budget.md) | shared |
+| DT30 | proof | DT29 | [Every hard external input at full advantage admits an output valid for every sign vector. The minimum external menu has order k + F_n.](../complexity/structural-complexity/intrinsic.md) | shared |
+| DT31 | proof | DT30 | [On total search relations with no external input, the eight-sign device achieves ratios arbitrarily close to 9/8. No finite task attains it.](../complexity/structural-complexity/noisy-address.md) | noisy |
+| DT32 | proof | DT31,DT20 | [For binary devices transitive within each answer, one experiment determines the sharp intrinsic ratio against erasures.](../complexity/structural-complexity/experiment-ratio.md) | experiment |
+| DT33 | proof | DT32 | [For one minority sign the reversal starts at seven positions. At three the optimum needs adaptive stopping.](../complexity/structural-complexity/experiment-ratio.md#dt33--a-threshold-and-a-genuinely-adaptive-optimum) | experiment |
+| DT34 | ready | DT32 | [Without symmetry is the minimum over pairs of row laws still the sharp ratio coefficient?](../complexity/structural-complexity/experiment-ratio.md#where-symmetry-enters) | - |
+| DT35 | ready | DT31 | [Can the eight-sign source beat the erasure device on a total Boolean function of the signs alone?](../complexity/structural-complexity/noisy-address.md#parameters-and-scope) | - |
+| DT36 | ready | DT31 | [How small can a witnessing block be and what is the limiting maximum advantage per copy?](../complexity/structural-complexity/intrinsic.md#dt31--the-intrinsic-comparison) | - |
+| DT37 | proof | DT32 | [Three probes and six rows separate the two optimization orders. Beating the lower expression requires correlations in every hard answer distribution.](../complexity/structural-complexity/prior-gap.md) | prior |
+| DT38 | proof | DT31 | [At eight positions a Boolean reversal is impossible through ten signs, for any symmetric function, or if every certificate fixes at least 5k/26 signs.](../complexity/structural-complexity/boolean-barriers.md) | defects |
+| DT39 | proof | DT33 | [The exact expected price per good literal while finding a unique defect is 1/2 + 2/m + 1/m² for a word with one minority.](../complexity/structural-complexity/defect-search.md) | defects |
+| DT40 | proof | DT39 | [The noisy device wins on a total Boolean function at nine positions. This is sharp for ORs of disjoint ANDs.](../complexity/structural-complexity/defect-search.md#comparing-the-boolean-costs) | defects |
+| DT41 | ready | DT37 | [For the six-row device can correlated signs force a ratio above the smaller bound?](../complexity/structural-complexity/prior-gap.md#when-the-smaller-bound-already-suffices) | - |
+| DT42 | proof | DT1 | [Forgetting branch times can turn T into T(T+1)/2. Among downward budget classes containing linear cost, stability forces every polynomial.](../complexity/structural-complexity/forgetting.md) | forgetting |
+| DT43 | proof | DT1 | [The worst full-path cost ratio is the least multiplicative factor matching all feasible deadline vectors.](../complexity/structural-complexity/forgetting.md#dt43--what-if-we-can-afford-a-constant-factor) | forgetting |
+| DT44 | proof | DT43 | [For fixed q answers the sharp constant-factor summary length is (q−1) log log D plus bounded terms. Growing alphabets can require exponentially many bits.](../complexity/structural-complexity/forgetting.md#dt44--how-many-bits-must-an-approximate-summary-keep) | forgetting |
+| DT45 | proof | DT7 | [With polynomially many possible answers, exclusion costs characterize polynomial replacement in every interleaved search client.](../complexity/structural-complexity/exclusion.md) | exclusion |
+| DT46 | proof | DT45,DT6 | [For single-valued clients on polynomial answer alphabets the corresponding complete tests are Boolean functions.](../complexity/structural-complexity/exclusion.md#dt46--the-answer-changes-for-single-valued-tasks) | exclusion |
+| DT47 | proof | DT45 | [Two devices tie on every standalone relation but cost 3 versus N with one lookup table. Two tagged copies also suffice.](../complexity/structural-complexity/commitment.md) | exclusion |
+| DT48 | proof | DT47 | [The separation survives binary probes and a variant charging uniform callers for writing and executing requests to finite private services.](../complexity/structural-complexity/commitment.md#dt48--charging-for-the-requests) | exclusion |
+| DT49 | proof | DT10 | [A path search permitting abandoned attempts characterizes polynomial substitution at arbitrary alphabet size.](../complexity/structural-complexity/exclusion.md#dt49--a-complete-test-with-no-alphabet-bound) | exclusion |
+| DT50 | proof | DT47,DT49 | [For a unique bit, standalone search transfer costs at most logarithmically many rounds in a monochromatic cover size.](../complexity/structural-complexity/rectangle-transfer.md) | rectangles |
+| DT51 | proof | DT44 | [One minimum-product timing profile bounds summary length by (q−1) log(1+log D) plus a single exponential in q.](../complexity/structural-complexity/forgetting.md#dt51--growing-the-alphabet-and-the-cost-together) | forgetting |
+| DT52 | proof | DT50 | [With arbitrary replies, identical standalone costs allow a sharp logarithmic gap in the answer count for equality.](../complexity/structural-complexity/gates.md#dt52--an-equality-test) | rectangles |
+| DT53 | proof | DT52 | [Protecting partial reads gives a quadratic equality gap with binary probes and constant-factor standalone transfer.](../complexity/structural-complexity/gates.md#dt53--binary-replies) | rectangles |
+| DT54 | proof | DT53 | [Allowing both bits as valid on some inputs restores an exponential gap with binary probes.](../complexity/structural-complexity/gates.md#dt54--two-permissible-outputs) | rectangles |
+| DT55 | proof | DT46,DT50 | [Identical costs of all standalone functions permit an exponential jump for equality with binary replies.](../complexity/structural-complexity/functions-only.md) | transfer |
+| DT56 | proof | DT54 | [One private path per strategy gives identical standalone costs for both binary separations, even with arbitrary jumps.](../complexity/structural-complexity/private-paths.md) | rectangles |
+| DT57 | proof | DT56,DT55 | [The exact quadratic equality gap survives polynomial addresses, polynomial storage and polynomial probe evaluation.](../complexity/structural-complexity/compact-lists.md) | transfer |
+| DT58 | proof | DT50,DT54 | [Forbidden regions control transfer for relations. Unique outputs of arbitrary range still have quadratic transfer for binary probes.](../complexity/structural-complexity/rectangle-transfer.md#dt58--what-if-the-output-is-ambiguous) | rectangles |
+| DT59 | proof | DT55 | [In the grouped example a linear equality lower bound needs nearly linear address length on the replacement.](../complexity/structural-complexity/functions-only.md#dt59--why-a-short-address-changes-this-example) | transfer |
+| DT60 | ready | DT77,DT72 | [Do arbitrary large promised helpers defeat polynomial transfer for unique bits with short B addresses?](../complexity/structural-complexity/helper-cube.md#remaining-question) | - |
+| DT61 | proof | DT59 | [Short B addresses and polynomial transfer of standalone functions imply polynomial transfer for any equality client.](../complexity/structural-complexity/short-equality.md) | transfer |
+| DT62 | proof | DT61 | [The same holds whenever individual nonconstant rows can be recognized cheaply, including sparse Boolean columns.](../complexity/structural-complexity/short-equality.md#dt62--cheap-recognition-of-individual-rows) | transfer |
+| DT63 | ready | DT66 | [Does the exact quadratic gap persist with polynomial menu sizes? Unbounded loss is possible.](../complexity/structural-complexity/menu-size.md#dt63-remains-open) | - |
+| DT64 | proof | DT62 | [For helpers with polynomial description length, short addresses and function transfer suffice for any unique output.](../complexity/structural-complexity/helper-size.md) | helpers |
+| DT65 | proof | DT64 | [An unrestricted helper bit string can be arbitrarily long. Progress counts unread positions on opposite leaves.](../complexity/structural-complexity/helper-cube.md) | helpers |
+| DT66 | proof | DT57 | [Linear menu sizes bound the replacement factor. Any unbounded monotone allowance above linear can permit unbounded loss.](../complexity/structural-complexity/menu-size.md) | helpers |
+| DT67 | proof | DT65 | [Boolean standalone tests alone suffice for DT64 and DT65 by encoding sparse disagreements.](../complexity/structural-complexity/helper-cube.md#dt67--standalone-bits-already-suffice) | helpers |
+| DT68 | proof | DT67 | [Keeping just enough of the promise to rule out conflicting paths suffices if that projection has a short description.](../complexity/structural-complexity/conflict-core.md) | helpers |
+| DT69 | proof | DT68 | [Standalone bit transfer suffices for arbitrary products of small-description blocks and 2-CNF promises.](../complexity/structural-complexity/patches.md) | patches |
+| DT70 | proof | DT69 | [Transfer also holds for sparse parity probes on hidden independent bits, including every graph of edge differences.](../complexity/structural-complexity/graph-helper.md) | patches |
+| DT71 | proof | DT70 | [All affine helper promises transfer. Integral projection ranks allow a single frozen test at the original depth.](../complexity/structural-complexity/affine-helper.md) | rank_helper |
+| DT72 | proof | DT71 | [Standalone tests transfer for hidden orders and partitions even with incomplete comparison menus, and for arbitrary downward-closed bit promises.](../complexity/structural-complexity/relational-helper.md) | relational |
+| DT73 | proof | DT69 | [A hidden choice among exponentially many products transfers with a common block partition and short descriptions per block and choice.](../complexity/structural-complexity/hidden-choice.md) | hidden_choice |
+| DT74 | proof | DT73 | [Solvers on K subpromises give a solver on their union at the sum of costs plus one source run.](../complexity/structural-complexity/hidden-choice.md#a-union-rule-with-no-common-partition) | - |
+| DT75 | proof | DT74,DT68 | [A hidden matching defeats common and sparse witnesses on a fixed source tree even though the task transfers.](../complexity/structural-complexity/matching-barrier.md) | hidden_choice |
+| DT76 | proof | DT75,DT69 | [Path-by-path agreement suffices for unions of 2-CNF promises if testing a record for a forced answer is cheap.](../complexity/structural-complexity/path-tests.md) | path_tests |
+| DT77 | proof | DT76 | [Hidden signed matchings transfer for fixed binary polynomial degree or known monotone directions on each mode.](../complexity/structural-complexity/path-tests.md#when-the-predicate-is-cheap) | path_tests |
+| DT78 | proof | DT58,DT56 | [Separate search bounds suffice for any number of independent replacements with a unique result. Timed search gives a sharp quadratic bound.](../complexity/structural-complexity/many-devices.md) | many |
+| DT79 | proof | DT42,DT7 | [Identical costs for all standalone search tasks still allow a four-label loop to rise from T to T(T+1)/2.](../complexity/structural-complexity/branch-search.md) | many |
+| DT80 | proof | - | [With d simultaneous budgets, agreement at every fixed price can lose d. Unit local replicas lower the sharp loss to order log d / log log d.](../complexity/structural-complexity/prices.md) | prices |
+| DT81 | ready | DT78,DT79 | [Can many replacements force superquadratic cost for a unique output under constant-factor standalone search transfer with binary probes?](../complexity/structural-complexity/many-devices.md#dt81--is-timing-needed-for-the-quadratic-bound) | - |
+| DT82 | proof | DT80 | [If one reply can commit C units to a resource, the worst peak grows as C log d / log(C log d) despite unit reads.](../complexity/structural-complexity/prices.md#how-much-work-must-be-committed-at-once) | prices |
+| DT83 | proof | - | [Thresholds maximize whole-input guessing and every list size at every prior and budget, yet a specified bit can require logarithmically many reads.](../complexity/structural-complexity/entropy-menus.md) | entropy_menus |
+| DT84 | proof | DT83 | [Exact one-read Shannon scores over all priors recover the binary menu without private rows. Balanced tests have sharp resolution.](../complexity/structural-complexity/entropy-menus.md#dt84--one-exact-shannon-experiment-per-proposed-split) | entropy_menus |
+| DT85 | proof | DT80 | [One parity choosing a second batch makes unit bank feasibility NP-complete with three replicas, even with unrestricted read order.](../complexity/structural-complexity/bank-games.md#dt85--one-feedback-bit) | bank_games |
+| DT86 | proof | DT85 | [With repeated feedback the placement problem is PSPACE-complete for a fixed Boolean function family and up to three replicas per bit.](../complexity/structural-complexity/bank-games.md#dt86--repeated-feedback) | bank_games |
+| DT87 | proof | DT84 | [Arbitrarily accurate inverse-polynomial Shannon agreement at every prior and depth can hide one versus linear cost with short addresses.](../complexity/structural-complexity/entropy-menus.md#dt87--near-equality-at-every-prior-and-budget) | entropy_menus |
+| DT88 | proof | DT86 | [With at most two replicas, feasible bank configurations at every node of an explicit request graph are described by positive 2-CNF.](../complexity/structural-complexity/bank-games.md#dt88--two-replicas-close-under-composition) | bank_games |
+| DT89 | proof | DT86 | [One-read capacities can force linear controller memory even when all remaining Boolean output functions at the cut agree.](../complexity/structural-complexity/bank-games.md#dt89--remembering-where-the-reads-went) | bank_games |
+| DT90 | proof | DT88,DT89,DT83 | [With limited bank reuse and optimal time, covering codes give the exact cut cost and the asymptotic peak memory rate.](../complexity/structural-complexity/bank-memory.md) | bank_games |
+| DT91 | proof | DT90 | [The peak memory rate survives every extra read permitted by the bank limits.](../complexity/structural-complexity/last-level.md) | last_level |
+| DT92 | proof | DT86,DT88 | [With two options per request, one designated bank of capacity two makes feasibility PSPACE-complete.](../complexity/structural-complexity/one-repeat.md#dt92--one-designated-bank) | one_repeat |
+| DT93 | proof | DT92 | [Allowing the controller to choose which bank to read twice also gives PSPACE-complete feasibility.](../complexity/structural-complexity/one-repeat.md#dt93--the-controller-may-choose-the-repeat) | one_repeat |
+| DT94 | proof | DT93 | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](../complexity/structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | one_repeat |
+| ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
+| ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
+| ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
+| ES4 | proof | ES3 | [Any fixed number of occurrences per experiment still requires the logarithmic factor.](../complexity/equilibrium-storage/README.md#es4--charging-for-repeated-uses) | storage |
+| ES5 | proof | ES1,TM3 | [With d+1 states and no false positives, detection of agreeing address answers never exceeds 1/d in the worst case.](../complexity/equilibrium-storage/addresses.md) | addresses |
+| ES6 | proof | ES5 | [Allowing both errors gives linear repetition time at d+1 states, proved sharp by cube containment.](../complexity/equilibrium-storage/addresses.md#es6--how-much-can-a-block-improve-the-decision) | addresses |
+| ES7 | ready | ES4 | [Can logarithmically many game occurrences per answer achieve linear query cost?](../complexity/equilibrium-storage/README.md#reproduction-and-next-question) | - |
+| ES8 | ready | ES6 | [How fast may false positives vanish while retaining linear time at minimum width?](../complexity/equilibrium-storage/addresses.md#next-question) | - |
+| ES9 | proof | ES6,TM3 | [In r agreeing words the output gap is at most one minus the r-th power of the one-word gap deficit.](../complexity/equilibrium-storage/addresses.md#a-general-consequence-for-repetition) | - |
+| RU1 | proof | - | [One spare bit lowers peak gate count from order 2^s to three on long total streams.](../complexity/update-cost/delay.md) | updates |
+| RU2 | proof | - | [Even a deterministic cache can save order 2^s/s gates.](../complexity/update-cost/cache.md) | updates |
+| RU3 | proof | RU1 | [Bounded-size updates force the extra bit to retain nearly a full bit of history for a long prefix.](../complexity/update-cost/retention.md) | updates |
+| RU4 | proof | RU1,RU2 | [Sharp worst-case gate cost of removing extra wires and extra state names together.](../complexity/update-cost/removal.md) | updates |
+| RU5 | proof | - | [A short-stream reduction from computing a certified bit gives a conditional separation from hard permutation inversion.](../complexity/update-cost/witness.md) | updates |
+| RU6 | proof | RU5 | [Short-stream bit removal is equivalent to small SAT circuits plus efficient exact numbering. Any superpolynomial gap implies PP lacks polynomial circuits.](../complexity/update-cost/short.md) | short |
+| RU7 | proof | RU6 | [A polynomial fraction of free names removes the numbering obstacle under the SAT assumption. Exponentially many empty names can still allow the SAT reduction.](../complexity/update-cost/slack.md) | short |
+| RU8 | proof | RU5 | [On short streams one spare bit replaces an exponential search by a single table probe, even against substantial preprocessing advice.](../complexity/update-cost/probes.md) | short |
+| RU9 | proof | RU8 | [Shortest remaining rows first is optimal for every discovery threshold. Whole-table advice is determined up to logarithmic additive terms.](../complexity/update-cost/search.md) | short |
+| RU10 | ready | RU6,RU7 | [Does polynomial circuit size for SAT alone imply efficient exact numbering when the membership circuit can be inspected?](../complexity/update-cost/short.md) | - |
+| RU11 | proof | RU8,RU9 | [With d missing advice bits the optimal peak number of table probes is of order 1 plus d divided by the address length.](../complexity/update-cost/advice.md) | local |
+| RU12 | proof | RU8 | [With separate sparse probe budgets, searching only the requested row is asymptotically optimal for joint success.](../complexity/update-cost/local.md) | local |
+| RU13 | proof | RU9,RU12 | [Pooling changes the logarithmic gain coefficient from one to the positive root of x = 2 times one minus exp of negative x.](../complexity/update-cost/pooled.md) | local |
+| RU14 | proof | RU6,RU7 | [In the membership-access model the required quantifier depth depends sharply on the fraction of unused names.](../complexity/update-cost/oracle-numbering.md) | local |
+| RU15 | ready | RU11,RU12 | [Find the leading worst-case advice saving when a single probe per input tick is allowed.](../complexity/update-cost/advice.md#what-remains) | - |
+| RU16 | ready | RU12 | [Can cross-row probes ever strictly increase the probability of getting all bits right under equal separate budgets?](../complexity/update-cost/local.md) | - |
+| ER1 | proof | - | [Counting copies of residuals gives all minimum state counts under local erasure caps.](../complexity/erasure/README.md#counting-copies) | erasure |
+| ER2 | proof | ER1 | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](../complexity/erasure/README.md#an-entropy-formula) | erasure |
+| ER3 | proof | ER1 | [Interval inequalities characterize all memory and erasure rates for joint copies.](../complexity/erasure/README.md#the-schedule-theorem) | erasure |
+| ER4 | proof | - | [The least feasible channel capacity gives the leading storage cost of answering one question about the latest letter.](../complexity/erasure/noisy.md) | erasure |
+| ER5 | proof | ER4 | [A reversible last-bit register with fixed error has a logarithmic correction to its leading memory cost.](../complexity/erasure/last-bit.md) | erasure |
+| ER6 | proof | ER1 | [The largest reversible widths for two, three and four ordinary states grow at Fibonacci, tribonacci and full binary rates.](../complexity/erasure/binary.md) | erasure |
+| ER7 | ready | ER5 | [Does the last-bit volume lower bound give the correct width within a constant factor with a private seed?](../complexity/erasure/last-bit.md) | - |
+| ER8 | proof | ER4,ER5,ER10 | [Every finite question table admits reversible updates with at most logarithmic overhead.](../complexity/erasure/flat.md) | erasure |
+| ER9 | proof | ER6 | [Backward recurrence gives every finite maximum for one final bit, with formulas for four, six and at least seven states.](../complexity/erasure/ER9-review.md) | extremes |
+| ER10 | proof | ER4,ER5 | [Logarithmic overhead suffices for reversible tables admitting an optimal channel with positive information variance in each row.](../complexity/erasure/feedback.md) | erasure |
+| ER11 | proof | ER4,ER5 | [A common tilted score law forces logarithmic overhead for multiple questions, including equality on six letters.](../complexity/erasure/volume.md) | erasure |
+| ER12 | ready | ER8,ER11 | [Does every positive-capacity question table require a logarithmic correction under reversible updates?](../complexity/erasure/volume.md#more-examples-and-the-remaining-gap) | - |
+| ER13 | proof | ER11 | [For equality on three letters an adaptive backward tree defeats the logarithmic gain in the counting argument.](../complexity/erasure/three.md) | erasure |
+| ER14 | ready | ER8,ER13,ER15 | [Determine the three-letter equality overhead at quarter error when all randomness must be in the initial state.](../complexity/erasure/three.md#the-remaining-question) | - |
+| ER15 | proof | ER13 | [With a free random tape, opposing drifts allow a complete reversible equality register with constant overhead.](../complexity/erasure/transport.md) | tape |
+| ER16 | proof | ER11 | [Different centered score laws with positive variances still force logarithmic overhead.](../complexity/erasure/centered.md) | tape |
+| ER17 | proof | ER15,ER16 | [Free-tape equality has a drift criterion for all alphabets and a single exceptional tolerance at four letters.](../complexity/erasure/equality.md) | tape |
+| ER18 | proof | ER15,ER17 | [Averaging over independent uniform past letters permits bounded overhead with bounded initial entropy for opposing drifts.](../complexity/erasure/source.md) | source |
+| ER19 | proof | ER18 | [A deterministic start costs at most iterated logarithmic overhead with opposing drifts and a uniform past.](../complexity/erasure/bootstrap.md) | source |
+| ER20 | proof | - | [A deterministic three-letter register needs exactly 17 states at the first saving under a uniform past.](../complexity/erasure/first.md) | source |
+| ER21 | ready | ER19 | [Is constant excess sufficient for deterministic equality registers with opposing drifts and a uniform past?](../complexity/erasure/bootstrap.md#what-the-result-leaves-open) | - |
+| ER22 | proof | ER15,ER18 | [Logarithmically many uniform trits are necessary and sufficient before an arbitrary continuation at quarter error and logarithmic excess.](../complexity/erasure/prefix.md) | source |
+| ER23 | ready | ER22 | [What is the leading coefficient for the least hidden random prefix at quarter error?](../complexity/erasure/prefix.md) | - |
+| ER24 | proof | ER22 | [Reweighting arbitrary private seeds bounds the number of initial states needed at a quadratic irrational tolerance.](../complexity/erasure/reweight.md) | audit |
+| ER25 | proof | ER24 | [Bounded-entropy schedules can pass all reweighting tests and still require the entire word.](../complexity/erasure/balance.md) | audit |
+| ER26 | proof | ER13,ER15 | [With bounded excess, half a logarithm of uncertainty about the number of larger sheets remains given the final state and all random choices.](../complexity/erasure/hidden.md) | audit |
+| ER27 | proof | ER26,ER18,ER19 | [Reporting the exact sheet count costs half a logarithm with a free random program or a uniform past and bounded initial entropy.](../complexity/erasure/audit.md) | audit |
+| ER28 | ready | ER27 | [How does the online cost change if the final count need only be recovered within a prescribed interval?](../complexity/erasure/audit.md#how-much-precision-is-worth-paying-for) | - |
+| ER29 | ready | ER24,ER25 | [How few distinct initial states can pass all the reweighting tests at the quadratic irrational tolerance?](../complexity/erasure/balance.md) | - |
+| ER30 | proof | ER5,ER15,ER31 | [Reordering independent jobs on bits and trits changes optimal width by a factor of order min(k+1, √n).](../complexity/erasure/order.md) | order |
+| ER31 | proof | ER5 | [A free random program attains the last-bit counting bound within a constant factor.](../complexity/erasure/quota.md) | order |
+| ER32 | proof | ER30 | [A trit before every square-numbered bit still costs logarithmic excess even though every prefix passes the separate count test.](../complexity/erasure/squares.md) | order |
+| ER33 | proof | ER32 | [A criterion on geometric scales characterizes all schedules with sublogarithmic excess.](../complexity/erasure/scales.md) | order |
+| ER34 | proof | ER33,ER37 | [A trit count growing as the three-quarter power of the bit count suffices for bounded excess.](../complexity/erasure/envelope.md) | envelope |
+| ER35 | proof | ER33 | [Batch timing alone realizes intermediate excesses including the square root of a logarithm and the iterated logarithm.](../complexity/erasure/scales.md#programming-the-excess-by-timing-alone) | order |
+| ER36 | proof | ER37 | [The transition to bounded excess for regular schedules occurs at √(t log log t), up to constant factors.](../complexity/erasure/envelope.md) | envelope |
+| ER37 | proof | ER32,ER15,ER30 | [For any schedule the same scale sum bounds excess from both sides with different constants in the exponential.](../complexity/erasure/envelope.md#a-scale-sum-for-arbitrary-schedules) | envelope |
+| ER38 | proof | ER36,ER39 | [The critical coefficient for regular supply is the square root of twice the tilted binary variance divided by the smaller trit drift.](../complexity/erasure/sharp.md) | sharp |
+| ER39 | proof | ER32 | [The smaller trit drift gives an explicit necessary coefficient at the threshold, above 21.6409 at quarter error.](../complexity/erasure/coefficient.md) | envelope |
+| ER40 | proof | ER38 | [At the critical coefficient itself, excess memory diverges.](../complexity/erasure/endpoint.md) | sharp |
+| ER41 | proof | ER40 | [The excess at the critical coefficient has order (ln ln n)^(3/2).](../complexity/erasure/integral.md) | integral |
+| ER42 | proof | ER41 | [The next threshold in squared trit supply has coefficient 3/2, with divergence at equality.](../complexity/erasure/critical-register.md) | integral |
+| ER43 | proof | ER42 | [On regular curves the classical crossing integral for a fair random walk also measures excess memory.](../complexity/erasure/integral.md#a-random-walk-decides-boundedness) | integral |
+| ER44 | ready | ER43 | [Can the order estimate for the excess be improved to a leading constant at the critical coefficient?](../complexity/erasure/integral.md) | - |
+| ER45 | proof | ER43,ER17 | [The recurrence integral survives simultaneous vector inputs, a variance clock and two cumulative drift sums.](../complexity/erasure/portfolio.md) | portfolio |
+| ER46 | proof | ER45 | [Alternating three-letter and five-letter inputs keeps excess bounded at a frequency where either alone fails.](../complexity/erasure/portfolio.md#er46--a-separation-at-quarter-error) | portfolio |
+| ER47 | proof | ER45 | [The smaller cumulative drift suffices even when the weaker direction switches infinitely often.](../complexity/erasure/switching.md) | portfolio |
+| ER48 | ready | ER47 | [Can the same integral cost survive plateaus longer than the central rank scale?](../complexity/erasure/switching.md#a-schedule-without-limiting-proportions) | - |
+| ER49 | proof | ER9 | [With five states neither finite bound reaches the limiting fraction. The uncertainty at least halves every three steps.](../complexity/erasure/five.md) | five |
+| ER50 | ready | ER49 | [Is the limiting fraction of reversible states at ordinary width five rational?](../complexity/erasure/five.md#what-is-left) | - |
+| ER51 | proof | ER4 | [With W reversible states and a free random program, the best guaranteed last-bit bias is asymptotic to (W−1)/n for 2 ≤ W = o(√n).](../complexity/erasure/small-width.md) | small_width |
+| ER52 | proof | ER51 | [Above square-root width, optimal reversible prediction bias is asymptotic to √(2 ln(W/√n)/n) when ln(W/√n) diverges sublinearly.](../complexity/erasure/threshold.md) | threshold |
+| ER53 | proof | ER55 | [When W/√n approaches a positive constant, √n times optimal bias converges to a continuous curve given by a supremum of finite games.](../complexity/erasure/scaling.md) | wagers |
+| ER54 | proof | ER52 | [The scaled bias at width a√n stays strictly below a for every fixed a > 0, by a finite-time dispersion bound.](../complexity/erasure/critical-width.md) | threshold |
+| ER55 | proof | ER54 | [Reversible prediction and fair bounded integer wagers have the same attainable per-tick guarantees, with an exact finite LP.](../complexity/erasure/wagers.md) | wagers |
+| ER56 | proof | ER53 | [Smoothed finite game values give convergent certified upper bounds on the critical curve.](../complexity/erasure/scaling-upper.md) | smoothing |
+| ER57 | proof | ER53 | [Random start times and a trigonometric dual bound give a cubic deficit near zero and 6/7 ≤ F(1) < 0.976.](../complexity/erasure/unit-starts.md) | smoothing |
+| ER58 | ready | ER59 | [Which nearest hundredth is correct for F(1)? The verified interval still straddles 0.915.](../complexity/erasure/curve-certificate.md#remaining-questions) | - |
+| ER59 | proof | ER56,ER57 | [Rational surfaces bound F(1) within 0.002 and give a narrow band over every smaller width factor.](../complexity/erasure/curve-certificate.md) | curve |
+| ER60 | proof | ER59 | [The correction in the denominator is about 0.093 W² extra ticks uniformly over all horizons at least W² as W grows.](../complexity/erasure/long-horizon.md) | curve |
+| ER61 | proof | ER60,ER57 | [The normalized extra time converges jointly. The cubic coefficient is determined by prices affordable from every starting capital.](../complexity/erasure/terminal.md) | terminal |
+| ER62 | ready | ER61 | [Does a final schedule of length O(W²) attain the full limiting excess at each width?](../complexity/erasure/terminal.md#what-remains) | - |
+| IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
+| IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
+| IS3 | ready | IS7 | [How do staggered arrivals change query cost when the number of instruction bits grows with adaptive depth?](../complexity/independent-set-search/stages.md#what-remains) | - |
+| IS4 | proof | IS2 | [One delayed feedback bit has an exact price. Splitting a part can beat every whole-part first batch.](../complexity/independent-set-search/delay.md) | delayed |
+| IS5 | proof | IS4 | [Without an archive a delay of about 29 percent of adaptive depth costs only bounded extra work.](../complexity/independent-set-search/delay.md#how-long-is-waiting-almost-free) | delayed |
+| IS6 | proof | IS5,IS1 | [For a fixed number of feedback bits and linear total delay, prefix capacities determine the cost within bounded error.](../complexity/independent-set-search/stages.md) | stages |
+| IS7 | exact | IS6 | [Of 101 equal-capacity schedules at adaptive depth 600, the unique best arrivals are 118 and 241.](../complexity/independent-set-search/stages.md#an-exact-comparison-at-depth-600) | loads |
+
+## How to work here
+
+Run these commands from the repository root. The first validates the register and shows the current queue. The second includes deferred work and finished results. The third runs the computations for one track and its dependencies. Replace `CO` by a single ID or `all` to change the scope.
+
+~~~sh
+.venv/bin/python -B research/track.py
+.venv/bin/python -B research/track.py --all
+.venv/bin/python -B research/track.py --check CO
+~~~
+
+* Use the register above as the single editable queue. `active` marks the current priority, `ready` another available problem, `parked` a deliberate deferral. Use `blocked` for an unresolved dependency. A priority does not imply a background process.
+* `proof` points to a written argument, `exact` to a finite exact computation, `numeric` to numerical evidence and `refuted` to a counterexample. Record a false conjecture and the counterexample together. A refuted premise cannot justify a downstream proof. Preserve the original ID when closing a question. Split off a new ID if the result covers only a subcase.
+* A contributor taking a task marks it active and records scope in [LOG.md](LOG.md). On handoff add the result, assumptions, failed approaches, reproduction command and next decision. Keep large derivations with the topic. Link from the register and update the digest for substantial results.
+* Give new experiments deterministic inputs or seeds. Keep example checks separate from general proofs. Register new scripts in `track.py` and the workspace `check.sh`. The `survey` check replays the PDF inventory and seven baseline examples. The `second` check covers the four later proposals, with `cost` and `length` for branching and `growth`, `ratio` and `layers` for graphs.
+* For CO18 and CO19 separate the first nonconstant readout from the first one with memory. Record the actual gap at onset. A sequence of larger thresholds with no proof of finiteness belongs under lower bounds.

@@ -4,7 +4,7 @@ Each query on a pool of labeled items returns the parity of the number of same-g
 
 **Construction.** Let $\alpha=\log_2 3$. There is an explicit batch with exactly $n-1$ appearances of each item and $O(n^2/b^{2-\alpha})$ queries. For $n=2^h+1$ and $b\ge n-1$, it uses exactly $3^h$ queries. With unrestricted pools this gives $O(n^{1.585})$ queries for all $n$. The best bound here without the exact appearance constraint is $\Theta(n^2/b)$.
 
-The cube separating family is the published tensor power of the binary $[3,2,2]$ intersecting code. Cohen and Lempel give this family in Example 5 and credit Miklós. The [six- and 19-item constructions](partition-codes.md) improve the query bounds at the same exact appearance budget. Priority for this partition-recovery application remains unverified. [Cohen and Lempel](https://doi.org/10.1016/0012-365X(85)90190-6) · [Miklós](https://doi.org/10.1016/0166-218X(84)90018-0)
+The cube separating family is the published tensor power of the binary $[3,2,2]$ intersecting code. Cohen and Lempel give this family in Example 5 and credit Miklós. The [six-, ten- and 19-item constructions](partition-codes.md) improve the query bounds at the same exact appearance budget. Priority for this partition-recovery application remains unverified. [Cohen and Lempel](https://doi.org/10.1016/0012-365X(85)90190-6) · [Miklós](https://doi.org/10.1016/0166-218X(84)90018-0)
 
 ## The cube with one anchor
 

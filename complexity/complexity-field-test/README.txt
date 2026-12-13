@@ -1,6 +1,9 @@
 Start with primer/what-must-an-algorithm-remember.pdf (2 pages).
 field-notes.pdf has the full field report, proofs and limits (5 pages).
 promise/tradeoff.pdf gives the exploratory result on incompatible local optima (3 pages).
+The follow-up starts at promise/timing.md and continues in promise/fractional.md
+and promise/private.md. Run promise/check_timing.py with the repository's Python
+environment for the additional checks.
 
 The original commitments and numerical forecasts are plain files:
   protocol.txt              bf2a34febf58d04a999f3596d3bc67ac3df3e9583ee17c2f18a4e1b6121aed41

@@ -1,5 +1,613 @@
 # Mathematical search notes
 
+## 13 December 2026 · Testing a device one bit at a time
+
+**When do yes-or-no tests suffice?** With polynomial-length
+addresses on the replacement, preserving polynomial costs for
+standalone Boolean functions preserves every unique joint output
+if the independent helper has [a short description](complexity/structural-complexity/helper-size.md)
+or supplies [independent coordinates](complexity/structural-complexity/helper-cube.md), even
+arbitrarily many. [DT68](complexity/structural-complexity/conflict-core.md)
+combines them. A short projection need only preserve the constraints
+that prevent conflicting outputs. Separately, [menu sizes](complexity/structural-complexity/menu-size.md)
+have a sharp linear threshold for a constant replacement factor.
+
+An input formed by taking the majority reply to each probe can
+violate the helper's promise. It can still define an unambiguous
+standalone function if every pair of short runs has a common real
+witness. Sampling a few real helpers then gives a test that settles
+many of the remaining inputs at once. For a full cube of independent
+bits a different argument counts the unread coordinates on surviving
+leaves. The unresolved case combines a large private input with
+restrictions on its possible bit strings.
+
+## 13 December 2026 · The cost hidden in an address
+
+**What does a probe address buy?** Two binary devices can
+[agree on every standalone function](complexity/structural-complexity/functions-only.md)
+while equality with an independent input costs $t$ versus
+$2^{\Theta(t)}$. [Polynomial address length](complexity/structural-complexity/short-equality.md)
+rules out that jump for equality. A [quadratic gap](complexity/structural-complexity/compact-lists.md)
+survives even with short addresses, polynomial private storage
+and exact agreement on every standalone search task.
+
+The address counts because it bounds how many different histories
+of a given length the replacement device can exhibit across **all**
+algorithms. A small enough collection lets us find one function
+that makes progress on every large set of surviving candidates.
+The proof counts reads, allowing unlimited local work to find
+this function.
+
+## 13 December 2026 · Asking for one bit
+
+**How much does uniqueness buy?** With binary probes, devices
+that agree on every standalone search cost can differ
+[quadratically for a unique bit](complexity/structural-complexity/rectangle-transfer.md) and
+[exponentially for a choice between two bits](complexity/structural-complexity/private-paths.md).
+[DT51](complexity/structural-complexity/forgetting.md#dt51--growing-the-alphabet-and-the-cost-together)
+bounds how much timing information a caller needs as the number
+of answers grows.
+
+The unique bit forces two runs that meet at the same pair of inputs
+to agree. This lets the caller discard a constant fraction of the
+remaining candidate rectangles per round. With a choice of valid
+bits that inference can fail. [The equality example](complexity/structural-complexity/gates.md)
+also shows why a count of probes without a bound on their reply
+sizes can miss the cost of this inference.
+
+## 13 December 2026 · How much can a caller forget?
+
+[DT42–44](complexity/structural-complexity/forgetting.md)
+show how a cost class can emerge from a requirement on what
+information can be hidden. For full returned paths through
+independent calls, losing all branch timings except each
+worst case turns an optimum $T$ into at most $T(T+1)/2$.
+The smallest downward-closed class of budgets containing linear
+work and stable under that loss consists of polynomial bounds.
+For a fixed factor and $q$ answers, a summary needs just
+$(q-1)\log_2\log_2 D+O(1)$ bits at standalone cap $D$.
+The error factor survives arbitrary depth.
+
+[DT45–49](complexity/structural-complexity/exclusion.md)
+ask what changes when the caller can consult other inputs
+before committing. For polynomially many possible answers,
+the cost of excluding one candidate from any specified subset
+characterizes preservation of polynomial query cost. At larger
+alphabet sizes [two devices agree on every standalone relation](complexity/structural-complexity/commitment.md)
+but can cost three versus $N$ when paired with a lookup table.
+The operation separating them is the ability to retain the
+same row across an intervening lookup.
+
+These are results about resource accounting and access to
+finite devices. The serial version has polynomial versus
+exponential work in the address width of a supplied memory.
+The input representation and who may inspect it are essential.
+
+## 13 December 2026 · Finding a false literal and choosing a prior
+
+[DT39–40](complexity/structural-complexity/defect-search.md) give
+a total monotone Boolean function where a device slower at reading
+the individual signs is faster overall. Ask whether any of five groups
+of 48 signs consists entirely of ones. Every input is allowed and
+the output is a single bit. A word with one minority among nine
+positions beats a word with one blank and one answer. At eight
+positions the blank device wins on **every** OR of disjoint ANDs.
+[DT38](complexity/structural-complexity/boolean-barriers.md) rules
+out other simple eight-position witnesses.
+
+The critical cost is how much work falls on each good literal while
+searching for one defect. Exact optimization on two possible defect
+locations gives $1/2+2/m+1/m^2$ for a word of length $m$. The same
+priority order is optimal for every pair simultaneously.
+
+[DT37](complexity/structural-complexity/prior-gap.md) separates the
+two optimizations in the asymmetric device comparison. The smaller
+bound suffices whenever some hard distribution has independent
+answer signs. Whether correlations can force a larger ratio remains
+open even for the six-row example.
+
+## 13 December 2026 · A guess can locate a proof
+
+[DT31](complexity/structural-complexity/noisy-address.md) answers
+the intrinsic comparison. Each source word has one minority position
+among eight. One read never certifies its majority, and the replacement
+wins on the sign itself. Yet on search tasks involving only the majority
+signs the replacement can cost almost $9/8$ as much. Every input is
+legal. Every output must be correct.
+
+The first probes point to a record that either accepts or claims the
+guessed address is far from the true one. A false claim can be refuted
+by finding one bad split in a tree of counts. On hard inputs the records
+are honest, so the replacement has to find a genuinely close address.
+The construction spends exponentially many devices on the records.
+Whether a single uniquely determined bit can witness the reversal
+remains open.
+
+[DT32–33](complexity/structural-complexity/experiment-ratio.md)
+compute the sharp ratio against erasures for binary sources whose
+hidden arrangements within each answer are related by symmetry.
+The decisive experiment maximizes the total variation between its
+two transcript laws divided by its **cheaper** expected cost.
+For a single minority position the reversal begins at length seven.
+At length three the best experiment sometimes stops after a guess.
+
+## 13 December 2026 · What belongs to the problem itself?
+
+[The standing question](complexity/structural-complexity/intrinsic.md)
+asks how much work goes into creating the circumstances in which
+a useful distinction can be exploited. Try removing the client's
+external data entirely. For the Fibonacci devices, **no relation
+on any number of answer signs** attains the full replacement price.
+With external data, every hard input at full price admits an output
+valid for all signs. Finding one can still be expensive.
+
+[DT29](complexity/structural-complexity/shared-budget.md) answers
+the [review's](complexity/REVIEW.md) budget question. With $k$
+copies of the same 16-row source and four-row replacement, getting
+within a hundredth of a query of the total price costs order $k$
+jointly versus order $k^2$ separately. The price adds. The cost
+of using it can be shared.
+
+In a separate [reversible memory calculation](complexity/erasure/five.md)
+the five-state lower bound stands still from depth 45 through 97,
+then improves three times in succession. At every finite depth
+it must eventually improve again. The proof also bounds the limit
+to 17 decimal places.
+
+## 13 December 2026 · The cost of using an advantage
+
+[DT26](complexity/structural-complexity/accessibility.md)
+exhibits a constant advantage that is attained but costs
+exponentially many queries to use fully. A source with $O(n)$
+rows and questions has a fixed price of $1/8$ against a
+four-row replacement. Its own answer takes at most three
+queries. For any finite client, getting within $\varepsilon$
+of the price requires source budget of order
+$1/(\varepsilon+1/F_n)$, where $F_n$ is Fibonacci, and a
+four-address task meets this order.
+
+[DT27](complexity/structural-complexity/forced-law.md) explains
+the scale. On a hard input distribution every exact maximizer
+must ask its first question with the same column probabilities.
+Only exponentially rare columns can certify the answer. A
+replacement can otherwise supply a plausible sign and restart
+if necessary. At $n=32$, 99% of the advantage is available
+under 4,805 probes. The last percent raises the minimum to
+over 136 million. Every algorithm here must always be correct.
+The source table has quadratic bit length in $n$, so the
+lower bound in dense encoding is stretched exponential.
+
+## 13 December 2026 · When a finite computation reaches the bound
+
+[DT24](complexity/structural-complexity/attainment.md) decides
+whether a finite zero-error randomized computation realizes
+the full cost of replacing one device by another. The
+[implementation](complexity/structural-complexity/attainment.py)
+recovers both the price and the failure of attainment in
+the eight-sign example below.
+
+The key observation is that we can replace any finite range
+of bills with a lottery between two amounts preserving each
+bill in expectation. The replacement can use the sign of
+the bill to choose how to verify a reply. Accounting for that
+last use of information gives a linear comparison with an
+explicit tie rule. [DT25](complexity/structural-complexity/attainment-size.md)
+bounds the decision time and the size of the external menu.
+How long the smallest maximizing computation must actually
+run is still open.
+
+## 13 December 2026 · The cost of a private question
+
+A machine holds eight signs, exactly one of them different.
+Its answer is the majority. Another holds that answer alongside
+a blank, in random-access positions of unknown order. The second
+can replace the first for **every** deterministic computation
+without increasing the worst-case query count. It also gives
+the answer more cheaply with private coins. Yet replacing the
+first can [cost up to one eighth of a query](complexity/structural-complexity/unattained.md)
+in worst expected cost, even with zero error. No finite
+computation attains that price. Within $\varepsilon$ takes
+order $1/\varepsilon$ queries, the [sharp general rate](complexity/structural-complexity/rate.md).
+
+[The simulation criterion](complexity/structural-complexity/private-coins.md)
+explains why. A deterministic simulator can wait to see the
+question before deciding which input would explain the reply.
+A randomized caller can enforce agreement with one distribution
+of inputs across all its possible experiments. An [exact linear
+program](complexity/structural-complexity/expected_cost.py)
+independently recovers the price. [Erasure devices](complexity/structural-complexity/erasures.md)
+can reverse order across every caller.
+
+The deterministic size question is also resolved.
+[A row and a checksum](complexity/structural-complexity/short-test.md)
+suffice to compress conversations before turning them into a
+single total Boolean test of polynomial length.
+
+## 13 December 2026 · The exact price of replacing a device
+
+A computation can ask a question, work on unrelated data, then
+come back with a different question. [DT10](complexity/structural-complexity/online.md)
+characterizes replacement in *all* such computations. To spend
+at most $k$ extra probes, it is necessary and sufficient to be
+able to simulate each successive request while staying within
+$k$ of the original bill at every prefix. A simulator may invent
+replies so long as the whole conversation remains possible for
+the true answer.
+
+Even [one Boolean task](complexity/structural-complexity/boolean-test.md)
+with a promised auxiliary input can force the full price.
+[A reduction from search](complexity/structural-complexity/unrestricted.md)
+removes the promise. [Compressing the transcript](complexity/structural-complexity/short-test.md)
+keeps the number of bits polynomial. [Two ordinary parities](complexity/structural-complexity/replacement-cost.md#dt17--two-unrestricted-parities)
+suffice for the trit example.
+[Independent substitutions](complexity/structural-complexity/replacement-cost.md)
+add exactly. A separate [physics note](complexity/physical-computation.md)
+asks when a finite experiment admits an effective prediction.
+
+## 13 December 2026 · When a caller can return
+
+Two exact query problems solve the same three-answer task on
+the same inputs. They differ by one available yes/no question.
+The optimal mean cost agrees for every prior, even with
+exponential penalties through any prescribed fixed base.
+The ordinary worst case agrees too. Yet the same [stopping
+loop](complexity/structural-complexity/masked.md) takes linear
+time on one and quadratic time on the other.
+
+For [calls that return a whole path](complexity/structural-complexity/calls.md),
+the complete description is a set of jointly feasible deadlines
+for the possible answers. With two answers it collapses to
+the ordinary worst case. When [partial knowledge](complexity/structural-complexity/partial-return.md)
+can suffice, even knowing the cost of every function of an answer
+can miss a one-query way to exclude a possibility.
+
+[A single preview bit](complexity/structural-complexity/returning.md)
+leaves every two-phase cost unchanged. Let the caller return
+to the first device after asking something of the second and
+the optimum falls from $4h$ to $3h+1$. The preview tells the
+caller which question will be expensive. [DT10](complexity/structural-complexity/online.md) now gives
+a finite test for unrestricted interleaving.
+
+## 13 December 2026 · How much of a game can you read?
+
+**Noisy reconstruction.** One public choice filters KFOL's
+grid packing to the selected points plus a fixed fallback.
+[Every one-use experiment](complexity/equilibrium-storage/README.md)
+then tests a pool of the stored bits or gives a constant. With
+independent flips, even adaptive reconstruction needs order
+$d\ln d$ answers for $d$ grid bits. This proves the logarithmic
+factor necessary for worst-case precision over all games.
+
+**Addressing a bit.** Read the game first and the point address
+second. Repeat with changing games and addresses agreeing on
+the answer. With fresh private coins and $d+1$ states, [allowing
+both errors](complexity/equilibrium-storage/addresses.md) gives
+linear time for two-thirds success. Forbidding false positives
+limits worst-case detection to $1/d$ forever. One more state
+restores linear time. For [ordered comparisons](complexity/complexity-field-test/promise/ordered.md)
+mixing earlier symbols raises the three-state lower exponent to
+$2/7$. The sharp exponent remains open.
+
+**Reversible storage.** A whole game can also be read as one
+fixed-size vector in a [reversible register](complexity/erasure/portfolio.md)
+with a free random program. The recurrence test uses cumulative
+variance. At a common frequency, alternating three-letter and
+five-letter equality requests keeps the excess bounded while
+either alphabet on its own leaves unbounded excess. Under regular
+supply the [smaller cumulative drift](complexity/erasure/switching.md)
+decides the cost even when the weaker side changes infinitely often.
+
+## 13 December 2026 · Repetition and the price of regulating fluctuations
+
+**How much can repetition replace?** A machine reads pairs
+of symbols from an alphabet of size $N$. The pairs can change
+each time, provided all comparisons have the same answer.
+With fresh private coins, [any fixed number of states](complexity/complexity-field-test/promise/repetition.md)
+needs superpolynomially many pairs for two-thirds success.
+The proof reduces the general problem of repeating a Boolean
+function to Steinberger’s theorem on distinguishing product
+distributions. [Four states](complexity/complexity-field-test/promise/amplifiers.md)
+suffice for $\exp(O(\sqrt N))$ pairs. Polynomial time requires
+and suffices to have order $\log\log N$ bits.
+
+**How often must a register correct itself?** For the reversible
+two-job machine below with free random programs, [the cost at
+the threshold](complexity/erasure/integral.md) is of order
+$(\ln\ln n)^{3/2}$ extra bits. On regular schedules near it,
+the classical Erdős–Feller–Kolmogorov–Petrowsky integral decides
+whether a separate random walk crosses a boundary infinitely
+often. The register proofs give a quantitative interpretation
+of the same integral. Up to constant factors its growth measures
+the accumulated cost of [steering the register](complexity/erasure/critical-register.md).
+
+## 13 December 2026 · Three prices of using information
+
+**Regulating fluctuations.** In the reversible two-job model with
+free access to a random program, suppose the number of trits through
+bit $t$ equals $A\sqrt{t\ln\ln(e^e+t)}+O(1)$. Bounded excess memory
+is possible [strictly above](complexity/erasure/sharp.md) the ratio
+of $\sqrt{2v}$ to the weaker inward trit drift. Here $v$ is the
+variance of the tilted bit score. [Equality still costs unbounded
+excess](complexity/erasure/endpoint.md). At quarter error on both
+jobs the critical ratio is approximately 21.640936365.
+
+**Acting on an answer or remembering it.** In deterministic
+independent-set search, a bit choosing the next batch and a bit
+saved for decoding have [different test savings](complexity/independent-set-search/feedback.md).
+[One feedback bit](complexity/independent-set-search/one-bit.md)
+admits an exact formula for every archive size. A 16-vertex
+example takes ten tests without feedback, seven with the feedback
+bit and six with an additional bit saved only for decoding.
+
+**Time for confidence.** A one-bit machine with fresh private
+coins sees pairs of symbols from an alphabet of size $N$. Every
+comparison gives the same answer, but the pairs can all differ.
+[Reaching two-thirds success](complexity/complexity-field-test/promise/comparisons.md)
+requires and suffices to have order $2^N/N$ pairs, even with
+public time and arbitrary precision in the transition laws.
+
+## 13 December 2026 · When a sparse second computation suffices
+
+A reversible register reports the latest bit or answers an equality
+question about a three-letter input. It may consult a random program
+for free. Each fixed request must meet its error bound. To keep
+memory within a constant of the linear information cost, the
+[threshold for the number of three-letter inputs](complexity/erasure/envelope.md)
+through bit $t$ is of order $\sqrt{t\ln\ln t}$ for regular
+schedules. In particular the three-quarter power suffices.
+The bounds for arbitrary schedules sum the effects at geometric
+scales with different constants inside the exponentials.
+
+[One register across many scales](complexity/erasure/bridge.md)
+can steer unusually heavy and light slots by changing the chance
+of binary error. Balancing the changes cancels their first-order
+cost. At quarter error [the slower direction of correction](complexity/erasure/coefficient.md)
+forces a necessary coefficient above 21.6409. The later [endpoint argument](complexity/erasure/endpoint.md)
+shows that equality is insufficient.
+
+## 13 December 2026 · The timing of independent inputs sets the memory cost
+
+Hold both jobs fixed. One reports the latest bit. The other
+tests the latest three-letter input against a name. Allow a
+quarter error on every fixed request, injective updates given
+the letter, and free consultation of a random program. Take
+$n=4^J$ bits and $\sqrt n$ three-letter inputs. Measure memory
+in bits above the sum of the linear information costs.
+
+* [All three-letter inputs first](complexity/erasure/order.md)
+  need bounded excess. The reverse order costs
+  $\tfrac12\log_2 n+O(1)$ extra bits.
+* [One before every square-numbered bit](complexity/erasure/squares.md)
+  costs logarithmic excess even though every prefix separately
+  has enough of them for a cheap rearrangement.
+* [Choosing when batches arrive](complexity/erasure/scales.md#programming-the-excess-by-timing-alone)
+  realizes intermediate costs with the same lengths. Each batch
+  brings the cumulative number of three-letter inputs up to the
+  square root of the next milestone's bit count. The excess grows
+  in proportion to the number of batches, up to additive constants.
+
+[ER33](complexity/erasure/scales.md) characterizes all schedules
+with sublogarithmic excess. The [standalone binary result](complexity/erasure/quota.md)
+also closes the gap up to constant factors in state count for
+free programs. ER7 keeps the private-seed question separate.
+
+## 13 December 2026 · The price of a question about the machine itself
+
+In three-letter equality at quarter error, count the ticks when
+the chosen register would answer yes to two of the three questions.
+With a free random program, operation within a constant of the
+leading rate [hides half a logarithm](complexity/erasure/hidden.md)
+of this count from an observer who has the final state and the entire
+program. This is an entropy statement on uniform inputs. Requiring
+an [exact retrospective answer](complexity/erasure/audit.md) on
+every input costs precisely that much up to a constant. ER28 asks
+about a less precise report.
+
+[Reweighting private seeds](complexity/erasure/reweight.md) also
+extends the arithmetic obstruction to nonuniform choices. Yet
+[one balanced family](complexity/erasure/balance.md) meets the
+answer requirements with bounded seed entropy and passes all the
+reweighting tests while requiring storage of the entire input.
+The amount of history needed for optimal performance with a
+private seed and arbitrary pasts remains open.
+
+## 13 December 2026 · A precision cost when randomness runs out
+
+For three letters at quarter error, [a random beginning](complexity/erasure/prefix.md)
+of order $\log n$ letters is necessary and sufficient to stay
+within logarithmic overhead on every fixed continuation. With
+$N$ equally likely beginnings, each error rate is a multiple
+of $1/N$. Rounding down can force extra information to be stored
+on every tick. At tolerance $\sqrt5-2$, **every uniform initial
+state distribution** costs logarithmic overhead while a free
+random program needs only constant overhead. The proof does not
+cover unrestricted initial probabilities.
+
+## 13 December 2026 · Can yesterday's input replace today's random tape?
+
+A reversible register gets three letters and a question about
+the most recent one. With a deterministic start and quarter
+error it needs [exactly 17 states](complexity/erasure/first.md)
+when the earlier letters are independent and uniform. It needs
+27 if every past must work. In both experiments the current
+letter, question and query time are arbitrary.
+
+For long streams and opposing drifts, [one initial draw of bounded
+entropy](complexity/erasure/source.md) gives constant excess over
+the information rate under the uniform-past guarantee. A
+[fully deterministic machine](complexity/erasure/bootstrap.md)
+can use its state after a short prefix to start the remaining
+block. The overhead is at most an iterated logarithm. At the
+isolated four-letter tolerance a logarithmic term is necessary
+even under this source assumption. ER21 asks whether the cost
+of joining blocks can be eliminated. ER14 keeps arbitrary pasts.
+
+## 13 December 2026 · Can the machine cancel its own fluctuations?
+
+[For equality queries with a free random tape](complexity/erasure/equality.md)
+the answer depends on whether equally good strategies push the
+information cost in opposite directions. If so, a [single register
+using permutations](complexity/erasure/transport.md) achieves the
+leading cost within a constant number of bits. If every optimal
+size has zero drift, a [backwards bound](complexity/erasure/centered.md)
+forces a logarithmic correction.
+
+At four letters there is a single exceptional tolerance, about
+37.2481% error, where the correction is logarithmic. The leading
+rate varies continuously. At three letters and 25% error the
+correction is bounded with free randomness. The cost of storing
+all randomness in the machine remains open in ER14.
+
+## 13 December 2026 · Answers with no cheap alternatives
+
+For any fixed finite menu of questions about the latest letter,
+a reversible register with pointwise error tolerance needs between
+$nC$ and $nC+O(\log n)$ bits. Here $C$ is the least capacity of a
+channel that answers the questions reliably enough. The
+[upper bound](complexity/erasure/flat.md) now covers letters
+for which every answer in the chosen channel costs the same.
+Occasionally using an answer outside that set creates room for
+the last part of the computation.
+
+A [backwards count](complexity/erasure/volume.md) shows why the
+logarithmic term can be unavoidable even when the machine only has
+to answer one of several questions. For equality on six letters at
+25% error the leading rate is 0.523684 bits per tick. The lower
+bound adds at least half a logarithm up to a constant. ER12 asks
+how general that extra cost is. With [three letters](complexity/erasure/three.md)
+an adaptive tree defeats the counting argument. ER14 asks whether
+a whole machine can exploit that freedom.
+
+## 13 December 2026 · What if replacing a bit costs something?
+
+A register that reports the latest bit needs one bit of memory.
+Make each update reversible given the incoming bit and the same
+register needs the entire input history. With a fixed error
+allowance $0<p<1/2$ at any one request, the
+[minimum over $n$ ticks](complexity/erasure/last-bit.md) becomes
+$n(1-h_2(p))+\Theta(\log n)$ bits. [More general questions](complexity/erasure/noisy.md)
+lead to an optimization over channels. The proofs charge for the
+private seed and allow large transition tables.
+
+[Exact one-pass computations](complexity/erasure/README.md) have a
+tradeoff between memory and erasure on every interval. Even if
+the only answer is a single bit at a fixed deadline, increasing
+the ordinary state budget [from three to four](complexity/erasure/binary.md)
+lets the worst reversible cost jump from about 0.879 bits per tick
+to a full bit. [A deadline-dependent construction](complexity/erasure/feedback.md)
+also gives logarithmic overhead for a class of noisy registers with
+multiple questions. See ER1–ER10 in the [register](research/README.md).
+
+## 13 December 2026 · Who gets the unused reads?
+
+The same four reads on a table of two rows and three columns recover
+both hidden bits on 25 of 36 tables when split equally, and 30 of 36
+when pooled. [Separate searches](complexity/update-cost/local.md)
+and [shared budgets](complexity/update-cost/pooled.md) have different
+asymptotic success rates. For the original single-tick task, each
+extra probe per tick can replace [order $n$ bits of preprocessing](complexity/update-cost/advice.md)
+on a table with $n$-bit row addresses, until the saving saturates.
+
+The [numbering problem](complexity/update-cost/oracle-numbering.md)
+has a sharp tradeoff between unused names and quantifier depth when
+the set is accessible only through membership queries. Whether
+inspecting a small membership circuit changes this remains open.
+
+## 13 December 2026 · One bit for one tick can replace a search
+
+A table has one marked cell per row. The stream will supply a column.
+One spare bit lets the machine wait and inspect just that cell.
+At minimum memory it must already know whether two histories would
+agree at every column. [An exponential gap in peak probes](complexity/update-cost/probes.md)
+survives advice containing half as many bits as there are rows.
+[The optimal probability of recovering all marks' bits](complexity/update-cost/search.md)
+also controls the cost of preprocessing for the whole-vector problem.
+
+In the ordinary gate model, efficient one-bit removal for all short
+streams is [equivalent to two static problems](complexity/update-cost/short.md).
+One asks whether a witness exists. The other asks for an efficient
+way to give every member of a set a distinct number with no unused
+numbers. With an [inverse-polynomial fraction of names free](complexity/update-cost/slack.md),
+the first assumption alone suffices.
+
+## 13 December 2026 · A spare bit can save exponentially many gates
+
+On total binary streams, [one extra bit](complexity/update-cost/README.md) can reduce the largest update from order $2^s$ gates to three. Even a cache determined by the minimal state can save order $2^s/s$ gates. The [removal theorem](complexity/update-cost/removal.md) gives the sharp worst-case cost of eliminating extra wires and extra names for identical futures. The examples use long input streams and position-dependent programs.
+
+For just $2s+1$ input bits, [a different construction](complexity/update-cost/witness.md) makes the minimum-memory machine predict a certified bit before seeing the certificate. An exponential separation here would follow from an exponential circuit lower bound for inverting an efficiently computed permutation.
+
+## 13 December 2026 · When does a computation need memory?
+
+Every isolated cut of a binary stream can require exactly one bit, while a machine reading it once needs linear memory. More generally we can [prescribe which blocks need extra memory](complexity/complexity-field-test/promise/timing.md). With [public randomness](complexity/complexity-field-test/promise/fractional.md), a machine can split the cost across blocks. With [fresh private coins](complexity/complexity-field-test/promise/private.md), any amount of repetition of the answer on new inputs can save only so much. The controlling quantity is the width of a single computation with any positive advantage over guessing.
+
+The [complexity guide](complexity/README.md) connects twelve projects to the question of what information a machine can obtain, maintain and reuse.
+
+## 12 December 2026 · The hardest step spells Thue–Morse
+
+Turn one linear Boolean function into another one entry at a time. Test four inputs whose XOR is zero. On a truth table of size $N$, the first worst step on the optimal path is [half the Thue–Morse constant times $N$, rounded](sources/missing-fields/second/thue_morse.md). The limiting rejection probability is about 0.396629935652666.
+
+Use four inputs with probability $1,1/3,1/7,1/15,\ldots$ and three otherwise. The limiting worst fractions and rejection probabilities are [all algebraically independent together](sources/missing-fields/second/independence.md). Yet every interval of probabilities contains a rational choice where both numbers are rational, and another where [two worst fractions tie](sources/missing-fields/second/switches.md).
+
+## 12 December 2026 · Two reliable clocks can fail when mixed
+
+For independent random waits with timestamps discarded, equality of the clock's Laplace transform at two points controls [universal preservation of the arrow of time](time/blind-sampling/random-waits.md). Every fixed two-stage exponential clock is safe. [A fair coin choosing between two such clocks](time/blind-sampling/mixture.md) can erase all direction information. All mixtures over a rate range are safe exactly up to ratio $7+4\sqrt3$.
+
+For [gamma waits](time/blind-sampling/gamma.md) the transition occurs at shape two. At shapes three, four and five the minimum state counts for erasing an otherwise visible binary arrow are seven, five and four. For timestamped periodic measurements, [a new eight-state generator](time/blind-sampling/contrast.md) increases the original signal by more than 125 orders of magnitude and gives the sharp decay exponent under a rate floor.
+
+## 12 December 2026 · Three clocks share one arrow of time
+
+Three people observe the same bit at periods 15, 10 and 6. Pool any two complete records and the sign of time remains invisible. The [eight-state example](time/blind-sampling/sharing.md#eight-states) distinguishes the two directions at times 0, 15, 20 and 24. The exact contrast is tiny. A [classification and state bound](time/blind-sampling/classification.md) and a [normal generator construction](time/blind-sampling/construction.md) give a general rule for when regular sampling can erase time direction.
+
+One random angle can also carry a different parameter for every nonsingleton coalition. For powers 175, 126 and 240, every pair gets its own parameter and all three get a fourth, while the entire joint moment table through degree 18 stays unchanged. [Angle laws and the finite optimum](time/blind-sampling/rotation.md)
+
+The [decision log](research/LOG.md) records the alternatives tried, including a limit on extending binary participation schedules.
+
+## 12 December 2026 · Two regions separate pairs while identification takes linearly many
+
+For a planar graph on $5t+2$ vertices, two connected blocks separate every prescribed matching, yet identifying all Boolean devices takes exactly $t+2$. The [two-hub family](sources/missing-fields/second/ratio.md) has diameter at most six. [Two-vertex layers](sources/missing-fields/second/layers.md) give a linear threshold with at most four neighbors per vertex. With only three neighbors the pair threshold must diverge and grows at least linearly for planar graphs.
+
+The branching degree law now holds at [every fixed history length](sources/missing-fields/second/fixed_length.md) of at least two. Length two also has a [sharp extra cost](sources/missing-fields/second/surcharge.md) over the least integer with enough divisors. The common proof step uses the classification of coprime polynomial decompositions to control how much of an irreducible stage can change position.
+
+## 12 December 2026 · How much does ambiguity cost?
+
+For exactly $r$ irreducible histories of length two, the least possible final population maximum $D_r$ satisfies $\log D_r\sim(\log r)(\log\log r)/\log 2$. The [construction](sources/missing-fields/second/cost.md) makes a prescribed interval of divisors into all possible cuts and gives explicit bounds for one million histories. A [compulsory generation](sources/missing-fields/second/extension.md) can be added at either end without changing the number of histories.
+
+Pair separation first fails to predict experimental identifiability on seven vertices. [Planar families](sources/missing-fields/second/graph_growth.md) amplify that failure to a linear gap. One family on $7t+2$ vertices has diameter at most six, pair threshold $t+2$ and readout threshold $2t+2$. Another has maximum degree three.
+
+## 12 December 2026 · Prescribing every history of a branching process
+
+A single final population law can have any prescribed finite nonempty multiset of irreducible generation counts at least two. Every law in every history can have full support from one through its degree. [The construction](sources/missing-fields/second/generations.md) turns signed polynomial compositions into maximal chains of a finite partial order.
+
+The [second MSC survey](sources/missing-fields/second/README.md) also gives a minimal seven-vertex counterexample in experimental design, a simultaneously optimal path for mixtures of XOR tests and two indistinguishable nine-player games. [Register and next tests](research/README.md)
+
+## 12 December 2026 · Dimension and memory at the first successful power
+
+The construction using disjoint groups needs all eight states. On four states any first bit arriving after two copies reveals some information to a proper subset of inputs. With rational eigenvectors, it also needs a collision between different spectral products. [Three obstructions](observation/emergent-observability/four.md)
+
+When the readout has degree equal to the copy count, the sharp supremum of memory is the row-distance cap raised to that count. Reordering-invariant readouts have nearly full degree on every finite alphabet, via a reduction to two letters. [Bounds and exact tuning](observation/emergent-observability/gap.md)
+
+## 12 December 2026 · Arbitrarily late memory on eight states
+
+For every positive integer $m$, a strictly positive symmetric invertible rational matrix of order eight first admits an autonomous binary observation at $m$ independent copies. Every such first observation is balanced and independent of every proper subset of the inputs at stationarity. Its time series retains memory. A variant keeps the eigenvalues uniformly separated as the threshold diverges. [Matrices, readouts and lower bounds](observation/emergent-observability/eight.md)
+
+For three strictly positive symmetric states with arbitrary real probabilities, the first binary observation with nonzero memory appears at one or two copies or never. A rational reflection modulo two forces a symmetry, and two incompatible symmetries force rotations. [Classification and proof](observation/emergent-observability/memory.md)
+
+## 12 December 2026 · The first binary observation can arrive arbitrarily late
+
+Five reversible states suffice for **every finite threshold**, even keeping the spectrum fixed and the transition probabilities above 1/32. In the two families constructed here, a rational parameter gives a finite threshold exactly when its reduced denominator is even. A dyadic denominator gives the exact threshold by its exponent. [Construction and full probability criterion](observation/emergent-observability/fixed-size.md)
+
+The three-state exception from the first census has threshold **seven**. Rotate blocks of four and three letters separately and look them up in a 24-line table. The next-output probability is 875/2187 from every starting word. The [certificate and unrestricted lower bound](observation/emergent-observability/NOTES.md#seven-copies-suffice) finish the denominator-21 grid. All these constructions produce fresh randomness. The [next question](research/README.md) asks about outputs that retain memory.
+
+## 12 December 2026 · The seven-transfer research program
+
+The [live register](research/README.md) connects the open problems to proofs and computations. On three states the constant input words can rule out every power of an individual rational Markov chain. A singular example survives the classification, but a divisibility argument rules out its first six powers. With a positive memory floor the decision problem has a finite reduction on any finite alphabet for strictly positive chains. [Proofs and rational grids](observation/emergent-observability/NOTES.md)
+
+The Ramsey question from the survey has a general answer. Changing the intermediate noisy cube to any positive integer speed leaves the degree unchanged, even when different output bits share inputs. The key is an exact multiplication rule for the matrices of influences. [Argument and finite examples](observation/emergent-observability/ramsey.md)
+
+## 12 December 2026 · Which mathematical fields might be missing?
+
+Reveal a group table in random order. With high probability, the unique law becomes forced as soon as all but one label have appeared as input or output. A different question asks how many independent copies of a Markov chain first admit an exact two-state observation. For a biased walk on a prime cycle the answer is the prime minus one, while almost every positive transition matrix of size at least three fails at every finite power. [Seven transfers from MSC2020 and their evidence](sources/missing-fields/README.md)
+
 ## 12 December 2026 · Can topology rank theories in any order?
 
 Three finite gauge theories can have the same number of states on every closed surface, agree on the trace of every motion through genus three, then rank A above B above C at genus four, B above C above A at genus seven and C above A above B at genus ten. Each motion fixes integral homology. The construction realizes any finite table of rankings. Within the family, winning or tying in every column is equivalent to having at least as large a partition function on every closed oriented three-manifold. A pair of groups of order $3^{14}$ first separates in genus four with a gap of $4368\cdot 3^{66}$ fixed states. [Proof, precise scope and checks](geometry-physics/gauge-orders/NOTES.md)

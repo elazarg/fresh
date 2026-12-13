@@ -11,6 +11,13 @@ $$
 
 A round is a batch fixed before any answers in that batch are seen. Every experiment can use at most $r$ such batches, and its cost is the maximum total number of individual tests on any answer path. The graph, its allowable tests and all answers are exact. The task is to identify the vertex, with zero error. Empty queries may be omitted. A single known candidate requires no test.
 
+A follow-up [separates feedback from recall](feedback.md).
+[One bit choosing the next batch](one-bit.md) gives an exact
+[One delayed bit](delay.md) can make partial first tests essential.
+At depth 100 a delay of 25 slots costs no extra tests without
+an archive and thirteen extra with a full archive.
+formula for every number of labels saved for the decoder.
+
 ## Why the same graph is always worst
 
 Follow the all-no spine of a depth-$d$ strategy. For each $i=1,\ldots,d$, let $I_i$ be the still-possible vertices that would first answer yes at the $i$-th test, padding missing levels with empty sets. These disjoint sets are independent, and their respective sizes are at most $2^{d-i}$, because after their yes answer there remain at most $d-i$ binary tests. There is at most one remaining vertex after all no answers.
@@ -91,3 +98,6 @@ For this draw, split `pdftotext -layout msc2020.pdf -` output into physical page
 | 90B40 | 207 | Search theory |
 
 Run `python3 -B complexity/independent-set-search/check.py` to enumerate direct strategies on 75 small labeled graphs and verify the one- and two-round formulas by enumerating allocations for the first six extremal graphs.
+
+[Feedback in stages](stages.md) separates two schedules with
+equal total capacity. [Explore the exact comparison](stages.html).

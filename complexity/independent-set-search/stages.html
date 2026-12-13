@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two bits, 101 schedules</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f1;color:#15363b;max-width:880px;padding:3vh 4vw;font:16px/1.48 system-ui,sans-serif}
+header{font:600 13px monospace;color:#086757;letter-spacing:.09em}
+h1{font:normal clamp(30px,5vw,46px)/1.12 Georgia,serif;margin:12px 0}
+p{margin:9px 0 14px}section{background:white;border:1px solid #d9dfd8;border-radius:14px;padding:18px 22px}
+button{font:inherit;color:#165b50;background:white;padding:5px 9px;border:1px solid #7f9a94;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#046958;color:white}nav{display:flex;gap:6px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:9px;margin:12px 0 4px}
+strong{font-size:clamp(24px,4vw,32px);font-weight:600;display:block;color:#056c5c;font-variant-numeric:tabular-nums}
+#clock{display:flex;height:13px;border-radius:4px;overflow:hidden;background:#a0d4c0;margin:5px 0}
+#none{background:#334454}#one{background:#da8a34}small{display:block;color:#42565c}label{font-weight:600}
+svg,input{width:100%;display:block}input{accent-color:#056c5c;margin:9px 0 14px}
+svg{margin-top:14px;touch-action:pan-y;cursor:crosshair}text{font:17px system-ui,sans-serif;fill:#365155}
+#summary{color:#075d51;font-weight:600}summary{cursor:pointer;font-weight:600}
+@media(max-width:510px){body{font-size:14px}section{padding:12px}.stats{font-size:12px}text{font-size:23px}button{font-size:13px}}
+</style>
+<header>FRESH &nbsp; / &nbsp; FEEDBACK AND RECALL &nbsp; / &nbsp; IS7</header>
+<h1>When should two bits arrive?</h1>
+<p>A controller chooses one of four test batches. Getting its first bit earlier means waiting longer for the second. These 101 schedules have equal total testing capacity. Which one finds a hidden vertex in the fewest tests?</p>
+<section>
+<nav><button data-i="0">First bit now</button><button data-i="59">Best schedule</button><button data-i="100">Both together</button></nav>
+<div class="stats" aria-live="polite">
+<div>First arrival<strong id="first"></strong></div><div>Second arrival<strong id="second"></strong></div><div>Total tests<strong id="count"></strong></div>
+</div>
+<div id="clock"><div id="none"></div><div id="one"></div></div>
+<small id="timeline"></small>
+<svg id="graph" viewBox="0 0 700 245" role="img" aria-label="Exact minimum tests versus first arrival. The unique minimum is 45,465 tests when the first bit arrives after 118 slots."></svg>
+<label for="arrival">First bit arrival in slots</label>
+<input id="arrival" type="range" min="0" max="200" step="2" value="118">
+<p id="summary"></p>
+<small>Every dot is a matching lower bound and construction. Requiring whole groups in the first batch gives 45,525 tests everywhere.</small>
+</section>
+<details open><summary>Why the middle wins</summary>
+<p>Before either bit arrives, a test can do one job if the first batch missed and another if it hit. After one bit arrives, only instructions with the same first bit share that option. The optimal schedule balances how many early tests can be reused against how many groups still need them.</p></details>
+<details><summary>Experiment and capacity</summary>
+<p>Find a hidden vertex by testing independent sets. Take the worst graph searchable with 600 fully adaptive tests. Only the two instruction bits survive from the first batch. The decoder also sees all second answers. No second answer can guide a test.</p>
+<p>For a slots with no bits, b with one bit and t slots in total in the second batch, there are a + 2b + 4(t − a − b) distinct test slots across the four branches. Fix 3a + 2b = 600 to give every schedule the same capacity at any common t. Arrival times are a and a + b, measured from the end of the first batch.</p>
+<p>Values are from the integer sweep in check_loads.py. The general proof is in stages.md.</p></details>
+<script>
+const costs=[45495, 45494, 45494, 45493, 45493, 45492, 45492, 45491, 45491, 45490, 45490, 45489, 45489, 45488, 45488, 45487, 45487, 45486, 45486, 45485, 45485, 45484, 45484, 45483, 45483, 45482, 45482, 45481, 45481, 45480, 45480, 45479, 45479, 45478, 45478, 45477, 45477, 45476, 45476, 45475, 45475, 45474, 45474, 45473, 45473, 45472, 45472, 45471, 45471, 45470, 45470, 45469, 45469, 45468, 45468, 45467, 45467, 45466, 45466, 45465, 45466, 45466, 45466, 45466, 45467, 45467, 45467, 45467, 45468, 45468, 45468, 45468, 45469, 45469, 45469, 45469, 45470, 45470, 45470, 45470, 45471, 45471, 45471, 45471, 45472, 45472, 45472, 45472, 45473, 45473, 45473, 45473, 45474, 45474, 45474, 45474, 45475, 45475, 45475, 45475, 45476];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const x=i=>104+568*i/100,y=n=>22+(45495-n)*5.75;
+let grid='';
+for(const n of [45495,45485,45475,45465])grid+='<path d="M104 '+y(n)+'H672" stroke="#d9dfd8"/><text x="94" y="'+(y(n)+6)+'" text-anchor="end">'+fmt(n)+'</text>';
+for(const i of [0,25,50,75,100])grid+='<text x="'+x(i)+'" y="231" text-anchor="middle">'+(i*2)+'</text>';
+grid+=costs.map((n,i)=>'<circle cx="'+x(i)+'" cy="'+y(n)+'" r="3.2" fill="#127a6a"/>').join('');
+function show(i){
+ const a=i*2,b=300-i*3,n=costs[i];
+ $('first').textContent=a;$('second').textContent=a+b;$('count').textContent=fmt(n);$('arrival').value=a;
+ $('none').style.width=a/3+'%';$('one').style.width=b/3+'%';
+ $('timeline').textContent='First 300 slots · '+a+' with no bits, '+b+' with one, '+(300-a-b)+' with both';
+ $('graph').innerHTML=grid+'<path d="M'+x(i)+' 9V207" stroke="#9b4314" stroke-dasharray="4 4"/><circle cx="'+x(i)+'" cy="'+y(n)+'" r="7" stroke="white" stroke-width="2" fill="#bb4d13"/>';
+ $('summary').textContent=(i===59?'Unique minimum.':(n-45465)+' above the minimum.')+' Splitting groups saves '+(45525-n)+' tests.';
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.i===i)));
+}
+$('arrival').oninput=e=>show(+e.target.value/2);
+document.querySelectorAll('button').forEach(el=>el.onclick=()=>show(+el.dataset.i));
+$('graph').onclick=e=>{const box=$('graph').getBoundingClientRect();show(Math.max(0,Math.min(100,Math.round(((e.clientX-box.left)*700/box.width-104)*100/568))))};
+show(59);
+</script></html>

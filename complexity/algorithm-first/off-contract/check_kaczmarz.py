@@ -30,12 +30,13 @@ def cycle_basis(n, edges):
     return basis
 
 
-def sweep(edges, order, x, data):
+def sweep(edges, order, x, data, weights=None):
     x = list(map(Q, x))
     transfers = [0] * len(edges)
     for e in order:
         u, v = edges[e]
-        t = (data[e] - (x[v]-x[u])) / 2
+        divisor = 2 if weights is None else 1 + weights[e]
+        t = (data[e] - (x[v]-x[u])) / divisor
         x[u] -= t
         x[v] += t
         transfers[e] = t
@@ -59,21 +60,22 @@ def reduce_rows(rows, ncols):
     return rank, a
 
 
-def response(n, edges, order, basis):
+def response(n, edges, order, basis, weights=None):
     # Solve the boundary fixed point of a literal sweep with x[0]=0.
     hom = []
     for i in range(1, n):
         x = [int(j == i) for j in range(n)]
-        y, _ = sweep(edges, order, x, [0]*len(edges))
+        y, _ = sweep(edges, order, x, [0]*len(edges), weights)
         hom.append([a-b for a, b in zip(x[1:], y[1:])])
-    offsets = [sweep(edges, order, [0]*n, h)[0][1:] for h in basis]
+    offsets = [sweep(edges, order, [0]*n, h, weights)[0][1:] for h in basis]
     rank, reduced = reduce_rows(zip(*hom, *offsets), n-1)
     assert rank == n-1
     results = []
     for j, h in enumerate(basis):
         x = [Q(0)] + [r[n-1+j] for r in reduced]
-        y, q = sweep(edges, order, x, h)
-        assert x == y and sum(z*z for z in q) == sum(z*w for z,w in zip(q,h))
+        y, q = sweep(edges, order, x, h, weights)
+        energy = sum(z*z for z in q) if weights is None else sum(w*z*z for w,z in zip(weights,q))
+        assert x == y and energy == sum(z*w for z,w in zip(q,h))
         results.append(q)
     return results
 
@@ -141,8 +143,26 @@ def subdivision_ranks(n, edges):
     return ranks
 
 
+def check_diamond_residuals(edges):
+    data = [1, 0, 0, 0, 0]
+
+    def residual(x):
+        return [b - (x[v] - x[u]) for b, (u, v) in zip(data, edges)]
+
+    minimax = residual([0, Q(2, 3), Q(1, 3), Q(1, 3)])
+    triangle_mean = Q(sum(data[:3]), 3)
+    assert max(map(abs, minimax)) == triangle_mean == Q(1, 3)
+    least_squares = residual([0, Q(1, 2), Q(1, 4), Q(1, 4)])
+    divergence = [0] * 4
+    for (u, v), r in zip(edges, least_squares):
+        divergence[u] -= r
+        divergence[v] += r
+    assert divergence == [0] * 4 and max(map(abs, least_squares)) == Q(1, 2)
+
+
 def main():
     edges = [(0,1),(1,2),(2,0),(1,3),(3,0)]
+    check_diamond_residuals(edges)
     basis = [[1,1,1,0,0], [1,0,0,1,1]]
     planar = check_order(4, edges, (1,0,2,3,4), basis)
     torus = check_order(4, edges, (0,1,2,3,4), basis)

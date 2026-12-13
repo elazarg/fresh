@@ -8,6 +8,8 @@ This is orthogonal projection onto the specified edge equation. Let qₑ be the 
 
 **Theorem.** Give each vertex the cyclic order of its incident edges inherited from the sweep order. Thicken the vertices to disks and the edges to untwisted bands with these cyclic orders, then cap the boundary circles with disks. If the resulting closed oriented surface has genus g, the linear map b ↦ q−h has rank **2g**. Reading all the edge transfers in forward and reversed sweep order and taking their difference also gives a linear map of rank 2g. In particular a genus-zero order returns q=h for every input. The genus here belongs to this ordered drawing of the graph. A planar graph can have orders of positive genus.
 
+The same sweep measures individual edge probabilities. Prescribe a unit difference on one edge and zero elsewhere. The limiting transfer on that edge equals the fraction of spanning quasi-trees that omit it. Joint omission probabilities and genus counts follow from determinants of the pulse response. [Proof and examples](kaczmarz-quasitrees.md)
+
 ## The smallest simple example
 
 Use four vertices and five edges in the following orientations.
@@ -23,6 +25,21 @@ Prescribe (1,1,1,0,0). It is a circulation and is its own least-squares residual
 The first order has three faces and genus zero; the second has one face and genus one. A single adjacent swap made corrections appear on both edges of the second triangle that had prescribed difference zero. A graph with cycle rank at most one cannot show this effect, since a skew form in dimension at most one vanishes. Any connected simple graph with fewer than five edges has cycle rank at most one. [Exact sweep calculation](check_kaczmarz.py)
 
 **Two triangles meeting at one vertex.** Take directed edges (01,12,20,03,34,40) numbered 0 through 5, with prescribed differences (1,1,1,0,0,0). Order (0,1,2,3,4,5) gives transfer 1 around the first triangle and 0 around the second. Order (0,3,1,2,4,5) interleaves the triangles at vertex 0. The transfers around them become 9/10 and −3/10. Reverse that order and the second transfer becomes +3/10, while the first remains 9/10. Every input measurement on the second triangle was zero.
+
+## The smallest unavoidable worst-edge error
+
+For a fixed potential $x$, put $r_e(x)=b_e-(x_v-x_u)$ on an edge oriented from $u$ to $v$. The best worst-edge error over all potentials has an order-independent certificate:
+
+$$
+\min_x\max_e |r_e(x)| =
+\max_{C}\frac{\left|\sum_{e\in C}\sigma_{C,e}b_e\right|}{|C|}.
+$$
+
+Here $C$ ranges over simple undirected cycles, $\sigma_{C,e}$ records whether traversal follows the chosen orientation, and the right side is zero on a forest. The residuals in this formula all belong to a single potential. The sweep transfers $q_e$ sample different within-sweep potentials.
+
+For the lower bound, sum the signed residuals around a cycle. The potential differences telescope, so at least one edge has absolute error at least the displayed average. For the converse fix a bound $t\ge0$. The residual inequalities are $x_v\le x_u+b_e+t$ and $x_u\le x_v-b_e+t$. Regard the two right-hand increments as costs on opposite arcs. On a simple cycle their sum is $|C|t+\sum_{e\in C}\sigma_{C,e}b_e$; an immediate reversal has cost $2t$. At the displayed maximum both orientations of every cycle have nonnegative cost. Every closed walk splits into such cycles, so shortest-path distances from a new zero-cost source give feasible potentials. Thus a maximizing cycle and a feasible potential certify the same optimum. This is the exact-edge case of the [additive cycle criterion](https://github.com/elazarg/multitubes/blob/a8648f1fd0dca48108305a649b3efd9fe08d4e86/Maths/Multitubes/Additive/MixedQuantitative.lean).
+
+On the five-edge graph above, prescribe $(1,0,0,0,0)$, concentrating the error on the shared edge. The triangle $0\to1\to2\to0$ gives the lower bound $1/3$. The potential $(0,2/3,1/3,1/3)$ attains it with residual $1/3$ on all five edges. For comparison the least-squares potential $(0,1/2,1/4,1/4)$ has residual $(1/2,1/4,1/4,1/4,1/4)$. That residual has zero divergence at each vertex, which verifies the least-squares normal equations. Its largest edge error is $1/2$. [Exact arithmetic check](check_kaczmarz.py)
 
 ## Existence of the limiting transfers
 

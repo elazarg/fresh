@@ -6,9 +6,10 @@ There are $n$ labeled items in at most three anonymous groups. Each pool of at m
 |---:|---:|---:|---:|
 | $2^h$ | $3^h$ | $2^h$ | 1.58496 |
 | $6^h$ | $15^h$ | $4^h$ | 1.51139 |
+| $10^h$ | $29^h$ | $6^h$ | 1.46240 |
 | $19^h$ | $76^h$ | $6^h$ | 1.47082 |
 
-Each row uses one more item as the anchor, so $n=k^h+1$ and the total appearance count is $n(n-1)$. For 362 items, the last row gives 5,776 questions, 130,682 appearances and maximum pool size 36. Testing all pairs at the same appearance count takes 65,341 questions.
+Each row uses one more item as the anchor, so $n=k^h+1$ and the total appearance count is $n(n-1)$. For 101 items the ten-item base gives 841 questions with maximum pool size 36. Testing all pairs takes 5,050 questions. Both designs use exactly 10,100 appearances. For 362 items the 19-item base gives 5,776 questions, 130,682 appearances and maximum pool size 36. Testing all pairs there takes 65,341 questions.
 
 ## What the coding problem asks for
 
@@ -23,6 +24,14 @@ The converse holds for batches using all $k=n-1$ anchor comparisons at the exact
 For two nonanchor items the generator has columns $10,01,11$. Its $h$th tensor power is the full vertex–face incidence matrix of the binary cube. Proposition 3 and Example 5 of Cohen and Lempel give precisely this product and family, crediting Miklós. Example 2 gives a binary intersecting $[15,6,6]$ code with nonzero weights 6, 8 and 10. The particular systematic supports below are from the supplied review. Its row weights and its application to exact-budget partition recovery were verified here. Historical priority for the partition application remains unverified. [Cohen and Lempel (1985)](https://doi.org/10.1016/0012-365X(85)90190-6) · [Miklós (1984)](https://doi.org/10.1016/0166-218X(84)90018-0)
 
 For the six-item generator, take one singleton for each of $1,\ldots,6$. The nine other columns are the supports $1456,124,235,1356,456,26,1234,2345,136$ in this one-based notation. Each row has weight six, and the maximum column weight is four. Direct enumeration gives the weight enumerator $1+30z^6+15z^8+18z^{10}$. Two disjoint nonzero words would have a sum of weight at least 12, which is impossible. The corresponding seven-item batch gives distinct transcripts on all 365 allowed partitions.
+
+## A ten-item base from a published code
+
+Start with the first generator matrix on page 17 of Chubenko and Kurz. Form ten new rows by XORing the published rows selected by the masks $1,4,8,16,32,38,288,356,416,772$, in that order. Bit zero selects the first published row. The masks come from the supplied review. [Chubenko and Kurz, *Divisible minimal codes*, p. 17](https://arxiv.org/pdf/2312.00885v3#page=17)
+
+Every new row has ten ones. The singleton columns for the ten rows occur at positions $20,12,23,24,17,21,19,26,27,29$ in the published column order, counting from one. They certify that the change of basis has full rank. Replace those singletons by anchor comparisons. The remaining pools have sizes four (nine pools), five (six pools), and six (four pools). Direct enumeration gives different 29-bit answer records for all 29,525 partitions of 11 items into at most three groups.
+
+For the square, arrange 100 nonanchor items in a ten-by-ten grid. Take all $29^2$ Cartesian products of base columns, using the original singleton columns at this stage. Each grid cell appears in $10^2$ products. Exactly 100 products are singletons, one per cell. Adding the anchor to each of these gives it the same 100 appearances. The largest product has $6^2=36$ cells. Universal recovery follows from the intersection argument below.
 
 ## A 19-item cyclic construction
 
@@ -49,6 +58,6 @@ $$
 Q=O\!\left(n^\alpha+n^2/b^\eta\right),
 \qquad \eta=(2-\alpha)\log_w k=\log_w(k^2/q).
 $$
-For the six-item base $\eta=\log_4(12/5)\approx0.63152$. For the 19-item base $\eta=\log_6(19/4)\approx0.86962$. These are achieved bounds. The optimal query count at the exact appearance minimum remains unresolved here. [Earlier cube construction](partition-faces.md)
+For the six-item base $\eta=\log_4(12/5)\approx0.63152$. For the ten-item base $\eta=\log_6(100/29)\approx0.69087$. For the 19-item base $\eta=\log_6(19/4)\approx0.86962$. The ten-item base gives the smallest unrestricted exponent in the table. The 19-item base gives the strongest cap-dependent term. The optimal query count at the exact appearance minimum remains unresolved here. [Earlier cube construction](partition-faces.md)
 
-Run `python3 -B complexity/algorithm-first/query-languages/check_intersecting_bases.py` from the project root. It checks the two base certificates, the seven-item transcripts, tensor dimensions one and two, and 24 capped mixed-block batches. [Base verifier](check_intersecting_bases.py) · [Batch generator](check_exact_appearances.py)
+Run `python3 -B complexity/algorithm-first/query-languages/check_intersecting_bases.py` from the project root. It checks the three base certificates, all seven- and eleven-item transcripts, the first two tensor powers of each base, and 36 capped mixed-block batches. [Base verifier](check_intersecting_bases.py) · [Batch generator](check_exact_appearances.py)

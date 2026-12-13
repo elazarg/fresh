@@ -1,0 +1,19 @@
+# Predicting memory and measuring it on a promise
+
+[Project map](../README.md) · [TM dependencies](../RESULTS.md#tm) · [Literature](../LITERATURE.md#streams-and-promises)
+
+The [primer](primer/what-must-an-algorithm-remember.tex) explains the residual-state method. The [field report](field-notes.tex) evaluates predictions on examples. The [original record](README.txt) preserves the commitments, hashes and replay commands. PDF names in that record refer to builds of the TeX sources.
+
+## Why a promise changes the question
+
+The [first example](promise/tradeoff.tex) has incompatible local optima. Two partial histories can agree whenever both have a legal continuation, yet a choice to merge them now can force distinctions later. Compare [total inputs](../what-crosses-the-cut/README.md).
+
+| What can the machine keep? | Result or next question |
+|---|---|
+| One state trajectory on the promised input | [TM1](promise/timing.md) realizes arbitrary monotone memory schedules. With no mandatory block, every isolated cut needs only one bit. |
+| A random choice shared across blocks | [TM2](promise/fractional.md) uses fractional hitting sets. [TM4](../RESULTS.md#tm4) asks how short the shared seed can be. |
+| Fresh private coins only | [TM3](promise/private.md) relates repetition to weak success on one block. [TM5](promise/comparisons.md) gives the two-state comparison cost. |
+| A few more states across agreeing comparisons | [TM6–8](promise/repetition.md) combine a spanning-tree argument with coin discrimination. [TM10](promise/ordered.md) improves the three-state lower exponent from $1/4$ to $2/7$. |
+| Three states and many blocks | [TM9](promise/amplifiers.md) asks for the sharp exponent. Distinguish changing inputs with a common value from identical repeated words. |
+
+To follow the proof dependencies, use the [register view](../RESULTS.md#tm). The numbers reflect when work was recorded. For instance, TM6 uses TM8.

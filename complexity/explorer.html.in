@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computational resources · Research atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f36;--teal:#00675f;--rule:#d3ddd9;--muted:#53696e;--paper:#f6f6f1}
+body{font:15px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+header{background:var(--ink);color:white;padding:28px max(4vw,calc((100vw - 1420px)/2))}
+header p{margin:0;color:#c2d9d6}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal 42px/1.15 Georgia,serif;letter-spacing:-.02em}
+h2{font-size:27px}h3{font-size:16px}
+small,.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.035em;color:var(--muted)}
+header small{color:#9ee8d4}main{max-width:1480px;margin:auto;padding:20px 3vw}
+nav,.bar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+button,input,select{font:inherit;color:inherit;border:1px solid #b7c9c4;background:#fff;padding:8px 13px;border-radius:6px;min-width:0}
+button,a{cursor:pointer}a{color:var(--teal);text-underline-offset:3px}button:hover{background:#eff7f3}
+button.on,.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.primary:hover{background:#064943}
+input{flex:1;min-width:210px}#stats{margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}
+#rows{max-height:65vh;overflow:auto;border:1px solid var(--rule);border-radius:9px;background:white}
+.row,.edge{width:100%;display:block;text-align:left;border:0;border-bottom:1px solid var(--rule);padding:14px 19px;border-radius:0}
+.row[aria-current=true]{background:#e0f2eb;box-shadow:inset 4px 0 var(--teal)}
+.row>span:not(.tag),.edge span{display:block;font-size:14px;line-height:1.45}
+.tag{display:inline-block;padding:1px 7px;color:var(--teal);background:#ecf6ef;margin-left:8px;border-radius:4px}
+.ready{background:#fff1cf;color:#814902}
+aside{background:white;border-radius:9px;border:1px solid var(--rule);padding:22px;max-height:65vh;overflow:auto}
+aside h2{margin:13px 0 20px;overflow-wrap:anywhere}aside h3{margin-top:18px}.row{overflow-wrap:anywhere}.edge{border-left:2px solid var(--rule);padding:8px 12px}
+.edge b,.row b{color:var(--teal)}details{margin-top:20px}summary{font-weight:600;cursor:pointer}
+.note{color:var(--muted);font-size:13px;margin-top:15px}
+dialog{border:1px solid var(--rule);padding:0;width:min(1000px,96vw);height:90vh;border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:#0b252bc7}dialog .bar{position:sticky;top:0;background:#ecf6ef;border-bottom:1px solid var(--rule);padding:10px 15px;z-index:1}
+#path{flex:1;overflow-wrap:anywhere}article{max-width:850px;margin:auto;padding:6px 24px 40px;overflow-wrap:anywhere}
+.tablebox{overflow:auto;margin-bottom:20px}table{border-collapse:collapse;font-size:14px}
+td,th{text-align:left;vertical-align:top;padding:9px;border:1px solid var(--rule);min-width:95px}
+td:has(a){min-width:145px}th{background:#ecf6ef}tr{scroll-margin-top:110px}
+article h2,article h3{margin-top:24px;scroll-margin-top:100px}article p{white-space:pre-wrap}
+pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap}
+code{font-size:.94em;background:#f3f5f2;padding:2px 4px}
+@media(max-width:760px){h1{font-size:33px}h2{font-size:23px}.layout{display:flex;flex-direction:column;gap:14px}#rows,aside{width:100%;max-height:42vh}aside{max-height:none}#stats{margin-left:0;width:100%}select{max-width:100%}main{padding:15px}article{padding:4px 15px 30px}input{min-width:100%}}
+</style>
+<header><small>FRESH / COMPLEXITY</small><h1>Computational resources</h1>
+<p id="intro"></p></header>
+<main>
+<nav aria-label="Views"><button id="results" class="on">Results</button><button id="projects">All projects</button><button data-doc="RESOURCES.md">Composition ↗</button><button data-doc="FRONTIERS.md">Priorities ↗</button><button data-doc="LITERATURE.md">Literature ↗</button><button data-doc="README.md">Reading routes ↗</button><button data-doc="REVIEW.md">Review ↗</button><button id="sources">Source files</button></nav>
+<div class="bar">
+<input id="search" aria-label="Search" type="search" placeholder="Search a claim, topic, filename or ID">
+<select id="topic" aria-label="Research track"><option value="">All tracks</option></select>
+<select id="state" aria-label="Status"><option value="">All statuses</option></select>
+<button id="clear">Reset</button><small id="stats" aria-live="polite"></small>
+</div>
+<div class="layout"><section id="rows" aria-label="Matches"></section><aside id="detail" aria-label="Selected result"></aside></div>
+<p class="note">Proof means a written argument. Exact means a finite computation. Ready marks an open question. Arrows follow the register, including research motivations. Open a note to see its model. Linked papers require internet access. Local sources display their original math notation.</p>
+</main>
+<dialog id="reader"><div class="bar"><button id="back">← Back</button><small id="path"></small><button id="close">Close</button></div><article id="content"></article></dialog>
+<script>
+const {items,projects,notes}=@@DATA@@;
+const $=id=>document.getElementById(id);
+const make=(tag,label,cls)=>{const n=document.createElement(tag);if(label!=null)n.textContent=label;if(cls)n.className=cls;return n};
+const btn=(label,fn,cls)=>{const n=make("button",label,cls);n.onclick=fn;return n};
+const doc=(label,url,cls)=>btn(label,()=>read(url),cls);
+const entries=Object.entries(items);
+$("intro").textContent=projects.length+" projects   ·   "+entries.length+" registered entries   ·   "+entries.filter(([,r])=>r.state==="ready").length+" open questions   ·   Literature "+notes["LITERATURE.md"].match(/Checked (.*?)\*\*/)[1];
+for(const [key,v] of new Map(entries.map(([,r])=>[r.code,r.topic])))$("topic").add(new Option(key+" · "+v,key));
+for(const s of new Set(entries.map(([,r])=>r.state)))$("state").add(new Option(s,s));
+let mode="results",selected="",stack=[];
+function refs(ids){
+ const block=make("div");
+ for(const id of ids){const b=btn("",()=>go(id),"edge");b.append(make("b",id),make("span",items[id].title));block.append(b)}
+ if(!ids.length)block.append(make("p","None recorded.","note"));
+ return block;
+}
+function closure(id,key){
+ const seen=new Set();function visit(x){for(const n of items[x][key])if(!seen.has(n)){seen.add(n);visit(n)}}
+ visit(id);return [...seen].filter(x=>!items[id][key].includes(x));
+}
+function describe(id){
+ const el=$("detail");el.replaceChildren();el.scrollTop=0;
+ if(!id){el.append(make("h2","No matches"),make("p","Try another term or reset the filters."));return}
+ if(mode==="projects"){
+ const p=projects[Number(id)];el.append(make("small","PROJECT"),make("h2",p.name),make("p",p.summary),doc("Open project",p.url,"primary"),make("h3","Read alongside"),doc(p.related,p.other));
+ const dir=p.url.split("/")[0];el.append(make("p",dir+"/","note"),btn("Browse project files",()=>switchTo("sources",dir+"/")));return}
+ if(mode==="sources"){el.append(make("small","SOURCE"),make("h2",id),doc("Read file",id,"primary"));return}
+ const r=items[id];el.append(make("b",id+" · "+r.topic),make("span",r.state,"tag "+r.state),make("h2",r.title));
+ const actions=make("div",null,"actions");actions.append(doc("Read note",r.url,"primary"),doc("Literature",r.literature));
+ if(["ER53","ER54","ER55","ER56","ER57","ER58","ER59","ER60","ER61"].includes(id))actions.append(doc("Plot bounds","erasure/critical-curve.html"));
+ if(id.startsWith("IS"))actions.append(doc("Explore delays","independent-set-search/delay.html"));
+ if(id.startsWith("IS"))actions.append(doc("Two-bit schedules","independent-set-search/stages.html"));
+ if(r.check)actions.append(doc("View check",r.check));el.append(actions);
+ for(const [key,title,more] of [["needs","← Prerequisites","Earlier prerequisites"],["next","Follow-ups →","Later follow-ups"]]){
+ el.append(make("h3",title),refs(r[key]));
+ const others=closure(id,key);if(others.length){const panel=make("details");panel.append(make("summary",more+" ("+others.length+")"),refs(others));el.append(panel)}}
+ if(r.check)el.append(make("p","Replay from the repository root","note"),make("code",".venv/bin/python -B research/track.py --check "+id));
+}
+function render(wanted="",jump=false){
+ const q=$("search").value.trim().toLowerCase().split(/\s+/);
+ const active=mode==="results";
+ $("topic").hidden=$("state").hidden=!active;
+ for(const id of ["projects","results","sources"])$(id).classList.toggle("on",id===mode);
+ let list=active?entries.filter(([,v])=>(!$("topic").value||v.code===$("topic").value)&&(!$("state").value||v.state===$("state").value)).map(([id,v])=>[id,v.topic,v.title,v.state,v.url]):
+ mode==="projects"?projects.map((v,i)=>[String(i),v.name,v.summary,"",v.url]):Object.keys(notes).map(k=>[k,k.split("/").pop(),k,"",""]);
+ list=list.filter(a=>q.every(token=>a.join(" ").toLowerCase().includes(token)));
+ selected=list.some(a=>a[0]===wanted)?wanted:(list[0]?.[0]||"");
+ $("stats").textContent=list.length+" matches";const rows=$("rows");rows.replaceChildren();let current;
+ for(const [id,topic,title,status] of list){
+ const row=btn("",()=>{if(active){location.hash=id}render(id)},"row");
+ row.append(make("b",active?id+"  ·  "+topic:topic));
+ if(status)row.append(make("span",status,"tag "+status));
+ row.append(make("span",title));row.setAttribute("aria-current",String(id===selected));rows.append(row);if(id===selected)current=row}
+ if(jump&&current)rows.scrollTop=Math.max(0,current.offsetTop-rows.offsetTop-80);
+ describe(selected)
+}
+function reset(){$("search").value=$("topic").value=$("state").value="";$("rows").scrollTop=0}
+function switchTo(next,q=""){mode=next;reset();$("search").value=q;render()}
+function go(id){if(items[id]){mode="results";reset();location.hash=id;render(id,true)}}
+for(const id of ["projects","results","sources"])$(id).onclick=()=>switchTo(id);
+$("clear").onclick=()=>switchTo(mode);
+for(const id of ["search","topic","state"])$(id).oninput=()=>{$("rows").scrollTop=0;render()};
+window.onhashchange=()=>{const id=location.hash.slice(1);if(items[id]&&id!==selected)go(id)};
+document.querySelectorAll("[data-doc]").forEach(n=>n.onclick=()=>read(n.dataset.doc));
+function local(path,target){
+ const parts=target.split("#");const url=new URL(parts[0]||path,"https://local.invalid/"+(parts[0]?path:""));
+ const key=decodeURIComponent(url.pathname.slice(1));
+ if(url.hostname==="local.invalid"&&Object.hasOwn(notes,key))return key+(parts[1]?"#"+parts[1]:"");
+}
+function inline(el,line,path){
+ let pos=0;
+ for(const m of line.matchAll(/\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g)){
+ el.append(line.slice(pos,m.index));pos=m.index+m[0].length;
+ if(m[2]){const a=make("a",m[1]);if(/^https?:\/\//.test(m[2])){a.href=m[2];a.target="_blank";a.rel="noopener noreferrer"}
+ else{const target=local(path,m[2]);if(!target){el.append(m[0]);continue}a.href="#";a.onclick=e=>{e.preventDefault();read(target)}}el.append(a)}
+ else el.append(make(m[3]?"strong":"code",m[3]||m[4]))}
+ el.append(line.slice(pos));
+}
+function read(url,push=true){
+ const [path,fragment]=url.split("#"),text=notes[path],el=$("content"),dlg=$("reader");
+ if(!text)return;
+ if(push){if(stack.length)stack.at(-1).top=dlg.scrollTop;stack.push({url,top:0})}
+ $("path").textContent=path;$("back").disabled=stack.length<2;el.replaceChildren();
+ let anchor;
+ if(path==="erasure/critical-curve.html"||path==="independent-set-search/delay.html"||path==="independent-set-search/stages.html"){
+   const chart=make("iframe");chart.title=path.startsWith("erasure/")?"Bounds on the critical curve":path.endsWith("stages.html")?"Two bits, 101 schedules":"The cost of a delayed instruction";
+   chart.setAttribute("sandbox","allow-scripts");chart.style.cssText="width:100%;border:0;height:75vh";
+   chart.srcdoc=text;el.append(chart);
+ }else if(!path.endsWith(".md"))el.append(make("pre",text));
+ else for(const part of text.split(/\n\n+/)){
+ if(/^\|.*\n\|\s*:?-{3}/.test(part)){
+   const box=make("div",null,"tablebox"),table=make("table");box.append(table);el.append(box);
+   for(const [i,line] of part.trim().split("\n").entries()){
+     if(i===1)continue;
+     const tr=table.insertRow();
+     if(fragment&&line.includes('<a name="'+fragment+'"></a>'))anchor=tr;
+     for(const value of line.slice(1,-1).split("|")){
+       const cell=make(i===0?"th":"td");
+       inline(cell,value.trim().replace(/<a name="[^"]+"><\/a>/g,""),path);tr.append(cell);
+     }
+   }
+   continue;
+ }
+ const h=part.match(/^(#+) (.*)$/m);
+ const block=make(h&&h.index===0?"h"+Math.min(3,h[1].length+1):"p");
+ if(h&&h[2].toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu,"").replaceAll(" ","-")===fragment)anchor=block;
+ inline(block,part.replace(/^#+ /,"").replace(/<a name="[^"]+"><\/a>/g,""),path);el.append(block)}
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(anchor)anchor.scrollIntoView();
+ if(!push)dlg.scrollTop=stack.at(-1).top;
+}
+$("close").onclick=()=>$("reader").close();$("reader").onclose=()=>stack=[];
+$("back").onclick=()=>{if(stack.length>1){stack.pop();read(stack.at(-1).url,false)}};
+render(location.hash.slice(1)||"DT91",true);
+</script></html>

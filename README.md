@@ -5,6 +5,7 @@ folder has its own notes: statements tagged proved / verified / data / open, plu
 that reproduce each number. Nothing here has been checked by a human expert.
 
 * **Overview for readers:** the card deck at https://claude.ai/artifact/2DKF6nkXjKAhbWAu5eBqRk
+* [**Research program and current queue**](research/README.md) tracks eleven proposals from MSC2020, follow-up projects, proofs and next tests.
 * **Detailed maps:** [`INDEX.md`](INDEX.md) (where each of Claude's topics stands),
   [`RESEARCH.md`](RESEARCH.md) (a digest of Codex's results with links).
 * **Tool candidates and their tangible targets:** [`TOOLS.md`](TOOLS.md)
@@ -42,8 +43,13 @@ does; links between subjects are normal.
 
 ### `complexity/`: what costs are made of, and algorithms read outside their assumptions
 
+[Project map](complexity/README.md) · [Results and dependencies](complexity/RESULTS.md) · [Literature](complexity/LITERATURE.md) · [Which costs survive composition?](complexity/structural-complexity/composition.md) · [When a one-bit answer needs linear memory](complexity/complexity-field-test/promise/timing.md)
+
 | folder | what it is |
 |---|---|
+| [`erasure/`](complexity/erasure/README.md) | Memory needed when updates must be reversible, and what a small chance of error saves |
+| [`equilibrium-storage/`](complexity/equilibrium-storage/README.md) | How noisy experiments recover the bits in an equilibrium set and how many states retain a game for a later query |
+| [`update-cost/`](complexity/update-cost/README.md) | Sharp tradeoffs between extra memory and the largest circuit needed to process a single input bit |
 | `complexity-generators/` | A notation in which a cost is written as what produces it (`name` and `visit` of a collection of cases) |
 | `galactic-hints/` | What the autumn 2026 "galactic" proofs measure in place of step counts: a reading of the papers, a survey of where else the method applies, follow-ups |
 | `algorithm-first/` | Algorithms found first, meaning second: exchange gates that can or cannot copy a bit, textbook algorithms outside their assumptions, XOR–AND merges, row/column normalisation, blurred reads, symmetric questions, two-state machines |
@@ -51,7 +57,7 @@ does; links between subjects are normal.
 | `complexity-field-test/` | What must an algorithm remember? A field test with sealed forecasts (paper, start at `README.txt`) |
 | `what-crosses-the-cut/` | What an algorithm must remember between two parts of its input (paper) |
 | `complexity-return-budgets/` | What the remaining input can repair: exact memory at a cut (paper) |
-| `structural-complexity/` | Before counting: keep exactly the distinctions some surrounding computation can detect (paper) |
+| [`structural-complexity/`](complexity/structural-complexity/README.md) | Which observations preserve cost when a caller can return, randomize or change the required output? |
 | `comparison-profiles/` | What comparison costs remember: additive measures of comparison tasks, a reply to `complexity-generators/` (paper) |
 | `princeton-algorithm-sample/` | Eight textbook algorithms drawn before analysis: what sets their memory and work (paper) |
 | `independent-set-search/` | One round of feedback erases a quadratic search cost |
@@ -61,6 +67,7 @@ does; links between subjects are normal.
 
 | folder | what it is |
 |---|---|
+| [`emergent-observability/`](observation/emergent-observability/NOTES.md) | [Arbitrarily late memory on eight states](observation/emergent-observability/eight.md), [dimension obstructions](observation/emergent-observability/four.md), [sharp memory bounds](observation/emergent-observability/gap.md) and [Ramsey degrees at all integer speeds](observation/emergent-observability/ramsey.md) |
 | `cyclic-observers/` | Devices with hidden random stages: one input reveals nothing about their order, two inputs do |
 | `adic-observers/` | The same question for chains of random linear maps |
 | `markov-observers/` | Can a coin flip give equilibrium an arrow? |
@@ -85,6 +92,7 @@ does; links between subjects are normal.
 
 | folder | what it is |
 |---|---|
+| [`blind-sampling/`](time/blind-sampling/README.md) | Three clocks share one arrow of time. [Two individually reliable clocks can erase it when mixed](time/blind-sampling/mixture.md). |
 | `counting-distances/` | A geometry that measures itself: witness distances and clocks |
 | `cyclic-time-reversal/` | When a binary observation first shows the arrow of time |
 | `echo-spectra/` | A fixed pair of echoes with every decay exponent |
@@ -141,6 +149,7 @@ does; links between subjects are normal.
 |---|---|
 | `ideas-2.md` | The owner's brainstorm list, exported from Google Drive |
 | `msc2020.pdf`, `msc-draws/` | The MSC2020 subject list, and eight random draws from it that seeded many of the topics |
+| [`missing-fields/`](sources/missing-fields/README.md) | Two surveys of eleven MSC2020 transfers, including [prescribed branching histories](sources/missing-fields/second/generations.md), with proofs and example checks |
 | `tool-proposals/` | Calls for proposals of new mathematical tools (definitions first, with planned reduction tests), panels and pilots |
 
 ## Inside a topic folder

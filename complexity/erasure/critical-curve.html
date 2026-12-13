@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible memory · Bounds at the transition</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f1;color:#14363b;max-width:960px;font:16px/1.5 system-ui,sans-serif;padding:3vh 4vw}
+header{font:600 13px monospace;letter-spacing:.08em;color:#00675f}
+h1{font:normal clamp(29px,5vw,46px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:10px 0}
+p{margin:8px 0 16px}section{background:white;border:1px solid #d4ded8;border-radius:14px;padding:16px 23px}
+label{font-weight:600}input{width:100%;margin:12px 0;accent-color:#00675f}svg{display:block;width:100%;touch-action:pan-y}
+text{font:16px system-ui;fill:#415b5f}.stats{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+output{color:#00675f;font:600 clamp(15px,3vw,22px) ui-monospace,monospace}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.legend span::before{content:"";display:inline-block;width:22px;border-top:3px solid var(--c);vertical-align:middle;margin-right:6px}
+.legend span:last-child::before{border-top-style:dashed}
+details{margin-top:14px}summary{font-weight:600;cursor:pointer}small{display:block;color:#496064;margin-top:12px}button{font:inherit;color:#00675f;border:1px solid #94ada9;border-radius:6px;background:white;cursor:pointer}
+@media(max-width:600px){body{font-size:14px}section{padding:14px 10px}text{font-size:23px}.legend{font-size:12px;gap:6px 14px}}
+</style>
+<header>FRESH &nbsp; / &nbsp; REVERSIBLE MEMORY &nbsp; / &nbsp; ER53–61</header>
+<h1>How well can a register recall the latest bit?</h1>
+<p>Give a reversible machine about <i>a</i>√<i>n</i> states for <i>n</i> ticks. The best guaranteed bias, multiplied by √<i>n</i>, approaches a curve <i>F</i>(<i>a</i>). Its value lies in the shaded band. Its exact shape is open.</p>
+<section>
+<div class="stats"><label for="a">Width factor <span id="width"></span></label><output id="interval" aria-live="polite"></output><button id="reset">Reset</button></div>
+<input id="a" type="range" min="0.05" max="2.4" value="1" step="0.01">
+<div class="legend"><span style="--c:#00675f">Achievable</span><span style="--c:#ac561f">Upper bound</span><span style="--c:#849396">Small-width extrapolation</span></div>
+<svg id="plot" viewBox="0 0 800 424" role="img" aria-label="The guaranteed limit lies between the green lower bound and the amber upper bound. The dashed extrapolation lies strictly above both.">
+<g id="grid"></g>
+<path id="band" fill="#c8e8df"/>
+<path id="line" fill="none" stroke="#849396" stroke-width="2" stroke-dasharray="7 6"/>
+<path id="lower" fill="none" stroke="#00675f" stroke-width="3.6"/>
+<path id="upper" fill="none" stroke="#ac561f" stroke-width="3.6"/>
+<path id="cursor" stroke="#153e45" stroke-dasharray="3 4" fill="none"/>
+<circle id="lo" r="6" fill="#00675f" stroke="white" stroke-width="2"/>
+<circle id="hi" r="6" fill="#ac561f" stroke="white" stroke-width="2"/>
+<text x="54" y="23">Scaled bias</text><text x="415" y="418" text-anchor="middle">Width factor a</text>
+</svg>
+<small id="explain"></small>
+</section>
+<details><summary>What the bounds mean</summary>
+<p>Bias is twice the probability of success minus one. Every fixed input prefix and readout time must meet the guarantee. Time and a random program drawn independently of the input are free. Every update must be invertible given the current bit.</p>
+<p>At a = 1, ER59 gives 0.914018 < F(1) < 0.915244. For a ≤ 1 use a/(1 + p a²) with p between 0.092604 and 0.094328, also using monotonicity of F. For a ≥ 1, F(1) ≤ F(a) ≤ aF(1) by monotonicity and random insertion of idle ticks. The plot intersects these intervals with the elementary bounds.</p>
+<p>At small a, ER61 gives F(a) = a − κa³ + O(a⁵) with 0.092604 ≤ κ ≤ 0.094328. The chart uses the explicit bounds above.</p>
+<p>ER57 gives a lower bound of a/(1 + a²/6). ER54 gives a − (a/π) exp(−π²/(2a²)). ER57 gives a / [1 + (a²/(4π²))(1 − exp(−2π²/a²))]. The displayed interval rounds outward to six decimal places. These asymptotic bounds concern the limit. They are not finite-horizon guarantees.</p></details>
+<script>
+const $=id=>document.getElementById(id);
+const pi=Math.PI, X=a=>54+300*a,Y=b=>362-135*b;
+function bounds(a){
+ if(!a)return [0,0];
+ const lower=a<=1?a/(1+.094328*a*a):.914018;
+ const upper=a<=1?Math.min(a/(1+.092604*a*a),.915244):a*.915244;
+ if(a===1)return [.914018,.915244];
+ return [Math.max(lower,a/(1+a*a/6)),Math.min(upper,a-a/pi*Math.exp(-pi*pi/(2*a*a)),a/(1-a*a/(4*pi*pi)*Math.expm1(-2*pi*pi/(a*a))))];
+}
+function add(tag,attrs,txt){
+ const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+ if(txt!==undefined)node.textContent=txt;$("grid").append(node);
+}
+for(let i=0;i<=6;i++){
+ const v=i*.4;
+ add("path",{d:"M54 "+Y(v)+"H774 M"+X(v)+" 38V362",stroke:"#dce5df",fill:"none"});
+ add("text",{x:44,y:Y(v)+6,"text-anchor":"end"},v.toFixed(1));
+ add("text",{x:X(v),y:389,"text-anchor":"middle"},v.toFixed(1));
+}
+const pts=Array.from({length:481},(_,i)=>i/200);
+const path=(list,f)=>list.map(a=>X(a)+","+Y(f(a))).join(" L");
+const lo=a=>bounds(a)[0],hi=a=>bounds(a)[1];
+$("band").setAttribute("d","M"+path(pts,lo)+" L"+path([...pts].reverse(),hi)+" Z");
+for(const [name,f] of [["lower",lo],["upper",hi],["line",a=>a]])$(name).setAttribute("d","M"+path(pts,f));
+function render(){
+ const a=Number($("a").value),[l,h]=bounds(a);
+ $("width").textContent="a = "+a.toFixed(2);
+ $("interval").textContent=a===1?"0.914018 < F(1) < 0.915244":(Math.floor(1e6*l)/1e6).toFixed(6)+" ≤ F(a) ≤ "+(Math.ceil(1e6*h)/1e6).toFixed(6);
+ $("cursor").setAttribute("d","M"+X(a)+" 38V362");
+ for(const [id,b] of [["lo",l],["hi",h]]){$(id).setAttribute("cx",X(a));$(id).setAttribute("cy",Y(b))}
+ $("explain").textContent="The upper bound falls below the dashed line by about "+(a-h).toPrecision(3)+" in scaled bias. The interval width is about "+(h-l).toPrecision(3)+".";
+}
+$("a").oninput=render;$("reset").onclick=()=>{$("a").value=1;render()};
+$("plot").onpointerdown=e=>{const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($("plot").getScreenCTM().inverse());$("a").value=(pt.x-54)/300;render()};
+render()
+</script></html>

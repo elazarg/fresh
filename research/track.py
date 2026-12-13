@@ -1,0 +1,190 @@
+"""Validate the editable Markdown register and replay checks by ID or track."""
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+from graphlib import TopologicalSorter
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+CHECKS = {
+    "accessibility": "complexity/structural-complexity/check_accessibility.py",
+    "shared": "complexity/structural-complexity/check_shared_budget.py",
+    "noisy": "complexity/structural-complexity/check_noisy_address.py",
+    "experiment": "complexity/structural-complexity/check_experiment_ratio.py",
+    "prior": "complexity/structural-complexity/check_prior_gap.py",
+    "defects": "complexity/structural-complexity/check_boolean_barriers.py",
+    "attainment": "complexity/structural-complexity/attainment.py",
+    "expected": "complexity/structural-complexity/expected_cost.py",
+    "composition": "complexity/structural-complexity/check_composition.py",
+    "online": "complexity/structural-complexity/check_online.py",
+    "calls": "complexity/structural-complexity/check_calls.py",
+    "forgetting": "complexity/structural-complexity/check_forgetting.py",
+    "exclusion": "complexity/structural-complexity/check_exclusion.py",
+    "rectangles": "complexity/structural-complexity/check_rectangles.py",
+    "transfer": "complexity/structural-complexity/check_transfer.py",
+    "helpers": "complexity/structural-complexity/check_helpers.py",
+    "patches": "complexity/structural-complexity/check_patches.py",
+    "rank_helper": "complexity/structural-complexity/check_projection_rank.py",
+    "relational": "complexity/structural-complexity/check_relational.py",
+    "hidden_choice": "complexity/structural-complexity/check_hidden_choice.py",
+    "path_tests": "complexity/structural-complexity/check_path_tests.py",
+    "many": "complexity/structural-complexity/check_many.py",
+    "prices": "complexity/structural-complexity/check_prices.py",
+    "entropy_menus": "complexity/structural-complexity/check_entropy_menus.py",
+    "bank_games": "complexity/structural-complexity/check_bank_games.py",
+    "last_level": "complexity/structural-complexity/check_last_level.py",
+    "one_repeat": "complexity/structural-complexity/check_one_repeat.py",
+    "portfolio": "complexity/erasure/check_portfolio.py",
+    "addresses": "complexity/equilibrium-storage/check_addresses.py",
+    "storage": "complexity/equilibrium-storage/check_storage.py",
+    "ordered": "complexity/complexity-field-test/promise/check_ordered.py",
+    "erasure": "complexity/erasure/check.py",
+    "small_width": "complexity/erasure/check_small_width.py",
+    "threshold": "complexity/erasure/check_threshold.py",
+    "wagers": "complexity/erasure/check_wagers.py",
+    "smoothing": "complexity/erasure/check_smoothing.py",
+    "curve": "complexity/erasure/check_curve.py",
+    "terminal": "complexity/erasure/check_terminal.py",
+    "extremes": "complexity/erasure/check_er9_review.py",
+    "five": "complexity/erasure/check_five.py",
+    "tape": "complexity/erasure/check_tape.py",
+    "source": "complexity/erasure/check_source.py",
+    "audit": "complexity/erasure/check_audit.py",
+    "order": "complexity/erasure/check_order.py",
+    "sharp": "complexity/erasure/check_sharp.py",
+    "feedback": "complexity/independent-set-search/check_feedback.py",
+    "delayed": "complexity/independent-set-search/check_delay.py",
+    "stages": "complexity/independent-set-search/check_stages.py",
+    "loads": "complexity/independent-set-search/check_loads.py",
+    "envelope": "complexity/erasure/check_envelope.py",
+    "updates": "complexity/update-cost/check.py",
+    "short": "complexity/update-cost/check_short.py",
+    "local": "complexity/update-cost/check_local.py",
+    "integral": "complexity/erasure/check_integral.py",
+    "repetition": "complexity/complexity-field-test/promise/check_repetition.py",
+    "comparisons": "complexity/complexity-field-test/promise/check_comparisons.py",
+    "timing": "complexity/complexity-field-test/promise/check_timing.py",
+    "contrast": "time/blind-sampling/check_contrast.py",
+    "waits": "time/blind-sampling/check_waits.py",
+    "sampling": "time/blind-sampling/check.py",
+    "rotation": "time/blind-sampling/check_rotation.py",
+    "length": "sources/missing-fields/second/check_fixed_length.py",
+    "ratio": "sources/missing-fields/second/check_ratio.py",
+    "layers": "sources/missing-fields/second/check_layers.py",
+    "cost": "sources/missing-fields/second/check_cost.py",
+    "growth": "sources/missing-fields/second/check_growth.py",
+    "digits": "sources/missing-fields/second/check_digits.py",
+    "second": "sources/missing-fields/second/check.py",
+    "survey": "sources/missing-fields/check.py",
+    "coins": "observation/emergent-observability/tests/check_coins.py",
+    "memory": "observation/emergent-observability/tests/check_memory.py",
+    "four": "observation/emergent-observability/tests/check_four.py",
+    "gap": "observation/emergent-observability/tests/check_gap.py",
+    "eight": "observation/emergent-observability/tests/check_persistent.py",
+    "chains": "observation/emergent-observability/tests/check.py",
+    "seven": "observation/emergent-observability/experiments/seven.py",
+    "overlap": "observation/emergent-observability/tests/check_ramsey.py",
+}
+OPEN = ("active", "ready", "blocked", "parked")
+CLOSED = ("proof", "exact", "numeric", "refuted")
+
+
+@dataclass(frozen=True)
+class Entry:
+    state: str
+    needs: tuple[str, ...]
+    title: str
+    check: str
+    source: str = ""
+
+
+def validate_link(url):
+    path, _, anchor = url.partition("#")
+    file = (HERE / path).resolve()
+    if not file.is_relative_to(ROOT) or not file.is_file():
+        raise ValueError(f"missing local source {url}")
+    if anchor:
+        headings = re.findall(r"^#+ (.+)$", file.read_text(), re.M)
+        slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+        if anchor not in slugs:
+            raise ValueError(f"missing heading {url}")
+
+
+def register(markdown):
+    rows = {}
+    table = markdown.split("## Work register\n", 1)[-1].split("\n## ", 1)[0]
+    for line in table.splitlines():
+        if not line.strip() or line.startswith(("| ID |", "|---")):
+            continue
+        if "|" not in line:
+            continue
+        if not (line.startswith("|") and line.endswith("|")):
+            raise ValueError(f"malformed register line {line}")
+        key, state, deps, link, check = (s.strip() for s in line[1:-1].split("|"))
+        if key in rows or not re.fullmatch(r"[A-Z]{2}[1-9]\d*", key):
+            raise ValueError(f"duplicate or malformed ID {key}")
+        match = re.fullmatch(r"\[(.+)\]\(([^)]+)\)", link)
+        if not match or state not in OPEN + CLOSED:
+            raise ValueError(f"{key} needs a valid state and source link")
+        validate_link(match[2])
+        if check not in CHECKS and (check != "-" or state in ("exact", "numeric")):
+            raise ValueError(f"{key} needs a registered check")
+        rows[key] = Entry(state, () if deps == "-" else tuple(deps.split(",")), match[1], check, match[2])
+    if not rows:
+        raise ValueError("empty register")
+    for key, item in rows.items():
+        missing = set(item.needs) - rows.keys()
+        if missing:
+            raise ValueError(f"{key} missing prerequisites {sorted(missing)}")
+        pending = [p for p in item.needs if rows[p].state in OPEN + ("refuted",)]
+        if pending and item.state not in ("blocked", "parked", "refuted"):
+            raise ValueError(f"{key} depends on unresolved or refuted {pending}")
+        if not pending and item.state == "blocked":
+            raise ValueError(f"{key} is unblocked, update its state")
+    tuple(TopologicalSorter({k: v.needs for k, v in rows.items()}).static_order())
+    return rows
+
+
+def scripts(rows, target):
+    selected = {k for k in rows if target in ("all", k, k[:2])}
+    if not selected:
+        raise ValueError(f"unknown track or ID {target}")
+    for key in reversed(tuple(TopologicalSorter({k: v.needs for k, v in rows.items()}).static_order())):
+        if key in selected:
+            selected.update(rows[key].needs)
+    keys = {rows[k].check for k in selected}
+    return [path for name, path in CHECKS.items() if name in keys]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all", action="store_true", help="show every entry")
+    parser.add_argument("--check", metavar="TARGET", help="replay a track, ID or all")
+    args = parser.parse_args()
+    try:
+        rows = register((HERE / "README.md").read_text())
+        suite = scripts(rows, "all")
+        if set(suite) != set(CHECKS.values()) or not all((ROOT / p).is_file() for p in suite):
+            raise ValueError("missing or unused check script")
+        print("Register valid.", dict(Counter(v.state for v in rows.values())))
+        if args.check:
+            paths = scripts(rows, args.check)
+            if not paths:
+                raise ValueError("no computation registered for this selection")
+            for path in paths:
+                print("Running", path, flush=True)
+                subprocess.run([sys.executable, "-B", path], cwd=ROOT, check=True)
+        else:
+            for key, item in rows.items():
+                if args.all or item.state in ("active", "ready"):
+                    print(f"{key:5} {item.state:8} {item.title}")
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
