@@ -38,6 +38,7 @@ CHECKS = {
     "bank_games": "complexity/structural-complexity/check_bank_games.py",
     "last_level": "complexity/structural-complexity/check_last_level.py",
     "one_repeat": "complexity/structural-complexity/check_one_repeat.py",
+    "continuations": "complexity/structural-complexity/check_continuations.py",
     "portfolio": "complexity/erasure/check_portfolio.py",
     "addresses": "complexity/equilibrium-storage/check_addresses.py",
     "storage": "complexity/equilibrium-storage/check_storage.py",

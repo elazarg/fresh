@@ -4,7 +4,7 @@
 
 A device has a hidden input, a menu of questions and a label determined by that input. Several different inputs may have the same label. A caller may also consult an independent helper. Correctness depends on the label and helper, while probe replies can depend on the hidden representation.
 
-Start with [the loop](composition.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
+Start with [the loop](composition.md) or [when a continuation acts as a test](continuations.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
 
 ## From a deadline to an interaction
 

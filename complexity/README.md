@@ -6,6 +6,11 @@
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**When is a continuation a test?** [A four-bank example](structural-complexity/continuations.md)
+distinguishes knowing a future path from committing to a plan
+for all paths. With one permitted repeat even checking every
+pair of histories can miss the obstruction to sharing a state.
+
 **What does one extra read change?** [DT91](structural-complexity/last-level.md)
 removes the clock from the leading memory bound. [DT92–94](structural-complexity/one-repeat.md)
 show that with only two replicas, a single repeat suffices for

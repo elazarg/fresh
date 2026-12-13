@@ -7,6 +7,13 @@ it. To test one, fix the operations a caller may perform, decide
 whether the guarantee must be exact or only polynomial, and ask
 what happens when every component is replaced at once.
 
+[DT95–96](structural-complexity/continuations.md) make the test
+literal. Two histories can agree on every fixed path yet have
+no common policy for a branching continuation. With one repeat,
+even every proper subfamily may share a policy while the whole
+family cannot. [DT98](structural-complexity/bank-updates.md)
+charges for constructing and updating the memory below.
+
 ## When the answer forgets more than the machine can
 
 Give a machine one read on each memory bank. In

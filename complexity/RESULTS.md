@@ -8,7 +8,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
-| [DT · Device replacement](#dt) | 94 | 1 exact, 84 proof, 9 ready | [Compare](LITERATURE.md#composition) |
+| [DT · Device replacement](#dt) | 99 | 1 exact, 88 proof, 10 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 10 | 8 proof, 2 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
 | [ER · Reversible memory](#er) | 62 | 50 proof, 12 ready | [Compare](LITERATURE.md#reversibility-and-noise) |
@@ -17,7 +17,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 ## Open questions
 
-- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81)
+- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT99](#dt99)
 - **Streaming schedules** [TM4](#tm4) [TM9](#tm9)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
 - **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62)
@@ -117,13 +117,18 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="dt85"></a>DT85 | proof | [One parity choosing a second batch makes unit bank feasibility NP-complete with three replicas, even with unrestricted read order.](structural-complexity/bank-games.md#dt85--one-feedback-bit) | [DT80](#dt80) | [DT86](#dt86) | [script](structural-complexity/check_bank_games.py) |
 | <a name="dt86"></a>DT86 | proof | [With repeated feedback the placement problem is PSPACE-complete for a fixed Boolean function family and up to three replicas per bit.](structural-complexity/bank-games.md#dt86--repeated-feedback) | [DT85](#dt85) | [DT88](#dt88) [DT89](#dt89) [DT92](#dt92) | [script](structural-complexity/check_bank_games.py) |
 | <a name="dt87"></a>DT87 | proof | [Arbitrarily accurate inverse-polynomial Shannon agreement at every prior and depth can hide one versus linear cost with short addresses.](structural-complexity/entropy-menus.md#dt87--near-equality-at-every-prior-and-budget) | [DT84](#dt84) | — | [script](structural-complexity/check_entropy_menus.py) |
-| <a name="dt88"></a>DT88 | proof | [With at most two replicas, feasible bank configurations at every node of an explicit request graph are described by positive 2-CNF.](structural-complexity/bank-games.md#dt88--two-replicas-close-under-composition) | [DT86](#dt86) | [DT90](#dt90) [DT92](#dt92) | [script](structural-complexity/check_bank_games.py) |
+| <a name="dt88"></a>DT88 | proof | [With at most two replicas, feasible bank configurations at every node of an explicit request graph are described by positive 2-CNF.](structural-complexity/bank-games.md#dt88--two-replicas-close-under-composition) | [DT86](#dt86) | [DT90](#dt90) [DT92](#dt92) [DT95](#dt95) | [script](structural-complexity/check_bank_games.py) |
 | <a name="dt89"></a>DT89 | proof | [One-read capacities can force linear controller memory even when all remaining Boolean output functions at the cut agree.](structural-complexity/bank-games.md#dt89--remembering-where-the-reads-went) | [DT86](#dt86) | [DT90](#dt90) | [script](structural-complexity/check_bank_games.py) |
 | <a name="dt90"></a>DT90 | proof | [With limited bank reuse and optimal time, covering codes give the exact cut cost and the asymptotic peak memory rate.](structural-complexity/bank-memory.md) | [DT88](#dt88) [DT89](#dt89) [DT83](#dt83) | [DT91](#dt91) | [script](structural-complexity/check_bank_games.py) |
-| <a name="dt91"></a>DT91 | proof | [The peak memory rate survives every extra read permitted by the bank limits.](structural-complexity/last-level.md) | [DT90](#dt90) | — | [script](structural-complexity/check_last_level.py) |
+| <a name="dt91"></a>DT91 | proof | [The peak memory rate survives every extra read permitted by the bank limits.](structural-complexity/last-level.md) | [DT90](#dt90) | [DT98](#dt98) | [script](structural-complexity/check_last_level.py) |
 | <a name="dt92"></a>DT92 | proof | [With two options per request, one designated bank of capacity two makes feasibility PSPACE-complete.](structural-complexity/one-repeat.md#dt92--one-designated-bank) | [DT86](#dt86) [DT88](#dt88) | [DT93](#dt93) | [script](structural-complexity/check_one_repeat.py) |
-| <a name="dt93"></a>DT93 | proof | [Allowing the controller to choose which bank to read twice also gives PSPACE-complete feasibility.](structural-complexity/one-repeat.md#dt93--the-controller-may-choose-the-repeat) | [DT92](#dt92) | [DT94](#dt94) | [script](structural-complexity/check_one_repeat.py) |
-| <a name="dt94"></a>DT94 | proof | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | [DT93](#dt93) | — | [script](structural-complexity/check_one_repeat.py) |
+| <a name="dt93"></a>DT93 | proof | [Allowing the controller to choose which bank to read twice also gives PSPACE-complete feasibility.](structural-complexity/one-repeat.md#dt93--the-controller-may-choose-the-repeat) | [DT92](#dt92) | [DT94](#dt94) [DT96](#dt96) | [script](structural-complexity/check_one_repeat.py) |
+| <a name="dt94"></a>DT94 | proof | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | [DT93](#dt93) | [DT97](#dt97) | [script](structural-complexity/check_one_repeat.py) |
+| <a name="dt95"></a>DT95 | proof | [A branching continuation can separate histories that every fixed path accepts together. Pairwise compatibility suffices with unit banks and two choices.](structural-complexity/continuations.md) | [DT88](#dt88) | [DT96](#dt96) | [script](structural-complexity/check_continuations.py) |
+| <a name="dt96"></a>DT96 | proof | [With one allowed repeat every proper subfamily can merge while the full family fails, even on explicit trees.](structural-complexity/continuations.md#dt96--one-repeat-removes-every-fixed-bound) | [DT95](#dt95) [DT93](#dt93) | — | [script](structural-complexity/check_continuations.py) |
+| <a name="dt97"></a>DT97 | proof | [With p leaves and a designated bank of capacity c, projection gives a search with at most 2 to the cp leaves times polynomial work.](structural-complexity/continuations.md#dt97--few-possible-paths-with-a-designated-bank) | [DT94](#dt94) | [DT99](#dt99) | [script](structural-complexity/check_continuations.py) |
+| <a name="dt98"></a>DT98 | proof | [Polynomial-time construction and slowly growing per-step circuits attain the leading controller memory rate.](structural-complexity/bank-updates.md) | [DT91](#dt91) | — | [script](structural-complexity/check_continuations.py) |
+| <a name="dt99"></a>DT99 | ready | [For a movable repeat, can the polynomial exponent be made independent of the number of leaves?](structural-complexity/continuations.md#dt99--what-if-the-repeat-can-move) | [DT97](#dt97) | — | — |
 
 ## TM
 

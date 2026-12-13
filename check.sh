@@ -189,6 +189,7 @@ py 60  complexity/structural-complexity/check_entropy_menus.py
 py 60  complexity/structural-complexity/check_bank_games.py
 py 60  complexity/structural-complexity/check_last_level.py
 py 60  complexity/structural-complexity/check_one_repeat.py
+py 60  complexity/structural-complexity/check_continuations.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py
 py 60  complexity/structural-complexity/expected_cost.py

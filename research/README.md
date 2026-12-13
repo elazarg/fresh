@@ -4,6 +4,10 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Can two pasts share one state?** [DT95–97](../complexity/structural-complexity/continuations.md)
+compare a fixed path with a branching continuation. [DT98](../complexity/structural-complexity/bank-updates.md)
+charges for the circuits maintaining a compressed history.
+
 **What if the controller can reread?** [DT91](../complexity/structural-complexity/last-level.md)
 removes the time limit from the leading memory law. [DT92–94](../complexity/structural-complexity/one-repeat.md)
 find a sharp change in feasibility with one extra unit of capacity.
@@ -350,6 +354,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT92 | proof | DT86,DT88 | [With two options per request, one designated bank of capacity two makes feasibility PSPACE-complete.](../complexity/structural-complexity/one-repeat.md#dt92--one-designated-bank) | one_repeat |
 | DT93 | proof | DT92 | [Allowing the controller to choose which bank to read twice also gives PSPACE-complete feasibility.](../complexity/structural-complexity/one-repeat.md#dt93--the-controller-may-choose-the-repeat) | one_repeat |
 | DT94 | proof | DT93 | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](../complexity/structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | one_repeat |
+| DT95 | proof | DT88 | [A branching continuation can separate histories that every fixed path accepts together. Pairwise compatibility suffices with unit banks and two choices.](../complexity/structural-complexity/continuations.md) | continuations |
+| DT96 | proof | DT95,DT93 | [With one allowed repeat every proper subfamily can merge while the full family fails, even on explicit trees.](../complexity/structural-complexity/continuations.md#dt96--one-repeat-removes-every-fixed-bound) | continuations |
+| DT97 | proof | DT94 | [With p leaves and a designated bank of capacity c, projection gives a search with at most 2 to the cp leaves times polynomial work.](../complexity/structural-complexity/continuations.md#dt97--few-possible-paths-with-a-designated-bank) | continuations |
+| DT98 | proof | DT91 | [Polynomial-time construction and slowly growing per-step circuits attain the leading controller memory rate.](../complexity/structural-complexity/bank-updates.md) | continuations |
+| DT99 | ready | DT97 | [For a movable repeat, can the polynomial exponent be made independent of the number of leaves?](../complexity/structural-complexity/continuations.md#dt99--what-if-the-repeat-can-move) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |

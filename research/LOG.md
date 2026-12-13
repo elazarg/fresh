@@ -1928,3 +1928,25 @@ charge cases, 70,256 volume inequalities, 992 two-round games
 and 23,328 marking comparisons. The index and browser checks
 passed with 198 entries and 480 embedded files. General proofs
 still require independent scrutiny and priority review.
+
+## 13 December 2026 · Which pasts can share a policy?
+
+**DT95–96.** [A branching continuation](../complexity/structural-complexity/continuations.md)
+can expose a necessary choice invisible on every fixed future path.
+The positive 2-CNF of DT88 makes pair tests complete at unit capacity.
+One repeat allows arbitrarily large minimal incompatible families.
+For a movable repeat, histories can spend their repeats differently.
+Force a separate repeat before checking physical availability to keep
+the circuit construction valid.
+
+**DT97–99.** Existential projection onto the requests offering a
+designated bank makes search depend exponentially on leaf count
+and capacity, with fixed polynomial exponent. The movable case stays
+open. Independently [short block covers](../complexity/structural-complexity/bank-updates.md)
+give a polynomial-time construction at the leading memory rate
+and constant gate cost at any fixed positive rate allowance.
+
+**Checks.** The new script ran 16,320 pair comparisons, all OR
+chain intersections through nine inputs, 23,328 projection comparisons
+and 4,438 block predictions. The explorer and index passed. These
+are local checks of proof drafts, with no priority claim.
