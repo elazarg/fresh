@@ -6,6 +6,13 @@
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**What can the next user detect?** [Almost returning a register](erasure/return-error.md)
+gives a sharp tradeoff between changing its contents and changing
+its distribution. [Explore the width threshold](erasure/return-width.html).
+If [every set of bits missing two coordinates](erasure/local-marginals.md)
+must stay uniform, even unlimited width gives bias at most of
+order $n^{-2/3}$ for predicting the latest bit.
+
 **Can a bit help even if it stays perfectly random?** [Three reversible
 updates](erasure/one-clean-bit.md#a-three-tick-experiment) raise the
 success probability from $2/3$ to $3/4$. It matters whether a
@@ -15,6 +22,9 @@ future reader can compare the register to its original contents.
 distinguishes knowing a future path from committing to a plan
 for all paths. With one permitted repeat even checking every
 pair of histories can miss the obstruction to sharing a state.
+[DT100–102](structural-complexity/path-witnesses.md) find a
+sharp change on a single fixed future path when each history
+has used two banks instead of one.
 
 **What does one extra read change?** [DT91](structural-complexity/last-level.md)
 removes the clock from the leading memory bound. [DT92–94](structural-complexity/one-repeat.md)

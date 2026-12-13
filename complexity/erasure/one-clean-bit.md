@@ -2,6 +2,10 @@
 
 [Model with a fixed start](small-width.md) · [Betting equivalence](wagers.md) · [Checks](check_clean_bit.py) · [Related work](../LITERATURE.md#reversibility-and-noise)
 
+**Follow-ups.** [ER69–73](return-error.md) allow the machine
+to fail the identity test occasionally. [ER74–76](local-marginals.md)
+let an observer choose which bits to inspect.
+
 Take a reversible register with one bit set to zero and a second
 register holding an unknown uniform label among $m$ possibilities.
 For $m=2^b$ this is $b$ random bits. The whole initial state is

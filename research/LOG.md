@@ -1979,3 +1979,31 @@ and 929 trees. Checked 243 symmetric programs, odd denominators
 through 201 ticks, 20 small even policies by exact probability
 propagation and six rounding envelopes through 200 ticks.
 The registry records proof drafts. Priority has not been established.
+
+## 13 December 2026 · Which tests of the past matter?
+
+**ER69–73.** [Approximate return](../complexity/erasure/return-error.md)
+has two budgets. Each final label has two slots. Double occupancy
+is exactly the deviation from uniformity. A reverse walk bounds
+what the ordinary and spare slots can contribute. At error
+$1/\sqrt{n\ln n}$ the leading gain ranges continuously from
+zero to a doubling as the exponent of the label count goes from
+one half to one. [Interactive curve](../complexity/erasure/return-width.html).
+
+**ER74–77.** An independent [local observation model](../complexity/erasure/local-marginals.md)
+forces parity constraints when the observer can see all but
+one or two physical bits. The second case permits total bias
+of order the cube root of the horizon with enough physical bits.
+Quadratic Boolean functions enter with three hidden coordinates.
+
+**DT100–103.** [One continuation](../complexity/structural-complexity/path-witnesses.md)
+can expose a jointly incompatible family of arbitrary size.
+Two past uses per history suffice on a single path. For singleton
+pasts the bound depends only on leaf count, by retaining unary
+constraints at terminal flow obstructions. The growth rate is open.
+
+**Checks and correction.** An exact replay caught an underestimate
+of the loss from shrinking quantile bets. The finite ER71 bound
+now keeps the shrinkage factor. The asymptotic proof uses separate
+arguments for interior and small fractions. The three new scripts
+and their dependency checks passed. The claims are proof drafts.

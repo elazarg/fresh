@@ -15,6 +15,13 @@ that the extra bits help even if they stay uniform after
 every prefix. The benefit disappears if we have to return
 their original values. Start with the [three-tick example](one-clean-bit.md#a-three-tick-experiment).
 
+How close to exact return is close enough? [ER69–73](return-error.md)
+price both failure to return an individual label and deviation
+from its distribution. [Vary the width and return error](return-width.html).
+[ER74–76](local-marginals.md) study a different restriction.
+Every set of a given number of physical bits must stay uniform
+on every snapshot. The machine may still use global correlations.
+
 What if the answer can sometimes be wrong? At 10% error per request,
 the optimal leading cost drops to **0.531 bits per input bit**.
 The [bounded-error theorem](noisy.md) gives a matching construction

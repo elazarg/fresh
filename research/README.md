@@ -4,6 +4,12 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What can the next user detect?** [ER69–73](../complexity/erasure/return-error.md)
+give separate prices for changing borrowed memory and disturbing
+its distribution. [ER74–76](../complexity/erasure/local-marginals.md)
+vary how many bits an observer can inspect. [DT100–102](../complexity/structural-complexity/path-witnesses.md)
+count histories needed to prove that a common policy cannot exist.
+
 **Which part of memory has to come back?** [ER63–67](../complexity/erasure/one-clean-bit.md)
 compare returning a random register with preserving its distribution.
 [DT99](../complexity/structural-complexity/path-budgets.md) settles
@@ -364,6 +370,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT97 | proof | DT94 | [With p leaves and a designated bank of capacity c, projection gives a search with at most 2 to the cp leaves times polynomial work.](../complexity/structural-complexity/continuations.md#dt97--few-possible-paths-with-a-designated-bank) | continuations |
 | DT98 | proof | DT91 | [Polynomial-time construction and slowly growing per-step circuits attain the leading controller memory rate.](../complexity/structural-complexity/bank-updates.md) | continuations |
 | DT99 | proof | DT94,DT97 | [A movable repeat on an explicit tree is fixed-parameter tractable in the leaf count via overlapping budgets on soft clauses.](../complexity/structural-complexity/path-budgets.md) | path_budgets |
+| DT100 | proof | DT96 | [With one repeat on a fixed future path, two singleton pasts suffice to witness failure. Pasts of size two have no finite witness bound.](../complexity/structural-complexity/path-witnesses.md#dt100--one-fixed-path) | path_witnesses |
+| DT101 | proof | DT99 | [When added unary constraints break a multi-budget 2-CNF problem, a subset bounded in the total budget suffices.](../complexity/structural-complexity/path-witnesses.md#dt101--a-small-set-of-pins) | path_witnesses |
+| DT102 | proof | DT100,DT101 | [Leaf count bounds witness size for singleton pasts and parameterizes the merge algorithm for arbitrary past sets.](../complexity/structural-complexity/path-witnesses.md#dt102--how-many-pasts-are-needed) | path_witnesses |
+| DT103 | ready | DT102 | [Does a polynomial in the number of leaves bound the number of singleton pasts needed to witness an incompatible family?](../complexity/structural-complexity/path-witnesses.md#a-linear-lower-bound) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -457,6 +467,15 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER66 | proof | ER65 | [At odd horizons the denominator of the first majority stake exactly determines which label counts attain equality.](../complexity/erasure/one-clean-bit.md#er66--exact-equality-at-odd-horizons) | clean_bit |
 | ER67 | proof | ER65 | [Ties halve the leading number of random bits needed for exact equality at even horizons.](../complexity/erasure/one-clean-bit.md#er67--exact-equality-at-even-horizons) | clean_bit |
 | ER68 | ready | ER65 | [How quickly does the relative prediction loss vanish above the square root threshold?](../complexity/erasure/one-clean-bit.md#er68--how-fast-does-the-penalty-disappear) | - |
+| ER69 | proof | ER52,ER64 | [A fixed endpoint event has covariance of order at most the fourth root of time with any Lipschitz test of a reverse signed walk.](../complexity/erasure/return-error.md#er69--a-single-trajectory-and-a-reverse-walk) | return_error |
+| ER70 | proof | ER69 | [Count terminal slots to bound prediction under simultaneous identity and distribution tests.](../complexity/erasure/return-error.md#er70--counting-slots-for-failed-returns) | return_error |
+| ER71 | proof | ER63,ER65 | [Two disjoint groups of states use failures and spare slots separately. A symmetric construction prevents unwanted double occupation.](../complexity/erasure/return-error.md#er71--a-construction-in-two-disjoint-blocks) | return_error |
+| ER72 | proof | ER70,ER71 | [The two return budgets give a sharp uniform asymptotic formula when the label count grows faster than time.](../complexity/erasure/return-error.md#er72--the-two-budgets-have-different-scales) | return_error |
+| ER73 | proof | ER72,ER52 | [At the error that doubles bias, the exponent of the label count determines every intermediate gain.](../complexity/erasure/return-error.md#er73--how-many-labels-must-be-available) | return_error |
+| ER74 | proof | ER63,ER51 | [Uniformity on every set missing one bit forces parity. Missing two permits just the signed full parity and its single omissions.](../complexity/erasure/local-marginals.md#er74--what-can-remain-hidden) | local_marginals |
+| ER75 | proof | ER74 | [When every set missing two bits is uniform, total bias is bounded by both physical width and a constant times the cube root of time.](../complexity/erasure/local-marginals.md#er75--a-bound-independent-of-the-number-of-physical-bits) | local_marginals |
+| ER76 | proof | ER75 | [Two touched bits per tick attain the optimal order. Affine updates attain the leading coefficient below the cube root threshold.](../complexity/erasure/local-marginals.md#er76--one-operation-per-tick-suffices-for-the-order) | local_marginals |
+| ER77 | ready | ER76 | [If every set missing three bits is uniform, can quadratic Boolean functions change the bias exponent?](../complexity/erasure/local-marginals.md#er76--one-operation-per-tick-suffices-for-the-order) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS7 | [How do staggered arrivals change query cost when the number of instruction bits grows with adaptive depth?](../complexity/independent-set-search/stages.md#what-remains) | - |

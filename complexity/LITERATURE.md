@@ -20,6 +20,13 @@ This is a targeted comparison of theorem statements and models. The recent work 
 
 ### Rereads and conditional placement
 
+[DT100–102](structural-complexity/path-witnesses.md) use a
+standard inconsistent cycle of binary constraints to exhibit a
+large minimal family. The bounded case with one prior use per
+history needs a further argument. A failed multi-budget cut
+search still certifies failure after deletion of most of its
+unary constraints, even when this destroys its internal flows.
+
 [DT99](structural-complexity/path-budgets.md) combines the
 path restrictions of [Kratsch et al., Multi-budgeted Directed
 Cuts](https://link.springer.com/article/10.1007/s00453-019-00609-1)
@@ -154,6 +161,17 @@ Two recent examples clarify why the legal future belongs in the model.
 [Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
 
 ## Reversibility and noise
+
+[ER69–73](erasure/return-error.md) use the clipped probability
+bounds of [ER52](erasure/threshold.md) twice. In reverse time a
+single endpoint event has small covariance with a Lipschitz test
+of a walk. In forward time the clipped mass is limited by the
+probability of failure to restore an initial label. This gives
+different prices for identity and uniformity. [ER74–76](erasure/local-marginals.md)
+use the [Xiao–Massey criterion](https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI431.pdf#page=1)
+for uniform projections. The dynamic question concerns the bias
+sustainable across a whole sequence of reversible updates.
+These are local proofs with no priority claim.
 
 [ER63–67](erasure/one-clean-bit.md) ask which properties of an
 initial state are resources. The [Past Hypothesis](https://plato.stanford.edu/entries/time-thermo/)

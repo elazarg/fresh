@@ -17,6 +17,10 @@ charges for constructing and updating the memory below.
 [DT99](structural-complexity/path-budgets.md) finds a policy
 by assigning a separate budget to each future path. A choice
 before a branch can spend several budgets at once.
+[DT100–102](structural-complexity/path-witnesses.md) separate the
+cost of deciding a merge from the number of pasts needed to
+prove that it fails. Even on one path, pasts with two bank uses
+can jointly impose any collection of forbidden pairs.
 
 ## What does it mean to give memory back?
 
@@ -29,6 +33,21 @@ best guaranteed prediction bias from order $1/\sqrt n$ with
 enough labels to $1/n$. One proof uses only the all-zero
 continuation. Its reversible action already separates the
 possible pasts by original label.
+
+[ER69–73](erasure/return-error.md) quantify the gap when a
+few changes are allowed. Suppose the chance of failing the
+identity check is at most $1/\sqrt{n\ln n}$. With $n$ random
+labels this doubles the leading bias. Add a uniformity check
+and the leading gain disappears at every width. [Explore the
+two tests](erasure/return-width.html).
+
+[ER74–76](erasure/local-marginals.md) change which coordinates
+the next user sees. For $w$ physical bits, keeping a specified
+$w-1$ bits uniform allows bias of order $n^{-1/2}$ with enough
+memory. Keeping **every** such set uniform forces $1/n$.
+Keeping every set of $w-2$ bits uniform gives an intermediate
+order $\min(w,n^{1/3})/n$. These are tests on one snapshot.
+Watching a sequence of snapshots is a separate experiment.
 
 ## When the answer forgets more than the machine can
 

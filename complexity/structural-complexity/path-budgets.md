@@ -17,6 +17,10 @@ has a smaller dependence on $p$.
 
 [Implementation and checks](check_path_budgets.py) · [Open questions](../FRONTIERS.md)
 
+[DT101–102](path-witnesses.md#dt101--a-small-set-of-pins)
+extract a bounded set of histories witnessing failure by keeping
+only the terminal flow certificates of this search.
+
 ## One exceptional charge can belong to many futures
 
 A request lists one or two possible banks. Choose one, then the
