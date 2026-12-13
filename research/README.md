@@ -4,6 +4,14 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**When can one resource pay for another?** [DT111–113](../complexity/structural-complexity/choice-budget.md)
+settle the largest loss after matching every standalone search cost.
+[TM11–15](../complexity/complexity-field-test/promise/seed-fourier.md)
+price replayable randomness and [IS8–10](../complexity/independent-set-search/wide.md)
+find schedules where a complete archive has zero value.
+[DT110](../complexity/structural-complexity/pooled-access.md) uses
+one audit across independent devices. See [the next comparisons](../complexity/FRONTIERS.md).
+
 **When is one more look decisive?** [ER77–80](../complexity/erasure/integer-vectors.md)
 settle the prediction exponent for every fixed number of hidden
 bits. [ER84–85](../complexity/erasure/two-times.md) find a sharp
@@ -271,13 +279,19 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM1 | proof | - | [Any monotone memory schedule is realizable. Without a mandatory block, every isolated cut costs exactly one bit.](../complexity/complexity-field-test/promise/timing.md) | timing |
 | TM2 | proof | TM1 | [Fractional hitting sets characterize the state budgets for public randomness up to constants.](../complexity/complexity-field-test/promise/fractional.md) | timing |
 | TM3 | proof | TM1,TM2 | [Arbitrarily many agreeing blocks with private coins reduce to weak one-block computation within two states.](../complexity/complexity-field-test/promise/private.md) | timing |
-| TM4 | ready | TM3 | [Can constant-width table lookup on agreeing blocks use m plus a constant public seed bits? The current upper bound adds log m.](../complexity/complexity-field-test/promise/private.md) | - |
+| TM4 | proof | TM3 | [At N agreeing blocks, a list of O(N log N) public programs suffices for address lookup and inner product at constant width.](../complexity/complexity-field-test/promise/private.md#tm4--how-many-random-bits-must-be-available-twice) | - |
 | TM5 | proof | TM3 | [With two states and fresh coins, comparison at error e takes order ((1−e)/e)^N divided by N agreeing pairs.](../complexity/complexity-field-test/promise/comparisons.md) | comparisons |
 | TM6 | proof | TM5,TM8 | [Three states still require at least exp(Ω(N^(1/4))) agreeing comparisons for two-thirds success.](../complexity/complexity-field-test/promise/repetition.md) | repetition |
 | TM7 | proof | TM6 | [The memory in bits for polynomially many comparisons is of order log log N. Four states suffice for exp(O(√N)) pairs.](../complexity/complexity-field-test/promise/amplifiers.md) | repetition |
 | TM8 | proof | TM3 | [The deterministic one-word width gives a private repetition lower bound via a spanning tree and Steinberger’s theorem.](../complexity/complexity-field-test/promise/repetition.md#matching-the-effect-of-a-transition) | repetition |
 | TM9 | ready | TM7,TM10 | [Can three states beat exponential time, and what is the sharp exponent at each width?](../complexity/complexity-field-test/promise/amplifiers.md#the-remaining-gap) | - |
 | TM10 | proof | TM8 | [Mixing earlier inputs improves the three-state comparison lower exponent to 2/7 and gives 2/(w²−2) at fixed width w.](../complexity/complexity-field-test/promise/ordered.md) | ordered |
+| TM11 | proof | TM4 | [With no false positives a width w seed can target at most w−1 addresses per block on the hard inputs.](../complexity/complexity-field-test/promise/seed-lists.md#tm11--one-sided-error-forces-address-lists) | seed_lists |
+| TM12 | proof | TM11 | [A random subset of the public seeds forces a column coverage bound even with arbitrary seed weights.](../complexity/complexity-field-test/promise/seed-lists.md#tm12--how-seldom-a-random-subset-covers-a-column) | seed_lists |
+| TM13 | proof | TM12 | [With no false positives, m plus constant public bits need order m states at N blocks or exponentially many blocks at fixed width.](../complexity/complexity-field-test/promise/seed-lists.md#tm13--matching-schedules-from-linear-to-exponential-time) | seed_lists |
+| TM14 | proof | TM12 | [Even with two-sided error and fresh private coins, constant-width table lookup at N blocks needs order N log N public seeds.](../complexity/complexity-field-test/promise/seed-fourier.md) | seed_fourier |
+| TM15 | proof | TM14 | [With O(N) public seeds, two-sided error still needs growing width at N blocks or a superlinear number of blocks at fixed width.](../complexity/complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) | - |
+| TM16 | ready | TM13,TM15 | [Can two-sided error save an asymptotic factor in states or agreeing blocks at O(N) public seeds?](../complexity/complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) | - |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -385,6 +399,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT105 | proof | DT104 | [With k disjoint clause budgets of one, 2^(k+1) unary constraints can all be indispensable.](../complexity/structural-complexity/threshold-witnesses.md#dt105--exponential-lower-bound-for-pins) | threshold_witnesses |
 | DT106 | proof | DT102,DT104,DT105 | [For p future paths the maximum minimal obstruction with singleton histories is between 2^p and 2(1+e)^p.](../complexity/structural-complexity/threshold-witnesses.md#dt106--from-colors-to-histories) | threshold_witnesses |
 | DT107 | ready | DT106 | [Are the binary tree witnesses extremal for unary constraints and singleton histories?](../complexity/structural-complexity/threshold-witnesses.md#dt106--from-colors-to-histories) | - |
+| DT108 | proof | DT29 | [The replacement advantage is at most one eighth times the expected number of touched coordinates on a worst simulation input.](../complexity/structural-complexity/pooled-access.md#dt108--necessary-budgets) | pooled_access |
+| DT109 | proof | DT108 | [The shared prefix task has exact target cost M+9k/2. The same lower bound survives certificates issued after reading the packets.](../complexity/structural-complexity/pooled-access.md#dt109--one-ordinary-prefix-suffices) | pooled_access |
+| DT110 | proof | DT109 | [One audit across k devices reaches gap at least k/8−1 at cost at most 35k/8+1. Fibonacci devices can dispense with the fixed prefix at k ≥ 64S−7.](../complexity/structural-complexity/pooled-access.md#dt110--when-can-the-fixed-prefix-disappear) | pooled_access |
+| DT111 | proof | DT47 | [At q labels the maximal loss under exact agreement on every standalone relation has linear order in q.](../complexity/structural-complexity/choice-budget.md) | choice_budget |
+| DT112 | proof | DT111 | [The number of distinct slots reachable after a lookup gives the exact cost. Identical request counts can hide a linear versus square-root separation.](../complexity/structural-complexity/choice-budget.md#dt112--how-many-different-tests-can-still-be-reached) | choice_budget |
+| DT113 | proof | DT111,DT56 | [The linear loss in label count survives binary probes and equality of every standalone optimum via adjacent miss and hit weights.](../complexity/structural-complexity/choice-budget.md#dt113--the-same-linear-loss-with-one-bit-per-probe) | choice_budget |
+| DT114 | ready | DT113 | [How large can the binary gap be with polynomially many probe addresses in the label count?](../complexity/structural-complexity/choice-budget.md#the-caller) | - |
+| DT115 | ready | DT110 | [What is the infimal asymptotic source cost per device for a total deficit of lower order than k on the eight-sign pair?](../complexity/structural-complexity/pooled-access.md#one-follow-up-probe-for-all-eight-sign-devices) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -499,11 +521,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER87 | ready | ER79,ER83 | [With three missing bits, can arbitrary reversible updates earn superlinear total bias in the physical width?](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
-| IS3 | ready | IS7 | [How do staggered arrivals change query cost when the number of instruction bits grows with adaptive depth?](../complexity/independent-set-search/stages.md#what-remains) | - |
+| IS3 | ready | IS10 | [How much can an archive save when the prefix tree is too narrow to give each large part its own leaf?](../complexity/independent-set-search/wide.md#is9--eliminating-the-archive-under-staged-arrivals) | - |
 | IS4 | proof | IS2 | [One delayed feedback bit has an exact price. Splitting a part can beat every whole-part first batch.](../complexity/independent-set-search/delay.md) | delayed |
 | IS5 | proof | IS4 | [Without an archive a delay of about 29 percent of adaptive depth costs only bounded extra work.](../complexity/independent-set-search/delay.md#how-long-is-waiting-almost-free) | delayed |
 | IS6 | proof | IS5,IS1 | [For a fixed number of feedback bits and linear total delay, prefix capacities determine the cost within bounded error.](../complexity/independent-set-search/stages.md) | stages |
 | IS7 | exact | IS6 | [Of 101 equal-capacity schedules at adaptive depth 600, the unique best arrivals are 118 and 241.](../complexity/independent-set-search/stages.md#an-exact-comparison-at-depth-600) | loads |
+| IS8 | proof | IS7 | [With at least d+1 instructions and one common delay an integer minimum gives the optimum for every archive size.](../complexity/independent-set-search/wide.md#is8--an-exact-formula-when-the-instruction-arrives-all-at-once) | wide |
+| IS9 | proof | IS8 | [Enough descendant leaves under each early prefix eliminate all benefit from recall even for staged arrivals.](../complexity/independent-set-search/wide.md#is9--eliminating-the-archive-under-staged-arrivals) | wide |
+| IS10 | proof | IS9 | [A square-root correction prices early bits. At a single delay ℓ proportional to d and smaller than d, optimal cost needs d/2 + √(ℓ/2) instructions up to order d^(1/4).](../complexity/independent-set-search/wide.md#is10--the-first-correction-when-width-grows) | wide |
 
 ## How to work here
 

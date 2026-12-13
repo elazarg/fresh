@@ -205,8 +205,9 @@ the distinct commitments needed in the lower bound.
 
 **Update.** [DT50](rectangle-transfer.md) answers the unique-bit
 question below. [DT56](private-paths.md) gives sharp binary
-examples for both output conventions. The maximum loss as a
-function of $q$ for general relations remains open.
+examples for both output conventions. [DT111–113](choice-budget.md)
+settle the question below for general relations. The largest loss
+has linear order in $q$, including for binary probes.
 
 **DT50.** Suppose all standalone search tasks transfer with
 polynomial cost, with no bound on the number of possible

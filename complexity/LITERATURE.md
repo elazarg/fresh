@@ -18,6 +18,16 @@ This is a targeted comparison of theorem statements and models. The recent work 
 
 ## Composition
 
+[DT111–113](structural-complexity/choice-budget.md) compare **all**
+standalone search optima with one interleaved relation. The upper
+bound comes directly from DT45. The lower bound shares labels across
+rows and uses adjacent Hamming weights for binary replies. It concerns
+finite probe menus with free addresses. It leaves description size
+open. [DT108–110](structural-complexity/pooled-access.md) refine
+the constants and audit timing in the existing [DT29](structural-complexity/shared-budget.md)
+joint task. The linear versus quadratic budget comparison is already
+in DT29.
+
 ### Rereads and conditional placement
 
 [DT104](structural-complexity/threshold-witnesses.md#dt104--rounding-almost-unanimous-choices)
@@ -150,6 +160,17 @@ Here $R_X(C)$ denotes the [DT19 zero-error price of the fixed task](structural-c
 
 ## Streams and promises
 
+The key external ingredient in [TM14–15](complexity-field-test/promise/seed-fourier.md)
+is the first-level Fourier mass estimate for ordered branching programs
+of [Steinke, Vadhan and Wan, Section 6](https://theoryofcomputing.org/articles/v013a012/v013a012.pdf#page=41).
+Restrict to the largest coefficients before applying their estimate.
+The normalized tail then controls the Hellinger distance accumulated on
+a common sequence of addresses. The one-sided [TM11–13](complexity-field-test/promise/seed-lists.md)
+use only reachable states and a coverage argument. The scheduling
+subproblem is a form of [zero-error list recovery](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2023.99)
+with one forbidden symbol per position. Here the permitted number
+of surviving words is a constant fraction of the schedule size.
+
 [Residual states](what-crosses-the-cut/architecture.tex) are the finite-horizon version of distinguishing states by suffixes. For partial behavior, [Villa, Kam, Brayton and Sangiovanni-Vincentelli, Theorem 2.1](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf#page=8) relate implementations to closed covers. The relevant old distinction is between compatibility of a group and a choice of groups closed under transitions. [The three-symbol example](complexity-field-test/promise/tradeoff.tex) displays it. TM1 makes position public and varies the allowed width across layers. [Du et al.](https://theoryofcomputing.org/articles/v019a010/) separate numbers of players in one-way communication for streaming applications. Their partition model supplies another reason to specify the boundary being priced.
 
 [Brody and Verbin](https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf) and [Steinberger](https://doi.org/10.1109/CCC.2013.33) study discrimination of product distributions by bounded-width programs. [TM6–10](complexity-field-test/promise/repetition.md) explicitly invoke this machinery. Here the changing words agree on a value, the machine gets fresh private coins, and the lower bound must hold against arbitrary legal words. Use [TM10](complexity-field-test/promise/ordered.md) for the improved three-state exponent $2/7$ rather than the earlier $1/4$.
@@ -250,6 +271,12 @@ The main comparison to check there is between one starting
 capital and affordability from every capital at the cut.
 
 ## Group testing and feedback
+
+[IS8–10](independent-set-search/wide.md) compare instruction width
+with decoder storage under the same graph restriction and arrival
+schedule. The width threshold prices enough instructions to achieve
+the unlimited-width optimum. It need not be the threshold where
+an archive first ceases to help.
 
 [Hintze, Krieg, Scheftelowitsch and Zhu, COLT 2025](https://proceedings.mlr.press/v291/hintze25a.html) give exact linear-regime noisy group-testing thresholds. Their [Theorems 1 and 3](https://arxiv.org/pdf/2411.03839#page=5) imply lower bounds for the all-subsets experiment by choosing a suitable fixed density. [The local deduction](equilibrium-storage/README.md#what-the-group-testing-thresholds-already-imply) spells out the quantifiers and also gives the nonadaptive comparison. Key local issues are [ES1](equilibrium-storage/README.md#es1--a-public-choice-removes-every-unwanted-law), which constrains every allowed game context, and [ES4](equilibrium-storage/README.md#es4--charging-for-repeated-uses), which bounds the number of sensitive deletions. [ES5–9](equilibrium-storage/addresses.md) measure storage before a query arrives, a different experiment.
 

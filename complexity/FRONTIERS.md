@@ -2,20 +2,23 @@
 
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
-**Working priorities, 13 December 2026.** Start with a controller
-that must remember past bank use even when the remaining output
-no longer depends on the past. [DT91](structural-complexity/last-level.md)
-shows that the memory rate survives unrestricted read order.
-Separately, [DT92–94](structural-complexity/one-repeat.md)
-pinpoint a change in feasibility with one extra unit of capacity.
-A comparison across time can expose responses that every
-allowed snapshot hides. Even a single past use per history
-can require exponentially many histories to reject a merge. The following questions isolate what remains.
+**Working priorities, 13 December 2026.** The next two investigations
+can fail independently. For [table lookup](complexity-field-test/promise/seed-fourier.md),
+fix the public seed at $m+O(1)$ bits and ask how much additional
+memory is unavoidable with errors in both directions. For
+[device replacement](structural-complexity/choice-budget.md), count
+the addresses needed to realize a linear loss. Both proofs currently
+let the machine description grow freely. The feedback and audit
+experiments below give independent tests of when information must
+arrive to be useful.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
+| [TM16](complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) · Can false positives buy memory? | At $N=2^m$ agreeing blocks, $O(N)$ public seeds require width $w$ satisfying $w\ln(w+1)=\Omega(\ln m)$. [TM13](complexity-field-test/promise/seed-lists.md) gives $w=\Theta(m)$ for one-sided error. | Test whether the many weak biases outside the exceptional addresses can actually be accumulated at width $w$. The current proof grants a decoder the entire state path. |
+| [DT114](structural-complexity/choice-budget.md) · Does the linear loss require long addresses? | Binary probes suffice with exact standalone agreement, but both the plan menu and independent lookup table are huge. | First limit the number of external lookup addresses to a polynomial in the number of labels. Can a small family of rows defeat the caller even if no row avoids every past test? |
+| [DT115](structural-complexity/pooled-access.md#one-follow-up-probe-for-all-eight-sign-devices) · How cheap is the limiting advantage? | One audit after all lookups gives source cost at most $35k/8+1$ within one probe of total price $k/8$. Every such family costs at least $k-o(k)$ by DT108. | Can cheaper packet encodings preserve the penalty for changing a guess? Track both the slope and the number of external probes provided. |
 | [DT98](structural-complexity/bank-updates.md) · What does it cost to update the controller? | Slowly growing circuits suffice at the limiting rate. Any fixed excess rate needs only a constant gate budget. | Can a fixed number of gates attain the limit itself? Compare with [the spare-bit examples](update-cost/README.md). |
 | [ER86](erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) · How many missing bits change the prediction exponent? | Every fixed number from two upward gives $n^{-2/3}$ over widths. A logarithmic number can attain order $n^{-1/2}$. | Improve the common component bound or build a construction between doubly logarithmic and logarithmic hiding. |
 | [ER87](erasure/exchangeable.md) · How much can three hidden bits use physical width? | Freely rearrangeable directions give at most linear total bias in width. General reversible programs have a quadratic upper bound. | Look for a family that changes with the tick or admits a restricted group of permutations. |
@@ -28,7 +31,7 @@ can require exponentially many histories to reject a merge. The following questi
 | [DT81](structural-complexity/many-devices.md#dt81--is-timing-needed-for-the-quadratic-bound) · Does timing change the exponent for unique results? | [DT78](structural-complexity/many-devices.md) gives a cubic ceiling for simultaneous replacement and a sharp quadratic ceiling with deadlines. | Try to charge a round according to every stopping depth without asking the replacement to meet a deadline. [DT79](structural-complexity/branch-search.md) rules out deriving the latter from agreement alone. |
 | [DT82](structural-complexity/prices.md#how-much-work-must-be-committed-at-once) · When may a price change? | Holding one bank choice for $C$ units gives sharp order $C\log d/\log(C\log d)$. | Keep unit reads and fix the number of opportunities to revise prices. Compare a fixed timetable with repricing triggered by load. |
 | [DT60](structural-complexity/helper-cube.md#remaining-question) · Does standalone power predict joint power? | [DT76–77](structural-complexity/path-tests.md) use different completions for different paths. The theorem covers fixed-degree answers on signed matchings, including an example where the matched bit determines the output. | Either eliminate the test that a whole record forces one answer, or show that even the best choice of tree can require expensive tests. A redundant zero certificate already defeats the test on a particular tree. |
-| [IS3](independent-set-search/stages.md#what-remains) · When must feedback arrive? | [IS6–7](independent-set-search/stages.md) price any fixed number of instruction bits within bounded error for linear waits. [101 equal-capacity schedules](independent-set-search/stages.html) have exact solutions at depth 600. | Let the number of bits grow. First take enough to address one part per instruction. Compare the size of rounding losses with the saving from a partial first test. |
+| [IS3](independent-set-search/wide.md) · When can an archive help? | [IS8–10](independent-set-search/wide.md) eliminate recall with enough final instructions. For a common delay $\ell=\lfloor\lambda d\rfloor$ with $0<\lambda<1$, the smallest optimal width is $d/2+\sqrt{\ell/2}+O_\lambda(d^{1/4})$. | Compare the first width attaining the optimum with the first width where an archive saves nothing. Test widths just below the pairing threshold. |
 
 The feedback and helper results point to a specific hazard. A test can do different
 jobs depending on what is learned later. Counting how many distinct
@@ -58,10 +61,11 @@ can overstate the cost of a controller.
    two encodings with identical residuals and conditional entropy
    but sharply different cleanup costs. Gate cost and reversible
    state count should be reported separately.
-4. **Replayable randomness.** Use [TM4](complexity-field-test/promise/private.md)
-   to vary seed bits and private states jointly. Then charge for
-   public position on the same examples. Compare at a fixed number
-   of blocks before permitting longer runs.
+4. **Other kinds of lookup.** [TM14](complexity-field-test/promise/seed-fourier.md)
+   bounds the influence of individual table entries. Does the extra
+   seed cost survive for inner product? A small machine can compute
+   the parity of many entries, so the same first-level estimate
+   does not automatically control this case.
 5. **Device identification.** In the [deadline model](structural-complexity/calls.md)
    first bound how many bounded-cost clients recover the profile.
    Use [DT26](structural-complexity/accessibility.md) to test what

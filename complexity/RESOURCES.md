@@ -45,6 +45,7 @@ See the [literature comparisons](LITERATURE.md) for related work.
 | **Work to maintain a representation** | The information that determines the remaining answer | On long streams, one extra bit computed from the minimal state can reduce peak update size from $\Theta(2^s/s)$ to $O(s)$ gates. A different bit can [defer work](update-cost/README.md) and reduce $\Theta(2^s)$ to three gates. Neither comparison measures total runtime. |
 | **Forgetting and restoration** | The same latest-bit question | Ordinary exact storage takes two states. [Reversible updates](erasure/README.md#counting-copies) require $2^n$ states after $n$ inputs. With error allowed, [returning an actual label](erasure/one-clean-bit.md) costs more than preserving its distribution. |
 | **Access to a past random choice** | The same $2^m$ agreeing inner-product blocks, error at most $1/3$ | A freely replayable random program permits constant memory. [Fresh private coins](complexity-field-test/promise/private.md#the-cost-of-replaying-randomness) require at least $\lceil m/2\rceil$ retained bits. |
+| **Size of a replayable seed** | $N=2^m$ agreeing address lookups, constant width and error at most $1/3$ | [TM14](complexity-field-test/promise/seed-fourier.md) needs $m+\log_2 m+O(1)$ public bits even with fresh coins. With no false positives, [TM13](complexity-field-test/promise/seed-lists.md) buys back the extra term with order $m$ states or exponentially many blocks in $N$. |
 | **Feedback and recall** | The earlier experiment and the number of bits sent | A message for choosing the next tests and a message only for the decoder have different values. Even two [instruction schedules with equal total capacity](independent-set-search/stages.md) can differ by a linear number of tests. |
 | **When each answer arrives** | Every standalone search optimum | With fresh calls and the path reported, [DT79](structural-complexity/branch-search.md) lets the loop cost grow from $T$ to $T(T+1)/2$. The caller needs deadlines achievable together. |
 | **When a choice becomes binding** | Every standalone search optimum on the device label | A caller can learn a row, consult an independent table and then choose a column on that same row. Losing that ability costs [three probes versus $N$](structural-complexity/commitment.md#one-small-conversation) in the weighted model. |
@@ -53,6 +54,7 @@ See the [literature comparisons](LITERATURE.md) for related work.
 | **Memory of remaining permissions** | The remaining answer no longer depends on $r$ earlier bits | [DT90–91](structural-complexity/bank-memory.md) can still require all $r$ bits to avoid a second use of a bank. Allowing repeats gives a covering-code tradeoff. |
 | **Which correlations may change** | One bit of initial entropy deficit and the same global prediction task | [ER63](erasure/one-clean-bit.md) through [ER85](erasure/two-times.md) distinguish an identity check, a marginal check, a snapshot and a comparison across time. A single extra look can force an update to ignore the input. |
 | **Budget to use an advantage** | Both devices answer in at most three probes and the exact replacement price stays $1/8$ | [DT26–27](structural-complexity/accessibility.md) need an exponentially expensive surrounding task to expose the full price. A fixed fraction arbitrarily close to it costs a bounded amount as the devices grow. |
+| **Sharing the cost of a check** | Independent devices and zero error | [DT29](structural-complexity/shared-budget.md) lets one certificate waive work across many devices. [DT110](structural-complexity/pooled-access.md) gets within one probe of the full price with a single audit after all lookups. |
 
 Two more operations often disappear into the machine model.
 [Reusable copying](algorithm-first/swap/mixed.md) can become
@@ -75,6 +77,16 @@ lets the caller learn a row, look up the column, and return.
 If it hits the mark, every other row works. With the
 second, changing the plan can change the row. All the rows were
 fixed before the computation began.
+
+[DT111–113](structural-complexity/choice-budget.md) change the
+board so that the same label can appear on many rows. This reaches
+the largest possible order of loss, linear in the number of labels.
+For an example of the exchange rate, put 128 candidates on each
+row and use a unit lookup. One fixed list costs 128 probes.
+Eight independently selectable lists cost 18. The fully flexible
+device costs three. Every standalone search optimum agrees. Even
+the same number of lists at every price can give different costs
+if the reachable tests overlap differently.
 
 This gives a practical test for a proposed resource measurement.
 **If two components tie by that measurement, can any allowed

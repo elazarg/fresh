@@ -148,7 +148,11 @@ evaluated with constant width on a match because all bits of the
 guessed address are available in the program. This charges seed
 length and stored state, leaving the program description free.
 
-For the table example the remaining question at constant width is
-whether the additive $\log_2 m$ can be removed from this upper bound.
+For tables [TM14](seed-fourier.md) proves that the extra
+$\log_2 m$ is necessary up to a bounded additive error, even for
+two-sided error and arbitrary seed probabilities. With false
+positives forbidden [TM11–13](seed-lists.md) also price replacing
+these bits by extra states or more blocks. The corresponding sharp
+bound for inner product remains open here.
 
 [Exact rule](timing.md) · [Checks](check_timing.py) · [Complexity map](../../README.md)

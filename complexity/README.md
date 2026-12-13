@@ -11,6 +11,16 @@ and [result index](RESULTS.md) are readable directly on GitHub.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**How much is a choice worth after a lookup?** Two devices can
+tie on every task about a hidden label. Add one independent table
+and replacing the first device can multiply the cost by the
+[number of labels, up to constants](structural-complexity/choice-budget.md).
+This holds even with one-bit replies. Two independent experiments
+price [a reusable random seed](complexity-field-test/promise/seed-fourier.md)
+and [the arrival time of an instruction](independent-set-search/wide.md).
+In the latter, moving a bit earlier saves 64 tests at depth 10,000
+while a complete archive saves none.
+
 **What does a second look reveal?** [Try a three-bit register](erasure/two-times.html).
 The input can be stored in a correlation between the past and
 the present. [ER84–85](erasure/two-times.md) find exactly when

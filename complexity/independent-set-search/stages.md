@@ -361,6 +361,11 @@ unrestricted tests. These small cases alone would miss IS7.
 
 ## What remains
 
+[IS8–10](wide.md) now handle a growing instruction alphabet with
+enough final branches. They give an exact solution for one common
+delay and a sufficient condition for discarding the archive with
+multiple stages. The intermediate widths remain of interest.
+
 The proof uses fixed $k$ and a linear bound on waiting time.
 What replaces the formula when there are enough instruction bits
 to give nearly every part its own branch? The errors from rounding

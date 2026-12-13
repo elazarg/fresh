@@ -12,6 +12,9 @@ The distinction is in the required output. A joint task can let a
 certificate from **any** coordinate discharge work owed by **all**
 coordinates. Separate tasks must still be completed one by one.
 
+[DT108–110](pooled-access.md) refine the constants and allow
+one audit chosen after seeing all the packets.
+
 ## Two budget laws
 
 Use [private coins](private-coins.md) and charge maximum expected

@@ -2040,3 +2040,42 @@ base is open.
 observations, 349,504 pairs of truth columns and minimal merge
 failures through 32 histories. These are finite checks on proof
 drafts, with no priority claim.
+
+## 13 December 2026 · What can another resource buy on the same task?
+
+Ran four comparisons in parallel. Each changes a permission or
+budget while fixing the task family. The comparisons use different
+models, so their exchange rates should not be multiplied together.
+
+**DT111–113.** [Sharing labels across rows](../complexity/structural-complexity/choice-budget.md)
+answers the question left after DT47. The maximum factor for one
+replacement is linear in the label count, including with binary
+probes. There is also an exact price for giving a caller more
+lists to choose from after a lookup. The binary implementation
+uses large Hamming weights. DT114 asks about short addresses.
+
+**TM11–15.** [Address lists](../complexity/complexity-field-test/promise/seed-lists.md)
+give a full tradeoff over the stated one-sided range. The
+[two-sided argument](../complexity/complexity-field-test/promise/seed-fourier.md)
+uses first-level Fourier bounds on restrictions and Hellinger
+distance along paths. This closes the public seed question for
+table lookup at constant width with as many blocks as addresses.
+TM16 keeps the seed small and varies width or time. Inner product
+remains a separate problem.
+
+**IS8–10.** [Wide feedback](../complexity/independent-set-search/wide.md)
+gives conditions under which all recall can be discarded. At
+depth and delay 10,000 one early bit is worth 64 tests. IS3 now
+asks about widths below the routing guarantee.
+
+**DT108–110.** The budget orders were already established in DT29.
+The [new audit](../complexity/structural-complexity/pooled-access.md)
+checks just one randomly chosen disagreement after all lookups.
+The expected saving cancels the excess cost exactly. DT115 asks
+for the least limiting cost per device.
+
+**Checks.** The 18 dependency scripts for DT114, DT115, TM16 and
+IS3 passed, including 160 schedule comparisons and 117,649 weighted
+seed schedules. The offline explorer opened all 463 bundled files
+in a browser and rebuilt byte for byte. These are finite checks
+of proof drafts, with no claim of historical priority.

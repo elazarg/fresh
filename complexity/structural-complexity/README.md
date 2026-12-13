@@ -27,6 +27,7 @@ The distinction is between **what we tested on the device alone** and **what the
 | Standalone information | Joint requirement and assumptions | Conclusion |
 |---|---|---|
 | Polynomial transfer for exclusion tests | Any search task, polynomially many labels | [DT45](exclusion.md) is a complete test. For unique outputs use Boolean tests [DT46](exclusion.md#dt46--the-answer-changes-for-single-valued-tasks). |
+| Exact agreement on all search costs | One replacement, any search relation, $q$ labels | [DT111–113](choice-budget.md) attain the largest order $\Theta(q)$ even for binary probes. With weighted probes the union of affordable tests prices the ability to postpone a choice. |
 | Exact agreement on all search costs | Equality, arbitrary reply sizes | [DT52](gates.md) costs at most four versus at least $N$. One reply can carry a whole label. |
 | Constant-factor transfer for all search costs | Unique output, binary replies, any number of independent replacements | [DT78](many-devices.md) gives cubic cost, quadratic if output deadlines transfer. [DT79](branch-search.md) separates these hypotheses. |
 | Constant-factor transfer for all search costs | Unique output, binary replies, one replacement | [DT50 and DT58](rectangle-transfer.md) bound B by $O(t^2)$. [DT56](private-paths.md) and [DT57](compact-lists.md) attain that order with exact agreement. |
@@ -49,7 +50,7 @@ Here the input is fixed before the coins and the cost is the worst **expected** 
 
 1. [DT19–20](private-coins.md) require a common distribution of simulated inputs across experiments. [Order reversal](erasures.md) becomes possible.
 2. [DT21](unattained.md) gives a supremum of $1/8$ with no finite maximizer. [DT22–23](rate.md) bound the deficit and give the product law. [DT24–25](attainment.md) decide attainment.
-3. [DT26–27](accessibility.md) give a high budget for exact attainment and [force a first-question distribution](forced-law.md). [DT29](shared-budget.md) shows that independent replacements can share work when one joint certificate suffices.
+3. [DT26–27](accessibility.md) give a high budget for exact attainment and [force a first-question distribution](forced-law.md). [DT29](shared-budget.md) shows that independent replacements can share work when one joint certificate suffices. [DT110](pooled-access.md) shows how to use a single audit for the entire vector.
 4. [DT30–33](intrinsic.md) remove the helper. [A noisy address](noisy-address.md) can locate evidence. [The experiment formula](experiment-ratio.md) needs symmetry, and [DT37](prior-gap.md) separates two optimization orders.
 5. [DT38–40](defect-search.md) obtain a unique Boolean witness at nine positions. The [eight-position obstructions](boolean-barriers.md) leave the general question open.
 
