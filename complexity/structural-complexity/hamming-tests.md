@@ -201,6 +201,9 @@ limit follows.
 This answers the slope question for a deficit $o(k)$. The best
 slope for a **bounded total** deficit remains open here. So does
 the same limiting curve under a strictly linear external menu.
+[DT123–125](sparse-certificates.md) now rule out a linear menu
+for the uniform Hamming prediction approach at unit slope and
+give a sharp count of the necessary external reads.
 The [single audit](pooled-access.md#one-follow-up-probe-for-all-eight-sign-devices)
 has both of those properties at a larger source cost.
 

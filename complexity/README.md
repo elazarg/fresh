@@ -11,6 +11,15 @@ and [result index](RESULTS.md) are readable directly on GitHub.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**Can more repetitions replace more kinds of measurements?**
+In [a bank of random sign probes](complexity-field-test/promise/linear-bank.md)
+any $3N/2$ of the $4N$ exact means determine the answer. With
+only $o(N)$ probes available in one run, even unlimited memory
+and arbitrarily many observations cannot guarantee a constant
+advantage. Two independent calculations count [external reads
+needed to check a noisy prediction](structural-complexity/sparse-certificates.md)
+and [plans needed to approximate standalone search costs](structural-complexity/library-loss.md).
+
 **What must the machine carry from one step to the next?** Imagine
 unlimited workspace except at one instant per block, just after the
 machine sees an address. [TM17–19](complexity-field-test/promise/seed-repetition.md)

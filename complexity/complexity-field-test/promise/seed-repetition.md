@@ -243,6 +243,11 @@ first transition away from all zero histories. Whether the extra
 freedom improves the asymptotic time at linear seed support remains
 unclear.
 
+[TM20–24](seed-probes.md) study a restricted sign-only interface.
+In that setting exact recovery from a list of expectations can
+coexist with failure under arbitrarily many repetitions. These
+examples do not impose a lower bound on unrestricted table access.
+
 ## TM19 · When width and time both grow
 
 Even with unrestricted storage between checkpoints, if $K=O(N)$ then

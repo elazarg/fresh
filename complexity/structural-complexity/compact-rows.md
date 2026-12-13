@@ -257,6 +257,10 @@ that lets partial probes across programs cooperate might evade
 this argument. Deciding whether it can do so while preserving the
 linear ratio is the remaining [DT114 question](../FRONTIERS.md).
 
+[DT126–128](library-loss.md) strengthen this conclusion to
+constant-factor approximation and quantify the loss when addresses
+have polynomial length.
+
 ## DT121 · Which standalone programs require that library?
 
 The separation survives a different restriction. Fix a polynomial

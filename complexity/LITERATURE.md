@@ -35,6 +35,14 @@ uses binomial concentration along the trajectory with every test
 forced false. The adaptive solver can learn from failures on the
 actual trajectory.
 
+[DT123–125](structural-complexity/sparse-certificates.md) use
+entropy of partial assignments and concentration around a noisy
+sample. The near-one-bit requirement comes from the sublinear
+verification budget, which limits how many predictions can be
+selected after the sample. [DT126–128](structural-complexity/library-loss.md)
+use deferred exposure of random sets. The claim is a limitation
+on one library architecture and allows nonuniform advice.
+
 ### Rereads and conditional placement
 
 [DT104](structural-complexity/threshold-witnesses.md#dt104--rounding-almost-unanimous-choices)
@@ -185,6 +193,14 @@ of surviving words is a constant fraction of the schedule size.
 [Residual states](what-crosses-the-cut/architecture.tex) are the finite-horizon version of distinguishing states by suffixes. For partial behavior, [Villa, Kam, Brayton and Sangiovanni-Vincentelli, Theorem 2.1](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf#page=8) relate implementations to closed covers. The relevant old distinction is between compatibility of a group and a choice of groups closed under transitions. [The three-symbol example](complexity-field-test/promise/tradeoff.tex) displays it. TM1 makes position public and varies the allowed width across layers. [Du et al.](https://theoryofcomputing.org/articles/v019a010/) separate numbers of players in one-way communication for streaming applications. Their partition model supplies another reason to specify the boundary being priced.
 
 [Brody and Verbin](https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf) and [Steinberger](https://doi.org/10.1109/CCC.2013.33) study discrimination of product distributions by bounded-width programs. [TM6–10](complexity-field-test/promise/repetition.md) explicitly invoke this machinery. Here the changing words agree on a value, the machine gets fresh private coins, and the lower bound must hold against arbitrary legal words. Use [TM10](complexity-field-test/promise/ordered.md) for the improved three-state exponent $2/7$ rather than the earlier $1/4$.
+
+[TM20–22](complexity-field-test/promise/seed-probes.md) and
+[TM23–24](complexity-field-test/promise/linear-bank.md) change the
+observation model. The comparison uses exact polynomial interpolation
+and a coupling of coefficients shared across a whole stream. The
+inputs have the same marginal law for each seed within each label
+experiment. The coupling can vary with the menu. A lower bound in
+this sign-only model does not cover general streaming algorithms.
 
 Two recent examples clarify why the legal future belongs in the model.
 

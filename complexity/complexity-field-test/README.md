@@ -12,6 +12,7 @@ The [first example](promise/tradeoff.tex) has incompatible local optima. Two par
 |---|---|
 | One state trajectory on the promised input | [TM1](promise/timing.md) realizes arbitrary monotone memory schedules. With no mandatory block, every isolated cut needs only one bit. |
 | A random choice shared across blocks | [TM2](promise/fractional.md) uses fractional hitting sets. For agreeing address lookups at constant width, [TM4](promise/private.md) and [TM14](promise/seed-fourier.md) give exactly $m+\log_2 m+O(1)$ public bits at $2^m$ blocks. [TM18](promise/seed-repetition.md) needs the width bound only at address checkpoints. [TM13](promise/seed-lists.md) prices extra time and states with one-sided error. |
+| Which measurements a run can select | With one random sign per table, [TM20–22](promise/seed-probes.md) separate identification from usable probe access. The [second bank](promise/linear-bank.md) requires linearly many available probes at any time horizon. |
 | Fresh private coins only | [TM3](promise/private.md) relates repetition to weak success on one block. [TM5](promise/comparisons.md) gives the two-state comparison cost. |
 | A few more states across agreeing comparisons | [TM6–8](promise/repetition.md) combine a spanning-tree argument with coin discrimination. [TM10](promise/ordered.md) improves the three-state lower exponent from $1/4$ to $2/7$. |
 | Three states and many blocks | [TM9](promise/amplifiers.md) asks for the sharp exponent. Distinguish changing inputs with a common value from identical repeated words. |

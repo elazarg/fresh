@@ -2110,3 +2110,35 @@ minimal sets for the coloring argument, 2,106 states in the relaxed
 verification solver and all $8^6$ address sequences in a backwards
 selection example. Browser tests opened all 469 bundled files. Two
 builds gave the same ZIP. These are finite checks of proof drafts.
+
+## 13 December 2026 · How many questions can one run choose from?
+
+**TM20–25.** The [cosine probes](../complexity/complexity-field-test/promise/seed-probes.md)
+make the lookup recoverable from any quarter of their exact means.
+A hidden vector shared across the stream lets an adversary match
+the transcripts of small menus at every horizon. A [second bank](../complexity/complexity-field-test/promise/linear-bank.md)
+requires a linear number of available probes for constant advantage.
+Both results restrict table access to one sign per block. TM25 asks
+for the sharp order for the cosine bank. The general checkpoint
+question TM16 remains open.
+
+**DT123–125.** [Certificate entropy](../complexity/structural-complexity/sparse-certificates.md)
+rules out a linear menu for the uniform Hamming prediction approach
+at unit slope. The optimal expected number of external reads is
+asymptotic to $k/\log_2(m/k)$ when the denominator diverges but is
+sublinear. DT122 now asks about low-entropy certificates that might
+still be costly to find.
+
+**DT126–128.** [Approximation by a fixed library](../complexity/structural-complexity/library-loss.md)
+still requires exponentially long addresses for a constant factor
+in the independent-plan construction. The adversary protects one
+untested member of every nearly completed set. For polynomial
+address lengths the defeating family has a polynomial description
+chosen after the library, with a degree that can depend on it.
+This leaves other architectures in DT114 open.
+
+**Checks.** All 22 dependency scripts passed, including 14,549
+conditional counting histories, 8,008 exact minor checks and
+174,976 simultaneous shifts. The browser opened all 477 bundled
+files and a rebuild reproduced the ZIP byte for byte. These are
+finite checks on proof drafts, with no historical priority claim.

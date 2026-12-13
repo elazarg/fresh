@@ -4,6 +4,14 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**How many questions have to be available?** [TM20–24](../complexity/complexity-field-test/promise/linear-bank.md)
+contrast exact identification from means with access to a restricted
+set of measurements. [DT123–125](../complexity/structural-complexity/sparse-certificates.md)
+give a sharp external read count in a prediction experiment.
+[DT126–128](../complexity/structural-complexity/library-loss.md)
+bound the cost of approximating every standalone task with one
+fixed library of plans.
+
 **What must be large, and when?** [DT118–121](../complexity/structural-complexity/compact-rows.md)
 compress stored inputs while proving a lower bound on request
 length in the same construction. [DT116–117](../complexity/structural-complexity/hamming-tests.md)
@@ -303,6 +311,12 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM17 | proof | TM15 | [Under a fixed sum of squared relative changes, many weak transitions have limited effect at fixed width. The bound depends on the largest change.](../complexity/complexity-field-test/promise/seed-repetition.md#tm17--distinguishing-a-sequence-of-perturbed-transitions) | seed_repetition |
 | TM18 | proof | TM17 | [With O(N) public seeds and constant checkpoint width, every polylogarithmic factor on N blocks is insufficient even with unlimited work and storage between checkpoints.](../complexity/complexity-field-test/promise/seed-repetition.md#tm18--replaying-seeds-with-long-gaps-between-checkpoints) | seed_repetition |
 | TM19 | proof | TM18 | [At O(N) public seeds and N times a fixed power of log N blocks, checkpoint width is at least order log log N divided by log log log N.](../complexity/complexity-field-test/promise/seed-repetition.md#tm19--when-width-and-time-both-grow) | - |
+| TM20 | proof | TM18 | [Any N of 4N exact means of four-state probes recover the addressed bit. Every uniform fresh probe has advantage 1/(4N).](../complexity/complexity-field-test/promise/seed-probes.md#tm20--one-bit-from-a-trigonometric-polynomial) | seed_probes |
+| TM21 | proof | TM20 | [For this cosine bank, access to fewer than order √(N/log N) distinct probes per run cannot give constant advantage even with unlimited repetitions.](../complexity/complexity-field-test/promise/seed-probes.md#tm21--a-limit-on-the-number-of-probes-accessible-to-one-run) | seed_probes |
+| TM22 | proof | TM21 | [With all cosine probes available, fresh choices and a majority suffice in 12N² blocks in the sign-only interface.](../complexity/complexity-field-test/promise/seed-probes.md#tm22--what-fresh-randomness-can-do) | seed_probes |
+| TM23 | proof | TM20 | [In a perturbed bank, any 3N/2 of 4N means determine the answer even over mixtures of addresses. Five checkpoint states implement each fixed probe.](../complexity/complexity-field-test/promise/linear-bank.md#tm23--a-bank-of-individually-weak-measurements) | linear_bank |
+| TM24 | proof | TM23,TM22 | [For the perturbed bank the number of probes accessible per run must grow linearly in N, regardless of memory and repetitions.](../complexity/complexity-field-test/promise/linear-bank.md#tm24--why-repetitions-cannot-replace-missing-probes) | linear_bank |
+| TM25 | ready | TM24 | [Does the original cosine bank also require linearly many probes per run for constant advantage?](../complexity/complexity-field-test/promise/linear-bank.md#tm24--why-repetitions-cannot-replace-missing-probes) | - |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -416,7 +430,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT111 | proof | DT47 | [At q labels the maximal loss under exact agreement on every standalone relation has linear order in q.](../complexity/structural-complexity/choice-budget.md) | choice_budget |
 | DT112 | proof | DT111 | [The number of distinct slots reachable after a lookup gives the exact cost. Identical request counts can hide a linear versus square-root separation.](../complexity/structural-complexity/choice-budget.md#dt112--how-many-different-tests-can-still-be-reached) | choice_budget |
 | DT113 | proof | DT111,DT56 | [The linear loss in label count survives binary probes and equality of every standalone optimum via adjacent miss and hit weights.](../complexity/structural-complexity/choice-budget.md#dt113--the-same-linear-loss-with-one-bit-per-probe) | choice_budget |
-| DT114 | ready | DT120,DT121 | [Can a different binary device give a linear loss with polynomially many probes available and all standalone optima equal?](../complexity/structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job) | - |
+| DT114 | ready | DT128,DT121 | [Can a different binary device give a linear loss with polynomially many probes available and all standalone optima equal?](../complexity/structural-complexity/library-loss.md) | - |
 | DT115 | proof | DT117 | [One probe per device is the least limiting source cost for full limiting per-device advantage on the eight-sign pair.](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | hamming_tests |
 | DT116 | proof | DT110 | [Binary tests of Hamming distance give source cost at most k plus order √k and replacement cost at least 9k/8 minus order √k.](../complexity/structural-complexity/hamming-tests.md#dt116--a-finite-bound-with-binary-external-probes) | hamming_tests |
 | DT117 | proof | DT116,DT108 | [At source budget ρk the limiting price per copy is min(ρ,1)/8 under any superlinear external menu allowance.](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | hamming_tests |
@@ -424,7 +438,13 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT119 | proof | DT118 | [Sharing lookup bits on polynomial graphs preserves the linear gap with a polynomial helper and polynomial private storage throughout.](../complexity/structural-complexity/compact-rows.md#dt119--a-polynomial-helper-with-exponentially-many-possible-lookups) | compact_rows |
 | DT120 | proof | DT119 | [Even adaptive use of a sublibrary of independent plans needs exponentially many address bits to match all standalone search optima.](../complexity/structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job) | compact_rows |
 | DT121 | proof | DT119 | [With polynomial address length, the linear gap survives exact agreement on standalone optima witnessed by programs within a prescribed polynomial clock.](../complexity/structural-complexity/compact-rows.md#dt121--which-standalone-programs-require-that-library) | - |
-| DT122 | ready | DT115 | [Can a strictly linear external menu attain the limiting price with one source probe per device on average?](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | - |
+| DT122 | ready | DT125 | [Can a linear external menu attain the limiting price at unit slope using tasks with low-entropy certificates?](../complexity/structural-complexity/sparse-certificates.md) | - |
+| DT123 | proof | DT115,DT31 | [Full limiting advantage at unit slope and linear menu forces sublinear entropy of the certificate on any near-hard distribution.](../complexity/structural-complexity/sparse-certificates.md#dt123--counting-partial-assignments-including-their-addresses) | sparse_certificates |
+| DT124 | proof | DT123 | [For uniform signs, prediction within k/8 plus sublinear errors needs k minus sublinear certificate entropy even with sublinear verification work.](../complexity/structural-complexity/sparse-certificates.md#dt124--why-recovering-the-prediction-costs-a-whole-bit-per-sign) | sparse_certificates |
+| DT125 | proof | DT124,DT116 | [For these prediction tasks k/log₂(m/k) expected external reads are sharp to leading constant when the logarithm diverges and is sublinear in k.](../complexity/structural-complexity/sparse-certificates.md#dt125--matching-the-count-with-one-test-per-block) | sparse_certificates |
+| DT126 | proof | DT120 | [A covering family can be made sparse against many selection rules at once, even after blacklisting half the labels.](../complexity/structural-complexity/library-loss.md#dt126--a-family-of-tests-missed-by-many-selection-rules) | library_loss |
+| DT127 | proof | DT126 | [Protecting one label per nearly completed edge defeats adaptive combinations of partial plans.](../complexity/structural-complexity/library-loss.md#dt127--preventing-combinations-of-partial-plans) | library_loss |
+| DT128 | proof | DT127,DT121 | [Independent plans with polynomial address length lose a factor at least of order q/log q on some polynomially described standalone task.](../complexity/structural-complexity/library-loss.md#dt128--the-cost-of-limiting-request-length) | library_loss |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |

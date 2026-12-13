@@ -206,6 +206,10 @@ py 60  complexity/complexity-field-test/promise/check_seed_fourier.py
 py 60  complexity/structural-complexity/check_compact_rows.py
 py 60  complexity/structural-complexity/check_hamming_tests.py
 py 60  complexity/complexity-field-test/promise/check_seed_repetition.py
+py 60  complexity/structural-complexity/check_library_loss.py
+py 60  complexity/structural-complexity/check_sparse_certificates.py
+py 60  complexity/complexity-field-test/promise/check_linear_bank.py
+py 60  complexity/complexity-field-test/promise/check_seed_probes.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py
