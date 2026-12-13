@@ -14,6 +14,22 @@ even every proper subfamily may share a policy while the whole
 family cannot. [DT98](structural-complexity/bank-updates.md)
 charges for constructing and updating the memory below.
 
+[DT99](structural-complexity/path-budgets.md) finds a policy
+by assigning a separate budget to each future path. A choice
+before a branch can spend several budgets at once.
+
+## What does it mean to give memory back?
+
+[ER63–67](erasure/one-clean-bit.md) let the program start with
+one known bit and a uniform random register. Test the register
+alone after each prefix and it still looks uniform. Test it
+against a saved copy and the changes are visible. Requiring
+that second test to pass even just at the end reduces the
+best guaranteed prediction bias from order $1/\sqrt n$ with
+enough labels to $1/n$. One proof uses only the all-zero
+continuation. Its reversible action already separates the
+possible pasts by original label.
+
 ## When the answer forgets more than the machine can
 
 Give a machine one read on each memory bank. In

@@ -9,6 +9,12 @@ can recover the old state**. After $t$ bits the register needs $2^t$
 states. Read the last bit, undo one step, and repeat. The ability to
 answer one question now lets you reconstruct the entire input.
 
+What if the initial state has only one known bit, with all
+the rest uniformly random? [ER63–67](one-clean-bit.md) show
+that the extra bits help even if they stay uniform after
+every prefix. The benefit disappears if we have to return
+their original values. Start with the [three-tick example](one-clean-bit.md#a-three-tick-experiment).
+
 What if the answer can sometimes be wrong? At 10% error per request,
 the optimal leading cost drops to **0.531 bits per input bit**.
 The [bounded-error theorem](noisy.md) gives a matching construction

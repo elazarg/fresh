@@ -20,6 +20,16 @@ This is a targeted comparison of theorem statements and models. The recent work 
 
 ### Rereads and conditional placement
 
+[DT99](structural-complexity/path-budgets.md) combines the
+path restrictions of [Kratsch et al., Multi-budgeted Directed
+Cuts](https://link.springer.com/article/10.1007/s00453-019-00609-1)
+with the reduction of Almost 2-SAT to a cut with forbidden pairs
+in [Kim et al., Directed Flow-Augmentation, Section 4](https://pure.royalholloway.ac.uk/files/44944261/stoc_cr.pdf#page=9).
+A missed request incurs one charge on each path below it. Using
+a single arc with all those colors permits a deterministic search
+in the total path budget. The note gives the proof for this
+combination and makes no priority claim for the general cut method.
+
 [DT91](structural-complexity/last-level.md) uses the DT90
 covering upper bound. Its lower bound compares two suffixes
 beginning just before the last previously untouched routing
@@ -144,6 +154,22 @@ Two recent examples clarify why the legal future belongs in the model.
 [Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
 
 ## Reversibility and noise
+
+[ER63–67](erasure/one-clean-bit.md) ask which properties of an
+initial state are resources. The [Past Hypothesis](https://plato.stanford.edu/entries/time-thermo/)
+motivates varying the boundary condition. Here the entropy
+deficit stays fixed at one bit. The mathematical comparison
+is between preserving a uniform marginal and restoring an
+individual label. [Buhrman et al., Catalytic space](https://iuuk.mff.cuni.cz/~koucky/papers/catalytic.pdf)
+require restoration of the auxiliary contents in a different
+computation model. ER64 uses reversible updates, a fixed stream
+and a free program seed to prove that exact restoration removes
+the gain for this task. It would be wrong to infer the same for
+general catalytic algorithms. The prediction bound itself uses
+the elementary correlation of a bounded variable with a fair
+walk. The distinctive questions here concern the reversible
+realization, uniform guarantees at all ticks and finite widths
+for equality. Priority for these statements is unverified.
 
 [Reversible ordered branching programs](https://arxiv.org/pdf/quant-ph/0403164) and [Kıyak and Say on energy complexity](https://arxiv.org/abs/2204.06025) provide predecessors for the injectivity and merger models. [ER1–3](erasure/README.md#counting-copies) vary the machine with the horizon and allow a different merger cap at each public tick. [ER9](erasure/ER9-review.md) and [ER49](erasure/five.md) optimize the number of reversible states under ordinary width caps with terminal garbage charged. [Palazzo and Roversi, 6 Dec 2026](https://arxiv.org/abs/2612.09705) study a zero-garbage reversible programming model for bijections. Its cleanup obligation is quite different.
 

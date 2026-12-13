@@ -138,6 +138,7 @@ py 60  complexity/erasure/check.py
 py 60  complexity/erasure/check_small_width.py
 py 60  complexity/erasure/check_threshold.py
 py 90  complexity/erasure/check_wagers.py
+py 90  complexity/erasure/check_clean_bit.py
 py 60  complexity/erasure/check_smoothing.py
 py 60  complexity/erasure/check_curve.py
 py 60  complexity/erasure/check_terminal.py
@@ -190,6 +191,7 @@ py 60  complexity/structural-complexity/check_bank_games.py
 py 60  complexity/structural-complexity/check_last_level.py
 py 60  complexity/structural-complexity/check_one_repeat.py
 py 60  complexity/structural-complexity/check_continuations.py
+py 60  complexity/structural-complexity/check_path_budgets.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py
 py 60  complexity/structural-complexity/expected_cost.py

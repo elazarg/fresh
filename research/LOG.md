@@ -1950,3 +1950,32 @@ and constant gate cost at any fixed positive rate allowance.
 chain intersections through nine inputs, 23,328 projection comparisons
 and 4,438 block predictions. The explorer and index passed. These
 are local checks of proof drafts, with no priority claim.
+
+## 13 December 2026 · What has to come back?
+
+**ER63–64.** Hold the entropy deficit at one bit and vary the
+number of other states. [A three-tick example](../complexity/erasure/one-clean-bit.md#a-three-tick-experiment)
+shows why testing the law of a borrowed register differs from
+checking it against its original contents. The symmetric program
+can always keep the label uniform. Conversely, append a fixed
+suffix to see why returning a label removes its useful width.
+
+**ER65–68.** The random walk correlation bound forces the
+majority martingale near equality. Near-optimal bias needs a
+label count growing faster than the square root of the horizon.
+For exact equality, a binary carry argument settles odd horizons.
+At even horizons, tie probabilities absorb rounding errors and
+halve the leading random bit cost. The relative loss above the
+square root threshold remains open.
+
+**DT99.** The [movable repeat](../complexity/structural-complexity/path-budgets.md)
+on an explicit tree now has a fixed-parameter algorithm in its
+leaf count. A missed request charges all paths through it. The
+combination of multi-budget cuts and forbidden pairs removes
+the need to enumerate a time on every path.
+
+**Checks.** Compared with exhaustive search on 1,200 formulas
+and 929 trees. Checked 243 symmetric programs, odd denominators
+through 201 ticks, 20 small even policies by exact probability
+propagation and six rounding envelopes through 200 ticks.
+The registry records proof drafts. Priority has not been established.

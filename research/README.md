@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Which part of memory has to come back?** [ER63–67](../complexity/erasure/one-clean-bit.md)
+compare returning a random register with preserving its distribution.
+[DT99](../complexity/structural-complexity/path-budgets.md) settles
+the movable repeat question for trees with few leaves.
+
 **Can two pasts share one state?** [DT95–97](../complexity/structural-complexity/continuations.md)
 compare a fixed path with a branching continuation. [DT98](../complexity/structural-complexity/bank-updates.md)
 charges for the circuits maintaining a compressed history.
@@ -358,7 +363,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT96 | proof | DT95,DT93 | [With one allowed repeat every proper subfamily can merge while the full family fails, even on explicit trees.](../complexity/structural-complexity/continuations.md#dt96--one-repeat-removes-every-fixed-bound) | continuations |
 | DT97 | proof | DT94 | [With p leaves and a designated bank of capacity c, projection gives a search with at most 2 to the cp leaves times polynomial work.](../complexity/structural-complexity/continuations.md#dt97--few-possible-paths-with-a-designated-bank) | continuations |
 | DT98 | proof | DT91 | [Polynomial-time construction and slowly growing per-step circuits attain the leading controller memory rate.](../complexity/structural-complexity/bank-updates.md) | continuations |
-| DT99 | ready | DT97 | [For a movable repeat, can the polynomial exponent be made independent of the number of leaves?](../complexity/structural-complexity/continuations.md#dt99--what-if-the-repeat-can-move) | - |
+| DT99 | proof | DT94,DT97 | [A movable repeat on an explicit tree is fixed-parameter tractable in the leaf count via overlapping budgets on soft clauses.](../complexity/structural-complexity/path-budgets.md) | path_budgets |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -446,6 +451,12 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER60 | proof | ER59 | [The correction in the denominator is about 0.093 W² extra ticks uniformly over all horizons at least W² as W grows.](../complexity/erasure/long-horizon.md) | curve |
 | ER61 | proof | ER60,ER57 | [The normalized extra time converges jointly. The cubic coefficient is determined by prices affordable from every starting capital.](../complexity/erasure/terminal.md) | terminal |
 | ER62 | ready | ER61 | [Does a final schedule of length O(W²) attain the full limiting excess at each width?](../complexity/erasure/terminal.md#what-remains) | - |
+| ER63 | proof | ER55 | [With one clean bit and m uniform labels the betting game starts at m with cap 2m. The label can stay uniform after every prefix.](../complexity/erasure/one-clean-bit.md#er63--preserving-a-uniform-law) | clean_bit |
+| ER64 | proof | ER63,ER51 | [Returning any part of the label exactly at the end removes that part from the useful width.](../complexity/erasure/one-clean-bit.md#er64--returning-the-actual-label) | clean_bit |
+| ER65 | proof | ER63 | [Near equality in the random walk bound holds exactly when m divided by the square root of the horizon diverges.](../complexity/erasure/one-clean-bit.md#er65--the-width-for-near-equality) | clean_bit |
+| ER66 | proof | ER65 | [At odd horizons the denominator of the first majority stake exactly determines which label counts attain equality.](../complexity/erasure/one-clean-bit.md#er66--exact-equality-at-odd-horizons) | clean_bit |
+| ER67 | proof | ER65 | [Ties halve the leading number of random bits needed for exact equality at even horizons.](../complexity/erasure/one-clean-bit.md#er67--exact-equality-at-even-horizons) | clean_bit |
+| ER68 | ready | ER65 | [How quickly does the relative prediction loss vanish above the square root threshold?](../complexity/erasure/one-clean-bit.md#er68--how-fast-does-the-penalty-disappear) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS7 | [How do staggered arrivals change query cost when the number of instruction bits grows with adaptive depth?](../complexity/independent-set-search/stages.md#what-remains) | - |

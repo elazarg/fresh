@@ -6,6 +6,11 @@
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**Can a bit help even if it stays perfectly random?** [Three reversible
+updates](erasure/one-clean-bit.md#a-three-tick-experiment) raise the
+success probability from $2/3$ to $3/4$. It matters whether a
+future reader can compare the register to its original contents.
+
 **When is a continuation a test?** [A four-bank example](structural-complexity/continuations.md)
 distinguishes knowing a future path from committing to a plan
 for all paths. With one permitted repeat even checking every
@@ -15,6 +20,9 @@ pair of histories can miss the obstruction to sharing a state.
 removes the clock from the leading memory bound. [DT92–94](structural-complexity/one-repeat.md)
 show that with only two replicas, a single repeat suffices for
 PSPACE-complete feasibility on a compact request graph.
+On explicit trees [DT99](structural-complexity/path-budgets.md)
+gives an algorithm whose polynomial exponent is independent of
+the number of leaves.
 
 **What must a controller remember?** [DT90](structural-complexity/bank-memory.md)
 finds a linear memory cost for obeying capacity limits even after

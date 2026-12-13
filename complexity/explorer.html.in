@@ -168,5 +168,5 @@ function read(url,push=true){
 }
 $("close").onclick=()=>$("reader").close();$("reader").onclose=()=>stack=[];
 $("back").onclick=()=>{if(stack.length>1){stack.pop();read(stack.at(-1).url,false)}};
-render(location.hash.slice(1)||"DT95",true);
+render(location.hash.slice(1)||"ER63",true);
 </script></html>

@@ -8,19 +8,19 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
-| [DT · Device replacement](#dt) | 99 | 1 exact, 88 proof, 10 ready | [Compare](LITERATURE.md#composition) |
+| [DT · Device replacement](#dt) | 99 | 1 exact, 89 proof, 9 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 10 | 8 proof, 2 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 62 | 50 proof, 12 ready | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 68 | 55 proof, 13 ready | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 7 | 1 exact, 5 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
 ## Open questions
 
-- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT99](#dt99)
+- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81)
 - **Streaming schedules** [TM4](#tm4) [TM9](#tm9)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -123,12 +123,12 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="dt91"></a>DT91 | proof | [The peak memory rate survives every extra read permitted by the bank limits.](structural-complexity/last-level.md) | [DT90](#dt90) | [DT98](#dt98) | [script](structural-complexity/check_last_level.py) |
 | <a name="dt92"></a>DT92 | proof | [With two options per request, one designated bank of capacity two makes feasibility PSPACE-complete.](structural-complexity/one-repeat.md#dt92--one-designated-bank) | [DT86](#dt86) [DT88](#dt88) | [DT93](#dt93) | [script](structural-complexity/check_one_repeat.py) |
 | <a name="dt93"></a>DT93 | proof | [Allowing the controller to choose which bank to read twice also gives PSPACE-complete feasibility.](structural-complexity/one-repeat.md#dt93--the-controller-may-choose-the-repeat) | [DT92](#dt92) | [DT94](#dt94) [DT96](#dt96) | [script](structural-complexity/check_one_repeat.py) |
-| <a name="dt94"></a>DT94 | proof | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | [DT93](#dt93) | [DT97](#dt97) | [script](structural-complexity/check_one_repeat.py) |
+| <a name="dt94"></a>DT94 | proof | [On explicit compulsory trees either one-repeat problem is NP-complete and polynomial for a fixed number of leaves.](structural-complexity/one-repeat.md#dt94--how-the-possible-futures-are-represented) | [DT93](#dt93) | [DT97](#dt97) [DT99](#dt99) | [script](structural-complexity/check_one_repeat.py) |
 | <a name="dt95"></a>DT95 | proof | [A branching continuation can separate histories that every fixed path accepts together. Pairwise compatibility suffices with unit banks and two choices.](structural-complexity/continuations.md) | [DT88](#dt88) | [DT96](#dt96) | [script](structural-complexity/check_continuations.py) |
 | <a name="dt96"></a>DT96 | proof | [With one allowed repeat every proper subfamily can merge while the full family fails, even on explicit trees.](structural-complexity/continuations.md#dt96--one-repeat-removes-every-fixed-bound) | [DT95](#dt95) [DT93](#dt93) | — | [script](structural-complexity/check_continuations.py) |
 | <a name="dt97"></a>DT97 | proof | [With p leaves and a designated bank of capacity c, projection gives a search with at most 2 to the cp leaves times polynomial work.](structural-complexity/continuations.md#dt97--few-possible-paths-with-a-designated-bank) | [DT94](#dt94) | [DT99](#dt99) | [script](structural-complexity/check_continuations.py) |
 | <a name="dt98"></a>DT98 | proof | [Polynomial-time construction and slowly growing per-step circuits attain the leading controller memory rate.](structural-complexity/bank-updates.md) | [DT91](#dt91) | — | [script](structural-complexity/check_continuations.py) |
-| <a name="dt99"></a>DT99 | ready | [For a movable repeat, can the polynomial exponent be made independent of the number of leaves?](structural-complexity/continuations.md#dt99--what-if-the-repeat-can-move) | [DT97](#dt97) | — | — |
+| <a name="dt99"></a>DT99 | proof | [A movable repeat on an explicit tree is fixed-parameter tractable in the leaf count via overlapping budgets on soft clauses.](structural-complexity/path-budgets.md) | [DT94](#dt94) [DT97](#dt97) | — | [script](structural-complexity/check_path_budgets.py) |
 
 ## TM
 
@@ -226,11 +226,11 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er48"></a>ER48 | ready | [Can the same integral cost survive plateaus longer than the central rank scale?](erasure/switching.md#a-schedule-without-limiting-proportions) | [ER47](#er47) | — | — |
 | <a name="er49"></a>ER49 | proof | [With five states neither finite bound reaches the limiting fraction. The uncertainty at least halves every three steps.](erasure/five.md) | [ER9](#er9) | [ER50](#er50) | [script](erasure/check_five.py) |
 | <a name="er50"></a>ER50 | ready | [Is the limiting fraction of reversible states at ordinary width five rational?](erasure/five.md#what-is-left) | [ER49](#er49) | — | — |
-| <a name="er51"></a>ER51 | proof | [With W reversible states and a free random program, the best guaranteed last-bit bias is asymptotic to (W−1)/n for 2 ≤ W = o(√n).](erasure/small-width.md) | [ER4](#er4) | [ER52](#er52) | [script](erasure/check_small_width.py) |
+| <a name="er51"></a>ER51 | proof | [With W reversible states and a free random program, the best guaranteed last-bit bias is asymptotic to (W−1)/n for 2 ≤ W = o(√n).](erasure/small-width.md) | [ER4](#er4) | [ER52](#er52) [ER64](#er64) | [script](erasure/check_small_width.py) |
 | <a name="er52"></a>ER52 | proof | [Above square-root width, optimal reversible prediction bias is asymptotic to √(2 ln(W/√n)/n) when ln(W/√n) diverges sublinearly.](erasure/threshold.md) | [ER51](#er51) | [ER54](#er54) | [script](erasure/check_threshold.py) |
 | <a name="er53"></a>ER53 | proof | [When W/√n approaches a positive constant, √n times optimal bias converges to a continuous curve given by a supremum of finite games.](erasure/scaling.md) | [ER55](#er55) | [ER56](#er56) [ER57](#er57) | [script](erasure/check_wagers.py) |
 | <a name="er54"></a>ER54 | proof | [The scaled bias at width a√n stays strictly below a for every fixed a > 0, by a finite-time dispersion bound.](erasure/critical-width.md) | [ER52](#er52) | [ER55](#er55) | [script](erasure/check_threshold.py) |
-| <a name="er55"></a>ER55 | proof | [Reversible prediction and fair bounded integer wagers have the same attainable per-tick guarantees, with an exact finite LP.](erasure/wagers.md) | [ER54](#er54) | [ER53](#er53) | [script](erasure/check_wagers.py) |
+| <a name="er55"></a>ER55 | proof | [Reversible prediction and fair bounded integer wagers have the same attainable per-tick guarantees, with an exact finite LP.](erasure/wagers.md) | [ER54](#er54) | [ER53](#er53) [ER63](#er63) | [script](erasure/check_wagers.py) |
 | <a name="er56"></a>ER56 | proof | [Smoothed finite game values give convergent certified upper bounds on the critical curve.](erasure/scaling-upper.md) | [ER53](#er53) | [ER59](#er59) | [script](erasure/check_smoothing.py) |
 | <a name="er57"></a>ER57 | proof | [Random start times and a trigonometric dual bound give a cubic deficit near zero and 6/7 ≤ F(1) < 0.976.](erasure/unit-starts.md) | [ER53](#er53) | [ER59](#er59) [ER61](#er61) | [script](erasure/check_smoothing.py) |
 | <a name="er58"></a>ER58 | ready | [Which nearest hundredth is correct for F(1)? The verified interval still straddles 0.915.](erasure/curve-certificate.md#remaining-questions) | [ER59](#er59) | — | — |
@@ -238,6 +238,12 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er60"></a>ER60 | proof | [The correction in the denominator is about 0.093 W² extra ticks uniformly over all horizons at least W² as W grows.](erasure/long-horizon.md) | [ER59](#er59) | [ER61](#er61) | [script](erasure/check_curve.py) |
 | <a name="er61"></a>ER61 | proof | [The normalized extra time converges jointly. The cubic coefficient is determined by prices affordable from every starting capital.](erasure/terminal.md) | [ER60](#er60) [ER57](#er57) | [ER62](#er62) | [script](erasure/check_terminal.py) |
 | <a name="er62"></a>ER62 | ready | [Does a final schedule of length O(W²) attain the full limiting excess at each width?](erasure/terminal.md#what-remains) | [ER61](#er61) | — | — |
+| <a name="er63"></a>ER63 | proof | [With one clean bit and m uniform labels the betting game starts at m with cap 2m. The label can stay uniform after every prefix.](erasure/one-clean-bit.md#er63--preserving-a-uniform-law) | [ER55](#er55) | [ER64](#er64) [ER65](#er65) | [script](erasure/check_clean_bit.py) |
+| <a name="er64"></a>ER64 | proof | [Returning any part of the label exactly at the end removes that part from the useful width.](erasure/one-clean-bit.md#er64--returning-the-actual-label) | [ER63](#er63) [ER51](#er51) | — | [script](erasure/check_clean_bit.py) |
+| <a name="er65"></a>ER65 | proof | [Near equality in the random walk bound holds exactly when m divided by the square root of the horizon diverges.](erasure/one-clean-bit.md#er65--the-width-for-near-equality) | [ER63](#er63) | [ER66](#er66) [ER67](#er67) [ER68](#er68) | [script](erasure/check_clean_bit.py) |
+| <a name="er66"></a>ER66 | proof | [At odd horizons the denominator of the first majority stake exactly determines which label counts attain equality.](erasure/one-clean-bit.md#er66--exact-equality-at-odd-horizons) | [ER65](#er65) | — | [script](erasure/check_clean_bit.py) |
+| <a name="er67"></a>ER67 | proof | [Ties halve the leading number of random bits needed for exact equality at even horizons.](erasure/one-clean-bit.md#er67--exact-equality-at-even-horizons) | [ER65](#er65) | — | [script](erasure/check_clean_bit.py) |
+| <a name="er68"></a>ER68 | ready | [How quickly does the relative prediction loss vanish above the square root threshold?](erasure/one-clean-bit.md#er68--how-fast-does-the-penalty-disappear) | [ER65](#er65) | — | — |
 
 ## ES
 

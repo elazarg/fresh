@@ -16,7 +16,7 @@ Start with [the loop](composition.md) or [when a continuation acts as a test](co
 | Forget timing detail | [DT42–44 and DT51](forgetting.md) give a sharp quadratic envelope and bounds on the bits needed to estimate cost. | These bits estimate optimal costs. They need not encode a strategy. |
 | Meet multiple additive budgets | [DT80–82](prices.md) compare fixed prices and dynamic choices. | Every scalar optimum can agree while the peak cost grows by the number of resources. |
 | Assign one read per bank | [DT85–89](bank-games.md) study a fixed function family with varying replica lists. | A two-replica rule composes on explicit request graphs. Three replicas permit PSPACE-complete feasibility. |
-| Reuse some banks | [DT90](bank-memory.md) measures the state needed to remember past bank use. | [DT91](last-level.md) preserves the leading rate even with every available extra read. [DT92–94](one-repeat.md) study the cost of deciding feasibility with one repeat. |
+| Reuse some banks | [DT90](bank-memory.md) measures the state needed to remember past bank use. | [DT91](last-level.md) preserves the leading rate even with every available extra read. [DT92–94](one-repeat.md) study feasibility with one repeat. [DT99](path-budgets.md) gives a fixed-parameter algorithm on trees with few leaves. |
 | Measure information under all priors | [DT83–84 and DT87](entropy-menus.md) compare whole-input guessing and Shannon scores without private rows. | Exact Shannon measurements recover the menu. Near equality can hide linear cost for a single bit. |
 
 ## Which standalone tests suffice?

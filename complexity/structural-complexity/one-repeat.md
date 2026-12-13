@@ -206,6 +206,9 @@ covered by marking the second use on each path. Conversely
 restoring the erased charges adds at most one extra use per
 path. For $N$ nodes and $p$ leaves this costs
 $(N+1)^p\operatorname{poly}(N)$.
+[DT97](continuations.md#dt97--few-possible-paths-with-a-designated-bank)
+and [DT99](path-budgets.md) remove the dependence on $p$ from
+the polynomial exponent for both rules.
 
 In particular, the threshold at one repeat is sensitive to how
 much branching the controller must prepare for. It does not

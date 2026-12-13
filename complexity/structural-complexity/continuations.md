@@ -204,3 +204,7 @@ time $f(p)N^{O(1)}$ for some function $f$ of the number of
 leaves alone? The marking algorithm of DT94 remains available.
 The positive projection proof above only handles a designated
 bank.
+
+**Yes.** [DT99](path-budgets.md) gives a deterministic
+$2^{O(p^2\log(p+1))}N^{O(1)}$ algorithm. Leaving a node
+unassigned charges one unit to every path passing through it.
