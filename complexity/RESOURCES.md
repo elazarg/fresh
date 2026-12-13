@@ -2,10 +2,97 @@
 
 [Project map](README.md) · [Open questions](FRONTIERS.md) · [Result register](RESULTS.md) · [Origins of the class question](structural-complexity/composition.md)
 
-A summary of a component is useful if another component can use
-it. To test one, fix the operations a caller may perform, decide
-whether the guarantee must be exact or only polynomial, and ask
-what happens when every component is replaced at once.
+## Which resources have we actually separated?
+
+Consider a single bit available at the end of a first batch of
+experiments. A decoder can use it to distinguish two cases. A
+controller can use it to choose between two different experiments.
+A simulator might need to retain it simply to answer consistently
+if the caller comes back. How we price the bit depends on who can
+use it, at what time, and what they can do with it.
+
+The [feedback and recall experiment](independent-set-search/feedback.md)
+puts the first two uses on the **same task**. Identify a hidden
+vertex by asking whether it belongs to an independent set. If
+fully adaptive search takes $d$ tests, put $T=d(d+1)/2$.
+In the worst case over these graphs, two batches with unlimited
+recall but no feedback still cost $T$. One bit choosing the next
+batch, with no separate record for the decoder, brings that down
+to $T/2+O(d)$. Remembering more at the end cannot buy back the
+opportunity to choose a question earlier.
+
+Three different kinds of claims occur below.
+
+* **Budgets** count what a computation uses, such as peak bits,
+  gates per update, probes on each bank or time until an answer.
+* **Permissions** specify which operations are available. A useful
+  way to price a permission is to remove it and prove how much of
+  a named budget is then necessary to do the same job.
+* **Measurements** describe what a caller can actually obtain.
+  A vector of deadlines or a curve of advantages at different
+  caller budgets can contain information lost by a single optimum.
+
+These are distinctions supported by local proof drafts. The
+categories overlap. A separation in one model does not establish
+an independent primitive of computation or historical priority.
+See the [literature comparisons](LITERATURE.md) for related work.
+
+## What a single number leaves out
+
+| What changes | What we hold fixed | What the comparison shows |
+|---|---|---|
+| **When memory is available** | The best message at every isolated cut is one bit | On promised streams a single evolving state can need linear memory. [TM1](complexity-field-test/promise/timing.md) realizes arbitrary nontrivial monotone requirements on the times of extra memory. |
+| **Work to maintain a representation** | The information that determines the remaining answer | On long streams, one extra bit computed from the minimal state can reduce peak update size from $\Theta(2^s/s)$ to $O(s)$ gates. A different bit can [defer work](update-cost/README.md) and reduce $\Theta(2^s)$ to three gates. Neither comparison measures total runtime. |
+| **Forgetting and restoration** | The same latest-bit question | Ordinary exact storage takes two states. [Reversible updates](erasure/README.md#counting-copies) require $2^n$ states after $n$ inputs. With error allowed, [returning an actual label](erasure/one-clean-bit.md) costs more than preserving its distribution. |
+| **Access to a past random choice** | The same $2^m$ agreeing inner-product blocks, error at most $1/3$ | A freely replayable random program permits constant memory. [Fresh private coins](complexity-field-test/promise/private.md#the-cost-of-replaying-randomness) require at least $\lceil m/2\rceil$ retained bits. |
+| **Feedback and recall** | The earlier experiment and the number of bits sent | A message for choosing the next tests and a message only for the decoder have different values. Even two [instruction schedules with equal total capacity](independent-set-search/stages.md) can differ by a linear number of tests. |
+| **When each answer arrives** | Every standalone search optimum | With fresh calls and the path reported, [DT79](structural-complexity/branch-search.md) lets the loop cost grow from $T$ to $T(T+1)/2$. The caller needs deadlines achievable together. |
+| **When a choice becomes binding** | Every standalone search optimum on the device label | A caller can learn a row, consult an independent table and then choose a column on that same row. Losing that ability costs [three probes versus $N$](structural-complexity/commitment.md#one-small-conversation) in the weighted model. |
+| **Consistency across interruptions** | The visible answer and the allowed client tasks | For deterministic substitution, replies must remain consistent with one possible underlying input along a run. [DT10](structural-complexity/online.md) prices the maximum temporary excess in probes. [DT19](structural-complexity/private-coins.md) needs one law explaining all experiments under private randomness and worst expected cost. |
+| **Load placement and revision** | Optimal costs for every caller at every fixed linear price | [DT80–82](structural-complexity/prices.md) permit a factor $d$ gap in peak load on $d$ banks. Letting the controller revisit placement at each read changes the bound under the per-probe assumptions below. |
+| **Memory of remaining permissions** | The remaining answer no longer depends on $r$ earlier bits | [DT90–91](structural-complexity/bank-memory.md) can still require all $r$ bits to avoid a second use of a bank. Allowing repeats gives a covering-code tradeoff. |
+| **Which correlations may change** | One bit of initial entropy deficit and the same global prediction task | [ER63](erasure/one-clean-bit.md) through [ER85](erasure/two-times.md) distinguish an identity check, a marginal check, a snapshot and a comparison across time. A single extra look can force an update to ignore the input. |
+| **Budget to use an advantage** | Both devices answer in at most three probes and the exact replacement price stays $1/8$ | [DT26–27](structural-complexity/accessibility.md) need an exponentially expensive surrounding task to expose the full price. A fixed fraction arbitrarily close to it costs a bounded amount as the devices grow. |
+
+Two more operations often disappear into the machine model.
+[Reusable copying](algorithm-first/swap/mixed.md) can become
+possible by combining two comparison rules, each individually
+unable to copy. [Finding the minimum state count](what-crosses-the-cut/degree.tex)
+can itself be difficult. At a specified cut of a succinct cubic
+polynomial, this is a projected counting problem even though
+evaluating the given function is easy.
+
+## What should compose?
+
+Take the [row experiment](structural-complexity/commitment.md).
+One device has a fixed hidden row. Another fixes a possibly
+different row for each plan submitted to it. Each board has at most one marked
+square. A plan can specify tests for every row. On a standalone task the caller can prepare
+the plan in advance. Add an independent table telling the caller
+which column matters on each row. The caller must name any row
+whose indicated square is unmarked. The first device
+lets the caller learn a row, look up the column, and return.
+If it hits the mark, every other row works. With the
+second, changing the plan can change the row. All the rows were
+fixed before the computation began.
+
+This gives a practical test for a proposed resource measurement.
+**If two components tie by that measurement, can any allowed
+continuation still tell them apart through its cost?** The
+answer depends on which callers are allowed, how they share
+state and whether we ask for equality, an additive bound or
+preservation of polynomial cost.
+
+The research question I would prioritize is how much one
+permission can substitute for another **on the same task**.
+For example, give the controller one bit it can keep and vary
+the last moment when it can still change a future probe. Which
+loss can be recovered by extra storage, and which requires an
+earlier decision? The feedback example settles one extreme.
+The examples below explain why counting possible outputs alone
+will miss much of the tradeoff.
+
+## When histories can share one policy
 
 [DT95–96](structural-complexity/continuations.md) make the test
 literal. Two histories can agree on every fixed path yet have
@@ -99,23 +186,6 @@ This separates three questions.
   represents. In DT90 this requires those histories to fit in
   one Hamming ball. Min-entropy bounds the number inside. The
   exact state cost asks how many balls cover the space.
-
-## What a single number leaves out
-
-| Resource | A tempting measurement | What a larger computation needs |
-|---|---|---|
-| Information in a stream | Bits across each cut in isolation | [TM1](complexity-field-test/promise/timing.md) needs state encodings that update into one another. On promises, one bit at every cut permits arbitrary monotone requirements on when extra memory is available. |
-| Work to maintain state | Number of useful states | [RU1–4](update-cost/README.md) charge gates at the busiest update. One spare bit can save an exponential factor, even as a deterministic cache. |
-| Ability to forget | Information needed for future answers | [ER1](erasure/README.md) also counts predecessors that must remain distinct. An exact reversible last-bit register after $n$ inputs needs $2^n$ states. |
-| Feedback | Number of tests across possible instructions | [IS6–7](independent-set-search/stages.md) need the time at which choices become distinguishable. [Two equal-capacity schedules](independent-set-search/stages.html) can differ to first order. |
-| Time to return | Worst time for one completed call | [DT1](structural-complexity/calls.md) uses jointly attainable deadlines. [DT79](structural-complexity/branch-search.md) exposes timing even after measuring every standalone search cost. |
-| Freedom to return to an unfinished call | Best answer to each experiment separately | [DT10](structural-complexity/online.md) requires replies consistent with one possible row after every prefix. [DT19](structural-complexity/private-coins.md) needs one law explaining every experiment under private coins and worst expected cost. |
-| Load across resources | Optimal total under each linear price list | [DT80–82](structural-complexity/prices.md) measure how much must stay on one bank before a choice can be changed. Equal optimal totals for every caller can hide a factor of $d$ on $d$ budgets. |
-
-These are different physical or mathematical operations. A bank
-charge accumulates, a memory cell can be reused and a feedback
-bit is useful only for decisions still to come. Adding them as
-if all were units of work would discard the phenomena in the table.
 
 ## Four composition rules
 

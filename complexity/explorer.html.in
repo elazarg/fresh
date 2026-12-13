@@ -44,7 +44,7 @@ code{font-size:.94em;background:#f3f5f2;padding:2px 4px}
 <header><small>FRESH / COMPLEXITY</small><h1>Computational resources</h1>
 <p id="intro"></p></header>
 <main>
-<nav aria-label="Views"><button id="results" class="on">Results</button><button id="projects">All projects</button><button data-doc="RESOURCES.md">Composition ↗</button><button data-doc="FRONTIERS.md">Priorities ↗</button><button data-doc="LITERATURE.md">Literature ↗</button><button data-doc="README.md">Reading routes ↗</button><button data-doc="REVIEW.md">Review ↗</button><button id="sources">Source files</button></nav>
+<nav aria-label="Views"><button id="results" class="on">Results</button><button id="projects">All projects</button><button data-doc="RESOURCES.md">Resources &amp; composition ↗</button><button data-doc="FRONTIERS.md">Priorities ↗</button><button data-doc="LITERATURE.md">Literature ↗</button><button data-doc="README.md">Reading routes ↗</button><button data-doc="REVIEW.md">Review ↗</button><button id="sources">Source files</button></nav>
 <div class="bar">
 <input id="search" aria-label="Search" type="search" placeholder="Search a claim, topic, filename or ID">
 <select id="topic" aria-label="Research track"><option value="">All tracks</option></select>

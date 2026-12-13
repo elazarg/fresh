@@ -4,7 +4,10 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -151,13 +154,35 @@ def explorer(output, items, folders):
     output.write_text(template.replace("@@DATA@@", data))
 
 
+def bundle():
+    """Publish only the staged snapshot, including the generator at that revision."""
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        subprocess.run(["git", "checkout-index", "--all", f"--prefix={root}/"],
+                       cwd=ROOT, check=True)
+        page = root / "complexity.html"
+        subprocess.run([sys.executable, "-B", "complexity/index_results.py",
+                        "--html", str(page)], cwd=root, check=True)
+        # Fixed metadata keeps the bytes stable across identical rebuilds.
+        target = HERE / "explorer.zip"
+        with zipfile.ZipFile(target, "w") as archive:
+            archive.writestr(zipfile.ZipInfo(page.name), page.read_bytes(),
+                             compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        print(f"Wrote {target} from the Git index")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--check", action="store_true", help="verify index and navigation links")
     action.add_argument("--write", action="store_true", help="refresh RESULTS.md")
     action.add_argument("--html", type=Path, metavar="FILE", help="write an offline HTML explorer")
+    action.add_argument("--bundle", action="store_true",
+                        help="build complexity/explorer.zip from staged files only")
     args = parser.parse_args()
+    if args.bundle:
+        bundle()
+        return
     items, folders = collect(), projects()
     content = markdown(items)
     validate_guides(content)

@@ -2,6 +2,11 @@
 
 [Resources and composition](RESOURCES.md) · [Research priorities](FRONTIERS.md) · [Results and dependencies](RESULTS.md) · [Literature and priority](LITERATURE.md) · [Detailed reading guide](READING.md) · [Earlier review](REVIEW.md) · [Research queue](../research/README.md)
 
+[Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip).
+Unzip it and open `complexity.html` in a browser. All five interactive
+examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
+and [result index](RESULTS.md) are readable directly on GitHub.
+
 **Start with a choice the machine will have to make later.** Two histories can be merged if no legal future distinguishes them. Two devices can be exchanged if no allowed caller detects the difference at the chosen cost. In both questions, changing what the future is allowed to do can change the answer.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
@@ -52,9 +57,9 @@ the earlier data have ceased to affect the output. Read alongside
 [the assignment problem](structural-complexity/bank-games.md)
 and [what entropy measurements identify](structural-complexity/entropy-menus.md).
 
-**What composes?** [A guide across seven resources](RESOURCES.md)
-connects state, updates, erasure, feedback, timing, interruption
-and capacity. [DT78](structural-complexity/many-devices.md)
+**What composes?** [The resource guide](RESOURCES.md)
+compares what a machine spends, which actions it can take and
+what a caller can gain from them. [DT78](structural-complexity/many-devices.md)
 transfers polynomial search bounds on individual devices to a
 unique answer using any number of them. [DT79](structural-complexity/branch-search.md)
 isolates the price of late replies. [DT80–82](structural-complexity/prices.md)
@@ -116,4 +121,5 @@ Six projects have two-letter codes that link their results to the research regis
 - [Results](RESULTS.md) links each registered claim to its note, its prerequisites, direct follow-ups and available checks. **Proof** means a written argument. **Exact** means a finite result. Neither label establishes novelty or independent verification.
 - [Literature](LITERATURE.md) distinguishes consequences of prior work, comparable theorems in other models and outstanding checks. It is a dated comparison.
 - The [register](../research/README.md#work-register) is the editable source for the six tracks. After changing it or the project table, run `.venv/bin/python -B complexity/index_results.py --write` from the repository root. Use `--check` to detect drift. Use `--html /tmp/complexity.html` to build a searchable local explorer with prerequisite and follow-up views.
+- To refresh the GitHub download, stage the source changes first, run `.venv/bin/python -B complexity/index_results.py --bundle` and stage `complexity/explorer.zip`. The bundle uses the Git index, including its version of the generator. The local `--html` command includes working files and is for private previews.
 - To replay one result and its prerequisites use `.venv/bin/python -B research/track.py --check DT68`, substituting the desired ID. A check can be shared by a group of notes. For unregistered projects see the scripts in their folders and the [workspace checks](../check.sh).
