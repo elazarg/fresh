@@ -22,11 +22,18 @@ This is a targeted comparison of theorem statements and models. The recent work 
 standalone search optima with one interleaved relation. The upper
 bound comes directly from DT45. The lower bound shares labels across
 rows and uses adjacent Hamming weights for binary replies. It concerns
-finite probe menus with free addresses. It leaves description size
-open. [DT108–110](structural-complexity/pooled-access.md) refine
+finite probe menus with free addresses. [DT118–121](structural-complexity/compact-rows.md) separate stored
+input length from request length using a dictionary as in DT57,
+graphs of low-degree polynomials with bounded intersections and a
+packing of subsets. The address lower bound is specific to
+independent plans. [DT108–110](structural-complexity/pooled-access.md) refine
 the constants and audit timing in the existing [DT29](structural-complexity/shared-budget.md)
 joint task. The linear versus quadratic budget comparison is already
-in DT29.
+in DT29. [DT116–117](structural-complexity/hamming-tests.md) optimize
+the limiting advantage over a changing task family. The lower bound
+uses binomial concentration along the trajectory with every test
+forced false. The adaptive solver can learn from failures on the
+actual trajectory.
 
 ### Rereads and conditional placement
 
@@ -165,7 +172,11 @@ is the first-level Fourier mass estimate for ordered branching programs
 of [Steinke, Vadhan and Wan, Section 6](https://theoryofcomputing.org/articles/v013a012/v013a012.pdf#page=41).
 Restrict to the largest coefficients before applying their estimate.
 The normalized tail then controls the Hellinger distance accumulated on
-a common sequence of addresses. The one-sided [TM11–13](complexity-field-test/promise/seed-lists.md)
+a common sequence of addresses. [TM17–19](complexity-field-test/promise/seed-repetition.md)
+apply the same first-level theorem at a different scale. Each bit
+now perturbs an entire transition between checkpoints. Grouping
+transitions by strength removes the need for a width bound during
+table processing. The one-sided [TM11–13](complexity-field-test/promise/seed-lists.md)
 use only reachable states and a coverage argument. The scheduling
 subproblem is a form of [zero-error list recovery](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2023.99)
 with one forbidden symbol per position. Here the permitted number

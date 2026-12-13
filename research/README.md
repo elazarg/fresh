@@ -4,6 +4,14 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What must be large, and when?** [DT118–121](../complexity/structural-complexity/compact-rows.md)
+compress stored inputs while proving a lower bound on request
+length in the same construction. [DT116–117](../complexity/structural-complexity/hamming-tests.md)
+find the limiting price at every linear source budget.
+[TM17–19](../complexity/complexity-field-test/promise/seed-repetition.md)
+bound the effect of weak evidence even with unlimited space
+between checkpoints.
+
 **When can one resource pay for another?** [DT111–113](../complexity/structural-complexity/choice-budget.md)
 settle the largest loss after matching every standalone search cost.
 [TM11–15](../complexity/complexity-field-test/promise/seed-fourier.md)
@@ -291,7 +299,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM13 | proof | TM12 | [With no false positives, m plus constant public bits need order m states at N blocks or exponentially many blocks at fixed width.](../complexity/complexity-field-test/promise/seed-lists.md#tm13--matching-schedules-from-linear-to-exponential-time) | seed_lists |
 | TM14 | proof | TM12 | [Even with two-sided error and fresh private coins, constant-width table lookup at N blocks needs order N log N public seeds.](../complexity/complexity-field-test/promise/seed-fourier.md) | seed_fourier |
 | TM15 | proof | TM14 | [With O(N) public seeds, two-sided error still needs growing width at N blocks or a superlinear number of blocks at fixed width.](../complexity/complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) | - |
-| TM16 | ready | TM13,TM15 | [Can two-sided error save an asymptotic factor in states or agreeing blocks at O(N) public seeds?](../complexity/complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) | - |
+| TM16 | ready | TM13,TM19 | [Can two-sided error asymptotically save states or agreeing blocks at O(N) public seeds?](../complexity/complexity-field-test/promise/seed-repetition.md#consequences-and-limits) | - |
+| TM17 | proof | TM15 | [Under a fixed sum of squared relative changes, many weak transitions have limited effect at fixed width. The bound depends on the largest change.](../complexity/complexity-field-test/promise/seed-repetition.md#tm17--distinguishing-a-sequence-of-perturbed-transitions) | seed_repetition |
+| TM18 | proof | TM17 | [With O(N) public seeds and constant checkpoint width, every polylogarithmic factor on N blocks is insufficient even with unlimited work and storage between checkpoints.](../complexity/complexity-field-test/promise/seed-repetition.md#tm18--replaying-seeds-with-long-gaps-between-checkpoints) | seed_repetition |
+| TM19 | proof | TM18 | [At O(N) public seeds and N times a fixed power of log N blocks, checkpoint width is at least order log log N divided by log log log N.](../complexity/complexity-field-test/promise/seed-repetition.md#tm19--when-width-and-time-both-grow) | - |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -405,8 +416,15 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT111 | proof | DT47 | [At q labels the maximal loss under exact agreement on every standalone relation has linear order in q.](../complexity/structural-complexity/choice-budget.md) | choice_budget |
 | DT112 | proof | DT111 | [The number of distinct slots reachable after a lookup gives the exact cost. Identical request counts can hide a linear versus square-root separation.](../complexity/structural-complexity/choice-budget.md#dt112--how-many-different-tests-can-still-be-reached) | choice_budget |
 | DT113 | proof | DT111,DT56 | [The linear loss in label count survives binary probes and equality of every standalone optimum via adjacent miss and hit weights.](../complexity/structural-complexity/choice-budget.md#dt113--the-same-linear-loss-with-one-bit-per-probe) | choice_budget |
-| DT114 | ready | DT113 | [How large can the binary gap be with polynomially many probe addresses in the label count?](../complexity/structural-complexity/choice-budget.md#the-caller) | - |
-| DT115 | ready | DT110 | [What is the infimal asymptotic source cost per device for a total deficit of lower order than k on the eight-sign pair?](../complexity/structural-complexity/pooled-access.md#one-follow-up-probe-for-all-eight-sign-devices) | - |
+| DT114 | ready | DT120,DT121 | [Can a different binary device give a linear loss with polynomially many probes available and all standalone optima equal?](../complexity/structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job) | - |
+| DT115 | proof | DT117 | [One probe per device is the least limiting source cost for full limiting per-device advantage on the eight-sign pair.](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | hamming_tests |
+| DT116 | proof | DT110 | [Binary tests of Hamming distance give source cost at most k plus order √k and replacement cost at least 9k/8 minus order √k.](../complexity/structural-complexity/hamming-tests.md#dt116--a-finite-bound-with-binary-external-probes) | hamming_tests |
+| DT117 | proof | DT116,DT108 | [At source budget ρk the limiting price per copy is min(ρ,1)/8 under any superlinear external menu allowance.](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | hamming_tests |
+| DT118 | proof | DT113,DT57 | [A delayed binary plan admits polynomial block lengths and polynomial private storage even with exponentially long probe addresses.](../complexity/structural-complexity/compact-rows.md#dt118--a-binary-plan-that-fits-in-polynomial-space) | compact_rows |
+| DT119 | proof | DT118 | [Sharing lookup bits on polynomial graphs preserves the linear gap with a polynomial helper and polynomial private storage throughout.](../complexity/structural-complexity/compact-rows.md#dt119--a-polynomial-helper-with-exponentially-many-possible-lookups) | compact_rows |
+| DT120 | proof | DT119 | [Even adaptive use of a sublibrary of independent plans needs exponentially many address bits to match all standalone search optima.](../complexity/structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job) | compact_rows |
+| DT121 | proof | DT119 | [With polynomial address length, the linear gap survives exact agreement on standalone optima witnessed by programs within a prescribed polynomial clock.](../complexity/structural-complexity/compact-rows.md#dt121--which-standalone-programs-require-that-library) | - |
+| DT122 | ready | DT115 | [Can a strictly linear external menu attain the limiting price with one source probe per device on average?](../complexity/structural-complexity/hamming-tests.md#dt117--the-whole-limiting-budget-curve) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |

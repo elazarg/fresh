@@ -45,16 +45,17 @@ See the [literature comparisons](LITERATURE.md) for related work.
 | **Work to maintain a representation** | The information that determines the remaining answer | On long streams, one extra bit computed from the minimal state can reduce peak update size from $\Theta(2^s/s)$ to $O(s)$ gates. A different bit can [defer work](update-cost/README.md) and reduce $\Theta(2^s)$ to three gates. Neither comparison measures total runtime. |
 | **Forgetting and restoration** | The same latest-bit question | Ordinary exact storage takes two states. [Reversible updates](erasure/README.md#counting-copies) require $2^n$ states after $n$ inputs. With error allowed, [returning an actual label](erasure/one-clean-bit.md) costs more than preserving its distribution. |
 | **Access to a past random choice** | The same $2^m$ agreeing inner-product blocks, error at most $1/3$ | A freely replayable random program permits constant memory. [Fresh private coins](complexity-field-test/promise/private.md#the-cost-of-replaying-randomness) require at least $\lceil m/2\rceil$ retained bits. |
-| **Size of a replayable seed** | $N=2^m$ agreeing address lookups, constant width and error at most $1/3$ | [TM14](complexity-field-test/promise/seed-fourier.md) needs $m+\log_2 m+O(1)$ public bits even with fresh coins. With no false positives, [TM13](complexity-field-test/promise/seed-lists.md) buys back the extra term with order $m$ states or exponentially many blocks in $N$. |
+| **Size of a replayable seed** | $N=2^m$ agreeing address lookups, constant width and error at most $1/3$ | [TM18](complexity-field-test/promise/seed-repetition.md) needs $m+\log_2 m+O(1)$ public bits even with free workspace between address checkpoints. With no false positives, [TM13](complexity-field-test/promise/seed-lists.md) buys back the extra term with order $m$ states or exponentially many blocks in $N$. |
 | **Feedback and recall** | The earlier experiment and the number of bits sent | A message for choosing the next tests and a message only for the decoder have different values. Even two [instruction schedules with equal total capacity](independent-set-search/stages.md) can differ by a linear number of tests. |
 | **When each answer arrives** | Every standalone search optimum | With fresh calls and the path reported, [DT79](structural-complexity/branch-search.md) lets the loop cost grow from $T$ to $T(T+1)/2$. The caller needs deadlines achievable together. |
 | **When a choice becomes binding** | Every standalone search optimum on the device label | A caller can learn a row, consult an independent table and then choose a column on that same row. Losing that ability costs [three probes versus $N$](structural-complexity/commitment.md#one-small-conversation) in the weighted model. |
+| **Length of a request** | Linear substitution loss in the label count, binary replies | [DT118–120](structural-complexity/compact-rows.md) compress private storage and the helper while proving that a library of independent plans still needs exponentially long addresses. [DT121](structural-complexity/compact-rows.md#dt121--which-standalone-programs-require-that-library) allows shorter ones when matching optima achieved within a prescribed polynomial clock. |
 | **Consistency across interruptions** | The visible answer and the allowed client tasks | For deterministic substitution, replies must remain consistent with one possible underlying input along a run. [DT10](structural-complexity/online.md) prices the maximum temporary excess in probes. [DT19](structural-complexity/private-coins.md) needs one law explaining all experiments under private randomness and worst expected cost. |
 | **Load placement and revision** | Optimal costs for every caller at every fixed linear price | [DT80–82](structural-complexity/prices.md) permit a factor $d$ gap in peak load on $d$ banks. Letting the controller revisit placement at each read changes the bound under the per-probe assumptions below. |
 | **Memory of remaining permissions** | The remaining answer no longer depends on $r$ earlier bits | [DT90–91](structural-complexity/bank-memory.md) can still require all $r$ bits to avoid a second use of a bank. Allowing repeats gives a covering-code tradeoff. |
 | **Which correlations may change** | One bit of initial entropy deficit and the same global prediction task | [ER63](erasure/one-clean-bit.md) through [ER85](erasure/two-times.md) distinguish an identity check, a marginal check, a snapshot and a comparison across time. A single extra look can force an update to ignore the input. |
 | **Budget to use an advantage** | Both devices answer in at most three probes and the exact replacement price stays $1/8$ | [DT26–27](structural-complexity/accessibility.md) need an exponentially expensive surrounding task to expose the full price. A fixed fraction arbitrarily close to it costs a bounded amount as the devices grow. |
-| **Sharing the cost of a check** | Independent devices and zero error | [DT29](structural-complexity/shared-budget.md) lets one certificate waive work across many devices. [DT110](structural-complexity/pooled-access.md) gets within one probe of the full price with a single audit after all lookups. |
+| **Sharing the cost of a check** | Independent devices and zero error | [DT29](structural-complexity/shared-budget.md) lets one certificate waive work across many devices. [DT110](structural-complexity/pooled-access.md) gets within one probe of the full price with a single audit after all lookups. [DT117](structural-complexity/hamming-tests.md) gives the sharp limiting price per copy $\min(\rho,1)/8$ at budget $\rho k$ with any superlinear external menu. |
 
 Two more operations often disappear into the machine model.
 [Reusable copying](algorithm-first/swap/mixed.md) can become
@@ -94,6 +95,14 @@ continuation still tell them apart through its cost?** The
 answer depends on which callers are allowed, how they share
 state and whether we ask for equality, an additive bound or
 preservation of polynomial cost.
+
+There is a second distinction here. A computation uses only a few
+of the requests the machine offers. The [independent plans](structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job)
+have an enormous library because **different standalone tasks force
+different first plans**. Even allowing a solver to combine the
+surviving plans adaptively cannot repair a missing first plan.
+This expense is invisible if we count just the stored input or
+the number of positions read on a run.
 
 The research question I would prioritize is how much one
 permission can substitute for another **on the same task**.

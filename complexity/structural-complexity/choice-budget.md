@@ -262,7 +262,9 @@ $k(m-H)/(q+2m)=\Omega(q)$, finishing the binary case.
 all small reservation sets and the binary encoding at the boundary
 between partial and complete reads. These are finite checks of
 proof steps. The result leaves open what is possible with **short
-addresses and small descriptions**. The plan menu and even the
-binary block lengths here can grow extremely quickly.
+addresses and small descriptions**. [DT118–121](compact-rows.md) remove the large blocks and the
+large private storage, including the independent helper table.
+Pruning the remaining plan menu cannot give short addresses
+while preserving all standalone optima.
 
 [Resource comparison](../RESOURCES.md) · [Another binary construction](private-paths.md)

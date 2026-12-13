@@ -11,6 +11,15 @@ and [result index](RESULTS.md) are readable directly on GitHub.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**What must the machine carry from one step to the next?** Imagine
+unlimited workspace except at one instant per block, just after the
+machine sees an address. [TM17–19](complexity-field-test/promise/seed-repetition.md)
+show how that instant still limits the use of weak evidence across
+many blocks. Two complementary experiments separate [the storage
+for an input from the length of a request](structural-complexity/compact-rows.md)
+and price [using one noisy observation per device](structural-complexity/hamming-tests.md)
+with a zero-error output requirement.
+
 **How much is a choice worth after a lookup?** Two devices can
 tie on every task about a hidden label. Add one independent table
 and replacing the first device can multiply the cost by the

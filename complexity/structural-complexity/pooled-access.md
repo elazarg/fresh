@@ -272,5 +272,7 @@ DT108 still forces a positive absolute deficit independent of $k$.
 For separate clients it forces a deficit growing linearly with $k$.
 
 [Exact checks](check_pooled_access.py) test the shared prefix,
-the target lower bound and the thresholds. The smallest possible
-limiting cost per device at full limiting price remains open here.
+the target lower bound and the thresholds. [DT116–117](hamming-tests.md) settle the minimum limiting cost at
+one probe per device, allowing a sublinear total deficit and a
+superlinear external menu. The single audit here works with a
+bounded total deficit and a linear menu.

@@ -2,23 +2,25 @@
 
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
-**Working priorities, 13 December 2026.** The next two investigations
-can fail independently. For [table lookup](complexity-field-test/promise/seed-fourier.md),
-fix the public seed at $m+O(1)$ bits and ask how much additional
-memory is unavoidable with errors in both directions. For
-[device replacement](structural-complexity/choice-budget.md), count
-the addresses needed to realize a linear loss. Both proofs currently
-let the machine description grow freely. The feedback and audit
-experiments below give independent tests of when information must
-arrive to be useful.
+**Working priorities, 13 December 2026.** Can a machine with a
+small set of instructions match every relevant test of a component?
+[DT120](structural-complexity/compact-rows.md) forces exponentially
+long requests inside one architecture. [DT117](structural-complexity/hamming-tests.md)
+allows the ratio of available requests to executed probes to diverge
+arbitrarily slowly. These are different experiments. The next step
+is to test what happens when all the available probes can be read
+on a single run for a constant multiple of its budget. Independently,
+[TM18](complexity-field-test/promise/seed-repetition.md) isolates
+what has to survive a brief restriction on memory, even with
+unlimited space before and after.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
-| [TM16](complexity-field-test/promise/seed-fourier.md#tm15--what-survives-if-time-or-memory-grows) · Can false positives buy memory? | At $N=2^m$ agreeing blocks, $O(N)$ public seeds require width $w$ satisfying $w\ln(w+1)=\Omega(\ln m)$. [TM13](complexity-field-test/promise/seed-lists.md) gives $w=\Theta(m)$ for one-sided error. | Test whether the many weak biases outside the exceptional addresses can actually be accumulated at width $w$. The current proof grants a decoder the entire state path. |
-| [DT114](structural-complexity/choice-budget.md) · Does the linear loss require long addresses? | Binary probes suffice with exact standalone agreement, but both the plan menu and independent lookup table are huge. | First limit the number of external lookup addresses to a polynomial in the number of labels. Can a small family of rows defeat the caller even if no row avoids every past test? |
-| [DT115](structural-complexity/pooled-access.md#one-follow-up-probe-for-all-eight-sign-devices) · How cheap is the limiting advantage? | One audit after all lookups gives source cost at most $35k/8+1$ within one probe of total price $k/8$. Every such family costs at least $k-o(k)$ by DT108. | Can cheaper packet encodings preserve the penalty for changing a guess? Track both the slope and the number of external probes provided. |
+| [TM16](complexity-field-test/promise/seed-repetition.md) · Can false positives buy time? | With $O(N)$ public seeds and fixed width just after each address, even $N$ times any fixed power of $\ln N$ blocks fail. For one-sided error [TM13](complexity-field-test/promise/seed-lists.md) needs exponentially many blocks in $N$ at fixed width. | Can weak correlations be made useful on every adversarial table? First try the model with unrestricted workspace between checkpoints, then compare with streaming throughout. |
+| [DT114](structural-complexity/compact-rows.md) · Must requests be long? | Polynomial input storage and a polynomial number of helper probes suffice for linear loss. Pruning independent plans cannot shrink their addresses enough. Polynomial lengths suffice for matching optima witnessed by programs within a fixed polynomial clock. | Permit probes shared between plans. Can these cooperate to pass all standalone tests with logarithmic address length without also making the joint task cheap? |
+| [DT122](structural-complexity/hamming-tests.md) · How many verification probes must be available? | DT115 is settled. For $k$ devices any superlinear external menu allows the full limiting advantage at source budget $k$. | Fix the menu at $Ck$ binary probes. Can a small sample of them certify a noisy prediction while still making verification expensive for the replacement? Separately ask for a bounded total deficit. |
 | [DT98](structural-complexity/bank-updates.md) · What does it cost to update the controller? | Slowly growing circuits suffice at the limiting rate. Any fixed excess rate needs only a constant gate budget. | Can a fixed number of gates attain the limit itself? Compare with [the spare-bit examples](update-cost/README.md). |
 | [ER86](erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) · How many missing bits change the prediction exponent? | Every fixed number from two upward gives $n^{-2/3}$ over widths. A logarithmic number can attain order $n^{-1/2}$. | Improve the common component bound or build a construction between doubly logarithmic and logarithmic hiding. |
 | [ER87](erasure/exchangeable.md) · How much can three hidden bits use physical width? | Freely rearrangeable directions give at most linear total bias in width. General reversible programs have a quadratic upper bound. | Look for a family that changes with the tick or admits a restricted group of permutations. |

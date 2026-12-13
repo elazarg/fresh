@@ -137,7 +137,7 @@ at least $1/2$ the mass exceeds $3/4$. By the product bound in
 [TM12](seed-lists.md), writing $d_x$ for the number of lists in one
 column containing $x$, we have
 $$
- \Pr[\text{cover } G_i] \le \prod_{x\in G_i](1-8^{-d_x})^{1/a}
+ \Pr[\text{cover } G_i] \le \prod_{x\in G_i}(1-8^{-d_x})^{1/a}
  \le \exp\!\left(-\frac{|G_i|}{a}\,8^{-aK/|G_i|}\right)
  \le \exp(-D\,8^{-K/D}),\qquad D=N/(2a).
 $$
@@ -150,14 +150,16 @@ $$
 Since $a$ is constant for fixed $w,C$, this proves the result.
 
 The width restriction during **table reading** is essential to the
-Fourier argument. Bounding only the checkpoint after each address
+table Fourier tail estimate here. Bounding only the checkpoint after each address
 would permit arbitrary decoders, for example majority on an odd
 number of table bits, whose first-level squared weight stays spread
 over those bits. Indeed, on $2d+1$ bits each coefficient for the
 majority indicator is $\binom{2d}{d}/2^{2d+1}=\Theta(1/\sqrt d)$,
 by conditioning on a tie among the other bits. Also, the size of the exceptional set here depends
 on $w$ and $r/N$. The growing-width and long-time two-sided tradeoffs
-remain open beyond this bound.
+are strengthened in [TM17–19](seed-repetition.md). Applying a
+Fourier estimate to the sequence of transitions lets us remove
+the restriction on workspace between address checkpoints entirely.
 
 
 ## TM15 · What survives if time or memory grows?

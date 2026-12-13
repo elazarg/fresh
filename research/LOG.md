@@ -2079,3 +2079,34 @@ IS3 passed, including 160 schedule comparisons and 117,649 weighted
 seed schedules. The offline explorer opened all 463 bundled files
 in a browser and rebuilt byte for byte. These are finite checks
 of proof drafts, with no claim of historical priority.
+
+## 13 December 2026 · How much must be available at once?
+
+**DT118–121.** [Request length](../complexity/structural-complexity/compact-rows.md)
+is the remaining large parameter in the independent-plan example.
+A sparse binary encoding delays the leaf until late while leaving
+the last hit undecided. Polynomial graphs let many lookups share
+bits. Even after compressing every private input, different
+standalone tasks force doubly exponentially many distinct first
+plans. Matching optima witnessed within a polynomial clock needs
+only polynomial-length requests. DT114 asks about different devices.
+
+**TM17–19.** [Weak evidence](../complexity/complexity-field-test/promise/seed-repetition.md)
+can be bounded by grouping whole transitions by their strengths.
+A backwards choice of addresses lets us remove the width restriction
+everywhere except at the post-address checkpoints. With linear public
+seed support and fixed checkpoint width, every fixed polylogarithmic
+multiplier on the number of addresses is insufficient. TM16 asks
+whether two-sided error can improve the exponential one-sided cost.
+
+**DT115–117.** [Verification by Hamming distance](../complexity/structural-complexity/hamming-tests.md)
+settles the minimum slope at one and gives the full limiting advantage
+curve. The task family can change with size. Any superlinear external
+menu allowance suffices. DT122 asks what happens at a fixed linear
+allowance. A bounded total deficit is also unresolved at slope one.
+
+**Checks.** All 17 dependency scripts passed. They include 1,144,066
+minimal sets for the coloring argument, 2,106 states in the relaxed
+verification solver and all $8^6$ address sequences in a backwards
+selection example. Browser tests opened all 469 bundled files. Two
+builds gave the same ZIP. These are finite checks of proof drafts.
