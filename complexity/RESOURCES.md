@@ -44,6 +44,7 @@ See the [literature comparisons](LITERATURE.md) for related work.
 
 | What changes | What we hold fixed | What the comparison shows |
 |---|---|---|
+| **Information about the sampled algorithm** | Parity of $n$ bits, at most $n-1$ adaptive queries | [DT151–154](structural-complexity/expectation.md) force certain failure with one bit of mutual information. A fixed-length message requires $\lceil\log_2(n+1)\rceil$ bits for the same guarantee on one run. |
 | **Reading the past again** | Total Boolean input available from the start, one answer, exact reversible updates | [ER158–162](erasure/offline-returns.md) turn clean fixed schedules into a vertex cover problem. One bit of terminal garbage can save $n-1$ input reads. |
 | **Which local operations an interaction requires** | Three parties, fixed group and public randomness | [TM58–60](complexity-field-test/split-factor.md) force simultaneous complexity in all three local predicates of a cheap transcript. |
 | **Compatibility of summaries** | Total functions, every table from a fixed number of cuts identical up to local permutations | [TM44](complexity-field-test/total-cuts.md) separates three bits from linear memory. [TM46](complexity-field-test/total-cuts.md#tm46--what-survives-when-overwriting-is-allowed) prices erasure in a prescribed schedule. |

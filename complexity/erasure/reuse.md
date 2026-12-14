@@ -25,6 +25,11 @@ Any program correct on this fixed list follows that path. Average
 over any independent caller coins. The argument requires a unique
 correct answer, and fails if the caller can see private machine states.
 
+[DT152](../structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message)
+gives another interpretation. One run after leaking $k$ arbitrary
+binary predicates of the sampled program to the input chooser has
+the same worst failure probability as a list of $2^k$ runs.
+
 ## ER135 · What reuse forces on a single run
 
 This statement applies to any finite set of deterministic strategies

@@ -7,6 +7,14 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What kind of quantifier is expectation?](structural-complexity/expectation.md)**
+Let nature learn something about the sampled algorithm before
+choosing the input. For parity with one query missing, one bit of
+mutual information can force certain failure. A binary message
+can force only about $75\%$ for large inputs. Across many runs
+the rates agree, but [computing the message](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message)
+can require many more tests than finding a failure.
+
 **[How much comes from working online?](GENERAL.md#how-much-comes-from-working-online)**
 Give a reversible machine the whole input from the outset. With
 a fixed read schedule and one clean final bit, the optimal number of

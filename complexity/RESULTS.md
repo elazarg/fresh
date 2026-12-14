@@ -8,19 +8,19 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
-| [DT · Device replacement](#dt) | 150 | 1 exact, 137 proof, 12 ready | [Compare](LITERATURE.md#composition) |
+| [DT · Device replacement](#dt) | 155 | 1 exact, 141 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 163 | 141 proof, 21 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 165 | 143 proof, 21 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
 ## Open questions
 
-- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122)
+- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT155](#dt155)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER163](#er163)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -180,6 +180,11 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="dt148"></a>DT148 | proof | [With fewer total bits than ticks, the leading peak obeys a square-root law at the revision threshold.](structural-complexity/scarce-preview.md#dt148--a-square-root-law) | [DT149](#dt149) [DT150](#dt150) | — | [script](structural-complexity/check_scarce_preview.py) |
 | <a name="dt149"></a>DT149 | proof | [An unused continuation forces the controller to reserve capacity on almost all loaded banks.](structural-complexity/scarce-preview.md#dt149--a-threat-from-a-possible-future) | [DT145](#dt145) [DT147](#dt147) | [DT148](#dt148) | [script](structural-complexity/check_scarce_preview.py) |
 | <a name="dt150"></a>DT150 | proof | [Moving many banks together on a threshold crossing attains the shared revision budget.](structural-complexity/scarce-preview.md#dt150--refresh-many-banks-when-one-becomes-urgent) | [DT146](#dt146) [DT147](#dt147) | [DT148](#dt148) | [script](structural-complexity/check_scarce_preview.py) |
+| <a name="dt151"></a>DT151 | proof | [In every finite binary game the exact mutual information cost to raise optimal error from v to q is binary relative entropy.](structural-complexity/expectation.md#dt151--the-information-needed-to-change-the-error) | — | [DT152](#dt152) [DT153](#dt153) | [script](structural-complexity/check_expectation.py) |
+| <a name="dt152"></a>DT152 | proof | [A binary message selects between two tests on one sampled program. For parity on at least two bits it is strictly weaker than one bit of mutual information.](structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message) | [ER135](#er135) [DT151](#dt151) | [DT153](#dt153) | [script](structural-complexity/check_expectation.py) |
+| <a name="dt153"></a>DT153 | proof | [Pooling message bits across separate programs attains the information rate for a prescribed fraction of failures.](structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget) | [DT151](#dt151) [DT152](#dt152) | [DT154](#dt154) | [script](structural-complexity/check_expectation.py) |
+| <a name="dt154"></a>DT154 | proof | [At the optimal message rate, finding parity failures through final answers requires at least linearly many probes per tree in the worst case.](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message) | [DT153](#dt153) | [DT155](#dt155) | [script](structural-complexity/check_expectation.py) |
+| <a name="dt155"></a>DT155 | ready | [Do polynomially many probes per parity tree suffice at one message bit per tree?](structural-complexity/expectation.md#dt155--how-many-probes-make-the-rate-attainable) | [DT154](#dt154) | — | — |
 
 ## TM
 
@@ -411,7 +416,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er132"></a>ER132 | proof | [A binary encoding preserves all these coefficients even without a known horizon.](erasure/no-horizon.md#er132--two-input-letters-suffice) | [ER131](#er131) | [ER134](#er134) [ER154](#er154) | [script](erasure/check_jumps.py) |
 | <a name="er133"></a>ER133 | proof | [A growing random index of logarithmic length suffices at the thresholds simultaneously for all stopping times.](erasure/no-horizon.md#er133--one-growing-random-index-for-all-deadlines) | [ER130](#er130) [ER131](#er131) | [ER139](#er139) | [script](erasure/check_jumps.py) |
 | <a name="er134"></a>ER134 | ready | [Can a binary regular task at fixed success realize fractional part one third, or an irrational coefficient?](erasure/all-jumps.md#er134--which-numerators-can-occur) | [ER125](#er125) [ER132](#er132) | — | — |
-| <a name="er135"></a>ER135 | proof | [Minimax prices reuse of one strategy on a list. Even two runs can raise the logarithmic coefficient by an unbounded amount across tasks.](erasure/reuse.md#er135--what-reuse-forces-on-a-single-run) | [ER120](#er120) | [ER141](#er141) [ER145](#er145) | [script](erasure/check_reuse.py) |
+| <a name="er135"></a>ER135 | proof | [Minimax prices reuse of one strategy on a list. Even two runs can raise the logarithmic coefficient by an unbounded amount across tasks.](erasure/reuse.md#er135--what-reuse-forces-on-a-single-run) | [ER120](#er120) | [DT152](#dt152) [ER141](#er141) [ER145](#er145) | [script](erasure/check_reuse.py) |
 | <a name="er136"></a>ER136 | proof | [On every finite-degree regular language a weighted path counts tests along a stream and tests on separate continuations.](erasure/reuse.md#er136--a-lower-bound-for-arbitrary-regular-languages) | [ER99](#er99) [ER111](#er111) | [ER137](#er137) | [script](erasure/check_reuse.py) |
 | <a name="er137"></a>ER137 | proof | [For ordered automata with monotone idempotent letters and an idle, the weighted path formula is tight for all report, run and error budgets.](erasure/reuse-paths.md#er137--two-prices-for-progress) | [ER106](#er106) [ER136](#er136) | [ER138](#er138) [ER143](#er143) | [script](erasure/check_reuse.py) |
 | <a name="er138"></a>ER138 | proof | [The maximizing path can switch as reuse grows. Independent alphabets with XOR multiply the widths up to constants.](erasure/reuse-paths.md#er138--one-path-can-replace-another-as-the-expensive-one) | [ER137](#er137) | — | [script](erasure/check_reuse.py) |
@@ -436,10 +441,12 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er157"></a>ER157 | ready | [Can changing the order of questions on three runs ever lower optimal success?](erasure/three-runs.md#er157--can-order-alone-spoil-the-optimum) | [ER156](#er156) | — | — |
 | <a name="er158"></a>ER158 | proof | [A clean reversible read schedule works exactly when interacting variables have overlapping read intervals.](erasure/offline-returns.md#er158--when-the-same-return-must-work-for-two-paths) | — | [ER159](#er159) [ER161](#er161) | [script](erasure/check_offline_returns.py) |
 | <a name="er159"></a>ER159 | proof | [The exact clean oblivious read cost is the number of essential inputs plus the vertex cover number of the interaction graph.](erasure/offline-returns.md#er159--the-exact-read-cost-is-a-vertex-cover) | [ER158](#er158) | [ER160](#er160) [ER162](#er162) | [script](erasure/check_offline_returns.py) |
-| <a name="er160"></a>ER160 | proof | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | [ER1](#er1) [ER159](#er159) | [ER163](#er163) | [script](erasure/check_offline_returns.py) |
-| <a name="er161"></a>ER161 | proof | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | [ER158](#er158) [TM47](#tm47) | — | [script](erasure/check_offline_returns.py) |
+| <a name="er160"></a>ER160 | proof | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | [ER1](#er1) [ER159](#er159) | — | [script](erasure/check_offline_returns.py) |
+| <a name="er161"></a>ER161 | proof | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | [ER158](#er158) [TM47](#tm47) | [ER165](#er165) | [script](erasure/check_offline_returns.py) |
 | <a name="er162"></a>ER162 | proof | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | [ER159](#er159) | [ER163](#er163) | [script](erasure/check_offline_returns.py) |
-| <a name="er163"></a>ER163 | ready | [What is the clean adaptive read cost of the parity of the number of pairs of ones?](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | [ER160](#er160) [ER162](#er162) | — | — |
+| <a name="er163"></a>ER163 | proof | [Twice the certificate size minus sensitivity bounds clean adaptive reads from below and settles the leading factor for pair parity.](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | [ER162](#er162) | [ER164](#er164) | [script](erasure/check_offline_returns.py) |
+| <a name="er164"></a>ER164 | proof | [Even vanishing error just on weights zero through two forces asymptotically twice as many adaptive clean layers as variables.](erasure/offline-returns.md#er164--a-local-test-with-errors) | [ER163](#er163) | [ER165](#er165) | [script](erasure/check_offline_returns.py) |
+| <a name="er165"></a>ER165 | ready | [Does constant error permit a fractional saving in clean adaptive reads for pair parity?](erasure/offline-returns.md#er165--can-constant-error-save-a-fraction-of-the-reads) | [ER161](#er161) [ER164](#er164) | — | — |
 
 ## ES
 

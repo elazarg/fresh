@@ -16,6 +16,36 @@ The 14 December update covers reversible regular monitoring, recursive counters,
 | [TM1](complexity-field-test/promise/timing.md) | **Established mechanism, stronger quantitative question.** Compatibility and transition closure are old in incomplete-machine minimization. | Focus review on realization of arbitrary monotone schedules with one-bit isolated cuts. |
 | [RU1–4](update-cost/README.md) and [ER38–47](erasure/integral.md) | **Model-sensitive comparisons.** Gate counts, cell probes and reversible state counts charge different operations. | Keep the nonuniform stream length, treatment of randomness and uniformity of asymptotic error estimates visible. |
 
+## Expectation and information
+
+[Expectation transformers](https://academic.oup.com/jigpal/article-abstract/7/6/779/773975)
+already use quantitative predicates to combine chance with adversarial
+choice. [Stochastic satisfiability](https://ijcai.org/proceedings/2017/96)
+includes random and existential quantifiers. The fixed-budget game
+here uses [finite minimax](https://cs.uwaterloo.ca/~eblais/cs860/w25/minimax).
+
+[DT151](structural-complexity/expectation.md) uses the familiar
+comparison of an event under the joint law and the product of its
+marginals, as in [Esposito, Gastpar and Issa](https://arxiv.org/abs/1912.01439).
+The converse is binary data processing. The useful extra step is
+that reweighting a minimax input law reaches the bound row by row.
+The literal message model in DT152 is precisely the strong model of
+[Alon, Emek, Feldman and Tennenholtz](https://web.math.princeton.edu/~nalon/PDFS/leakage7.pdf#page=4).
+Their work also puts the leakage function before the mixture in a
+separate weak model. The interpretation of ER135 as a list of tests
+uses the strong order.
+
+[Mikkelsen, `8](https://arxiv.org/pdf/1511.05886#page=44) proves
+advice lower bounds for repeated matrix games, with sharp tradeoffs
+in specific games. DT153 is a direct random covering argument for
+binary games with a separate program per coordinate. Its finite
+estimate treats arbitrary increasing events. [Boda and Narayan](https://user.eng.umd.edu/~prakash/papers/Boda_Narayan_IT_2017.pdf)
+study rate distortion from sampled sources. In [DT154](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message)
+the encoder can make interleaved adaptive probes of deterministic
+decision trees and the decoder must name inputs on which they fail.
+The hidden-coordinate lower bound is a proof draft. These comparisons
+do not establish priority.
+
 ## Composition
 
 [DT111–113](structural-complexity/choice-budget.md) compare **all**

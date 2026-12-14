@@ -8,6 +8,28 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## Which player gets to see the randomness?
+
+Fix a resource budget and a finite win–lose game. Let $v$ be
+the optimal worst-input error when the input is chosen knowing
+the algorithm's distribution but independently of the draw.
+
+* With a channel from the sampled program to the input,
+  [DT151](structural-complexity/expectation.md#dt151--the-information-needed-to-change-the-error)
+  prices raising the error to $q\ge v$ at exactly $d(q\Vert v)$
+  bits of mutual information. The same channel works against all
+  mixtures.
+* A literal $b$-bit message lets the input chooser select among
+  $2^b$ tests. [DT152](structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message)
+  thus identifies a single run with leakage and the [shared-program
+  replay](erasure/reuse.md) guarantee. Here the overlap of errors
+  on different tests matters.
+* Across separate programs, [DT153–154](structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget)
+  recover the information rate by sharing a message. If the encoder
+  must find out what to send by testing the programs, even queries
+  that return a wrong answer half the time can require a linear
+  number of probes per program at that rate.
+
 ## How much comes from working online?
 
 Separate the moment a decision is due, the order in which data
@@ -30,7 +52,10 @@ and clean workspace, put an edge between two inputs if the XOR of
 the answers on some two-dimensional face is one. The optimum read
 count on $n$ essential variables is $n$ plus the minimum vertex
 cover size. Allowing state-dependent addresses can reduce this
-to logarithmic even on a complete graph. A space bound in a
+to logarithmic even on a complete graph. For the parity of the number
+of pairs of ones, [ER163–164](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads)
+force at least $2n-2$ exact adaptive reads and $(2-o(1))n$ even at
+vanishing error. A space bound in a
 read-only Turing machine with unlimited time is a separate question,
 discussed in the [literature comparison](LITERATURE.md#reversibility-and-noise).
 

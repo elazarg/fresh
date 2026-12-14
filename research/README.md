@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What does the order of quantifiers cost?** [DT151–154](../complexity/structural-complexity/expectation.md)
+compare mutual information, message bits and the probes needed to
+compute a message about a randomized algorithm. [ER163–164](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads)
+bound the price of adaptive cleanup even with vanishing error.
+
 **What if the whole input is available?** [ER158–162](../complexity/erasure/offline-returns.md)
 price rereading, cleanup and adaptive addresses. [TM58–60](../complexity/complexity-field-test/split-factor.md)
 ask what a low-communication protocol needs to do locally on all
@@ -536,6 +541,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT148 | proof | DT149,DT150 | [With fewer total bits than ticks, the leading peak obeys a square-root law at the revision threshold.](../complexity/structural-complexity/scarce-preview.md#dt148--a-square-root-law) | scarce_preview |
 | DT149 | proof | DT145,DT147 | [An unused continuation forces the controller to reserve capacity on almost all loaded banks.](../complexity/structural-complexity/scarce-preview.md#dt149--a-threat-from-a-possible-future) | scarce_preview |
 | DT150 | proof | DT146,DT147 | [Moving many banks together on a threshold crossing attains the shared revision budget.](../complexity/structural-complexity/scarce-preview.md#dt150--refresh-many-banks-when-one-becomes-urgent) | scarce_preview |
+| DT151 | proof | - | [In every finite binary game the exact mutual information cost to raise optimal error from v to q is binary relative entropy.](../complexity/structural-complexity/expectation.md#dt151--the-information-needed-to-change-the-error) | expectation |
+| DT152 | proof | ER135,DT151 | [A binary message selects between two tests on one sampled program. For parity on at least two bits it is strictly weaker than one bit of mutual information.](../complexity/structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message) | expectation |
+| DT153 | proof | DT151,DT152 | [Pooling message bits across separate programs attains the information rate for a prescribed fraction of failures.](../complexity/structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget) | expectation |
+| DT154 | proof | DT153 | [At the optimal message rate, finding parity failures through final answers requires at least linearly many probes per tree in the worst case.](../complexity/structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message) | expectation |
+| DT155 | ready | DT154 | [Do polynomially many probes per parity tree suffice at one message bit per tree?](../complexity/structural-complexity/expectation.md#dt155--how-many-probes-make-the-rate-attainable) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -723,7 +733,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER160 | proof | ER1,ER159 | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](../complexity/erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | offline_returns |
 | ER161 | proof | ER158,TM47 | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](../complexity/erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | offline_returns |
 | ER162 | proof | ER159 | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](../complexity/erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | offline_returns |
-| ER163 | ready | ER160,ER162 | [What is the clean adaptive read cost of the parity of the number of pairs of ones?](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | - |
+| ER163 | proof | ER162 | [Twice the certificate size minus sensitivity bounds clean adaptive reads from below and settles the leading factor for pair parity.](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | offline_returns |
+| ER164 | proof | ER163 | [Even vanishing error just on weights zero through two forces asymptotically twice as many adaptive clean layers as variables.](../complexity/erasure/offline-returns.md#er164--a-local-test-with-errors) | offline_returns |
+| ER165 | ready | ER161,ER164 | [Does constant error permit a fractional saving in clean adaptive reads for pair parity?](../complexity/erasure/offline-returns.md#er165--can-constant-error-save-a-fraction-of-the-reads) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

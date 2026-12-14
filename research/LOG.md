@@ -2459,3 +2459,23 @@ The unrestricted linear bound remains open here.
 and repeat for `ER160`, `ER161` and `TM59`. The finite checks exercise
 return tests, ranks, adaptive permutations, translated group triples
 and disjointness sampling. The general proofs await independent review.
+
+## 14 December 2026 · Moving a choice through expectation
+
+**DT151–155.** [Chance and quantifier order](../complexity/structural-complexity/expectation.md)
+compare a channel, a literal message, and an encoder limited to
+observing final answers. The information price for binary games is
+attained by tilting a hard input law. A message selects among tests
+of one program as in ER135. Pooling message bits restores the rate.
+For parity, a proof draft gives a linear probe cost per tree at that
+rate even though two probes find a failure on average.
+
+**ER163–165.** [Adaptive clean computation](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads)
+requires at least twice certificate size minus sensitivity on each
+input. Pair parity now has an additive gap of one read, with the
+leading factor settled even at vanishing error.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check DT154`
+and repeat with `ER164`. The finite cases check the likelihood identity,
+adaptive transcript drifts, direction counting and reversible paths.
+They do not certify the asymptotic arguments.

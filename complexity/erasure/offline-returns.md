@@ -257,12 +257,69 @@ along these families.
 
 ## ER163 · When does adaptive addressing save reads?
 
-For the parity of the number of pairs of ones, every input path
-must examine all but at most one variable. Leaving two unread
-would make the function constant on a two-dimensional face whose
-mixed difference is one. The clean adaptive cost is therefore
-between $n-1$ and $2n-1$. Is an asymptotic factor of two necessary
-here? Can the address history itself carry the bit of garbage
-that the mod-four computation otherwise needs?
+For any clean deterministic adaptive program computing $f$, at
+each input $x$ let $C_x$ be the minimum number of bit values of $x$
+that force the answer and $s_x$ the number of single flips that
+change the answer. Then the number of layers satisfies
+$$
+                       L\ge \max_x (2C_x-s_x).
+$$
+
+**Proof.** Count a query as effective on the path if switching the
+queried bit at that state changes the next state. The set of
+effectively queried coordinates is a certificate. Fix them and
+the entire path stays unchanged by forward induction, even if
+all remaining bits change together.
+
+If a bit is queried effectively exactly once, flipping it gives
+the same path up to that layer and distinct states immediately
+afterward. Suppose the two terminal states coincide. Work backwards
+along the original path. At every later layer, the original
+transition from the original state has the same target under the
+flipped input, since the changed bit is ineffective or unqueried
+there. Injectivity for the flipped input therefore forces the same
+predecessor. This would undo the divergence, a contradiction.
+With clean termination such a bit must change the answer.
+Hence at most $s_x$ of at least $C_x$ coordinates can cost just
+one effective query. This proves the bound.
+
+**The pair parity problem needs the factor of two.** At the all-zero
+input of $\bigoplus_{i<j} x_i x_j$, $s_0=0$ and $C_0=n-1$.
+The adaptive clean cost is between $2n-2$ and $2n-1$.
+Already the origin, singletons and pairs force the lower bound.
+One garbage bit still permits $n$ fixed reads. The argument applies
+to arbitrary workspace and adaptive addresses. Merely counting
+unread coordinates would give only $n-1$.
+
+## ER164 · A local test with errors
+
+Suppose each sampled program finishes cleanly for its reported bit,
+with at most $L$ layers. Require errors at most $\epsilon<1/2$
+at the origin and each singleton and pair for the same target.
+Set $\eta=\epsilon/(1-\epsilon)$. Then
+$$
+              L\ge 2n-1-\sqrt{1+4\eta n(n-1)}-n\eta .
+$$
+In particular vanishing error still requires $(2-o(1))n$ layers.
+
+Condition on a correct origin. Every other tested point now has
+conditional error at most $\eta$. For a sampled program, let $U$
+count coordinates never effectively queried at zero and $V$ those
+queried effectively once. Each of the $\binom U2$ pairs among
+the former follows the origin's path and is wrong. By ER163 each
+of the latter gives a wrong singleton. Therefore
+$\mathbb E[U(U-1)]\le\eta n(n-1)$ and $\mathbb E V\le n\eta$.
+Apply convexity and average $L\ge2(n-U)-V$. For fixed positive
+error this is only a local bound. It does not use the behavior
+on inputs with many ones.
+
+## ER165 · Can constant error save a fraction of the reads?
+
+For the same pair parity on the entire cube, does any fixed success
+strictly above $1/2$ require $(2-o(1))n$ adaptive clean layers?
+The [rank argument](#er161--a-different-rank-controls-random-clean-computation)
+gives $2n-O(1)$ for fixed schedules covering every coordinate.
+Even for exact adaptive computation, whether one can save the last
+read in $2n-1$ remains open here.
 
 [Research priorities](../FRONTIERS.md)

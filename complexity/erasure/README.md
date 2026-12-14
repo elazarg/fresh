@@ -14,6 +14,9 @@ For a single final Boolean answer, choosing any fixed schedule
 beforehand, the exact clean read count is the number of essential
 variables plus a minimum vertex cover. The same note considers
 terminal garbage, randomized clean answers and adaptive addresses.
+[ER163–164](offline-returns.md#er163--when-does-adaptive-addressing-save-reads)
+bound adaptive clean reads by twice local certificate size minus
+sensitivity and give an error-tolerant example.
 
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and

@@ -1,4 +1,4 @@
-"""ER158–162. Exact finite tests for offline reversible computation."""
+"""ER158–164. Exact finite tests for offline reversible computation."""
 from collections import Counter
 from itertools import combinations, permutations, product
 from math import ceil, log2
@@ -131,7 +131,44 @@ def address_checks():
     return count
 
 
+def adaptive_paths():
+    # With three states, at most one class of a normalized layer moves.
+    moves = [[(s, None) for s in range(3)]]
+    for perm in permutations(range(3)):
+        if perm != (0, 1, 2):
+            for i in range(3):
+                moves.append([(v, i if v != s else None) for s, v in enumerate(perm)])
+    examples = 0
+    for program in product(moves, repeat=4):
+        paths = []
+        for x in range(8):
+            s, counts = 0, [0]*3
+            for step in program:
+                v, i = step[s]
+                if i is not None:
+                    counts[i] += 1
+                    if x >> i & 1:
+                        s = v
+            paths.append((s, counts))
+        states = [p[0] for p in paths]
+        if len(set(states)) > 2:
+            continue
+        examples += 1
+        for x, (s, counts) in enumerate(paths):
+            sensitive = [s != states[x ^ (1 << i)] for i in range(3)]
+            active = sum(1 << i for i, v in enumerate(counts) if v)
+            assert all((x ^ y) & active or states[y] == s for y in range(8))
+            assert all(v != 1 or sensitive[i] for i, v in enumerate(counts))
+            assert sum(counts) >= 2*active.bit_count()-sum(sensitive)
+        if states[0] == 0:
+            u, v = paths[0][1].count(0), paths[0][1].count(1)
+            assert v <= sum(states[1 << i] != 0 for i in range(3))
+            assert u*(u-1)//2 <= sum(states[y] == 0 for y in (3, 5, 6))
+    return examples
+
+
 if __name__ == "__main__":
     print("Schedule/return comparisons", schedules())
     print("Ordered quadratic graphs", quadratic_checks())
     print("Normalized adaptive permutations", address_checks())
+    print("Clean three-state adaptive programs", adaptive_paths())
