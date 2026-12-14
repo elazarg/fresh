@@ -90,6 +90,40 @@ use active interventions, allow adaptive testing and charge the
 calls required for constant distinguishability with hidden resets.
 These comparisons leave priority open.
 
+### Learning the split and detecting a reset
+
+[FC30 and FC33](foundations/hidden-resets.md) compare optimal
+detection costs with and without the reset coin. The lower
+bound is the earlier factorization by reset intervals. The upper
+bound needs a sum over all ways of splicing partial readings
+and a small implementation preserving the joint views of two
+successive edges and the lamp. The optimization ranges over
+pairs of machines as well as experiments.
+
+[FC34](foundations/pair-threshold.md) uses a second moment count
+for pairs of parity functions that avoid one output. A shared
+parity can create a large dependence between these events. The
+lower bound restricts its two observed frequencies before
+counting, then checks whether many alternate explanations also
+prevent decoding the split.
+
+[Blum, Kalai and Wasserman](https://arxiv.org/abs/cs/0010022)
+study learning parity with random label noise and the limitations
+of statistical queries. The [FC35 reduction](foundations/pair-noise.md)
+requires uniform parity covariates, while an allowed switch pair
+has just three possible values. The linear map followed by
+rejection and conditional sampling handles this difference in
+law. The result is conditional and supplies no time lower bound.
+
+[Feldman and Ghazi](https://arxiv.org/abs/1703.00066) study how the
+power of statistical queries varies with the number of samples in
+each query, including exponential gaps in general learning problems.
+[FC36](foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split)
+uses random linear coordinates and independence of two short
+sample lists to locate the order of the required group size for
+this particular distribution family. These targeted comparisons
+do not establish priority.
+
 ## Local transport and an untouched record
 
 The [notebook experiment](what-is-returned.md) asks how to tell

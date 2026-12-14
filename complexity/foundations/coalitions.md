@@ -301,6 +301,9 @@ a useful past survived.
 
 ## FC28 · Recognizing a history that survived
 
+[FC30](hidden-resets.md) subsequently removed the extra factor $k$
+in the upper bound here and the iterated logarithm in FC32 below.
+
 For fixed $0<p<1$, let $T_k(p)$ be the fewest calls for transcript
 distance at least $1/2$, minimizing over **both** the tester and
 the pair of menus first distinguishable with $k$ labels. Allow
@@ -453,14 +456,13 @@ stated press bound. For rational $p$ all probabilities are rational.
 
 ## What remains after the exponential rate?
 
-With visible reset flags we could try the parity experiment until
-we get $k$ consecutive uninterrupted calls, in expected
-$(1-p^k)/((1-p)p^k)$ calls by the run recurrence. Can a binary
-lamp and **hidden** resets also attain $O_p(p^{-k})$? The uniform
-cycle loses a factor $k$ finding the right starting point. With
-free preparations and readings the remaining factor is at most
-order $1+\log^* k$. What is the price of a preparation between
-these extremes?
+**Update.** [FC30](hidden-resets.md) closes the gap. With visible
+reset flags the parity experiment can wait for $k$ uninterrupted
+calls, in expected $(1-p^k)/((1-p)p^k)$ presses by the run
+recurrence. A different pair attains the same order with hidden
+resets, even paying for preparations and readings. FC28 and FC32
+use linearly many states. The new construction uses quadratically
+many. Whether both costs can be minimized together is open.
 
 There can be no uniform testing upper bound over *all*
 distinguishable pairs. For example,

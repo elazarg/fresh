@@ -10,12 +10,17 @@ and [result index](RESULTS.md) are readable directly on GitHub.
 **[How many controls have to meet on one state?](foundations/coalitions.md)**
 Four hidden states can hide a replacement from every four-button
 experiment. Five buttons expose it. Reversing a statistical test
-can lower that threshold. [Hidden resets](foundations/coalitions.md#fc28--recognizing-a-history-that-survived)
+can lower that threshold. [Hidden resets](foundations/hidden-resets.md)
 make a reliable test exponentially expensive in the number required.
+A single lamp can match the best order of cost of visible flags.
 
 **[Can an incomplete list of moves reveal the registers?](foundations/noisy-registers.md)**
 One deletion can break every exact split, even when the original
 registers are recoverable after a fixed fraction of errors.
+[How many examples?](foundations/pair-threshold.md) For scrambled
+switch pairs the threshold is about 9.638 clean moves per pair.
+[What an average hides](foundations/pair-noise.md) depends on
+how many moves can be inspected together.
 
 **[What survives a change of reference?](foundations/README.md#connections-to-the-rest-of-the-workspace)**
 The gauge groups, class-observed walks and invisible flips give

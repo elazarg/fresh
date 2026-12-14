@@ -27,12 +27,33 @@ can instead be simulated by separate experiments. This is why
 the [duration of the shared history](foundations/coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
 is itself a resource.
 
-A preparation has a price too. [FC32](foundations/coalitions.md#fc32--when-fresh-preparations-cost-nothing)
-spends exponentially many fresh starts to find a rare lit state
-without pressing a button. A sparse sequence of checkpoints then
-lets the tester abandon most trials quickly. This improves the
-upper bound on presses when initial readings and fresh starts
-are free. The optimal tradeoff remains open.
+What is it worth to be told when that history was lost?
+[FC30](foundations/hidden-resets.md) minimizes the cost to reach
+constant advantage over devices requiring $k$ buttons. At fixed
+survival $p$, it costs order $p^{-k}$ even with a reset flag.
+A single lamp can achieve that order without the flag and while
+paying for fresh starts. [FC33](foundations/hidden-resets.md#fc33--how-much-hidden-memory-does-the-test-need)
+uses quadratically many states. What happens to the time cost if
+we insist on only linearly many states?
+
+## What can an observer keep from several examples?
+
+Take the [hidden switches](foundations/noisy-registers.md). The
+same clean source has three costs, depending on what the observer
+can do with it.
+
+| Resource | Result for $r$ hidden pairs |
+|---|---|
+| Independent moves available jointly, unlimited decoding time | [FC34](foundations/pair-threshold.md) needs $4r/\log_2(4/3)+O(1)$ at fixed success. |
+| Independent moves, polynomial decoding time | [FC23](foundations/noisy-registers.md#fc23--polynomial-time-with-clean-samples) uses $O(r^2)$ by solving for equations satisfied by every sample. The optimum is open. |
+| Approximate expectation of any bounded function on at most $r/2$ moves | [FC36](foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) needs exponentially many queries even at inverse polynomial tolerance and with unlimited computation. |
+
+Exact sample rows allow the observer to intersect equations
+across the whole file. Aggregate replies to separate queries need
+only be accurate to the stipulated tolerance. That contract can
+conceal every trace of the particular wiring. A different change,
+[flipping one known bit](foundations/pair-noise.md#fc35--a-single-unreliable-bit)
+independently on each row, already embeds a noisy parity problem.
 
 ## What does returning a resource mean?
 

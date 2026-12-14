@@ -1,5 +1,20 @@
 # Mathematical search notes
 
+## 14 December 2026 · Can a machine tell that history survived?
+
+[One lamp can match the order of cost of a reset flag](complexity/foundations/hidden-resets.md).
+A bit moves around a ring while a repeating sequence of checks
+lets the tester abandon most broken runs. The construction uses
+quadratically many states and pays for fresh preparations.
+
+[Recovering hidden switch pairs](complexity/foundations/pair-threshold.md)
+has a sharp clean threshold around 9.638 observations per pair.
+[One known unreliable bit](complexity/foundations/pair-noise.md)
+embeds learning parity with noise. Even with clean equipment,
+receiving approximate averages of small groups can require
+exponentially many queries where raw examples allow an efficient
+algorithm.
+
 ## 14 December 2026 · How much history must the controls share?
 
 [Five buttons on four states](complexity/foundations/coalitions.md)

@@ -2669,3 +2669,38 @@ checks use direct forward probabilities for both preparations.
 The checks include 65,024 product comparisons, all 2,520 four-bit
 sample laws and direct probability propagation through 64-button
 cycle tests. The proofs await independent review.
+
+## 14 December 2026 · Testing continuity and learning from whole examples
+
+**FC30 and FC33.** The [hidden reset construction](../complexity/foundations/hidden-resets.md)
+matches the order of the run lower bound even charging preparations
+and readings. FC28 had to find a distinguished starting site.
+Here every site carries a bit. The tester can always address the
+first one. The second problem is recognizing a surviving history.
+A repeated pattern of lamp checks suppresses accidental matches,
+as shown by summing over arbitrary cuts. Only the views on two
+successive edges and the lamp need be represented jointly. FC37
+asks if the quadratic state count can be reduced to linear.
+
+**FC34.** The [clean sample threshold](../complexity/foundations/pair-threshold.md)
+counts false forbidden pairs. Counting datasets alone loses
+a logarithmic term. In a second moment count a shared parity
+can be atypically biased, creating many false pairs at once.
+Retaining only competitors with ordinary observed frequencies
+controls the variance. The resulting window has bounded width.
+
+**FC35–36.** [Noise and statistical queries](../complexity/foundations/pair-noise.md)
+test two changes to the observation rule. A shear confined to
+one output bit writes a parity secret into the split. A direct
+substitution of random covariates would give the wrong law.
+A balanced linear map on logarithmic blocks gives an exact lift.
+The reduction leaves FC29 open. Separately, testing bounded
+statistics on short lists can conceal even clean data. FC38
+asks for the sharp size of lists the observer must see together.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check FC`.
+Direct propagation and the sum over cuts agree in the small
+cases tested. The checks also cover every ordered four-bit basis
+and the local probability bounds in the second moment proof.
+These are internal proof drafts and local checks. Independent
+review and priority remain outstanding.

@@ -51,11 +51,12 @@ why the ability to reverse a statistical test matters.
 There is a second cost. If $k$ buttons are required and every
 press independently resets the machine with probability $1-p$,
 an uninterrupted sequence of at least $k$ presses must occur.
-[FC27–28](coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
-show that even when the resets are invisible, the best achievable
-exponential rate for the number of presses is exactly $1/p$.
-The detector watches for a long stretch of light. A false alarm
-requires a fresh state to keep passing the prescribed sequence.
+[FC27](coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
+gives the resulting lower bound. [FC30](hidden-resets.md) attains
+order $p^{-k}$ total cost even without visible reset flags.
+An internal bit travels around a ring. Checkpoints on the same
+lamp allow the tester to rule out most interrupted runs early.
+This compares the best possible devices in each model.
 
 ## An experiment with four switches
 
@@ -123,9 +124,10 @@ evidence of which parts were originally wired together.
 a single row can destroy every exact split. Nevertheless on the
 paired switches a fixed percentage of arbitrary errors is correctable.
 With random allowed moves in unknown linear coordinates, even the
-number of examples needed to recover the pairs is only linear.
-The polynomial-time method so far uses quadratically many clean
-examples.
+number of clean examples needed to recover $r$ pairs is only
+[about $9.638r$](pair-threshold.md). The polynomial-time method
+so far uses quadratically many. [Corruption of just one known bit](pair-noise.md)
+connects efficient recovery to learning parity with noise.
 
 ## The proposed description
 
@@ -248,11 +250,10 @@ The two forms of evidence should be recorded separately.
   preparation assumptions can we recover an action whose predictions
   remain accurate after further uses? Can every accurate model then
   require a large joint register even for nearly independent controls?
-* **What does a reset flag buy?** [FC28](coalitions.md#what-remains-after-the-exponential-rate)
-  leaves a factor equal to the number of required buttons if we
-  charge for fresh preparations too. [FC32](coalitions.md#fc32--when-fresh-preparations-cost-nothing)
-  reduces that factor to an iterated logarithm with free preparations.
-  Can the tester recognize the start of a useful history cheaply?
+* **Can we minimize time and states together?** [FC33](hidden-resets.md#fc33--how-much-hidden-memory-does-the-test-need)
+  uses one memory to carry an answer and another to certify a
+  common history. Could a linear number of states do both jobs
+  at the optimal time cost?
 * **Does visible motion survive less regular geometry?** [The transport
   proof](transport.md#what-the-proof-leaves-open) uses two aligned arcs.
   Try independent permutations of both other arcs, or tolerate a fixed
@@ -266,7 +267,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the eleven check scripts plus registered prerequisites.
+This runs the thirteen check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

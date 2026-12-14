@@ -254,11 +254,15 @@ projections. They separate every pair of planes, giving step 3.
 
 ## What is the cost of finding the split?
 
-Can a polynomial-time decoder tolerate a fixed positive fraction
-of adversarial sample replacements? Even for clean data, can it use
-only $O(r)$ samples? FC23 learns a larger space first. Its quadratic
-sample count is an upper bound, with no matching computational
-lower bound. FC21 presumes the action itself is known. Learning the
+[FC34](pair-threshold.md) gives the clean threshold to within an
+additive constant. Can a polynomial-time decoder use just $O(r)$
+samples? FC23 learns a larger space first, with no matching
+computational lower bound. With a fixed positive fraction of
+adversarial replacements, [FC35](pair-noise.md) would turn an
+efficient decoder into an efficient learner for parity with noise.
+Can a converse reduction account for the cost of robust decoding?
+
+FC21 presumes the action itself is known. Learning the
 action from noisy lamp histories, and controlling error on long
 compositions after doing so, are separate questions.
 

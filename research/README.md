@@ -4,11 +4,12 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
-**How much of a shared past has to survive?** [FC24–28 and FC32](../complexity/foundations/coalitions.md)
-bound the number of distinct controls needed to expose a replacement
-and the price of hidden resets. [FC21–23](../complexity/foundations/noisy-registers.md)
-recover registers from incomplete lists and random examples.
-FC29–31 keep the limits of these tests open.
+**Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
+close the cost gap for a binary lamp and hidden resets. The
+[clean sample threshold](../complexity/foundations/pair-threshold.md)
+and [noisy parity reduction](../complexity/foundations/pair-noise.md)
+separate the amount of data needed to identify the registers
+from the cost of using that data. FC29, FC31 and FC37–38 remain open.
 
 **What can a fixed reference expose?** [FC14–20](../complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
 link the register question to class-observed walks, time reversal,
@@ -822,10 +823,16 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC26 | proof | FC25 | [Every upward-closed family excluding the empty set occurs as the sets distinguishing two positive rational symmetric menus through one lamp.](../complexity/foundations/coalitions.md#fc26--which-sets-can-detect-a-change) | fc_coalitions |
 | FC27 | proof | FC24 | [If every smaller set passes, the probability of k consecutive calls without a reset bounds adaptive transcript distance. The bound is sharp at k calls.](../complexity/foundations/coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure) | fc_coalitions |
 | FC28 | proof | FC27 | [With hidden resets and one binary lamp, the least calls needed for constant advantage among pairs requiring k buttons has exponential rate reciprocal to the survival probability.](../complexity/foundations/coalitions.md#fc28--recognizing-a-history-that-survived) | fc_coalitions |
-| FC29 | ready | FC22,FC23 | [Can polynomial time recover hidden pairs with a fixed fraction of corruptions, or from linearly many clean samples?](../complexity/foundations/noisy-registers.md#what-is-the-cost-of-finding-the-split) | - |
-| FC30 | ready | FC28,FC32 | [Can a binary lamp attain the call cost of visible reset flags within a constant factor?](../complexity/foundations/coalitions.md#what-remains-after-the-exponential-rate) | - |
+| FC29 | ready | FC22,FC23,FC34,FC35 | [Can polynomial time recover hidden pairs from linearly many clean samples? Can we approach the robust decoding cost of noisy parity?](../complexity/foundations/noisy-registers.md#what-is-the-cost-of-finding-the-split) | - |
+| FC30 | proof | FC28,FC32 | [When k distinct buttons are necessary and each press survives with probability p, visible and hidden resets have the same optimal cost of order p to the power −k, even charging for preparations and readings.](../complexity/foundations/hidden-resets.md#the-precise-comparison) | fc_hidden_resets |
 | FC31 | ready | FC21 | [When only noisy lamp histories are available, what assumptions allow robust inference of the action and its independent parts?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
 | FC32 | proof | FC28 | [With free preparations and readings, rare starts reduce the overhead above the exponential call bound to at most an iterated logarithm.](../complexity/foundations/coalitions.md#fc32--when-fresh-preparations-cost-nothing) | fc_coalitions |
+| FC33 | proof | FC25,FC30 | [Pairwise transfer on a ring and a record of continuity attain the optimal hidden-reset time with only quadratically many states and symmetric kernels.](../complexity/foundations/hidden-resets.md#fc33--how-much-hidden-memory-does-the-test-need) | fc_hidden_resets |
+| FC34 | proof | FC22,FC23 | [Recovering r scrambled switch pairs at any fixed confidence takes 4r/log₂(4/3) clean examples up to an additive constant.](../complexity/foundations/pair-threshold.md#fc34--the-transition-in-clean-sample-size) | fc_pair_learning |
+| FC35 | proof | FC22 | [Efficiently recovering the hidden pairs with independent noise on one known bit would solve learning parity with noise at the same rate.](../complexity/foundations/pair-noise.md#fc35--a-single-unreliable-bit) | fc_pair_learning |
+| FC36 | proof | FC23,FC34 | [For hidden pairs, even unrestricted statistical tests on groups of fewer than a fixed fraction of r clean moves need exponentially many inverse-polynomial-tolerance queries. Groups of linear size suffice.](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | fc_pair_learning |
+| FC37 | ready | FC33 | [Can a single binary lamp give the optimal cost under hidden resets using only linearly many states?](../complexity/foundations/hidden-resets.md#do-we-need-two-separate-memories) | - |
+| FC38 | ready | FC36 | [What is the least group size for polynomially many statistical queries to recover hidden switch pairs?](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

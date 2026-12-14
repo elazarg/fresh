@@ -113,6 +113,8 @@ CHECKS = {
     "fc_class_readers": "complexity/foundations/check_class_readers.py",
     "fc_noisy_registers": "complexity/foundations/check_noisy_registers.py",
     "fc_coalitions": "complexity/foundations/check_coalitions.py",
+    "fc_hidden_resets": "complexity/foundations/check_hidden_resets.py",
+    "fc_pair_learning": "complexity/foundations/check_pair_learning.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",
