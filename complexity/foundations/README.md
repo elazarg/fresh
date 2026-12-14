@@ -17,6 +17,21 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## What makes one bit worth more than another?
+
+[One bit can choose a walk](message-shape.md). On six buttons
+either a parity or a majority leaves 32 candidates. The majority
+permits a 31-step walk. Every parity costs at least 34. Two
+families whose entire cost profiles agree under full feedback,
+even with arbitrary independent partners, have a limiting cost
+ratio of $20/17$ when the reader must withhold two bits.
+
+[One short message can also choose a batch of tests](fixed-scores.md).
+In graph reconstruction the reader can fix a linear first list,
+then use logarithmically many bits to select the rest. If each
+score is determined by the induced graph, one fixed list suffices.
+The query bounds allow expensive planning and decoding.
+
 ## Can the same apparatus serve different users?
 
 [Two persistent answers](shared-outputs.md) can each erase
@@ -26,6 +41,9 @@ has two disjoint possible pairs. The tests with single partners
 recover precisely the support, leaving the pairing hidden.
 Allow more representations for one answer and the number of
 partners needed to expose an obstruction can grow without bound.
+With **two pairs for every answer** there is a
+[finite bound](bounded-obstructions.md). Thirteen answers
+in a line already force an obstruction.
 
 [When can measurements be added?](hidden-degrees.md) Even when
 a joint measurement loses contributions, splitting both sides
@@ -324,7 +342,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the twenty check scripts plus registered prerequisites.
+This runs the twenty-three check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

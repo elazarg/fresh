@@ -267,6 +267,9 @@ py 60  complexity/foundations/check_erasure_rate.py
 py 60  complexity/foundations/check_efficient_counts.py
 py 60  complexity/foundations/check_shared_outputs.py
 py 60  complexity/foundations/check_hidden_degrees.py
+py 60  complexity/foundations/check_message_shape.py
+py 60  complexity/foundations/check_bounded_obstructions.py
+py 60  complexity/foundations/check_fixed_scores.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
 py 60  complexity/structural-complexity/check_rate_probes.py

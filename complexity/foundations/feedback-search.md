@@ -281,6 +281,11 @@ the additive cost of locating the initial coset.
 
 ## How much does partial feedback buy?
 
+**Answered in [FC49 and FC64](message-shape.md).** Requiring
+the sole bit to be a parity can add $\Theta(2^{4n/7})$
+presses in the worst case. When the message omits two syndrome bits the
+full-feedback invariant can miss a constant factor.
+
 When the message may have only $b$ bits, the controller has to
 cover unions of cosets. Is it always optimal, up to a linear
 additive cost in $n$, to send $b$ **linear** bits of the syndrome?

@@ -18,6 +18,13 @@ Joint searches add those dimensions. Costs with one-dimensional
 partners suffice to recover them. The formula counts unit moves,
 with a linear allowance for calibration in the device experiment.
 
+[FC49 and FC64](foundations/message-shape.md) show why the
+communication rule belongs in that statement. Insisting on
+a parity costs up to order $2^{4n/7}$ extra presses with one
+feedback bit. Two full-feedback profiles identical under all
+independent extensions can differ by a constant factor with
+two bits withheld. The proofs use arbitrary binary baselines.
+
 [FC42–43](foundations/local-erasure.md) characterize the possible
 vectors of lost observations in a model with one identified pair.
 The lower bound covers any finite implementation. The converse
@@ -55,6 +62,15 @@ of a bipartite test. This covers principal adjacency ranks and
 pairwise maximum matching sizes on grouped vertices. Multiplicities
 are determined when each vertex has distinct neighbor groups.
 
+[FC65–67](foundations/fixed-scores.md) give a different tradeoff
+when only query cost matters. At bounded degree a fixed linear
+list suffices under a bounded witness condition, including for
+ordinary matching sizes and principal ranks. With arbitrary
+rational component scores, one further batch of $O(n^\eta)$
+queries suffices for any fixed $\eta>0$. Only logarithmically
+many bits select that batch. A typical linear list of independent
+sparse queries can fail against a monotone instrument chosen last.
+
 [FC58–59 and FC61](foundations/shared-outputs.md) compare the
 resource requirements of multiple persistent results. With two
 possible disjoint pairs per answer, intersection of supports
@@ -62,6 +78,10 @@ completely decides joint full speed for two answers. Larger
 groups can fail even when all pairs succeed. With a growing number
 of representations for one answer, no bounded number of requests
 is enough to test simultaneous feasibility.
+[FC62](foundations/bounded-obstructions.md) proves a finite
+bound on the number of answers per test with two representations
+per answer. A long induced path confines the possible inputs
+to a bounded set around its middle.
 
 ## What can we infer before measuring cost?
 

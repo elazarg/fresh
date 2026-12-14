@@ -27,6 +27,9 @@ The support law alone cannot certify larger groups. Three requested
 cycles can impose contradictory equations around a triangle.
 When one answer can use many pairs, obstructions can require
 arbitrarily many requests to be visible.
+[With two disjoint pairs per answer](foundations/bounded-obstructions.md)
+the bound becomes finite. A chain of thirteen users sharing
+only with successive neighbors is already incompatible.
 
 In [graph reconstruction](foundations/hidden-degrees.md) a different
 kind of sharing is at issue. A single test may combine many readings,
@@ -34,6 +37,11 @@ and interference can reduce the score. The instrument can certify
 when every smaller test on the same two groups will add correctly.
 The proof uses this permission to apply ordinary subset-sum
 decoding to a measurement that can be subadditive elsewhere.
+If planning time is free, [one short message](foundations/fixed-scores.md)
+suffices to choose all the remaining queries. For every fixed
+$\eta>0$ they can number just $O(n^\eta)$ after a linear
+first batch. Ordinary matching size and adjacency rank
+already suffice with a fixed linear list.
 
 ## What must the next operation know?
 
@@ -44,6 +52,13 @@ a route through those positions. If the possible positions are
 a binary affine space, list the weights of a lightest independent
 basis in increasing order. For two registers with a single joint
 target, **merge the lists**.
+
+[With partial feedback](foundations/message-shape.md) even
+the entire list can miss a constant factor. A message must
+group candidates in a way the walk can traverse cheaply.
+A parity and a majority can leave exactly the same number
+of candidates while only the majority admits a path visiting
+one new candidate at each step.
 
 | Weights of independent directions | Candidates | Total travel | With a weight-two partner |
 |---|---:|---:|---:|

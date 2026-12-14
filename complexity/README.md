@@ -7,12 +7,28 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What can a short message do?](foundations/message-shape.md)**
+Two searches cost exactly the same with full feedback, even
+with every independent partner. Withhold two bits and their
+costs approach a ratio of $20/17$. A nonlinear bit can make
+it possible to visit every candidate without wasting a step.
+
+**[Can we choose all the tests in advance?](foundations/fixed-scores.md)**
+For ordinary matching size and principal adjacency rank, a
+fixed linear list recovers the graph at bounded degree. For
+arbitrary scores adding over components, logarithmically
+many bits can select the remaining tests after a first batch.
+These query bounds allow expensive decoding.
+
 **[Can fast computations share objects?](foundations/shared-outputs.md)**
 In a local erasure model, two persistent answers with two disjoint
 representations each can both run at full speed exactly when they
 share at most one name. With more representations for one answer,
 every proper subset of a list of requests can work even when the
 full list fails.
+With two disjoint pairs for every answer, a
+[bounded number of answers per test](foundations/bounded-obstructions.md)
+suffices to detect any failure.
 
 **[What if joint tests lose information?](foundations/hidden-degrees.md)**
 A deterministic decoder learns graphs of bounded degree from

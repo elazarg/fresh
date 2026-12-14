@@ -128,6 +128,8 @@ def validate_guides(content):
                  "foundations/feedback-search.md", "foundations/local-erasure.md", "foundations/cascades.md",
                  "foundations/erasure-rate.md", "foundations/efficient-counts.md",
                  "foundations/shared-outputs.md", "foundations/hidden-degrees.md",
+                 "foundations/message-shape.md", "foundations/bounded-obstructions.md",
+                 "foundations/fixed-scores.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()

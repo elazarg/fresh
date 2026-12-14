@@ -19,6 +19,11 @@ are partial. No priority claim is intended.
   the same idea. The local questions concern every prefix length
   when weights vary, a comparison of two devices under uncertain
   preparation, and identification of the weights by composition.
+  [FC49 and FC64](foundations/message-shape.md) change the
+  problem to choosing a partition. A cell can be a nonlinear
+  union of cosets. The path through the six-button example
+  is given explicitly and the bounds use the geometry of
+  the allowed moves between cosets.
 * [FC42–43](foundations/local-erasure.md) start with the single
   identified pair in *One Mistake*. The prefix inequality and
   expected length bounds are classical [source coding](https://www.cs.helsinki.fi/group/cosco/Teaching/Information/2014/lectures/lecture3a.pdf).
@@ -69,6 +74,22 @@ same operation. The result for principal adjacency rank concerns
 an integer reply. An [MIS oracle](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.66)
 returns an entire maximal independent set, a different observation.
 
+[FC65–67](foundations/fixed-scores.md) address fixed lists for
+component scores. Compare [Bshouty and Mazzawi on additive
+hypergraph queries](https://arxiv.org/abs/1001.0405), where the
+unknown weights contribute whenever their bounded-size edges
+are contained in the query. A matching size on a path can
+have interactions of unbounded order. For example, the
+alternating subset sum on the entire path is nonzero at
+every length of at least two vertices. Indeed, contributions
+from maximal selected runs cancel unless all vertices outside
+the run neighbor it. For length $j\ge3$ the sum with the
+full-set sign positive is
+$\lfloor j/2\rfloor-2\lfloor(j-1)/2\rfloor+\lfloor(j-2)/2\rfloor$.
+FC65 uses bounded witnesses to a **difference between two
+instruments**, allowing this unbounded order. The general
+two-batch result permits arbitrary scores on connected sets.
+
 [FC58–59](foundations/shared-outputs.md) concern compatibility
 of persistent outputs under the specific pair update. The
 [FC61 partner experiment](foundations/shared-outputs.md#fc61--learning-the-support-by-trying-partners)
@@ -79,6 +100,11 @@ including Turán's theorem, the common-neighbor bound and a finite
 plane construction. We make no priority claim for these search
 bounds. The question here is why compatibility with another
 computation supplies precisely that test.
+[FC62](foundations/bounded-obstructions.md) returns to the
+row dynamics. Its path argument depends on three contacts
+and the two disjoint representations per answer. The numerical
+bound then follows by counting distance layers in a graph of
+bounded degree.
 
 [FC1–3](foundations/parts.md) start with ordinary deterministic
 minimization and disjoint factorization of labelled transition

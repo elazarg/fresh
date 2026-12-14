@@ -1,5 +1,25 @@
 # Mathematical search notes
 
+## 14 December 2026 · Which distinctions survive a limit on feedback?
+
+[Two searches agree under every independent extension](complexity/foundations/message-shape.md)
+when the reader can send the full measurement. Withhold two
+bits and their costs approach a ratio of $20/17$. With one
+bit available, a majority can save exponentially many presses
+over any parity by changing the geometry of the search.
+
+[Bounded tests for sharing](complexity/foundations/bounded-obstructions.md)
+follow from an obstruction on a line of thirteen answers. Every
+answer must have two disjoint possible representations. With
+a growing number of representations this conclusion fails.
+
+[Learning graphs in two batches](complexity/foundations/fixed-scores.md)
+works even for arbitrary rational scores on connected sets.
+One short message selects the second batch. For ordinary
+matching size and principal adjacency rank, a fixed linear
+list suffices. A typical list of independent sparse tests
+can fail against the general model.
+
 ## 14 December 2026 · How much can partner tests tell us?
 
 [Shared outputs](complexity/foundations/shared-outputs.md) give

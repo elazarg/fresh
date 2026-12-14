@@ -15,7 +15,16 @@ give the cost of extra speed and characterize what must stay
 readable. [FC57 and FC60](../complexity/foundations/hidden-degrees.md)
 remove the degree data and cover rank queries. [FC58–59 and FC61](../complexity/foundations/shared-outputs.md)
 price sharing and show how one additional output can prevent
-otherwise feasible erasure. FC49 and FC62–63 remain open.
+otherwise feasible erasure.
+
+**What changes when information must be sent in a short message?**
+[FC49 and FC64](../complexity/foundations/message-shape.md) separate
+linear and nonlinear messages and show where the full-feedback
+composition law fails. [FC62](../complexity/foundations/bounded-obstructions.md)
+gives a finite bound on joint tests with two pairs per answer.
+[FC65–67](../complexity/foundations/fixed-scores.md) recover graphs
+in two rounds with a logarithmic message, or in one round when
+small disagreements suffice. FC63 and FC68–69 remain open.
 
 **Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
 close the cost gap for a binary lamp and hidden resets. The
@@ -856,7 +865,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC46 | proof | FC44 | [With only single-name deletions and up to s extra rows suppressed per test, exact recovery costs order n²/s + n log n adaptive counts.](../complexity/foundations/cascades.md#fc46--what-if-the-experiment-separates-observers-from-objects) | fc_cascades |
 | FC47 | proof | FC45,FC46 | [Linear adaptive count queries recover the rule up to reversal, via a general reconstruction bound for scores additive on disconnected sets of a bounded-degree graph with known weighted degrees.](../complexity/foundations/cascades.md#fc47--linear-query-complexity-with-feedback) | fc_cascades |
 | FC48 | proof | FC45,FC47 | [The same recovery task with all tests fixed in advance requires and admits order n⁴ counts. Some pairs disagree on just four of the 2ⁿ possible tests.](../complexity/foundations/cascades.md#fc48--the-cost-of-fixing-all-queries-in-advance) | fc_cascades |
-| FC49 | ready | FC41 | [Can linear bits of feedback always compete to within a linear additive press cost with arbitrary partitions of the syndrome space?](../complexity/foundations/feedback-search.md#how-much-does-partial-feedback-buy) | - |
+| FC49 | proof | FC40,FC41 | [The worst additive cost of requiring the sole feedback bit to be linear grows as Θ(2^(4n/7)) in the arbitrary binary baseline experiment.](../complexity/foundations/message-shape.md#fc49--the-cost-of-insisting-on-one-parity) | fc_message_shape |
 | FC50 | proof | FC43 | [Without a loss limit, erasure capacity in T ticks grows as 3^(T/3) at three contacts per row and q^(T/2) at q+1 contacts for q at least three, up to constant factors.](../complexity/foundations/erasure-rate.md#fc50--only-three-contacts-give-a-speedup-in-the-leading-term) | fc_erasure_rate |
 | FC51 | proof | FC47,FC48,FC53 | [A deterministic polynomial-time decoder attains the optimal linear adaptive count bound for critical observers. The fixed-query cost remains quartic.](../complexity/foundations/efficient-counts.md#fc51--linear-queries-with-efficient-decoding) | fc_efficient_counts |
 | FC52 | proof | FC50 | [For three contacts the exact asymptotic erasure rate is the same under maximum loss and uniform mean loss. The curved part runs from 1/2 to 5/9 lost observations per tick.](../complexity/foundations/erasure-rate.md#fc52--the-entire-frontier-for-three-contacts) | fc_erasure_rate |
@@ -869,8 +878,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC59 | proof | FC58 | [For arbitrarily many requested answers every proper subset can run at full speed while the full set cannot. With two pairs per answer, three requests already defeat pairwise testing.](../complexity/foundations/shared-outputs.md#fc59--pairwise-tests-and-arbitrarily-large-obstructions) | fc_shared_outputs |
 | FC60 | proof | FC53 | [For scores additive on separated sets and subadditive on independent sides of a cut, a deterministic polynomial-time algorithm recovers pair scores of bounded weighted degree in linear queries. This includes principal adjacency ranks.](../complexity/foundations/hidden-degrees.md#fc60--learning-pair-values-from-subadditive-counts) | fc_hidden_degrees |
 | FC61 | proof | FC58 | [Universally legal tests with one partner recover exactly the four names of a two-pair answer. Adaptive recovery costs n²/6 + O(n) tests. Fixed lists need all pairs except order n^(3/2).](../complexity/foundations/shared-outputs.md#fc61--learning-the-support-by-trying-partners) | fc_shared_outputs |
-| FC62 | ready | FC59,FC61 | [If every requested answer has exactly two disjoint representations, can testing boundedly many answers at a time certify full speed for the whole set?](../complexity/foundations/shared-outputs.md#how-local-is-the-test-with-only-two-pairs-per-answer) | - |
-| FC63 | ready | FC60 | [Does a fixed list of linear size suffice for the subadditive pair recovery problem with bounded weighted degree?](../complexity/foundations/hidden-degrees.md#can-all-queries-be-chosen-in-advance) | - |
+| FC62 | proof | FC58,FC59 | [With two disjoint representations per answer a uniform bound on the number of answers per test suffices to certify full speed. A compatible intersection graph has no induced path on thirteen answers.](../complexity/foundations/bounded-obstructions.md#fc62--a-finite-bound-for-two-pairs-per-answer) | fc_bounded_obstructions |
+| FC63 | ready | FC60,FC65,FC66,FC67 | [Is there a fixed deterministic list of linear size recovering pair scores for every instrument satisfying FC60?](../complexity/foundations/fixed-scores.md#what-is-still-open) | - |
+| FC64 | proof | FC49 | [Two systems with identical full-feedback travel for every prefix and every partner have a limiting press cost ratio of 20/17 when two syndrome bits are withheld.](../complexity/foundations/message-shape.md#fc64--when-a-complete-cost-profile-stops-predicting-cost) | fc_message_shape |
+| FC65 | proof | FC47 | [At bounded degree, linear fixed lists recover pair scores if every disagreement has a bounded witness. Examples include maximum matching size and principal adjacency rank on ordinary graphs.](../complexity/foundations/fixed-scores.md#fc65--one-list-for-scores-determined-by-the-induced-graph) | fc_fixed_scores |
+| FC66 | proof | FC65 | [For arbitrary rational component scores and bounded pair weights and degrees, a linear first batch and O(n^η) further tests for any fixed positive η recover all pair scores. Logarithmically many bits select the second batch.](../complexity/foundations/fixed-scores.md#fc66--a-second-batch-below-any-prescribed-positive-power) | fc_fixed_scores |
+| FC67 | proof | FC60,FC66 | [Typical linear lists of independent sparse or half-density tests fail to distinguish all monotone FC60 instruments even at degree fourteen. The instrument may be chosen last.](../complexity/foundations/fixed-scores.md#fc67--when-the-instrument-can-be-chosen-last) | fc_fixed_scores |
+| FC68 | ready | FC64 | [With two bits withheld from a full syndrome, what is the sharp limiting ratio of linear to arbitrary feedback costs?](../complexity/foundations/message-shape.md#how-large-a-fraction-can-the-message-save) | - |
+| FC69 | ready | FC62 | [How large is the largest minimal incompatible request with two disjoint pairs per answer?](../complexity/foundations/bounded-obstructions.md#how-small-can-a-complete-test-be) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

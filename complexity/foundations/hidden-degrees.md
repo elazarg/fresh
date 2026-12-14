@@ -264,6 +264,12 @@ example. Binary search alone can also be competitive at this size.
 
 ## Can all queries be chosen in advance?
 
+**[FC65–67](fixed-scores.md) give a partial answer.** Yes for
+ordinary maximum matching size and principal adjacency rank.
+For all the scores here a logarithmic message selecting one
+further batch suffices. Typical independent sparse queries
+can be defeated by an instrument chosen after the list.
+
 The proof needs feedback to find the classes that can be measured
 together. Does a fixed list of $O_d(n)$ queries always suffice
 to recover the pair scores in FC60, even with unrestricted

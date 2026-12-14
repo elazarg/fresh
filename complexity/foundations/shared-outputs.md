@@ -368,6 +368,10 @@ arguments applied to the compatibility test.
 
 ## How local is the test with only two pairs per answer?
 
+**[FC62](bounded-obstructions.md) gives a finite bound.** A
+path of thirteen answers with only successive intersections
+prevents full speed. The smallest sufficient test is open.
+
 FC59 uses a growing number of representations for the common
 answer. If **every** answer has exactly two disjoint possible
 pairs, is there a universal $k$ such that simultaneous full

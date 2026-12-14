@@ -2810,3 +2810,40 @@ weighted grouped graphs. Its asymptotic guarantee has large
 constants. A switch to direct search cut the calls on the
 160-name cycle from 68,943 to 2,468. Independent review remains
 open.
+
+## 14 December 2026 · Three tests of a resource description
+
+**FC49 and FC64.** A message can change the adjacency of the
+remaining candidates. [Short feedback](../complexity/foundations/message-shape.md)
+uses an explicit cycle and duplication of directions to give
+the sharp one-bit exponent. A different construction with
+triangles separates two systems that agree under every
+independent full-feedback comparison. The exact costs use
+paths as well as connected components. FC68 asks for the
+largest relative saving with two bits withheld.
+
+**FC62.** [Compatibility with two pairs per answer](../complexity/foundations/bounded-obstructions.md)
+has a finite test. A long induced path would have to feed
+a central cycle through neighbors with very few spare row
+entries. Two neighbors with spare entries cannot supply both
+entrances. The resulting bound counts an entire graph ball
+and is very loose. FC69 asks about minimal obstructions.
+
+**FC65–67.** [Fixed score tests](../complexity/foundations/fixed-scores.md)
+first localize disagreements even with unbounded rational
+nuisance values. The proof guesses a basis of the equality
+constraints instead of counting possible instruments. Short
+witnesses give a fixed list for ordinary graph scores.
+In general a logarithmic message selects a small second
+batch. If the instrument can depend on the sampled list,
+private connected sets can conceal an extra edge. FC63
+remains open for structured deterministic lists.
+
+**Replay.** `.venv/bin/python -B research/track.py --check FC`
+passed 23 local checks and one prerequisite. The new checks
+cover 10,416 translation classes per search on nine buttons,
+40,368 local row comparisons, all 2,048 intersection patterns
+on a chain of thirteen answers, and exact score examples.
+These checks test finite steps. The asymptotic proofs still
+need independent review. The fixed-list proofs give no practical
+decoding time guarantee.
