@@ -1,0 +1,79 @@
+{
+  "upstream": "446347f21b209f3921c65ece70027c366cbe1693",
+  "orbit_checks": {
+    "1x8": [
+      6,
+      37
+    ],
+    "1x64": [
+      34,
+      2081
+    ],
+    "2x64": [
+      131,
+      8257
+    ],
+    "5x64": [
+      806,
+      51361
+    ]
+  },
+  "ascon_probes": {
+    "806": {
+      "median_seconds": 3.6621931940317154e-05,
+      "repetitions": 21
+    },
+    "16": {
+      "median_seconds": 5.7889847084879875e-06,
+      "repetitions": 21
+    }
+  },
+  "round_constants_checked": 256,
+  "unrolled_schedules": {
+    "6": [
+      150,
+      135,
+      120,
+      105,
+      90,
+      75
+    ],
+    "8": [
+      180,
+      165,
+      150,
+      135,
+      120,
+      105,
+      90,
+      75
+    ],
+    "12": [
+      240,
+      225,
+      210,
+      195,
+      180,
+      165,
+      150,
+      135,
+      120,
+      105,
+      90,
+      75
+    ]
+  },
+  "bitvector_miter": {
+    "z3": "5.4.1",
+    "result": "unsat",
+    "seconds": 0.09902020590379834
+  },
+  "local_negative_control": [
+    1,
+    2,
+    0,
+    0,
+    0
+  ],
+  "exhaustive_four_bit_functions": 2048
+}

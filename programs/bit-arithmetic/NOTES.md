@@ -373,6 +373,12 @@ is unmeasured. Better homes, in order:
    lookup key exact for bounded degree, with no false matches.
 3. *SMT bit-vector preprocessing* for goals of this shape.
 
+**A measured upstream use.** On Ruler’s stock 32-bit rewrite-synthesis recipe, an exact
+validator for at most two variables and degree at most four reduced median end-to-end time
+from 29.39 s to 11.55 s. In all three runs it learned 122 directed rules and had zero
+inconclusive queries. Upstream Z3 learned 120 and returned 15 inconclusive verdicts in each
+run. A degree-one-only control retained those difficult queries. [Patch, methods and controls](upstream/ruler/README.md)
+
 **Limits that matter for any of these.** The point count is `C(r+d,d)` with `r = 2^k − 1` for `k`
 variables: 35 for two variables at degree 4, already 52,360 for five. Constants inside bitwise
 operators, right shifts, rotations, division and comparisons are outside the theory.
@@ -382,6 +388,19 @@ arithmetic mod `p^n`, same theory with `p`-adic valuations. (b) Masks as variabl
 a constant `m` is covered soundly by treating `m` as a variable. (c) Any side condition that
 pins down the joint domain of the atoms — ranges, limbs of a multi-word number — fits Evrard's
 framework the same way; the hardware papers do the range case.
+
+**Tested extensions.** Restricting the allowed per-bit patterns proves eleven previously
+skipped guarded Alive rules. Integer evaluations on the universal points give the exact
+first failing width, and splitting on a low input bit extends this diagnostic to 520 more
+reconstructed synthesis candidates. A separate Boolean-polynomial argument covers fixed
+rotations and gives an optimal orbit count for rotation-equivariant maps. Its application
+to the Ascon permutation uses the same-column structure of the nonlinear layer.
+[Proofs, benchmarks and executable checks](experiments/fingerprint_extensions/README.md)
+
+The [scaling implementation and workload report](experiments/fingerprint_extensions/IMPLEMENTATION.md)
+covers intermediate-word compression, sparse modular polynomials, quadratic digitwise functions
+in arbitrary radix, and equivalence of weighted automata. The word checker is integrated into
+`tools/rulecheck.py`.
 
 **Cryptography.** Honest summary: narrow. (a) MBA is itself the obfuscation technique used in
 white-box and DRM code, so the direct use is analysing or generating such code; the width-specific

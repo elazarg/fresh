@@ -1,0 +1,231 @@
+{
+  "cross_checks": {
+    "exhaustive_verdicts": 1260,
+    "quartic": {
+      "first_failure": 9,
+      "witness": {
+        "x": 5,
+        "y": 6
+      },
+      "probes": 35,
+      "allowed_patterns": 4
+    },
+    "guarded_product": {
+      "first_failure": 5,
+      "witness": {
+        "x": 1,
+        "y": 2
+      },
+      "probes": 6,
+      "allowed_patterns": 3
+    },
+    "suffix_checks": 75,
+    "fourth_power": {
+      "first_failure": 5,
+      "witness": {
+        "x": 2
+      },
+      "probes": 10,
+      "allowed_patterns": 2
+    }
+  },
+  "width_corpora": {
+    "synth_v2_s9_w4_andorxormulsubadd": {
+      "counts": {
+        "records": 2195,
+        "outside_polynomial_or_budget": 2187
+      },
+      "first_failure_histogram": {
+        "5": 8
+      },
+      "extra_with_one_suffix_bit": {
+        "5": 518,
+        "6": 2
+      },
+      "seconds": 1.5910705979913473
+    },
+    "ruler": {
+      "counts": {
+        "records": 162,
+        "all_widths": 118,
+        "outside_source_translation": 44
+      },
+      "first_failure_histogram": {},
+      "extra_with_one_suffix_bit": {},
+      "seconds": 0.01917558501008898
+    },
+    "alive_instcombine": {
+      "counts": {
+        "records": 433,
+        "all_widths": 66,
+        "outside_source_translation": 362,
+        "outside_polynomial_or_budget": 2
+      },
+      "first_failure_histogram": {
+        "2": 3
+      },
+      "extra_with_one_suffix_bit": {},
+      "seconds": 0.016420235973782837
+    }
+  },
+  "recovered_alive": [
+    {
+      "name": "AndOrXor:151",
+      "lhs": "((v_X | c_C1)) & c_C2",
+      "rhs": "((v_X & (c_C2^(c_C1&c_C2)))) | c_C1",
+      "guards": [
+        "(((c_C1 & c_C2))) == (c_C1)"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:1140-1",
+      "lhs": "((v_op0LHS ^ v_op0RHS)) & c_C",
+      "rhs": "v_op0LHS ^ ((v_op0RHS & c_C))",
+      "guards": [
+        "(v_op0LHS & (~c_C)) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:1140-2",
+      "lhs": "((v_op0LHS | v_op0RHS)) & c_C",
+      "rhs": "v_op0LHS | ((v_op0RHS & c_C))",
+      "guards": [
+        "(v_op0LHS & (~c_C)) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:1146-1",
+      "lhs": "((v_op0LHS ^ v_op0RHS)) & c_C",
+      "rhs": "((v_op0LHS & c_C)) ^ v_op0RHS",
+      "guards": [
+        "(v_op0RHS & (~c_C)) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:1146-2",
+      "lhs": "((v_op0LHS | v_op0RHS)) & c_C",
+      "rhs": "((v_op0LHS & c_C)) | v_op0RHS",
+      "guards": [
+        "(v_op0RHS & (~c_C)) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:1979",
+      "lhs": "((((v_A | v_B)) & c_C1)) | ((v_B & c_C2))",
+      "rhs": "((v_A & c_C1)) | v_B",
+      "guards": [
+        "((c_C1 ^ c_C2)) == ((-1))"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 8,
+      "allowed_patterns": 8,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:2008",
+      "lhs": "((((v_A ^ v_B)) & c_C1)) | ((v_B & c_C2))",
+      "rhs": "((v_A & c_C1)) ^ v_B",
+      "guards": [
+        "((c_C1 ^ c_C2)) == ((-1))"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 8,
+      "allowed_patterns": 8,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:2095   (X^C)|Y -> (X|Y)^C iff Y&C == 0",
+      "lhs": "((v_A ^ c_C1)) | v_op1",
+      "rhs": "((v_A | v_op1)) ^ c_C1",
+      "guards": [
+        "(v_op1 & c_C1) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:2142",
+      "lhs": "((((v_B | v_V2)) & c_C1)) | ((v_B & c_C2))",
+      "rhs": "((v_B | v_V2)) & ((c_C1 | c_C2))",
+      "guards": [
+        "((c_C1 & c_C2)) == (0)",
+        "(v_V2 & (~c_C1)) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 8,
+      "allowed_patterns": 8,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:2160",
+      "lhs": "((((v_V1 | c_C3)) & c_C1)) | ((((v_V1 | c_C4)) & c_C2))",
+      "rhs": "((v_V1 | ((c_C3 | c_C4)))) & ((c_C1 | c_C2))",
+      "guards": [
+        "((c_C1 & c_C2)) == (0)",
+        "((c_C3 & ~c_C1)) == (0)",
+        "((c_C4 & ~c_C2)) == (0)"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 10,
+      "allowed_patterns": 10,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    },
+    {
+      "name": "AndOrXor:2500",
+      "lhs": "((v_x | c_C1)) ^ c_C2",
+      "rhs": "v_x ^ (c_C1^c_C2)",
+      "guards": [
+        "(v_x & c_C1) == 0"
+      ],
+      "first_failure": null,
+      "witness": null,
+      "probes": 6,
+      "allowed_patterns": 6,
+      "unguarded_first_failure": 1,
+      "z3_64": "unsat"
+    }
+  ],
+  "z3": "5.4.1"
+}

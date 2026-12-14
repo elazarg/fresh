@@ -6,6 +6,7 @@ __pycache__/
 # third-party sources recreated by ./fetch-external.sh (the masking papers are kept: no reliable fetch)
 **/external/*
 !**/external/masking/
+!programs/bit-arithmetic/external/TOP5.md
 **/bit-arithmetic/benchmarks/
 # LaTeX build by-products
 *.aux

@@ -1,0 +1,54 @@
+{
+  "mba_flatten": {
+    "source_arities": {
+      "1": 2,
+      "2": 1313,
+      "3": 1236,
+      "4": 449
+    },
+    "high_arity": {
+      "restricted": 99,
+      "unsupported": 350
+    }
+  },
+  "mba_obf_linear": {
+    "source_arities": {
+      "2": 500,
+      "3": 500
+    },
+    "high_arity": {}
+  },
+  "mba_obf_nonlinear": {
+    "source_arities": {
+      "2": 1000
+    },
+    "high_arity": {}
+  },
+  "neureduce": {
+    "source_arities": {
+      "2": 4000,
+      "3": 4560,
+      "5": 999,
+      "4": 441
+    },
+    "high_arity": {
+      "restricted": 1440
+    }
+  },
+  "qsynth_ea": {
+    "source_arities": {
+      "2": 300,
+      "3": 180,
+      "1": 20
+    },
+    "high_arity": {}
+  },
+  "syntia": {
+    "source_arities": {
+      "2": 358,
+      "1": 68,
+      "3": 74
+    },
+    "high_arity": {}
+  }
+}

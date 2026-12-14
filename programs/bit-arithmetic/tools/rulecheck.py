@@ -8,10 +8,11 @@ names (shift by a literal is accepted and treated as multiplication by a power o
 They are only ever parsed with ast (whitelisted node types), never eval'ed.
 
 verdict
-  proved     equal at every width n >= 1 (nested.py normal form, or the bitserial automaton)
+  proved     equal at every width n >= 1 by an exact fingerprint, normal form or automaton
   different  the tool gives a width and inputs where the sides differ; the failure is
              re-evaluated with `ev` (written here, independent of lib/) and with z3 constant
-             folding, and the smallest failing width is searched exhaustively below it
+             folding. The fingerprint gives the first failing width directly. Other methods
+             search smaller widths by enumeration or Z3 and record any solver timeout.
   unknown    the tool does not decide
 
 `ev` is an independent reference interpreter (machine words of width n).
@@ -136,7 +137,18 @@ def decide(lhs, rhs, names=None, xor_linear=True):
     out = {"lhs": lhs, "rhs": rhs, "names": names}
     t0 = time.perf_counter()
     ok, N = False, None
-    if xor_linear:
+    from word_fingerprints import compare as compare_words, OutsideFragment
+    try:
+        fingerprint = compare_words(lhs, rhs)
+    except OutsideFragment:
+        fingerprint = None
+    if fingerprint is not None:
+        out.update(method=fingerprint["method"] + " fingerprint", probes=fingerprint["probes"])
+        if fingerprint["equal"]:
+            out["verdict"] = "proved"
+        else:
+            out.update(verdict="different", width=fingerprint["width"], inputs=fingerprint["witness"])
+    if xor_linear and "verdict" not in out:
         try:
             import xorlin
             if xorlin.prove(lhs, rhs):
@@ -149,7 +161,7 @@ def decide(lhs, rhs, names=None, xor_linear=True):
         except Exception as e:                # size caps / unsupported
             ok, N = False, None
     if "verdict" in out:
-        pass                                  # proved by the xor-linear normal form
+        pass                                  # already decided
     elif ok:
         out.update(verdict="proved", method="normal form" + (" (nested)" if N.opaque else ""))
     else:
@@ -179,9 +191,10 @@ def decide(lhs, rhs, names=None, xor_linear=True):
         ok1 = ev(tl, env, n) != ev(tr, env, n)
         ok2 = z3_eval_differs(tl, tr, env, n)
         out["confirmed"] = ok1 and ok2
-        # smallest failing width: search widths below the reported one
+        # The integer fingerprint gives the first failing width. Other methods give an upper bound.
         smallest = n; smallest_env = env
-        for m in range(1, n):
+        smaller_widths = range(1, n) if fingerprint is None else ()
+        for m in smaller_widths:
             r = exhaustive_differs(tl, tr, names, m)
             if r == "skip":
                 res, _ = z3_check(tl, tr, names, m, 30)

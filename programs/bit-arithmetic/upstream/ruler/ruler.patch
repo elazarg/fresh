@@ -1,0 +1,282 @@
+diff --git a/docs/bv-mba.md b/docs/bv-mba.md
+new file mode 100644
+index 0000000..5828abe
+--- /dev/null
++++ b/docs/bv-mba.md
+@@ -0,0 +1,11 @@
++# Validating small polynomial bit-vector rewrites
++
++For up to two variables and degree at most four, validation evaluates the two expressions on a fixed list of word pairs. The result is exact at the width of the language, including for rules valid at just a few widths. Other candidates use the existing SMT path.
++
++Let the inputs be x and y. The three words a = x & ~y, b = y & ~x and c = x & y have disjoint set bits. The fourth bit pattern, ~x & ~y, equals −1−a−b−c modulo the word modulus. Each uniform bitwise Boolean function of x and y is a sum of some of these four words. Consequently arithmetic combinations of such functions are integer polynomials in a,b,c. Addition takes the maximum of the degree bounds, multiplication adds them, and complementation sends p to −1−p. A literal is a bitwise atom only for the all-zero or all-one word. This accounts for the syntactic checks in `src/bv.rs`.
++
++## Checking the table
++
++Run `python3 scripts/check-bv-mba.py` from the source tree. It checks the actual Rust table using standard-library rational arithmetic. Degree d has C(3+d,d) monomials and the same number of listed points. Let v(x,y) be the row of those monomials evaluated at a,b,c. The test matrix V has one row per point. The script inverts V and verifies that, for each point and each choice of bits i,j, every entry of v(2x+i,2y+j) V⁻¹ has odd denominator.
++
++Why does this cover arbitrary inputs? Appending two bits sends the triple (a,b,c) to twice the triple plus either zero or a coordinate unit vector. Substituting these affine functions acts by a single integer matrix on degree-d monomial rows. The verified equations therefore make the span of the listed rows over odd-denominator rationals closed under all four substitutions. It contains v(0,0). Reading the bits of any input pair proves that its row belongs to the span. Odd denominators are invertible modulo every power of two, so zero on the listed rows implies zero on every word pair at that width. Reducing table coordinates modulo the word width preserves these evaluations. Degree 0 through 4 use separately verified prefixes of length 1, 4, 10, 20 and 35.
+diff --git a/scripts/check-bv-mba.py b/scripts/check-bv-mba.py
+new file mode 100644
+index 0000000..5c96a24
+--- /dev/null
++++ b/scripts/check-bv-mba.py
+@@ -0,0 +1,48 @@
++"""Check the exact test-point prefixes embedded in src/bv.rs using rational arithmetic."""
++from fractions import Fraction
++from itertools import product
++from pathlib import Path
++import re
++
++
++def inverse(matrix):
++    n = len(matrix)
++    rows = [[Fraction(v) for v in row] + [Fraction(i == j) for j in range(n)]
++            for i, row in enumerate(matrix)]
++    for j in range(n):
++        i = next(i for i in range(j, n) if rows[i][j])
++        rows[i], rows[j] = rows[j], rows[i]
++        pivot = rows[j][j]
++        rows[j] = [v / pivot for v in rows[j]]
++        for i, row in enumerate(rows):
++            if i != j and row[j]:
++                rows[i] = [a - row[j] * b for a, b in zip(row, rows[j])]
++    return [row[n:] for row in rows]
++
++
++def verify(points, degree):
++    powers = [alpha for alpha in product(range(degree + 1), repeat=3) if sum(alpha) <= degree]
++
++    def evaluate(x, y):
++        a, b, c = x & ~y, y & ~x, x & y
++        return [a**i * b**j * c**k for i, j, k in powers]
++
++    nodes = points[:len(powers)]
++    assert (0, 0) in nodes
++    coefficients = list(zip(*inverse([evaluate(x, y) for x, y in nodes])))
++    for x, y in nodes:
++        for i, j in product(range(2), repeat=2):
++            row = evaluate(2*x+i, 2*y+j)
++            for col in coefficients:
++                weight = sum(a*b for a, b in zip(row, col))
++                assert weight.denominator % 2 == 1, (degree, x, y, i, j, weight)
++    print(f"degree {degree}: {len(nodes)} points, all four digit extensions certified")
++
++
++if __name__ == "__main__":
++    source = (Path(__file__).resolve().parents[1] / "src/bv.rs").read_text()
++    table = source.split("const MBA_POINTS:", 1)[1].split("= [", 1)[1].split("];", 1)[0]
++    points = [(int(x), int(y)) for x, y in re.findall(r"\((\d+),\s*(\d+)\)", table)]
++    assert len(points) == 35
++    for degree in range(5):
++        verify(points, degree)
+diff --git a/src/bv.rs b/src/bv.rs
+index 99323e9..fc277f7 100644
+--- a/src/bv.rs
++++ b/src/bv.rs
+@@ -157,6 +157,69 @@ macro_rules! impl_bv {
+               }
+         }
+ 
++        impl Bv {
++            // Prefixes of lengths 1, 4, 10, 20 and 35 test degree 0 through 4.
++            // See docs/bv-mba.md for the all-width certificate.
++            #[rustfmt::skip]
++            const MBA_POINTS: [(u8, u8); 35] = [
++                (0,0), (1,0), (0,1), (1,1),
++                (2,0), (1,2), (3,2), (0,2), (2,3), (2,2),
++                (3,0), (2,1), (3,1), (1,4), (5,6), (5,4), (0,3), (1,3), (4,5), (3,3),
++                (4,0), (4,1), (5,1), (2,4), (6,5), (6,4), (2,5), (3,5), (9,10), (7,5),
++                (0,4), (1,5), (4,6), (5,7), (4,4),
++            ];
++
++            fn mba_degree(expr: &[Self], vars: &mut Vec<Symbol>) -> Option<usize> {
++                // A bitwise atom applies the same Boolean function independently at every bit.
++                let mut info: Vec<(usize, bool)> = Vec::with_capacity(expr.len());
++                for node in expr {
++                    let (degree, bitwise) = match node {
++                        Self::Var(v) => {
++                            if !vars.contains(v) {
++                                if vars.len() == 2 { return None; }
++                                vars.push(*v);
++                            }
++                            (1, true)
++                        }
++                        Self::Lit(c) => (0, *c == BV::ZERO || *c == BV::ALL_ONES),
++                        Self::Neg(a) => (info[usize::from(*a)].0, false),
++                        // ~p = -1-p for any word polynomial.
++                        Self::Not(a) => info[usize::from(*a)],
++                        Self::Add([a,b]) | Self::Sub([a,b]) =>
++                            (info[usize::from(*a)].0.max(info[usize::from(*b)].0), false),
++                        Self::Mul([a,b]) => (info[usize::from(*a)].0 + info[usize::from(*b)].0, false),
++                        Self::And([a,b]) | Self::Or([a,b]) | Self::Xor([a,b])
++                            if info[usize::from(*a)].1 && info[usize::from(*b)].1 => (1, true),
++                        _ => return None,
++                    };
++                    if degree > 4 { return None; }
++                    info.push((degree, bitwise));
++                }
++                info.last().map(|entry| entry.0)
++            }
++
++            fn mba_values(expr: &[Self], vars: &[Symbol], points: &[(u8, u8)]) -> CVec<Self> {
++                let mut values: Vec<CVec<Self>> = Vec::with_capacity(expr.len());
++                for node in expr {
++                    let row = match node {
++                        Self::Var(v) => points.iter().map(|&(x, y)| {
++                            Some(BV::new(u128::from(if *v == vars[0] { x } else { y })))
++                        }).collect(),
++                        _ => node.eval(points.len(), |id| &values[usize::from(*id)]),
++                    };
++                    values.push(row);
++                }
++                values.pop().unwrap()
++            }
++
++            fn mba_equal(lhs: &[Self], rhs: &[Self]) -> Option<bool> {
++                let mut vars = Vec::with_capacity(2);
++                let d = Self::mba_degree(lhs, &mut vars)?.max(Self::mba_degree(rhs, &mut vars)?);
++                let points = &Self::MBA_POINTS[..[1, 4, 10, 20, 35][d]];
++                Some(Self::mba_values(lhs, &vars, points) == Self::mba_values(rhs, &vars, points))
++            }
++        }
++
+         impl SynthLanguage for Bv {
+             type Constant = BV;
+ 
+@@ -266,12 +329,17 @@ macro_rules! impl_bv {
+                     buf.pop().unwrap()
+                 }
+ 
++                let left = Self::instantiate(lhs);
++                let right = Self::instantiate(rhs);
++                if let Some(equal) = Self::mba_equal(left.as_ref(), right.as_ref()) {
++                    return if equal { ValidationResult::Valid } else { ValidationResult::Invalid };
++                }
+                 let mut cfg = z3::Config::new();
+                 cfg.set_timeout_msec(1000);
+                 let ctx = z3::Context::new(&cfg);
+                 let solver = z3::Solver::new(&ctx);
+-                let lexpr = egg_to_z3(&ctx, Self::instantiate(lhs).as_ref());
+-                let rexpr = egg_to_z3(&ctx, Self::instantiate(rhs).as_ref());
++                let lexpr = egg_to_z3(&ctx, left.as_ref());
++                let rexpr = egg_to_z3(&ctx, right.as_ref());
+                 solver.assert(&lexpr._eq(&rexpr).not());
+                 match solver.check() {
+                     SatResult::Sat => ValidationResult::Invalid,
+diff --git a/tests/bv_mba.rs b/tests/bv_mba.rs
+new file mode 100644
+index 0000000..7f92b9f
+--- /dev/null
++++ b/tests/bv_mba.rs
+@@ -0,0 +1,111 @@
++mod byte {
++    ruler::impl_bv!(8);
++
++    fn check(left: &str, right: &str) -> Option<bool> {
++        let left = Bv::instantiate(&left.parse().unwrap());
++        let right = Bv::instantiate(&right.parse().unwrap());
++        Bv::mba_equal(left.as_ref(), right.as_ref())
++    }
++
++    #[test]
++    fn exact_fragment_and_fallback() {
++        assert_eq!(
++            check(
++                "(* ?x ?y)",
++                "(+ (* (& ?x ?y) (| ?x ?y)) (* (& ?x (~ ?y)) (& (~ ?x) ?y)))"
++            ),
++            Some(true)
++        );
++        assert_eq!(check("(-- ?x ?y)", "(-- ?y ?x)"), Some(false));
++        assert_eq!(check("?x", "?y"), Some(false));
++        assert_eq!(check("(~ (+ ?x 42))", "(-- 213 ?x)"), Some(true));
++        for expr in [
++            "(& ?x 42)",
++            "(^ (+ ?x 1) ?x)",
++            "(>> ?x 1)",
++            "(<< ?x ?y)",
++            "(+ (* ?x ?y) ?z)",
++            "(* (* ?x ?x) (* (* ?x ?x) ?x))",
++        ] {
++            assert_eq!(check(expr, "?x"), None, "{}", expr);
++        }
++        assert!(matches!(
++            Bv::validate(&"(<< ?x 1)".parse().unwrap(), &"(+ ?x ?x)".parse().unwrap()),
++            ValidationResult::Valid
++        ));
++    }
++
++    #[test]
++    fn width_specific_identity() {
++        let lhs = "(* 4 (* (* (& ?x ?y) (& ?x (~ ?y))) (* (& (~ ?x) ?y) (~ (| ?x ?y)))))";
++        assert_eq!(check(lhs, "0"), Some(true));
++    }
++}
++
++mod nine_bits {
++    ruler::impl_bv!(9);
++
++    #[test]
++    fn first_failing_width() {
++        let left = Bv::instantiate(
++            &"(* 4 (* (* (& ?x ?y) (& ?x (~ ?y))) (* (& (~ ?x) ?y) (~ (| ?x ?y)))))"
++                .parse()
++                .unwrap(),
++        );
++        let right = Bv::instantiate(&"0".parse().unwrap());
++        assert_eq!(Bv::mba_equal(left.as_ref(), right.as_ref()), Some(false));
++    }
++}
++
++mod four_bits {
++    ruler::impl_bv!(4);
++
++    #[test]
++    fn fingerprints_agree_with_full_truth_tables() {
++        let variables = ["x".into(), "y".into()];
++        let atoms = [
++            "?x",
++            "?y",
++            "(& ?x ?y)",
++            "(| ?y (~ ?x))",
++            "(^ ?x ?y)",
++            "(~ ?y)",
++        ];
++        let domain: Vec<_> = (0..16).flat_map(|x| (0..16).map(move |y| (x, y))).collect();
++        let mut expressions: Vec<String> = atoms.iter().map(|s| s.to_string()).collect();
++        for a in &atoms {
++            for b in &atoms {
++                expressions.push(format!("(* {} {})", a, b));
++                expressions.push(format!("(+ (* {} {}) 3)", a, b));
++                expressions.push(format!("(* 8 (* (* {} {}) (* {} {})))", a, a, b, b));
++            }
++        }
++        let terms: Vec<_> = expressions
++            .iter()
++            .map(|s| Bv::instantiate(&s.parse().unwrap()))
++            .collect();
++        let truth: Vec<_> = terms
++            .iter()
++            .map(|t| Bv::mba_values(t.as_ref(), &variables, &domain))
++            .collect();
++        for (i, left) in terms.iter().enumerate() {
++            for (j, right) in terms[..=i].iter().enumerate() {
++                assert_eq!(
++                    Bv::mba_equal(left.as_ref(), right.as_ref()),
++                    Some(truth[i] == truth[j])
++                );
++            }
++        }
++    }
++}
++
++mod wide {
++    ruler::impl_bv!(128);
++
++    #[test]
++    fn high_literal_bits_survive_evaluation() {
++        let left = Bv::instantiate(&"(+ ?x 18446744073709551616)".parse().unwrap());
++        let right = Bv::instantiate(&"?x".parse().unwrap());
++        assert_eq!(Bv::mba_equal(left.as_ref(), right.as_ref()), Some(false));
++    }
++}

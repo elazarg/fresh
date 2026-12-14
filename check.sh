@@ -27,6 +27,7 @@ lean() {                      # lean <project folder>   (lake must run inside th
 }
 echo "programs: equality and order of program steps"
 py 60  programs/bit-arithmetic/tests/test_mbatool.py
+py 60  programs/bit-arithmetic/tests/test_fingerprint_theories.py
 py 120 programs/bit-arithmetic/tests/test_bitserial.py
 py 120 programs/bit-arithmetic/tests/test_xorlin.py
 py 120 programs/bit-arithmetic/tests/test_hygiene.py
@@ -257,6 +258,20 @@ py 60  observation/emergent-observability/tests/check_four.py
 py 60  observation/emergent-observability/tests/check_gap.py
 py 60  observation/emergent-observability/tests/check_ramsey.py
 py 60  observation/emergent-observability/experiments/seven.py
+py 60  observation/thinned-group-sums/check.py
+py 60  observation/frozen-cycle-replicas/check.py
+py 60  observation/unlabelled-polynomial-triples/check.py
+py 60  observation/conjugacy-class-walks/check.py
+py 60  observation/folded-heat-snapshots/check.py
+py 60  observation/empirical-moment-transport/check.py
+py 60  observation/brownian-star/check.py
+py 60  observation/phase-mask-fringes/check.py
+py 60  observation/rotation-power-traces/check.py
+py 60  observation/cube-tree-dice/check.py
+py 60  observation/cube-tree-dice/check_loci.py
+py 60  observation/cube-tree-dice/check_golden.py
+py 60  observation/fair-exit-path/check.py
+py 60  observation/agreement-time/check.py
 py 60  observation/action-macros/action_macros_check.py
 py 60  observation/adic-observers/verify.py
 py 60  observation/action-response/check.py
@@ -295,6 +310,8 @@ py 60  observation/static-current-probes/check.py
 py 60  observation/tilt-current-audit/check_tilt.py
 py 60  observation/hard-core-separators/rarity_independent_check.py cut
 echo "time: clocks, returns, reversal"
+py 60  time/storage-solitons/check.py
+py 60  time/reflected-walks/check.py
 py 30  time/near-symmetry/tests/check_fast.py
 py 60  time/clock-interleavings/grid_cancellation_check.py
 py 60  time/counting-distances/distance_gap_budget_check.py
@@ -314,6 +331,8 @@ py 60  time/quitting-game-bounds/quitting_punishment_rate_check.py
 py 60  time/stopping-clocks/quitting_clock_recovery_check.py
 py 60  time/cyclic-time-reversal/arrow_check.py --extended
 echo "algebra: numerals, semigroups, p-adics, curves, lattices"
+py 60  algebra/word-equation-counts/check.py
+py 60  algebra/cycle-walk-cancellation/check.py
 py 30  algebra/greedy/nim.py
 py 60  algebra/looped-numerals/tests/test_looped.py
 py 60  algebra/looped-numerals/experiments/pictures.py 4
@@ -342,6 +361,7 @@ py 60  algebra/scalar-artin-schreier/check_moving_pole.py
 py 60  algebra/scalar-artin-schreier/check_sparse.py
 py 60  algebra/scalar-artin-schreier/check_parameters.py
 py 60  algebra/scalar-artin-schreier/check_sums.py
+py 60  algebra/hidden-subgroup-marks/check.py
 py 60  algebra/subgroup-filters/check.py
 echo "geometry and physics"
 py 120 geometry-physics/gauge-orders/check.py
@@ -354,6 +374,14 @@ if (cd programs/bit-arithmetic/lean && timeout 120 lake env lean \
 else
   report FAIL "$start" "geometry-physics/gauge-orders/GaugeOrder.lean"
 fi
+py 60  geometry-physics/steiner-spin-flips/check.py
+py 60  geometry-physics/orbital-gravity-traces/check.py
+py 60  geometry-physics/cycle-ellipsoid-width/check.py
+py 60  geometry-physics/chiral-chain-gap/check.py
+py 60  geometry-physics/layer-power-inversion/check.py
+py 60  geometry-physics/spline-diffusion-history/check.py
+py 60  geometry-physics/zonotope-volume-tails/check.py
+py 60  geometry-physics/ising-frustration/check.py
 py 60  geometry-physics/collision-averaging/check.py
 py 60  geometry-physics/collision-catalysts/check.py
 py 60  geometry-physics/dyadic-erasure/check.py

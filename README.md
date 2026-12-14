@@ -78,6 +78,18 @@ does; links between subjects are normal.
 | `energy-exchange-tomography/` | Recovering finite heat-exchange weights from tilted means |
 | `action-response/` | Recovering a spring law by rewarding excursions |
 | `drifting-spring-probes/` | Recovering a periodic spring with an unknown reward profile |
+| [`rotation-power-traces/`](observation/rotation-power-traces/NOTES.md) | Two matrix powers preserve a distributional distinction invisible to low-degree moments |
+| [`empirical-moment-transport/`](observation/empirical-moment-transport/NOTES.md) | Exact maximum transport distance for two equal-sized samples with matching moments |
+| [`brownian-star/`](observation/brownian-star/NOTES.md) | Recovering weighted arm lengths from a Brownian exit law, even when all exit moments coincide |
+| [`unlabelled-polynomial-triples/`](observation/unlabelled-polynomial-triples/NOTES.md) | Which survey dates recover three trajectories when every date omits their labels |
+| [`conjugacy-class-walks/`](observation/conjugacy-class-walks/NOTES.md) | A random walk whose history first reveals its bias when its position becomes uniform |
+| [`thinned-group-sums/`](observation/thinned-group-sums/NOTES.md) | Which subsampling rates allow recovery of every nonzero record from the law of a group sum |
+| [`frozen-cycle-replicas/`](observation/frozen-cycle-replicas/NOTES.md) | How long bond signs must stay fixed to detect frustration in a ring of spins |
+| [`folded-heat-snapshots/`](observation/folded-heat-snapshots/NOTES.md) | Sharp limits on recovering heat distributions from two distance measurements |
+| [`phase-mask-fringes/`](observation/phase-mask-fringes/NOTES.md) | Which intensity measurements determine every Fourier wave with at least three occupied frequencies |
+| [`cube-tree-dice/`](observation/cube-tree-dice/fair-loci.md) | Classifying the dial settings at which a spanning tree rolls an exactly fair die |
+| [`fair-exit-path/`](observation/fair-exit-path/NOTES.md) | A path whose two exits are equally likely at prescribed algebraic settings |
+| [`agreement-time/`](observation/agreement-time/NOTES.md) | Recovering the pairs on which two lists disagree by timing how long they take to agree |
 | `ring-probes/` | The ring with two missing sites |
 | `projection-shadows/` | Three shadows and a crowd of impossible points |
 | `rounded-sensor-networks/` | Four neighbours can force an arbitrarily long hidden staircase |
@@ -99,6 +111,8 @@ does; links between subjects are normal.
 | `simultaneous-returns/` | How many simultaneous returns distinguish two finite worlds? |
 | `phase-unwrapping/` | Exact winding observability for a periodically driven qubit phase |
 | `clock-interleavings/` | How small a change of order can erase the mean of all schedules? |
+| [`storage-solitons/`](time/storage-solitons/NOTES.md) | All feasible stock histograms for schedules with a given throughput at every capacity |
+| [`reflected-walks/`](time/reflected-walks/NOTES.md) | Time reversal gives every state of an even-time clock a pair of fixed coordinates |
 | `stopping-clocks/` | Recovering a hidden quitting clock from best payoffs |
 | `quitting-game-bounds/` | Where a sure-quitting base exposes a payoff gap |
 | `near-symmetry/` | A discrete Noether theorem for near-symmetries in finite Markov chains |
@@ -119,6 +133,9 @@ does; links between subjects are normal.
 | `ordered-cube-zero/` | Multiplication-compatible orders on cube-zero real algebras |
 | `graph-masked-minors/` | When one singular direction detects a maximum clique |
 | `hamming-composition/` | Hamming distance composition loses associativity when only the best intermediate distance is kept |
+| [`hidden-subgroup-marks/`](algebra/hidden-subgroup-marks/NOTES.md) | A minimum cut finds the smallest reference action hiding one changed subgroup fixed-point count |
+| [`cycle-walk-cancellation/`](algebra/cycle-walk-cancellation/NOTES.md) | The cycle length controls the number of successive limits in modular walk-score losses |
+| [`word-equation-counts/`](algebra/word-equation-counts/NOTES.md) | Finite groups with separate sharp thresholds on equations and variables needed to distinguish their solution counts |
 | `subgroup-filters/` | Jackson beta transfers from subgroup chains |
 
 ### `geometry-physics/`: point sets, heat and fluid equations, frames, collisions, equilibria
@@ -129,6 +146,12 @@ does; links between subjects are normal.
 | `polyharmonic-sign-time/` | How long a graph's high-order heat kernel stays negative |
 | `sine-euler-threshold/` | A matrix fluid can stop moving before its wave numbers wrap |
 | [`gauge-orders/`](geometry-physics/gauge-orders/NOTES.md) | Surface motions can rank finite gauge theories in any prescribed order, with a sharp genus bound and a finite test for inequalities on all closed oriented three-manifolds |
+| [`cycle-ellipsoid-width/`](geometry-physics/cycle-ellipsoid-width/NOTES.md) | Equal-volume ellipsoids with congruent proper site projections and arbitrarily different symplectic widths |
+| [`chiral-chain-gap/`](geometry-physics/chiral-chain-gap/NOTES.md) | Maximum energy gap for a zero mode concentrated at the two ends of a chain |
+| [`layer-power-inversion/`](geometry-physics/layer-power-inversion/NOTES.md) | Recovering layer adjacency and impedance contrasts from reflected power |
+| [`spline-diffusion-history/`](geometry-physics/spline-diffusion-history/NOTES.md) | Recovering an initial spline and a distribution of diffusion scales from one snapshot |
+| [`zonotope-volume-tails/`](geometry-physics/zonotope-volume-tails/NOTES.md) | Redirecting one edge changes the lower tail of a random Laplacian determinant |
+| [`ising-frustration/`](geometry-physics/ising-frustration/NOTES.md) | Ising energy spectra can hide exponentially different frustrated-cycle lengths |
 | `finite-heisenberg-mixing/` | Exactly uniform schedules for finite Heisenberg walks |
 | `orthogonal-frame-fields/` | A dense set of orthogonal frames can miss 45 degrees |
 | `hopf-hopping-constraints/` | Which hopping graphs let an empty orbital unwind a Hopf state? |
@@ -139,6 +162,8 @@ does; links between subjects are normal.
 | `square-circulations/` | A jump in the cube's wrapped gauge error |
 | `mobile-equilibria/` | How slowly can a Möbius mode relax? |
 | `matched-moment-equilibria/` | Matched mass moments and energies can leave different stellar pressures |
+| [`orbital-gravity-traces/`](geometry-physics/orbital-gravity-traces/NOTES.md) | Recovering finite point masses from the gravitational potential on an elliptical or helical arc |
+| [`steiner-spin-flips/`](geometry-physics/steiner-spin-flips/NOTES.md) | Switching triples preserves every two-bit history while adding arbitrarily many mixing plateaus |
 | `planar-laminate-depth/` | Four wells can require four lamination rounds and five leaves |
 | `folding-cost/` | Folding a line at points: how many folds collapse a set of marks |
 | `nested-gauss-cantor/` | Permanent Gaussian quadrature nodes can all have zero mass |
@@ -148,7 +173,7 @@ does; links between subjects are normal.
 | path | what it is |
 |---|---|
 | `ideas-2.md` | The owner's brainstorm list, exported from Google Drive |
-| `msc2020.pdf`, `msc-draws/` | The MSC2020 subject list, and eight random draws from it that seeded many of the topics |
+| `msc2020.pdf`, `msc-draws/` | The MSC2020 subject list, and thirteen random draws from it that seeded many of the topics |
 | [`missing-fields/`](sources/missing-fields/README.md) | Two surveys of eleven MSC2020 transfers, including [prescribed branching histories](sources/missing-fields/second/generations.md), with proofs and example checks |
 | `tool-proposals/` | Calls for proposals of new mathematical tools (definitions first, with planned reduction tests), panels and pilots |
 

@@ -25,6 +25,22 @@ The residual speed budget satisfies
 \]
 Choose an absolutely continuous mean phase \(\psi\) whose derivative is a constant fraction of this nonnegative pointwise budget and whose total increase is \(\pi\). Then \(\theta=\psi+\delta/2\) and \(\phi=\psi-\delta/2\) each obey the speed bound, with total increases \(2\pi\) and \(0\). At each sample the midpoint of the shorter circular arc between their phases is a common observation within \(\varepsilon\) of both. The construction includes equality in both threshold tests and uses piecewise constant controls. Smooth controls would need a separate equality analysis.
 
+## Certifying winding for an individual record
+
+The worst-case threshold leaves open which windings explain a particular record when the sampling grid admits ambiguity. In turns, let $y_i$ be the recorded phases, $e_i$ their error bounds in turns, and $c_i=L\Delta_i/(2\pi)$ the maximum travel across each gap. Test each integer $w$ with $|w|\le\sum_i c_i$. The following test uses integer difference constraints and avoids enumerating the lifts of the individual observations.
+
+For a fixed $w$, write $x_i$ for the true lifted phases and impose $|x_{i+1}-x_i|\le c_i$, with $x_n=x_0+w$. Make a directed graph of upper bounds $x_j-x_i\le h_{ij}$. Each interior gap gives an arc of cost $c_i$ in both directions. The seam gives costs $c_{n-1}-w$ from $n-1$ to 0 and $c_{n-1}+w$ in reverse. The bound on $|w|$ makes these constraints feasible (spread the total increment in proportion to the travel budgets; use zero increments when all budgets vanish). Let $D_{ij}$ be the shortest-path upper bound from $i$ to $j$.
+
+Each observation must have an integer lift $k_i$ with $|x_i-(y_i+k_i)|\le e_i$. Such lifts and a trajectory exist exactly when the following *integer* constraints have a solution:
+
+$$
+k_j-k_i\le\left\lfloor D_{ij}+y_i-y_j+e_i+e_j\right\rfloor \qquad\text{for every }i,j.
+$$
+
+Necessity follows by comparing the lower endpoint at $j$ with the upper endpoint at $i$ plus $D_{ij}$. Conversely, given the integers, set $x_j=\min_i(y_i+k_i+e_i+D_{ij})$. This lies in the required interval at $j$ and satisfies every travel bound by the shortest-path triangle inequality. Linear interpolation, including the seam, gives the trajectory. With integer arc costs the second graph has an integer potential exactly when it has no negative cycle, so it returns lifts or a cycle ruling out $w$. This specializes the [additive potential theorem](https://github.com/elazarg/multitubes/blob/a8648f1fd0dca48108305a649b3efd9fe08d4e86/Maths/Multitubes/Additive/Potentials.lean).
+
+For example, take gap budgets $(8,6,6)/16$ turns and error $1/16$ at each sample. The readings $(0,5,10)/16$ force winding $+1$, and $(0,0,0)$ force zero. On the very same grid $(0,8,12)/16$ admits both zero and $+1$.
+
 ## From Pauli measurements to the observation model
 
 At each of \(N\) sample times, use \(K\) independent identically prepared copies for each of the two Pauli measurements \(X,Y\), for a total of \(2NK\) copies. Let \(v\) be the vector of the two empirical means. If each coordinate error is at most \(r\), where \(0<\sqrt{2}r<1\), then the angle of \(v\) lies within \(\arcsin(\sqrt{2}r)\) of the true phase. The perpendicular distance from the true unit vector to the ray through \(v\) is at most \(\|v-(\cos\theta,\sin\theta)\|\le\sqrt{2}r\), and the angle is acute because this bound is less than one. For outcomes in \(\{-1,1\}\), Hoeffding's inequality and a union bound give the angular certificate simultaneously at all samples with probability at least \(1-4N\exp(-Kr^2/2)\). Insert \(\varepsilon=\arcsin(\sqrt{2}r)\) into the sampling condition. The sharp threshold concerns bounded angular errors. The concentration step supplies one confidence guarantee for raw Pauli measurements.

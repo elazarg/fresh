@@ -43,6 +43,25 @@ For the scalar bound, fix the two log-weight origins and one increment to elimin
 
 A design may fix prices in advance, but a single common price can itself cause failure. If $a=b\ge 2$ and every query uses one price $p$, choose $A_i=e^{-pi}B_i$. Every allocation law is exchange symmetric, so all the means are $s/2$ as the shape of $B$ varies. For example, varying $\log B_2-2\log B_1+\log B_0$ changes an identifiable curvature without affecting these data. When $\min(a,b)=1$, the construction uses one price per total and a common price suffices.
 
+## How many corrupted energy totals can the full design tolerate?
+
+Suppose all informative totals are measured, with enough distinct prices on each to identify that shell law. Count all readings at a given total as one block. With $1\le a\le b$, the least number $d$ of blocks on which two observationally inequivalent systems can disagree is
+
+$$
+d=\begin{cases}
+a-1 & a=b\ge2,\\
+a & \text{otherwise}.
+\end{cases}
+$$
+
+Consequently exact recovery up to the common tilt and the two scales tolerates $d-1$ known missing totals or $\lfloor(d-1)/2\rfloor$ arbitrarily corrupted totals with unknown locations. Both guarantees are sharp. For example, levels $0,\ldots,3$ on both sides allow one known erasure. Extending one side to level 4 allows correction of one unknown bad total. This is an identifiability result under whole-shell errors.
+
+To see this, color edge $(i,j)$ by its diagonal $i+j$. Two models agree on a shell precisely when their changes to the vertex log increments agree across every edge of its color. Removing a set of colors can hide a change precisely when the surviving graph disconnects. Indeed, shift all increments in one component by the same nonzero number and integrate to get positive weights. This also works for integer weights by doubling the increment ratios in that component. Thus $d$ is the fewest colors crossing a nontrivial vertex cut. The same argument applies to any connected selection of diagonals. In particular the earlier optimal tree design has distance one. This uses the potential interpretation of exact edge measurements in [Multitubes' additive transport](https://github.com/elazarg/multitubes/blob/a8648f1fd0dca48108305a649b3efd9fe08d4e86/Maths/Multitubes/Additive/Potentials.lean).
+
+Write $I,J$ for the left and right index sets on one side of a cut. Its crossing colors are $(I+J^c)\cup(I^c+J)$, where $+$ denotes an integer sumset. For nonempty finite sets $U,V$ of integers, $|U+V|\ge |U|+|V|-1$, as one sees by increasing first one index and then the other. If all four index sets are nonempty, the two lower bounds sum to $a+b-2$. The larger is at least $\lceil(a+b)/2\rceil-1$. If one set is empty, the cut crosses at least $a$ colors since a vertex then sees the entire opposite part. Isolating one right vertex gives an upper bound of $a$. For $a=b\ge2$, partition vertices on both sides by index parity. Exactly the $a-1$ odd diagonals cross. These bounds give the formula, including the single-edge case.
+
+After fewer than $d$ erasures, the surviving contrasts determine all increments up to their common offset. For $t$ unknown errors, two explanations of one record could disagree on at most $2t$ blocks. When $2t\ge d$, take two systems at distance $d$ and split their differing blocks into two groups of size at most $t$. Choosing one system's readings on each group makes the record ambiguous. For comparison, if one counts individual corrupted contrasts, the distance is the ordinary minimum edge cut of $K_{a,b}$, namely $a$. The distinction matters already for the $3\times3$ increment graph.
+
 ## Conditioning
 
 The two-state inverse has exact derivative $1/(\mu(1-\mu))$ for the unit-gap log-weight contrast, since it is $\log(\mu/(1-\mu))-p$. Thus the amplification is asymptotic to $1/\mu$ when the upper allocation is rare and to $1/(1-\mu)$ when the lower allocation is rare.

@@ -1,0 +1,352 @@
+{
+  "stock_ruler": {
+    "4": {
+      "rules": 180,
+      "solver_queries": 691,
+      "outcomes": {
+        "outside_translation": 640,
+        "Unsat": 15,
+        "outside_checker": 36,
+        "fewer_atoms_than_source_words": 0
+      },
+      "methods": {
+        "packed": 9,
+        "independent": 6
+      },
+      "examples": {
+        "packed": [
+          "(& ?a (- 1))",
+          "?a",
+          {
+            "equal": true,
+            "method": "packed",
+            "probes": 1
+          }
+        ],
+        "independent": [
+          "(-- (-- ?c ?a) ?b)",
+          "(-- (-- ?c ?b) ?a)",
+          {
+            "equal": true,
+            "method": "independent",
+            "atoms": 3,
+            "probes": 3
+          }
+        ]
+      },
+      "all_z3_check_ns": 2439526309,
+      "covered_z3_check_ns": 11510825
+    },
+    "32": {
+      "rules": 122,
+      "solver_queries": 241,
+      "outcomes": {
+        "outside_translation": 208,
+        "Unsat": 12,
+        "outside_checker": 21,
+        "fewer_atoms_than_source_words": 0
+      },
+      "methods": {
+        "packed": 4,
+        "independent": 8
+      },
+      "examples": {
+        "packed": [
+          "(| ?b (| ?c ?a))",
+          "(| ?c (| ?b ?a))",
+          {
+            "equal": true,
+            "method": "packed",
+            "probes": 1
+          }
+        ],
+        "independent": [
+          "(+ ?b (+ ?c ?a))",
+          "(+ ?c (+ ?b ?a))",
+          {
+            "equal": true,
+            "method": "independent",
+            "atoms": 3,
+            "probes": 3
+          }
+        ]
+      },
+      "all_z3_check_ns": 3957160636,
+      "covered_z3_check_ns": 11108219
+    }
+  },
+  "cvc5": {
+    "packed": 16,
+    "independent": 2
+  },
+  "multiplication_of_shares": {
+    "2": {
+      "equal": true,
+      "probes": 4
+    },
+    "9": {
+      "equal": true,
+      "probes": 4
+    },
+    "12": {
+      "equal": true,
+      "probes": 4
+    },
+    "257": {
+      "equal": true,
+      "probes": 4
+    },
+    "18446744073709551616": {
+      "equal": true,
+      "probes": 4
+    }
+  },
+  "many_word_case": {
+    "equal": true,
+    "method": "independent",
+    "atoms": 4,
+    "probes": 4
+  },
+  "many_word_mutant": {
+    "equal": false,
+    "method": "independent",
+    "atoms": 4,
+    "probes": 1,
+    "width": 64,
+    "witness": {
+      "x0": 0,
+      "x1": 0,
+      "x2": 0,
+      "x3": 0,
+      "x4": 0,
+      "x5": 0,
+      "x6": 0,
+      "x7": 0,
+      "x10": 1,
+      "x11": 0,
+      "x12": 0,
+      "x13": 0,
+      "x14": 0,
+      "x15": 0,
+      "x8": 0,
+      "x9": 0,
+      "x16": 0,
+      "x17": 0,
+      "x18": 0,
+      "x19": 0,
+      "x20": 0,
+      "x21": 0,
+      "x22": 0,
+      "x23": 0,
+      "x24": 1,
+      "x25": 0,
+      "x26": 0,
+      "x27": 0,
+      "x28": 0,
+      "x29": 0,
+      "x30": 0,
+      "x31": 0
+    }
+  },
+  "digits": {
+    "2": {
+      "accepted": {
+        "equal": true,
+        "probes": 10
+      },
+      "mutant": {
+        "equal": false,
+        "probes": 8,
+        "witness": [
+          1,
+          2
+        ],
+        "left": 8,
+        "right": 0
+      }
+    },
+    "3": {
+      "accepted": {
+        "equal": true,
+        "probes": 45
+      },
+      "mutant": {
+        "equal": false,
+        "probes": 19,
+        "witness": [
+          1,
+          3
+        ],
+        "left": 27,
+        "right": 0
+      }
+    },
+    "4": {
+      "accepted": {
+        "equal": true,
+        "probes": 136
+      },
+      "mutant": {
+        "equal": false,
+        "probes": 34,
+        "witness": [
+          1,
+          4
+        ],
+        "left": 64,
+        "right": 0
+      }
+    },
+    "6": {
+      "accepted": {
+        "equal": true,
+        "probes": 666
+      },
+      "mutant": {
+        "equal": false,
+        "probes": 76,
+        "witness": [
+          1,
+          6
+        ],
+        "left": 216,
+        "right": 0
+      }
+    },
+    "10": {
+      "accepted": {
+        "equal": true,
+        "probes": 5050
+      },
+      "mutant": {
+        "equal": false,
+        "probes": 208,
+        "witness": [
+          1,
+          10
+        ],
+        "left": 1000,
+        "right": 0
+      }
+    }
+  },
+  "carry_automata": {
+    "Q": {
+      "accepted": {
+        "equal": true,
+        "basis_words": [
+          [],
+          [
+            "11"
+          ]
+        ]
+      },
+      "mutant": {
+        "equal": false,
+        "witness": [
+          "11"
+        ],
+        "left": "1",
+        "right": "0",
+        "basis_words": [
+          []
+        ]
+      }
+    },
+    "2": {
+      "accepted": {
+        "equal": true,
+        "basis_words": [
+          [],
+          [
+            "11"
+          ]
+        ]
+      },
+      "mutant": {
+        "equal": false,
+        "witness": [
+          "11"
+        ],
+        "left": "1",
+        "right": "0",
+        "basis_words": [
+          []
+        ]
+      }
+    },
+    "3": {
+      "accepted": {
+        "equal": true,
+        "basis_words": [
+          [],
+          [
+            "11"
+          ]
+        ]
+      },
+      "mutant": {
+        "equal": false,
+        "witness": [
+          "11"
+        ],
+        "left": "1",
+        "right": "0",
+        "basis_words": [
+          []
+        ]
+      }
+    },
+    "7": {
+      "accepted": {
+        "equal": true,
+        "basis_words": [
+          [],
+          [
+            "11"
+          ]
+        ]
+      },
+      "mutant": {
+        "equal": false,
+        "witness": [
+          "11"
+        ],
+        "left": "1",
+        "right": "0",
+        "basis_words": [
+          []
+        ]
+      }
+    }
+  },
+  "debiaser": {
+    "timing_only": {
+      "equal": true,
+      "basis_words": [
+        [],
+        [
+          "discard"
+        ]
+      ]
+    },
+    "marked_keeps": {
+      "equal": false,
+      "witness": [
+        "keep0",
+        "keep0"
+      ],
+      "left": "9/256",
+      "right": "27/1024",
+      "basis_words": [
+        [],
+        [
+          "discard"
+        ],
+        [
+          "keep0"
+        ]
+      ]
+    }
+  }
+}

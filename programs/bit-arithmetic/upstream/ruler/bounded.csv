@@ -1,0 +1,3 @@
+workload,round,backend,seconds,rules,rule_sha256,z3_valid,z3_invalid,z3_unknown,exact_valid,exact_invalid
+bv32-stock,1,bounded-z3,24.985356143,120,331d5d282b82771f0fd03e1269742254b4fe875c090739852ac8fb3f629de00c,120,93,15,0,0
+bv64-mba,1,bounded-z3,7.004622081,122,2cddecc3156f6e2bc8c4d52eb544ef4726153670e7d3dde3f88e76a8a6573018,122,0,3,0,0

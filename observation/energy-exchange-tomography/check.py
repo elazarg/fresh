@@ -12,6 +12,16 @@ def shell_edges(a, b, diagonal):
     return [(i, diagonal - i) for i in range(a) if 0 <= diagonal - i < b]
 
 
+def check_shell_distance(a, b):
+    # Fix the last vertex outside the cut to visit every bipartition exactly once.
+    edges = [(i, a + j, i + j) for i in range(a) for j in range(b)]
+    distance = a + b
+    for cut in range(1, 1 << (a + b - 1)):
+        colors = {color for i, j, color in edges if ((cut >> i) ^ (cut >> j)) & 1}
+        distance = min(distance, len(colors))
+    assert distance == (a - 1 if a == b and a >= 2 else a)
+
+
 def check_design(a, b):
     selected = diagonals(a, b)
     assert len(selected) == (a + b - 2) // a + 1
@@ -91,6 +101,12 @@ def check_recovery(weights_a, weights_b):
 
 
 def main():
+    cut_count = 0
+    for a in range(1, 8):
+        for b in range(a, 9):
+            check_shell_distance(a, b)
+            cut_count += 1
+
     grid_count = 0
     for a in range(1, 45):
         for b in range(a, 85):
@@ -113,7 +129,8 @@ def main():
             check_recovery(weights_a, weights_b)
             recovery_count += 1
 
-    print(f"{grid_count} grid designs, 300 single-shell inversions, and {recovery_count} joint recoveries passed.")
+    print(f"{grid_count} grid designs, 300 single-shell inversions, {recovery_count} joint recoveries, "
+          f"and exhaustive shell-distance checks on {cut_count} grids passed.")
 
 
 if __name__ == "__main__":

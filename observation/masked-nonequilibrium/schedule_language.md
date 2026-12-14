@@ -72,7 +72,19 @@ On marked schedules $s\,w\,e$, absorb $C_s$ into the initial row $(\lambda\otime
 
 The attainable reversal-blind languages are therefore exactly the zero languages of real weighted automata. The lower-direction realization already achieves the whole class with strictly positive kernels, two-step reset, and independent proper marginals. Both directions preserve rational coefficients for strictly positive rational chains, since their unique stationary law solves a rational linear system.
 
+### A cheapest schedule that reveals time direction
+
+Give each interior sensor $c$ a nonnegative rational price $p_c$. A schedule is **revealing** if some readout has different forward and reverse probabilities. For a finite chain with rational stationary data and a regular set of permitted interior words, one can decide whether a revealing schedule exists and, if so, return one of minimum total price together with a distinguishing readout. The endpoint sensors have fixed prices and contribute the same amount to every candidate.
+
+Use the cylinder matrices $B_{c,z}$ above directly. Take a deterministic automaton recognizing the permitted interior words. At its start state seed the two rows $\lambda B_{s,z_s}$ with their respective initial signs and interior cost zero. From each state, reading $(c,z)$ multiplies the current row by $B_{c,z}$, advances the automaton on $c$, and incurs $p_c$. At an accepting state test the row against each terminal column $B_{e,z_e}\gamma$. A nonzero pairing is exactly the probability difference for the recorded schedule and signs. The experimenter chooses the schedule in advance; the signs identify an event whose probability can be compared under repeated runs.
+
+Process rows in increasing accumulated cost, keeping a separate linear basis at each automaton state. Extend a row only when it increases the span there. Any discarded row is a linear combination of retained rows of no greater cost at the same state. Appending a given sensor and sign preserves that combination and adds the same cost to every term. Induction on the remaining suffix therefore shows that a nonzero terminal pairing always has a retained witness at equal or lower cost. The first such pairing is optimal. If the chain has $N$ states and the schedule automaton has $r$ states, at most $2Nr$ rows can be retained, so the search terminates even with free sensors. This specializes the [cost-filtered basis argument](https://github.com/elazarg/multitubes/blob/a8648f1fd0dca48108305a649b3efd9fe08d4e86/Applications/CoalgebraicRefinement/algorithms/cheapest-distinguishing-word.md).
+
+In the 128-state example, price $a$ at 3 and $b$ at 1, and permit $a^*b^*$. The only cheaper interior than $b$ is empty, whose amplitude is zero. Thus $s\,b\,e$ is cheapest. For the all-positive readout its forward probability is $(1-1/1024)/8=1023/8192$ and its reverse probability is $1/8=1024/8192$. The [blind-schedule decision problem](blind_schedule_decision.md) asks for a single schedule on which *every* readout probability agrees. Vanishing of a linear functional on a linear combination can arise by cancellation, so pruning dependent rows does not decide that existence question.
+
 ### Unary schedules and the Skolem problem
+
+**Announcement, 7 December 2026.** Alpöge's released Skolem statement includes a computable description of the whole zero set of an integer recurrence. Its public Lean file ends in a proof placeholder. If proved, it would give all blind repetition counts for one sensor or one fixed block by the reduction below. [Statement archive](https://alpo.ge/statements_only.tar.gz) · [Dated literature note](../../sources/public-results-2026-12-08.md#three-consequences-of-the-arithmetic-announcement)
 
 Given a rational linear recurrence with initial values $u_0,\ldots,u_{d-1}$, let $M$ be its companion matrix in the convention that
 $$
