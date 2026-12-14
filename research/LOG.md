@@ -2273,3 +2273,25 @@ The [classifier](../complexity/GENERAL.md#run-the-classifier) and an
 independent principal-ideal calculation agree on all 1,054 minimal
 binary tasks through three states up to renaming. These finite checks
 exercise the arguments and do not establish generality or priority.
+
+## 14 December 2026 · Timing of decisions and reliable progress
+
+**DT138–144.** The [revision model](../complexity/structural-complexity/repricing.md)
+lets a controller revise its prices for the next allocation.
+Choosing when to revise can beat a timetable. A second separation
+comes from seeing the current reference before posting. With unrestricted
+revision times [DT143](../complexity/structural-complexity/preview.md)
+gives the same leading peak for a per-tick budget and a total budget
+larger by one flag per tick. DT144 asks about sharp simultaneous
+restrictions. Keep the sequential interface and prefix-free code visible.
+
+**ER108–110.** A sketch that can abstain but only reports states able
+to reach the truth gives a [simultaneous bound](../complexity/erasure/progress.md).
+Prefix changes and alternation along insertions separate on four states.
+One counter also suffices to schedule a fixed number of marked observations.
+The simultaneous exponent is still open in general (ER107).
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER110`
+and `.venv/bin/python -B research/track.py --check DT143`. The checks
+cover finite instances and accounting identities. The general bounds
+are written proofs awaiting independent review.

@@ -7,6 +7,12 @@ Unzip it and open `complexity.html` in a browser. All six interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[How often must a controller change its plan?](structural-complexity/repricing.md)**
+Two controllers can issue the same number of instructions, yet one
+needs asymptotically more capacity because its revision times were
+fixed in advance. [The price of a preview](structural-complexity/preview.md)
+depends on how many bits arrive before each decision.
+
 **[Which regular languages need a history?](erasure/regular-classes.md)**
 Give a finite machine the ability to undo each step given the incoming
 letter. Its memory can grow from constant to logarithmic or linear.

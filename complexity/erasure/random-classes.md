@@ -305,6 +305,10 @@ degree permits every simultaneous degree from one to $d$**.
 
 ## ER107 · Beyond ordered state spaces
 
+[ER108–109](progress.md) separate the two candidate counts below.
+They give an upper bound by answer changes for every block group
+with bounded answer changes and equality for idempotent letters.
+
 What computes the simultaneous exponent on arbitrary regular tasks
 of finite degree? Even without order preservation the delayed phases
 give a lower bound whenever the corresponding letters fix their

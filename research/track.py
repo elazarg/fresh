@@ -81,6 +81,8 @@ CHECKS = {
     "observation_value": "complexity/complexity-field-test/promise/check_observation_value.py",
     "regular_classes": "complexity/erasure/check_regular_classes.py",
     "random_classes": "complexity/erasure/check_random_classes.py",
+    "progress": "complexity/erasure/check_progress.py",
+    "repricing": "complexity/structural-complexity/check_repricing.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",
     "terminal": "complexity/erasure/check_terminal.py",

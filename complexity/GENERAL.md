@@ -8,6 +8,42 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## The value of revising a decision
+
+Suppose each request has a reference allocation across $d$ banks.
+The reference uses at most one unit per bank over $d$ ticks. A
+controller posts positive prices. The supplier can substitute any
+allocation costing no more at those prices, with each entry between
+zero and one. How much capacity must each bank have? Give a
+deterministic controller full knowledge of past allocations and at
+most $k$ intervals of constant prices.
+
+[DT138–141](structural-complexity/repricing.md) separate **how often**
+the controller can revise prices, **when** it can do so, and **what
+it knows** at that moment. Put $s=d/k$ and
+$F=\ln d/\ln(2+\ln d)$. The least worst-case peak is
+
+| Timing | Peak |
+|---|---|
+| Revisions scheduled in advance, using the past | $\Theta(s\ln d/\ln(1+s))$ |
+| Times chosen in response to past loads | $\Theta(s+\ln d)$ |
+| Adaptive times with the current reference visible | $(1+o(1))(s+F)$ |
+
+For example, with $d/\ln d$ opportunities the first row loses a
+factor of order $\ln d/\ln\ln d$ against the second. Both can retain
+the entire past. At $k=d$, the last two rows separate.
+
+**How much current information matters?** [DT142–143](structural-complexity/preview.md)
+let the controller request a $B$-bit summary of the current reference.
+It can tailor the question to its entire history. At $k=d$ the peak is
+$$
+ (1+o(1))\left(F+\max\{0,\log_2(d/(B+1))\}\right).
+$$
+The same law holds with $d+B$ total bits in a prefix-free code at
+each tick. The budget includes signaling whether a detailed message
+is coming. The lower bound lets many banks incur charges together.
+A theorem restricted to single-bank reads would need another argument.
+
 ## Classes from one restriction on memory
 
 Suppose a computer can always reconstruct its previous state from
@@ -42,6 +78,14 @@ needs six logarithms exactly and one with simultaneous error. Reporting
 the parity of progress needs six in both cases. Both tasks need only
 constant space for one randomized answer.
 
+[ER108–109](erasure/progress.md) give a broader reason that visible
+changes matter. For every regular task with bounded reversible memory
+at individual error there is a constant-memory sketch that can abstain.
+On one high-probability event per word it reports the true state when
+a new component is reached. Any other state it reports can reach the
+truth by a continuation. Thus it can announce permanent progress
+without having to remain exactly right at every intervening tick.
+
 ### Run the classifier
 
 From the repository root, try the question “Was the first nonblank
@@ -55,8 +99,11 @@ The [classifier](erasure/regular_classes.py) minimizes first. Merge
 witnesses give the two sources, letter index and target in the
 minimized graph or its backward subset graph. It gives the exact
 degree, the fixed clock-free mistake bound and both error classes.
-It reports a simultaneous degree only where justified. The backward
-graph may have exponentially many vertices. This is a classification
+Its simultaneous degree describes the leading coefficient in bits
+relative to $\log_2 n$. It reports an interval when the proof leaves
+a gap. [ER110](erasure/progress.md#er110--one-counter-can-serve-many-marked-observations)
+closes one such gap when a single counter can schedule several
+observations. The backward graph may have exponentially many vertices. This is a classification
 of mutable memory for a single pass with reversible steps. Ordinary
 overwrite memory for all these tasks is constant.
 

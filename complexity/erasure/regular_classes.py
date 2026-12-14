@@ -119,15 +119,21 @@ def classify(delta, accept):
     if back:
         i, j, a, q = back
         result["backward_merge"] = (sorted(subsets[i]), sorted(subsets[j]), a, sorted(subsets[q]))
-    if d in (0, 1) and (not d or not back):
-        result["simultaneous_degree"] = d
-    if (len(set(component)) == len(rows)
-            and any(all(rows[i][a] == i for i in states) for a in letters)
-            and all(rows[q][a] == q for row in rows for a, q in enumerate(row))
-            and all(rows[q][a] == rows[p][a] or rows[q][a] in reach[rows[p][a]]
-                    for p in states for q in reach[p] for a in letters)):
-        result["simultaneous_degree"] = level(
-            rows, component, states, lambda p, a, q: int((p in final) != (q in final)))
+    # ER109. A marked crossing permits independent delays. Within a component
+    # we count no marks, even if its output can fluctuate indefinitely.
+    marked = level(rows, component, live, lambda p, a, q: int(
+        p in reach[p] and rows[q][a] == q and (p in final) != (q in final)))
+    lower = max(marked, int(d > 0))  # ER105 guarantees at least one power up to o(1)
+    upper = d
+    if not back and all((p in final) == (component[p] in final) for p in live):
+        changes = level(rows, component, live, lambda p, a, q: int((p in final) != (q in final)))
+        upper = min(upper, changes)
+    if lower == upper:
+        # If d=1 and there is a backward collision, the permutation lower
+        # bound is n/log n. Report a leading coefficient, not a Theta claim.
+        result["simultaneous_degree"] = lower
+    else:
+        result["simultaneous_degree_bounds"] = [lower, upper]
     return result
 
 

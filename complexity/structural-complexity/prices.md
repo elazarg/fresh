@@ -23,6 +23,9 @@ can be scaled to integers by scaling the budget too.
 
 [Checks](check_prices.py) · [Resource guide](../RESOURCES.md)
 
+[DT138–143](repricing.md) study how frequently a controller must
+revise its prices and how much it must see of the current request.
+
 ## Whole computations
 
 Price all resources at one. A pays at most $d$, so B can keep

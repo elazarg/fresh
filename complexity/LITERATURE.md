@@ -142,6 +142,20 @@ a consistent adversarial choice. Independent data bits enforce the
 reads. The upper bound is an exponential potential argument. A
 broader priority search remains open.
 
+**Changing prices.** [DT138–143](structural-complexity/repricing.md)
+isolate a sequential controller with observed reference charges.
+[Feldman, Fiat and Roytman](https://cs.tau.ac.il/~alanr/publications/makespanpricing.pdf)
+study a job choosing a machine by completion time plus posted price.
+Here the supplier can choose any vector passing a linear comparison,
+including a charge on several banks at once. The per-request versus
+whole-run distinction also occurs in
+[Boyar et al.'s survey of online advice](https://imada.sdu.dk/u/lenemf/Research/adviceSurvey.pdf#page=7).
+DT143 gives the encoder only the current reference and past, with
+a prefix-free code at each history. Its leading comparison does
+not address an oracle that sees the future. The limited revisions,
+the current information budget, and their combined cost are the
+claims needing further comparison.
+
 ### Four different experiments
 
 For the new helper results see [DT69](structural-complexity/patches.md)
@@ -292,6 +306,16 @@ allow arbitrary horizon-dependent random programs and separate individual
 and simultaneous success. The state versus permutation lower bounds,
 polynomial degrees and simultaneous coefficients are the quantitative
 claims to check for overlap. No priority claim.
+
+**Visible changes.** [ER108–109](erasure/progress.md) reuse the
+block-group representation above. For the classical class of Boolean
+combinations of subsequence tests see
+[Masopust and Krötzsch](https://lmcs.episciences.org/7475/pdf).
+[Schmitz and Wagner](https://arxiv.org/abs/cs/9809118)
+study the Boolean hierarchy over positive subsequence tests.
+ER109's example distinguishes alternation under arbitrary insertions
+from alternation along one run. The quantitative claim concerns
+reversible memory for simultaneous answers.
 
 **Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
 give linear worst-case energy cost for irreversible regular languages

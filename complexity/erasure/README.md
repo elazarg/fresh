@@ -15,6 +15,10 @@ the number of mistakes needed to guess earlier states.
 [ER102–106](random-classes.md) compare one requested answer with
 a guarantee for every prefix on a run. [Run the classifier](../GENERAL.md#run-the-classifier).
 
+[ER108–109](progress.md) show how an unreliable register can certify
+progress over an entire run. In the four-state example a single
+counter replaces three.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

@@ -60,6 +60,8 @@ See the [literature comparisons](LITERATURE.md) for related work.
 | **Length of a request** | Linear substitution loss in the label count, binary replies | [DT118–120](structural-complexity/compact-rows.md) compress private storage and the helper while proving that a library of independent plans still needs exponentially long addresses. [DT128](structural-complexity/library-loss.md) shows that even constant-factor agreement demands long addresses here. A [fixed clock](structural-complexity/compact-rows.md#dt121--which-standalone-programs-require-that-library) changes the comparison. |
 | **Consistency across interruptions** | The visible answer and the allowed client tasks | For deterministic substitution, replies must remain consistent with one possible underlying input along a run. [DT10](structural-complexity/online.md) prices the maximum temporary excess in probes. [DT19](structural-complexity/private-coins.md) needs one law explaining all experiments under private randomness and worst expected cost. |
 | **Load placement and revision** | Optimal costs for every caller at every fixed linear price | [DT80–82](structural-complexity/prices.md) permit a factor $d$ gap in peak load on $d$ banks. Letting the controller revisit placement at each read changes the bound under the per-probe assumptions below. |
+| **Opportunities to revise** | Same number of price postings, same knowledge of the past | [DT139](structural-complexity/repricing.md#dt139--fixed-timetables-and-feedback-from-past-loads) separates predetermined revision times from those chosen in response to load. |
+| **Preview of a request** | One price decision per tick, arbitrary encodings | [DT143](structural-complexity/preview.md#dt143--per-tick-and-total-communication-have-the-same-leading-law) gives the same leading peak for $B$ bits per tick and $d+B$ total bits with prefix-free signaling. |
 | **Memory of remaining permissions** | The remaining answer no longer depends on $r$ earlier bits | [DT90–91](structural-complexity/bank-memory.md) can still require all $r$ bits to avoid a second use of a bank. Allowing repeats gives a covering-code tradeoff. |
 | **Which correlations may change** | One bit of initial entropy deficit and the same global prediction task | [ER63](erasure/one-clean-bit.md) through [ER85](erasure/two-times.md) distinguish an identity check, a marginal check, a snapshot and a comparison across time. A single extra look can force an update to ignore the input. |
 | **When an observer can look** | Fixed read counts and one-known-bit reversible prediction | [ER91–94](erasure/hidden-histories.md) force logarithmic extra space for arbitrary predictors when reads may be spaced out. With [fixed observational error](erasure/approximate-observations.md) the leading penalty disappears. |
@@ -304,8 +306,7 @@ executable strategy is a separate resource question.
   probe after a history. Both ask what it costs to turn a description
   into an operation the next step can use.
 * [IS3](independent-set-search/pairing.md) asks how much
-  recall helps below the first optimal instruction width. A related
-  experiment in [DT82](structural-complexity/prices.md#how-much-work-must-be-committed-at-once)
-  would permit repricing only at prescribed times and measure
-  the extra peak. One changes the time information arrives,
-  the other the time a choice can be revised.
+  recall helps below the first optimal instruction width. [DT138–143](structural-complexity/repricing.md)
+  separate the time information arrives from the time a choice
+  can be revised. [DT144](structural-complexity/preview.md#dt144--can-all-three-costs-be-forced-together)
+  asks whether the costs add to leading order.

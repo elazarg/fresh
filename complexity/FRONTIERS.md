@@ -3,16 +3,18 @@
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
 **Working priorities, 14 December 2026.** Start from the
-[general theorems](GENERAL.md). We now have classes defined from
-the ability to undo an update. Which aspects of the task set the cost
-of being right throughout a run? In a second direction, which measurements
-can be substituted when the reply also changes the device's hidden state?
+[general theorems](GENERAL.md). Can limited preview and infrequent
+revision force the same banks to pay both costs? When can a reversible
+machine certify progress while losing track of its current state?
+A separate open direction is to compare measurements that change the
+device's hidden state.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
-| [ER107](erasure/random-classes.md#er107--beyond-ordered-state-spaces) · What determines the simultaneous exponent? | On ordered automata with monotone idempotent letters and blanks, state changes price exact storage and answer changes price simultaneous storage. | Separate the number of observable changes along one run from the number of nested subsequence tests needed to describe the language. |
+| [DT144](structural-complexity/preview.md#dt144--can-all-three-costs-be-forced-together) · Do the costs of preview and revision add? | Two pairwise sums are sharp, and the three terms together give the right order. | Force high load at few revisions without spending the potential winners' reference budgets. |
+| [ER107](erasure/progress.md#what-remains-of-er107) · What determines the simultaneous exponent? | For block groups with bounded answer changes, a sketch that can abstain gives an upper bound by those changes. Letter idempotence suffices for equality. | ER110 closes such a gap for marked observations. Can the classifier detect equivalent ways to schedule observations from the task alone? |
 | [TM16](complexity-field-test/promise/seed-repetition.md) · Can false positives buy time? | With $O(N)$ public seeds and fixed width just after each address, even $N$ times any fixed power of $\ln N$ blocks fail. For one-sided error [TM13](complexity-field-test/promise/seed-lists.md) needs exponentially many blocks in $N$ at fixed width. | Can weak correlations be made useful on every adversarial table? First try the model with unrestricted workspace between checkpoints, then compare with streaming throughout. |
 | [TM32](complexity-field-test/promise/counter-deadline.md) · How many bits suffice at $q^3$ blocks? | At $q^\alpha$ with $2\le\alpha<3$ we have $(3-\alpha)\log_2 q+O_\alpha(1)$ bits. For $\alpha>3$ the leading cost is $\log_2\log_2 q$. At equality the upper bound is $O(\sqrt{\log q})$. | Can recursively allocated time depend on the probability of reaching each counter state? Track the cumulative loss in gain per level. |
 | [TM42–43](complexity-field-test/promise/measurement-kernels.md) · What must a measurement preserve across uses? | The attainable next-state laws characterize one-use substitution at each width. All small tests can agree while wider machines separate. | Can an analogous distance control repeated contact with a device whose hidden state changes with the chosen action? Compare [DT19](structural-complexity/private-coins.md). |
