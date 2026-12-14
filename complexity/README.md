@@ -12,8 +12,15 @@ Let nature learn something about the sampled algorithm before
 choosing the input. For parity with one query missing, one bit of
 mutual information can force certain failure. A binary message
 can force only about $75\%$ for large inputs. Across many runs
-the rates agree, but [computing the message](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message)
-can require many more tests than finding a failure.
+the rates agree. [Computing the message](structural-complexity/rate-probes.md)
+at exactly one bit per algorithm needs exponentially many tests
+per algorithm. Any fixed positive excess allows a bounded number.
+
+**[Do averages become cheaper if we can subtract?](galactic-hints/expectations.md)**
+Producing every parity-conditioned average of an $N$-entry table
+takes $\Theta(N\log N)$ nonnegative gates. The November Fourier
+preprint implies a faster signed circuit. A volume bound shows
+where cancellation must occur.
 
 **[How much comes from working online?](GENERAL.md#how-much-comes-from-working-online)**
 Give a reversible machine the whole input from the outset. With

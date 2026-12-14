@@ -1,5 +1,9 @@
 # Galactic hints
 
+**14 December follow-up.** [Parity-conditioned averages](expectations.md)
+separate signed arithmetic from genuine averaging, conditional on
+the Fourier upper bound. The path constraint is unconditional.
+
 1. The 4×4 permutation with a routing-versus-cut gap has coded rate exactly 11/24. The unresolved K₂,₃ tensor restriction question is a different instance. [Research note](followups/coding-price-set/README.md)
 
 2. The checked finite reductions transfer the cited preprints to a half logarithmic exponent for subset-zeta transforms and a strict seven-cycle bound. Both asymptotic claims depend on external theorems. [Research note](followups/zeta-transfer/README.md) · [AUDIT.md](followups/c7-ptolemy/AUDIT.md)

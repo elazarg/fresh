@@ -8,18 +8,18 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
-| [DT · Device replacement](#dt) | 155 | 1 exact, 141 proof, 13 ready | [Compare](LITERATURE.md#composition) |
+| [DT · Device replacement](#dt) | 158 | 1 exact, 144 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
-| [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
+| [RU · Update costs](#ru) | 19 | 15 proof, 4 ready | [Compare](LITERATURE.md#counting-and-representation) |
 | [ER · Reversible memory](#er) | 165 | 143 proof, 21 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
 ## Open questions
 
-- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT155](#dt155)
+- **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT158](#dt158)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
-- **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
+- **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19)
 - **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
@@ -183,8 +183,11 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="dt151"></a>DT151 | proof | [In every finite binary game the exact mutual information cost to raise optimal error from v to q is binary relative entropy.](structural-complexity/expectation.md#dt151--the-information-needed-to-change-the-error) | — | [DT152](#dt152) [DT153](#dt153) | [script](structural-complexity/check_expectation.py) |
 | <a name="dt152"></a>DT152 | proof | [A binary message selects between two tests on one sampled program. For parity on at least two bits it is strictly weaker than one bit of mutual information.](structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message) | [ER135](#er135) [DT151](#dt151) | [DT153](#dt153) | [script](structural-complexity/check_expectation.py) |
 | <a name="dt153"></a>DT153 | proof | [Pooling message bits across separate programs attains the information rate for a prescribed fraction of failures.](structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget) | [DT151](#dt151) [DT152](#dt152) | [DT154](#dt154) | [script](structural-complexity/check_expectation.py) |
-| <a name="dt154"></a>DT154 | proof | [At the optimal message rate, finding parity failures through final answers requires at least linearly many probes per tree in the worst case.](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message) | [DT153](#dt153) | [DT155](#dt155) | [script](structural-complexity/check_expectation.py) |
-| <a name="dt155"></a>DT155 | ready | [Do polynomially many probes per parity tree suffice at one message bit per tree?](structural-complexity/expectation.md#dt155--how-many-probes-make-the-rate-attainable) | [DT154](#dt154) | — | — |
+| <a name="dt154"></a>DT154 | proof | [At the optimal message rate, finding parity failures through final answers requires at least linearly many probes per tree in the worst case.](structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message) | [DT153](#dt153) | [DT156](#dt156) [DT157](#dt157) | [script](structural-complexity/check_expectation.py) |
+| <a name="dt155"></a>DT155 | proof | [At the exact information rate, encoding parity failures requires exponentially many probes per row.](structural-complexity/rate-probes.md#dt155--exact-rate-requires-exponentially-many-probes) | [DT156](#dt156) | [DT158](#dt158) | [script](structural-complexity/check_rate_probes.py) |
+| <a name="dt156"></a>DT156 | proof | [Optimal compression imposes simultaneous weight equalities before every adaptive probe, even with interleaving.](structural-complexity/rate-probes.md#dt156--what-optimal-compression-forces-at-every-probe) | [DT154](#dt154) | [DT155](#dt155) | [script](structural-complexity/check_rate_probes.py) |
+| <a name="dt157"></a>DT157 | proof | [A small excess message rate permits bounded probes per row, with a sharp inverse dependence and leading constant when the excess dominates the reciprocal input length.](structural-complexity/rate-probes.md#dt157--paying-a-little-extra-for-the-message) | [DT154](#dt154) | [DT158](#dt158) | [script](structural-complexity/check_rate_probes.py) |
+| <a name="dt158"></a>DT158 | ready | [At what message excess does the probe cost become exponential?](structural-complexity/rate-probes.md#dt158--how-small-a-saving-forces-exponential-work) | [DT155](#dt155) [DT157](#dt157) | — | — |
 
 ## TM
 
@@ -275,6 +278,9 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="ru14"></a>RU14 | proof | [In the membership-access model the required quantifier depth depends sharply on the fraction of unused names.](update-cost/oracle-numbering.md) | [RU6](#ru6) [RU7](#ru7) | — | [script](update-cost/check_local.py) |
 | <a name="ru15"></a>RU15 | ready | [Find the leading worst-case advice saving when a single probe per input tick is allowed.](update-cost/advice.md#what-remains) | [RU11](#ru11) [RU12](#ru12) | — | — |
 | <a name="ru16"></a>RU16 | ready | [Can cross-row probes ever strictly increase the probability of getting all bits right under equal separate budgets?](update-cost/local.md) | [RU12](#ru12) | — | — |
+| <a name="ru17"></a>RU17 | proof | [Averaging all parity-conditioned scores costs order N log N nonnegative gates. The signed problem is equivalent to a Walsh transform up to linear cost.](galactic-hints/expectations.md#ru17--averaging-versus-signed-arithmetic) | [RU18](#ru18) | [RU19](#ru19) | [script](galactic-hints/tests/check_expectations.py) |
+| <a name="ru18"></a>RU18 | proof | [A rescaled volume bound forces large canceling path contributions for almost every mask in any asymptotically faster circuit for conditional averages.](galactic-hints/expectations.md#ru18--where-cancellation-must-occur) | — | [RU17](#ru17) | [script](galactic-hints/tests/check_expectations.py) |
+| <a name="ru19"></a>RU19 | ready | [Can a speedup keep the mean sum of absolute path products bounded?](galactic-hints/expectations.md#ru19--how-widespread-must-cancellation-be) | [RU17](#ru17) | — | — |
 
 ## ER
 

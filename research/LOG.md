@@ -2479,3 +2479,22 @@ leading factor settled even at vanishing error.
 and repeat with `ER164`. The finite cases check the likelihood identity,
 adaptive transcript drifts, direction counting and reversible paths.
 They do not certify the asymptotic arguments.
+
+## 14 December 2026 · Exact compression and signed expectations
+
+**DT155–158.** [Probe complexity at the optimal rate](../complexity/structural-complexity/rate-probes.md)
+uses just constants and their single-edge modifications. An encoder
+at the information limit has to preserve a system of equalities on
+every local probe history. This rules out polynomial probes at the
+exact rate even for those simple algorithms. With fixed positive
+excess a random list suffices. The gap at very small excess is open.
+
+**RU17–19.** [Parity-conditioned averages](../complexity/galactic-hints/expectations.md)
+give a direct application of the November Fourier preprint and a
+separate unconditional path bound via the classical volume argument.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check DT155`
+and repeat with `RU17`. Tests cover finite conditional divergence
+charges, cube boundaries, edge switches, block code rates, basis
+vectors and path normalization. The asymptotic proofs await
+independent review.

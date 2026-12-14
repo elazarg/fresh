@@ -46,6 +46,15 @@ decision trees and the decoder must name inputs on which they fail.
 The hidden-coordinate lower bound is a proof draft. These comparisons
 do not establish priority.
 
+[DT155–157](structural-complexity/rate-probes.md) sharpen the
+probe comparison at the optimal message rate. The local condition
+is extracted by the chain rule for relative entropy, including
+visits to other rows between two probes of the same row. The
+cube estimate is a weak consequence of [Harper's vertex
+isoperimetry](https://www.hse.ru/data/2016/11/24/1113029206/Concentration%20inequalities.pdf#page=224)
+with a self-contained induction. The rates use free computation
+between experiments and allow a shared random list.
+
 ## Composition
 
 [DT111–113](structural-complexity/choice-budget.md) compare **all**
@@ -622,6 +631,19 @@ tests. Matching it needs only two archive labels near the threshold.
 [Wang, Cao, Li and Gao, 27 Nov 2026](https://arxiv.org/pdf/2611.37796#page=21) give $m-1+1/(4(m-2))$ for a unit odd cycle. At $m=7$ this is $121/20$, below the [local conditional upper bound](galactic-hints/followups/c7-ptolemy/c7_ptolemy_bound.md) of $49/8-2^{-17}$. The [8 December review](../sources/public-results-2026-12-08.md#graph-tensors--a-closed-numerical-target-and-an-open-conversion-problem) already caught this. The [finite audit](galactic-hints/followups/c7-ptolemy/AUDIT.md) concerns the rational certificate and explicitly leaves external premises unaudited.
 
 For a more recent comparison see [Bronder, 6 Dec 2026](https://arxiv.org/abs/2612.10117). A four-point metric inequality on the Petersen graph and its conditional tensor consequence are distinct claims. For the [five-site conversion question](galactic-hints/followups/price-geometry-six-points/README.md), controlling a ratio on the **same** prices is stronger than optimizing the numerator and denominator separately. An exact rank formula for either graph alone does not give that ratio.
+
+[Conditional expectations](galactic-hints/expectations.md) use
+[OpenAI's Fourier theorem](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/intro.tex)
+over the reals. RU17's signed exponent is an immediate transfer,
+conditional on the preprint. RU18 uses the classical
+[Morgenstern argument](https://www.cs.tau.ac.il/~shpilka/publications/SY10.pdf#page=49)
+after normalizing each node by its largest incoming path product.
+The question about total absolute path products differs from
+restricting unitary gates as in [Ailon](https://cjtcs.cs.uchicago.edu/articles/2013/12/contents.html).
+See the [earlier survey](galactic-hints/NOTES.md) for the tensor,
+counting and multiplication results and [the release history](https://github.com/openai/math/blob/main/history.md)
+for the December extensions. Results outside this repository were
+checked at the level of statements and models.
 
 ## How to update this comparison
 

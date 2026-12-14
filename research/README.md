@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**How much work can optimal compression require?** [DT155–157](../complexity/structural-complexity/rate-probes.md)
+give an exponential lower bound and a sharp regime just above the
+optimal message rate. [RU17–18](../complexity/galactic-hints/expectations.md)
+test what subtraction buys when the requested outputs are averages.
+
 **What does the order of quantifiers cost?** [DT151–154](../complexity/structural-complexity/expectation.md)
 compare mutual information, message bits and the probes needed to
 compute a message about a randomized algorithm. [ER163–164](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads)
@@ -545,7 +550,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT152 | proof | ER135,DT151 | [A binary message selects between two tests on one sampled program. For parity on at least two bits it is strictly weaker than one bit of mutual information.](../complexity/structural-complexity/expectation.md#dt152--a-bit-of-information-and-a-binary-message) | expectation |
 | DT153 | proof | DT151,DT152 | [Pooling message bits across separate programs attains the information rate for a prescribed fraction of failures.](../complexity/structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget) | expectation |
 | DT154 | proof | DT153 | [At the optimal message rate, finding parity failures through final answers requires at least linearly many probes per tree in the worst case.](../complexity/structural-complexity/expectation.md#dt154--the-cost-of-computing-the-message) | expectation |
-| DT155 | ready | DT154 | [Do polynomially many probes per parity tree suffice at one message bit per tree?](../complexity/structural-complexity/expectation.md#dt155--how-many-probes-make-the-rate-attainable) | - |
+| DT155 | proof | DT156 | [At the exact information rate, encoding parity failures requires exponentially many probes per row.](../complexity/structural-complexity/rate-probes.md#dt155--exact-rate-requires-exponentially-many-probes) | rate_probes |
+| DT156 | proof | DT154 | [Optimal compression imposes simultaneous weight equalities before every adaptive probe, even with interleaving.](../complexity/structural-complexity/rate-probes.md#dt156--what-optimal-compression-forces-at-every-probe) | rate_probes |
+| DT157 | proof | DT154 | [A small excess message rate permits bounded probes per row, with a sharp inverse dependence and leading constant when the excess dominates the reciprocal input length.](../complexity/structural-complexity/rate-probes.md#dt157--paying-a-little-extra-for-the-message) | rate_probes |
+| DT158 | ready | DT155,DT157 | [At what message excess does the probe cost become exponential?](../complexity/structural-complexity/rate-probes.md#dt158--how-small-a-saving-forces-exponential-work) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -571,6 +579,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | RU14 | proof | RU6,RU7 | [In the membership-access model the required quantifier depth depends sharply on the fraction of unused names.](../complexity/update-cost/oracle-numbering.md) | local |
 | RU15 | ready | RU11,RU12 | [Find the leading worst-case advice saving when a single probe per input tick is allowed.](../complexity/update-cost/advice.md#what-remains) | - |
 | RU16 | ready | RU12 | [Can cross-row probes ever strictly increase the probability of getting all bits right under equal separate budgets?](../complexity/update-cost/local.md) | - |
+| RU17 | proof | RU18 | [Averaging all parity-conditioned scores costs order N log N nonnegative gates. The signed problem is equivalent to a Walsh transform up to linear cost.](../complexity/galactic-hints/expectations.md#ru17--averaging-versus-signed-arithmetic) | means |
+| RU18 | proof | - | [A rescaled volume bound forces large canceling path contributions for almost every mask in any asymptotically faster circuit for conditional averages.](../complexity/galactic-hints/expectations.md#ru18--where-cancellation-must-occur) | means |
+| RU19 | ready | RU17 | [Can a speedup keep the mean sum of absolute path products bounded?](../complexity/galactic-hints/expectations.md#ru19--how-widespread-must-cancellation-be) | - |
 | ER1 | proof | - | [Counting copies of residuals gives all minimum state counts under local erasure caps.](../complexity/erasure/README.md#counting-copies) | erasure |
 | ER2 | proof | ER1 | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](../complexity/erasure/README.md#an-entropy-formula) | erasure |
 | ER3 | proof | ER1 | [Interval inequalities characterize all memory and erasure rates for joint copies.](../complexity/erasure/README.md#the-schedule-theorem) | erasure |

@@ -96,6 +96,8 @@ CHECKS = {
     "offline_returns": "complexity/erasure/check_offline_returns.py",
     "scarce_preview": "complexity/structural-complexity/check_scarce_preview.py",
     "expectation": "complexity/structural-complexity/check_expectation.py",
+    "rate_probes": "complexity/structural-complexity/check_rate_probes.py",
+    "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",
     "terminal": "complexity/erasure/check_terminal.py",

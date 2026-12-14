@@ -322,9 +322,15 @@ when finding one without that budget is easy.
 
 ## DT155 · How many probes make the rate attainable?
 
+**Resolved up to a factor of order $\sqrt n$.** [The probe bound](rate-probes.md)
+is exponential at the exact rate. Any fixed positive rate excess
+allows a bounded number of probes independent of input size.
+
+The original question follows.
+
 For parity and $q=1$, can the encoder achieve one bit per tree
 asymptotically with polynomially many probes per tree, uniformly
-over all tuples of depth-$(n-1)$ trees? The gap is linear versus
+over all tuples of depth-$(n-1)$ trees? The initial gap was linear versus
 exponential in $n$. A distribution supported on the particular
 hidden-coordinate trees in DT154 may be easier. Discovering one
 global pairing does not handle trees that omit a different coordinate

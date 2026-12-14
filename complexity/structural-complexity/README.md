@@ -6,7 +6,7 @@ A device has a hidden input, a menu of questions and a label determined by that 
 
 Start with [the loop](composition.md) or [when a continuation acts as a test](continuations.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
 
-**Who gets to see the coins?** [DT151–155](expectation.md)
+**Who gets to see the coins?** [DT151–154](expectation.md) and [DT155–158](rate-probes.md)
 compare three costs of choosing a test after randomization. How much
 does the test reveal about the sampled program? How many bits name
 the test? How many probes does it take to decide which test to name?

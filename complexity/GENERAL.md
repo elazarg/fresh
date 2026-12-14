@@ -25,10 +25,20 @@ the algorithm's distribution but independently of the draw.
   replay](erasure/reuse.md) guarantee. Here the overlap of errors
   on different tests matters.
 * Across separate programs, [DT153–154](structural-complexity/expectation.md#dt153--when-many-messages-can-share-a-budget)
-  recover the information rate by sharing a message. If the encoder
-  must find out what to send by testing the programs, even queries
-  that return a wrong answer half the time can require a linear
-  number of probes per program at that rate.
+  recover the information rate by sharing a message. [DT155–157](structural-complexity/rate-probes.md)
+  show how hard it can be to **compute** that message. When the
+  encoder observes only final answers, parity needs at least order
+  $2^n/\sqrt n$ probes per program at one bit per program. Any
+  fixed excess $\epsilon>0$ permits $O(1/\epsilon)$ for small
+  $\epsilon$. The block length tends to infinity before $n$ grows.
+
+A second question is how much it costs to compute expectations
+themselves. [RU17–18](galactic-hints/expectations.md) turn the
+family of all parity-conditioned averages into a Walsh transform.
+For a real score table of size $N$, an algorithm beating
+$\Theta(N\log N)$ gates must use cancellation on almost every
+mask. The speedup itself follows conditionally from the OpenAI
+Fourier preprint.
 
 ## How much comes from working online?
 

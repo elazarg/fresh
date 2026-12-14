@@ -63,6 +63,7 @@ py 60  programs/cofixed-points/inventory_check.py --check
 echo "complexity"
 py 30  complexity/index_results.py --check
 py 60  complexity/galactic-hints/tests/test_crossing_identity.py
+py 60  complexity/galactic-hints/tests/check_expectations.py
 py 60  complexity/galactic-hints/experiments/amplification.py
 py 60  complexity/galactic-hints/experiments/crack.py
 py 60  complexity/galactic-hints/experiments/survey_probes.py
@@ -244,6 +245,7 @@ py 60  complexity/erasure/check_three_runs.py
 py 60  complexity/erasure/check_offline_returns.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
+py 60  complexity/structural-complexity/check_rate_probes.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py
