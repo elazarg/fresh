@@ -1,5 +1,18 @@
 # Mathematical search notes
 
+## 14 December 2026 · How much history must the controls share?
+
+[Five buttons on four states](complexity/foundations/coalitions.md)
+can expose a replacement invisible to every four-button experiment.
+The sharp bound drops when each control commutes with its own
+time reverse. [An experiment with hidden resets](complexity/foundations/coalitions.md#fc28--recognizing-a-history-that-survived)
+gives the best achievable exponential rate for reliable detection.
+
+[Learning the registers](complexity/foundations/noisy-registers.md)
+separates exact factorization of a damaged table from recovery of
+the original split. With unknown linear coordinates a quadratic
+system finds switch pairs from random allowed moves.
+
 ## 14 December 2026 · What can a reference expose?
 
 [The cross-subject map](complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)

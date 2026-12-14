@@ -2,6 +2,10 @@
 
 [Theory and scope](README.md) · [Register symmetries](shears.md) · [Finite checks](check_class_readers.py)
 
+[How many buttons?](coalitions.md) starts the device in equilibrium
+and asks how many **different** controls are needed to uncover a
+change, even with unlimited calls to each.
+
 A machine makes random moves. After each move we see its position
 up to conjugacy. Two versions can produce the same observation laws
 at **every** time horizon, even jointly, even for strictly positive

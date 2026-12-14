@@ -60,6 +60,36 @@ are what partial controls and multiple devices do to the observable
 equivalence, and why a two-dimensional center changes the rational
 case. See the [cross-project guide](foundations/README.md#connections-to-the-rest-of-the-workspace).
 
+### Incomplete tables and shared controls
+
+[Hellmuth et al.](https://arxiv.org/abs/1705.03823) develop local
+approaches to strong product graph factorization motivated by
+approximate products. [FC21](foundations/noisy-registers.md) keeps
+a known transitive group action and measures errors on whole moves
+at multiple deadlines. The guarantee is coarsening of the true
+coordinates for every close rival. The two margins test different
+failures, mixing registers and splitting a register.
+
+For the sample model compare [Painsky, Rosset and Feder](https://arxiv.org/abs/1809.05815)
+on linear independent component analysis over finite fields.
+[FC22–23](foundations/noisy-registers.md#fc22--sharp-separation-and-learning-from-positive-examples)
+target exact recovery of independent two-dimensional blocks with
+three possible values per block. The distributional distance,
+the number of samples and the cost of decoding are distinct issues.
+
+[Kiefer, Theorem 2.3](https://arxiv.org/pdf/2009.01217#page=4)
+gives the classical short distinguishing word bound for weighted
+automata. [FC24](foundations/coalitions.md) centers the representation
+first. The issues for review are sharpness in **distinct labels**
+with positive stochastic kernels, and the smaller bound from
+recovering Gram matrices under adjoint access or normality. The
+clock experiments [BS4](../time/blind-sampling/sharing.md) and
+[BS9](../time/blind-sampling/contrast.md) already have arbitrary
+authorization rules and a signal suppressed by resets. FC26–28
+use active interventions, allow adaptive testing and charge the
+calls required for constant distinguishability with hidden resets.
+These comparisons leave priority open.
+
 ## Local transport and an untouched record
 
 The [notebook experiment](what-is-returned.md) asks how to tell

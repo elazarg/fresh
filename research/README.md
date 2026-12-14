@@ -4,10 +4,15 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**How much of a shared past has to survive?** [FC24–28 and FC32](../complexity/foundations/coalitions.md)
+bound the number of distinct controls needed to expose a replacement
+and the price of hidden resets. [FC21–23](../complexity/foundations/noisy-registers.md)
+recover registers from incomplete lists and random examples.
+FC29–31 keep the limits of these tests open.
+
 **What can a fixed reference expose?** [FC14–20](../complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
 link the register question to class-observed walks, time reversal,
-invisible flips, word equations and gauge groups. FC21 keeps the
-robustness part of FC14 open.
+invisible flips, word equations and gauge groups.
 
 **Which parts of a computation can we infer?** [Four experimental
 approaches](../complexity/foundations/README.md) compare the smallest
@@ -809,7 +814,18 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC18 | proof | FC17,FC11 | [Adding the readings after one preannounced flip makes the best success probability of a shallow shift exponentially small in circumference divided by depth.](../complexity/foundations/pair-dials.md#one-fixed-address-changes-the-cost-of-transport) | fc_pair_dials |
 | FC19 | proof | FC4 | [With partial control of a class-observed walk, the uncontrolled quotient dimension determines the sharp call horizon for distinguishing device menus.](../complexity/foundations/class-readers.md#exact-equivalence-and-the-price-of-a-missing-direction) | fc_class_readers |
 | FC20 | proof | FC19 | [Two positive rational walks with identical histories at every horizon, unrelated by any relabelling, can be distinguished by adding a shared reference call.](../complexity/foundations/class-readers.md#rational-ambiguity-beyond-any-relabelling) | fc_class_readers |
-| FC21 | ready | FC3,FC6,FC14 | [How robustly can independent splits be inferred under noisy observations and incomplete deadline tables?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
+| FC21 | proof | FC3,FC6,FC14 | [Local margins certify recovery of the finest parallel split from corrupted deadline tables on a known transitive action.](../complexity/foundations/noisy-registers.md#fc21--stability-for-transitive-permutation-actions) | fc_noisy_registers |
+| FC22 | proof | FC21 | [Hidden switch pairs have minimum total variation separation 1/9. A linear number of allowed examples suffices and is necessary even with a fixed fraction of replacements below 1/18.](../complexity/foundations/noisy-registers.md#fc22--sharp-separation-and-learning-from-positive-examples) | fc_noisy_registers |
+| FC23 | proof | FC22 | [Quadratic relations recover hidden switch pairs in polynomial time from a quadratic number of clean examples.](../complexity/foundations/noisy-registers.md#fc23--polynomial-time-with-clean-samples) | fc_noisy_registers |
+| FC24 | proof | FC4,FC20 | [At equilibrium a minimal distinguishing set of controls on n hidden states has at most 2n−3 labels. Positive rational menus attain the bound.](../complexity/foundations/coalitions.md#fc24--the-directed-bound) | fc_coalitions |
+| FC25 | proof | FC24 | [Individual normality or reverse access lowers the sharp bound to n−1 controls. Simple positive spectra alone still allow 2n−3.](../complexity/foundations/coalitions.md#fc25--what-access-to-the-reverse-buys) | fc_coalitions |
+| FC26 | proof | FC25 | [Every upward-closed family excluding the empty set occurs as the sets distinguishing two positive rational symmetric menus through one lamp.](../complexity/foundations/coalitions.md#fc26--which-sets-can-detect-a-change) | fc_coalitions |
+| FC27 | proof | FC24 | [If every smaller set passes, the probability of k consecutive calls without a reset bounds adaptive transcript distance. The bound is sharp at k calls.](../complexity/foundations/coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure) | fc_coalitions |
+| FC28 | proof | FC27 | [With hidden resets and one binary lamp, the least calls needed for constant advantage among pairs requiring k buttons has exponential rate reciprocal to the survival probability.](../complexity/foundations/coalitions.md#fc28--recognizing-a-history-that-survived) | fc_coalitions |
+| FC29 | ready | FC22,FC23 | [Can polynomial time recover hidden pairs with a fixed fraction of corruptions, or from linearly many clean samples?](../complexity/foundations/noisy-registers.md#what-is-the-cost-of-finding-the-split) | - |
+| FC30 | ready | FC28,FC32 | [Can a binary lamp attain the call cost of visible reset flags within a constant factor?](../complexity/foundations/coalitions.md#what-remains-after-the-exponential-rate) | - |
+| FC31 | ready | FC21 | [When only noisy lamp histories are available, what assumptions allow robust inference of the action and its independent parts?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
+| FC32 | proof | FC28 | [With free preparations and readings, rare starts reduce the overhead above the exponential call bound to at most an iterated logarithm.](../complexity/foundations/coalitions.md#fc32--when-fresh-preparations-cost-nothing) | fc_coalitions |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

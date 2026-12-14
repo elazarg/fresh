@@ -2629,3 +2629,43 @@ give three transfers.
 Run `.venv/bin/python -B research/track.py --check FC`. The explorer
 now carries the eight outside source notes used in the proofs and
 comparisons. The cross-subject proofs await independent review.
+
+## 14 December 2026 · Tests on a common state and damaged tables
+
+**FC21–23.** [Recovery under errors](../complexity/foundations/noisy-registers.md)
+settles the known-action part of FC21. The error certificate uses
+separate margins for off-diagonal maps and internal cuts. Removing
+one move can make the observed table indecomposable. For the paired
+switches, sign averages recover the intended planes with linearly
+many examples. Fitting their quadratic relations gives polynomial
+time with quadratically many clean samples. FC29 and FC31 separate
+decoding cost from the problem of inferring the action itself.
+
+**FC24–26.** [Shared controls](../complexity/foundations/coalitions.md)
+continue the two-device experiment and BS4. The general bound uses
+classical linear equivalence after centering. Adjoint access reduces
+the number of labels needed by allowing all word inner products
+to be tested. Individual normality suffices by simultaneous polynomial
+interpolation across the two versions of a button. Simple positive
+spectra alone fail. The checks close ordinary transcript spans for
+the examples and every one of 167 four-label access rules.
+
+**FC27–28.** BS9 suggested conditioning on the loss of shared
+history. The parity experiment gives exact one-pass distance. Its
+elementary averaging estimate loses a factor in the exponent.
+A different pair, with two copies of a cycle, makes a successful
+history rare even under resets. Counting that event and abandoning
+failed attempts early gives the matching exponential rate. FC30
+retains a factor of the number of buttons when charging for fresh
+starts too.
+
+**FC32.** Counting only presses allows rejection sampling on the
+initial reading. This observation changed the open gap for FC30.
+With free starts and initial readings, sparse checkpoints reduce
+the extra factor to at most an iterated logarithm. The finite
+checks use direct forward probabilities for both preparations.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check FC`.
+The checks include 65,024 product comparisons, all 2,520 four-bit
+sample laws and direct probability propagation through 64-button
+cycle tests. The proofs await independent review.

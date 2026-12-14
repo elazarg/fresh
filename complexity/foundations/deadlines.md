@@ -5,6 +5,8 @@
 **Follow-up.** [The full ambiguity test](shears.md) characterizes
 the nonabelian case too. Which central periods can be used depends
 on the stabilizer of a reference state in each register.
+[Learning the registers](noisy-registers.md) gives a quantitative
+tolerance for table errors and two decoders from allowed examples.
 
 Suppose we are given a complete table of which transformations
 a machine can perform by each deadline. The transformations act on

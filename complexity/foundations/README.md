@@ -20,7 +20,7 @@ physical computation is open to criticism. No claim of priority.
 ## Connections to the rest of the workspace
 
 A change can preserve every observation of an isolated device and
-still be exposed by the operations of a neighbor. Three earlier
+still be exposed by the operations of a neighbor. Four earlier
 experiments let us turn that statement into different predictions.
 In each case it matters whether the proposed replacement works
 **in the presence of a fixed reference**.
@@ -30,12 +30,32 @@ In each case it matters whether the proposed replacement works
 | [Invisible flips](../../observation/invisible-flips/invisible_flips.md) and [cyclic time reversal](../../time/cyclic-time-reversal/arrow.md) | The same list of pair counts controls both a spatial ambiguity and the signal of a time-direction experiment. | [Pair dials](pair-dials.md) show that one calibrated step reveals a hidden bias for any marking not fixed by a two-step shift. One fixed test address makes reversible return cost linear depth. |
 | [Gauge groups](../../geometry-physics/gauge-orders/NOTES.md) and [word-equation counts](../../algebra/word-equation-counts/NOTES.md) | Changing register coordinates is possible exactly when moves of one factor can add a central period to another, respecting the reference state. | [Nonabelian registers](shears.md) settles exact ambiguity. The older examples can agree on the numbers of decompositions for every number of copies and disagree on word equations or surface motions. |
 | [Conjugacy-class walks](../../observation/conjugacy-class-walks/NOTES.md) on those same gauge groups | A return to horizontal zero lets an observer compare the relative phases of two random devices. | [Two calls](class-readers.md) can expose a replacement that passes every test with either component alone, even when no relabelling identifies their laws. |
+| [Clocks sharing observations](../../time/blind-sampling/sharing.md) and [loss of contrast](../../time/blind-sampling/contrast.md) | Participants can learn something together that no smaller group can learn, and a reset can erase their common evidence. | [Shared controls](coalitions.md) classify how many distinct buttons may be necessary and find the exponential cost of an unobserved reset. |
 
 The links have limits. An intervention that stabilizes a point
 of a permutation action, a marked physical site, and a second
 stochastic device supply different kinds of reference. The proofs
 use different mechanisms. The common design question is which
 additional operation would invalidate a proposed equivalence.
+
+## Can we test a replacement one neighbor at a time?
+
+With four hidden states, **five buttons can be necessary**. One
+button changes, but every experiment missing any one button gives
+exactly the same law in the two versions. Even an unlimited number
+of calls and readings cannot help. Under detailed balance, three
+buttons suffice on the same number of states. [FC24–25](coalitions.md)
+derive the sharp bounds from the space of predictions and explain
+why the ability to reverse a statistical test matters.
+
+There is a second cost. If $k$ buttons are required and every
+press independently resets the machine with probability $1-p$,
+an uninterrupted sequence of at least $k$ presses must occur.
+[FC27–28](coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
+show that even when the resets are invisible, the best achievable
+exponential rate for the number of presses is exactly $1/p$.
+The detector watches for a long stretch of light. A false alarm
+requires a fresh state to keep passing the prescribed sequence.
 
 ## An experiment with four switches
 
@@ -98,6 +118,14 @@ the group, ambiguity occurs exactly when some nonidentity move
 can be added to **every** feasible move at every positive deadline
 without changing feasibility. More parallel freedom can erase
 evidence of which parts were originally wired together.
+
+[What if the tables are incomplete?](noisy-registers.md) Removing
+a single row can destroy every exact split. Nevertheless on the
+paired switches a fixed percentage of arbitrary errors is correctable.
+With random allowed moves in unknown linear coordinates, even the
+number of examples needed to recover the pairs is only linear.
+The polynomial-time method so far uses quadratically many clean
+examples.
 
 ## The proposed description
 
@@ -214,11 +242,17 @@ The two forms of evidence should be recorded separately.
   ambiguity test for arbitrary transitive actions. Can we count
   all the splits when one register's correction affects another
   correction?
-* **Can we recognize robust parts?** The exact split test is brittle.
-  Under a specified noisy preparation and finite observation horizon,
-  can nearly independent local controls require a large joint register
-  in every accurate model? An answer needs to state how errors
-  accumulate under further use.
+* **What if the actions themselves are uncertain?** [FC21](noisy-registers.md)
+  assumes the move group and its action are known. Given only noisy
+  lamp histories and a state bound, under what separation and
+  preparation assumptions can we recover an action whose predictions
+  remain accurate after further uses? Can every accurate model then
+  require a large joint register even for nearly independent controls?
+* **What does a reset flag buy?** [FC28](coalitions.md#what-remains-after-the-exponential-rate)
+  leaves a factor equal to the number of required buttons if we
+  charge for fresh preparations too. [FC32](coalitions.md#fc32--when-fresh-preparations-cost-nothing)
+  reduces that factor to an iterated logarithm with free preparations.
+  Can the tester recognize the start of a useful history cheaply?
 * **Does visible motion survive less regular geometry?** [The transport
   proof](transport.md#what-the-proof-leaves-open) uses two aligned arcs.
   Try independent permutations of both other arcs, or tolerate a fixed
@@ -232,7 +266,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the nine check scripts plus registered prerequisites.
+This runs the eleven check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

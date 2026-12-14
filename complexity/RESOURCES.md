@@ -9,6 +9,31 @@ and scope limits across the experiments in this guide.
 separates the number of predictive states, their decomposition and
 the cost of observing change. Each matters for a different use.
 
+## How much common history do the controls need?
+
+Give the tester every subset of up to $k-1$ buttons, with arbitrary
+time, memory and readings on each subset. There are [machines on
+which that buys no evidence at all](foundations/coalitions.md#fc26--which-sets-can-detect-a-change).
+On one state shared by all $k$, a single pass can suffice.
+
+The set of useful collections contains more information than its
+minimum size. To combine two laboratories with shared access, take
+the **union of their available controls** and test membership in
+that family. Any upward-closed family excluding the empty set is
+possible. Two laboratories of equal size and equal individual
+power may therefore have different value to the same partner.
+With independent new preparations at the boundary their records
+can instead be simulated by separate experiments. This is why
+the [duration of the shared history](foundations/coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
+is itself a resource.
+
+A preparation has a price too. [FC32](foundations/coalitions.md#fc32--when-fresh-preparations-cost-nothing)
+spends exponentially many fresh starts to find a rare lit state
+without pressing a button. A sparse sequence of checkpoints then
+lets the tester abandon most trials quickly. This improves the
+upper bound on presses when initial readings and fresh starts
+are free. The optimal tradeoff remains open.
+
 ## What does returning a resource mean?
 
 [The notebook experiment](what-is-returned.md) asks what a

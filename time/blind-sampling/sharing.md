@@ -133,4 +133,10 @@ access rule, with no three-read signal? A bound that relates contrast
 to a minimum jump rate would quantify how much signal this form of
 hiding costs.
 
+[An active version](../../complexity/foundations/coalitions.md)
+replaces each clock by a control on the same hidden state.
+Arbitrary authorization rules survive this change. The number
+of controls required and the effect of a hidden reset admit
+separate bounds.
+
 [Checks](check.py) · [Overview](README.md)

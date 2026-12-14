@@ -121,6 +121,12 @@ over orthogonal coordinates inside each sign eigenspace and then
 recovering the simple integer entries. The search does not prove
 optimality.
 
+[Hidden resets under active control](../../complexity/foundations/coalitions.md#fc27--how-much-of-a-long-test-survives-random-erasure)
+uses the factorization at a reset for adaptive experiments with
+a discrete survival probability. There the test can stop early
+and start over. The question is how many calls it takes to turn
+a small difference into a reliable distinction.
+
 ## BS5 · What remains
 
 Even at a small floor the two bounds differ greatly. What is the best

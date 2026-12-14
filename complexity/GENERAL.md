@@ -20,6 +20,23 @@ the nonabelian case. It depends on how the group acts on the states.
 comparison of random devices requires when only the current
 conjugacy class is visible.
 
+[FC21–23](foundations/noisy-registers.md) quantify stability
+of these splits when the action is known. Local tests on factors
+and pairs of factors exclude every nearby rival except a grouping
+of the true registers. On hidden pairs of switches the sharp
+distributional error radius is $1/18$ in total variation.
+
+[FC24–28](foundations/coalitions.md) bound the number of controls
+needed to distinguish stationary menus with a single binary lamp.
+For $n$ states the sharp bound $2n-3$ falls to $n-1$ when each
+button commutes with its own stationary reverse. Even equal-sized
+sets can have entirely different power together. With per-call
+survival $p$, constant advantage when $k$ controls are necessary
+costs at least order $p^{-k}$ calls. Some pairs achieve it within
+a factor of order $k$ even with hidden resets. [FC32](foundations/coalitions.md#fc32--when-fresh-preparations-cost-nothing)
+reduces the factor to an iterated logarithm with free preparation
+and observation.
+
 [Computational parts](foundations/README.md) gives tests for separate
 updates in a smallest simulation, an exact reading threshold for
 distinguishing mixtures of controls and a classification of exact

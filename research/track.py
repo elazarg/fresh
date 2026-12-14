@@ -111,6 +111,8 @@ CHECKS = {
     "fc_shears": "complexity/foundations/check_shears.py",
     "fc_pair_dials": "complexity/foundations/check_pair_dials.py",
     "fc_class_readers": "complexity/foundations/check_class_readers.py",
+    "fc_noisy_registers": "complexity/foundations/check_noisy_registers.py",
+    "fc_coalitions": "complexity/foundations/check_coalitions.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

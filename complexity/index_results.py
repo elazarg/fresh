@@ -123,6 +123,7 @@ def validate_guides(content):
                  "foundations/audit.md", "foundations/future.md", "foundations/transport.md",
                  "foundations/deadlines.md",
                  "foundations/shears.md", "foundations/pair-dials.md", "foundations/class-readers.md",
+                 "foundations/noisy-registers.md", "foundations/coalitions.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()
@@ -153,6 +154,7 @@ def explorer(output, items, folders):
     for name in ("algebra/word-equation-counts/NOTES.md", "geometry-physics/gauge-orders/NOTES.md",
                  "observation/invisible-flips/invisible_flips.md", "observation/conjugacy-class-walks/NOTES.md",
                  "programs/cofixed-points/duals.md", "programs/test-set-principles/NOTES.md",
+                 "time/blind-sampling/sharing.md", "time/blind-sampling/contrast.md",
                  "time/blind-sampling/README.md", "time/cyclic-time-reversal/arrow.md"):
         notes["../" + name] = (ROOT / name).read_text()
     for filename in ("jumps.html", "two-times.html", "observation-times.html", "return-width.html", "critical-curve.html", "curve-lower.json", "curve-upper.json"):

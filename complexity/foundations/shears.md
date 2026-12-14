@@ -183,7 +183,8 @@ This is an application of central changes of coordinates to the
 deadline and stabilizer conditions, related to the group factorization
 literature discussed in [FC13](deadlines.md#scope-and-comparison).
 It solves exact uniqueness given one fully refined split. It gives
-no fast method for finding that first split or estimating it under
-errors. The count assumes periods vanish in the indicated quotients.
+no fast method for finding that first split. [FC21–23](noisy-registers.md)
+give a tolerance for errors on a known action and algorithms for
+hidden switch pairs. The count assumes periods vanish in the indicated quotients.
 Free binary translations illustrate why the distinction matters,
 since simultaneous corrections there can feed back into one another.
