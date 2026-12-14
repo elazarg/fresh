@@ -2415,3 +2415,26 @@ at this threshold uses an exhaustive lemma over 73,920 cases.
 and repeat for `ER153` and `ER154`. The finite tests include rational
 optimization certificates and injectivity checks on small machines.
 The general proofs await independent review.
+
+## 14 December 2026 · Changing machines on total functions
+
+**TM44–46.** [Identical partition tables](../complexity/complexity-field-test/total-cuts.md)
+can hide linear randomized space. Scheduled erasure changes the feasible
+profiles even where peak memory agrees.
+
+**TM47–53.** [Half the symmetrized rank](../complexity/complexity-field-test/three-blocks.md)
+governs both communication and memory on a three-block family.
+[One extra visit](../complexity/complexity-field-test/extra-visit.md)
+can save an exponential factor on another total task.
+
+**TM54–57.** [Direct powers](../complexity/complexity-field-test/group-powers.md)
+give a communication lower bound of order square root of the number
+of coordinates for three-party products in every nonabelian finite
+group. The weighted approximation method itself stops at this scale.
+The comparison with Gowers and Viola concerns their 2022 Theorem 7.
+Independent review and a full priority search are outstanding.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check TM56`
+and repeat with `TM46`, `TM49`, `TM50` and `TM53`. The checks exercise
+finite instances and identities, including noncentral shifts in
+the square of the symmetric group on three letters.

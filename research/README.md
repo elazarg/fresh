@@ -4,6 +4,12 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What survives a change of machine on total inputs?**
+[TM44–46](../complexity/complexity-field-test/total-cuts.md) compare
+entire partition tables. [TM47–53](../complexity/complexity-field-test/three-blocks.md)
+compare interaction with revisiting input. [TM54–57](../complexity/complexity-field-test/group-powers.md)
+turn a communication budget into a bound on approximate degree.
+
 **Which results survive a change of algorithm?** [The general guide](../complexity/GENERAL.md)
 separates theorems about finite state updates, observation restrictions,
 and substitution in arbitrary continuations. [ER91–98](../complexity/erasure/hidden-histories.md)
@@ -358,6 +364,20 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM41 | proof | TM40,TM38 | [Two separations of the measurement table give a coin comparison for all width schedules and transfer the polynomial deadline law under a bounded ratio.](../complexity/complexity-field-test/promise/observation-value.md#tm41--a-comparison-valid-at-all-widths) | observation_value |
 | TM42 | proof | TM39 | [The directed distance between attainable next-state laws equals the worst loss in any one-use continuation with a bounded message and composes under repeated use.](../complexity/complexity-field-test/promise/measurement-kernels.md#tm42--the-set-of-possible-next-state-laws) | observation_value |
 | TM43 | proof | TM42,TM41 | [Agreement for every width-k machine at every horizon and on the entire event separation curve can miss a constant versus vanishing bias gap at larger widths.](../complexity/complexity-field-test/promise/measurement-kernels.md#tm43--all-small-consumers-can-agree-while-larger-ones-separate) | observation_value |
+| TM44 | proof | - | [For any fixed number of cuts, all local tables of two total tasks can be isomorphic while randomized memory differs by a linear amount.](../complexity/complexity-field-test/total-cuts.md#tm44--hide-a-computation-from-every-small-partition) | total_cuts |
+| TM45 | proof | TM44 | [Any nontrivial monotone family of marked partitions can detect the memory separation on total inputs.](../complexity/complexity-field-test/total-cuts.md#tm45--prescribing-which-partitions-detect-the-cost) | total_cuts |
+| TM46 | proof | TM45 | [A backward capacity calculation and sums of bits determine checkpoint feasibility with scheduled erasure up to additive overhead.](../complexity/complexity-field-test/total-cuts.md#tm46--what-survives-when-overwriting-is-allowed) | total_cuts |
+| TM47 | proof | - | [Half the rank of the symmetrization suffices up to constant bits for a three-party bilinear task.](../complexity/complexity-field-test/three-blocks.md#tm47--the-part-of-a-bilinear-form-that-three-parties-must-communicate) | three_blocks |
+| TM48 | proof | TM47 | [Even with interaction the same rank cost is necessary under a pairwise independent input law.](../complexity/complexity-field-test/three-blocks.md#tm48--a-lower-bound-even-with-interaction) | three_blocks |
+| TM49 | proof | TM48 | [On any fixed itinerary, reversible memory divides the rank cost by the number of changes of block.](../complexity/complexity-field-test/three-blocks.md#tm49--reversible-reuse-on-any-itinerary) | three_blocks |
+| TM50 | proof | TM48 | [The rank law can hold on binary streams with isomorphic single-cut tables and a constant-space comparison task.](../complexity/complexity-field-test/three-blocks.md#tm50--a-binary-stream-with-identical-cut-tables) | three_blocks |
+| TM51 | ready | TM49,TM53 | [For which groups does interactive communication predict one-scan reversible memory up to constant factors?](../complexity/complexity-field-test/three-blocks.md#tm51--which-local-tests-have-to-agree-across-cuts) | - |
+| TM52 | proof | - | [A reversible whole-block scan simulates arbitrary interaction with at most exponential memory overhead.](../complexity/complexity-field-test/extra-visit.md#tm52--an-exponential-simulation-bound) | - |
+| TM53 | proof | TM52,TM44 | [An extra visit can save an exponential factor even with constant randomized communication at every isolated cut.](../complexity/complexity-field-test/extra-visit.md#tm53--the-exponential-dependence-is-necessary) | extra_visit |
+| TM54 | proof | - | [A protocol for three group elements yields a weighted sum of local functions on commutator shifts.](../complexity/complexity-field-test/group-powers.md#tm54--from-communication-to-a-weighted-sum-of-local-functions) | group_powers |
+| TM55 | proof | TM54 | [Testing a three-party product in the nth direct power of any finite nonabelian group requires at least order square root of n bits.](../complexity/complexity-field-test/group-powers.md#tm55--approximate-degree-forces-communication) | group_powers |
+| TM56 | proof | TM55 | [The weighted decomposition alone admits a Chebyshev approximation at the square-root scale.](../complexity/complexity-field-test/group-powers.md#tm56--why-the-same-estimate-stops-at-square-root) | group_powers |
+| TM57 | ready | TM56 | [Can a common partition into transcript boxes force a linear lower bound for nonabelian direct powers?](../complexity/complexity-field-test/group-powers.md#tm57--what-is-missing-from-a-box-decomposition) | - |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |

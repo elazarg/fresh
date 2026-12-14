@@ -3,7 +3,8 @@
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
 **Working priorities, 14 December 2026.** Start from the
-[general theorems](GENERAL.md). Separate the reliability required
+[general theorems](GENERAL.md). [Three total-input comparisons](complexity-field-test/README.md)
+test what survives a change of machine. Separate the reliability required
 on one stream, the number of different continuations to be tested,
 and whether the random choices can be refreshed. A [path formula](erasure/reuse-paths.md)
 settles ordered automata with monotone idempotent letters and an idle.
@@ -14,6 +15,8 @@ the best width is still open.
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
+| [TM57](complexity-field-test/group-powers.md#tm57--what-is-missing-from-a-box-decomposition) · Does three-party multiplication in a nonabelian direct power require linear communication? | TM54–56 obtain a square-root lower bound and a matching limitation of the weighted decomposition. | On the order-eight example, exploit that every term in the approximation has to arise from the same partition into transcript boxes. |
+| [TM51](complexity-field-test/three-blocks.md#tm51--which-local-tests-have-to-agree-across-cuts) · When does interaction save more than a constant factor for group products? | For binary bilinear central extensions one rank controls both communication and memory. For [general total tasks](complexity-field-test/extra-visit.md) interaction can save an exponential factor even with matching single-cut tables. | Try extensions with several central bits. Compare testing one random linear combination of those bits with an adaptive choice of the test. |
 | [ER146](erasure/continuation-cuts.md#er146--what-decides-stability) · Can we recognize when amplification is cheap? | [ER151–154](erasure/prediction-trees.md) decide this on a recognizable subclass. Even two 34-state examples with identical classifier outputs can disagree. Stability fails under intersection. | Can a finite family of prediction problems be extracted from the minimal DFA when paths merge and reopen choices? Determine the width at exactly 60% in the unstable example. |
 | [ER157](erasure/three-runs.md#er157--can-order-alone-spoil-the-optimum) · Do different orders cost anything across three histories? | [Two runs](erasure/mistake-refresh.md) have a complete curve. Three in fixed order have an exact threshold formula. Four copies at cubic width attain the same supremum of $69/256$ in arbitrary order. | Bound the effect of a third history on the shared refreshes of a pair, or find a finite counterexample to the rule before asking about all reversible strategies. |
 | [DT148–150](structural-complexity/scarce-preview.md) · How does the revision law change for sparse requests? | Below one bit per tick on average, a possible future forces capacity to be held in reserve. The proof charges many banks at once. | Restrict both allocations to a single nonzero coordinate. How many ticks does the same threat need, and does one preview bit already protect the selected donor? |

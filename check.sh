@@ -127,6 +127,10 @@ py 60  complexity/complexity-field-test/contest/check_simple_stones.py
 py 60  complexity/complexity-field-test/primer/check_example.py
 py 60  complexity/complexity-field-test/promise/check.py
 py 60  complexity/complexity-field-test/promise/check_timing.py
+py 60  complexity/complexity-field-test/check_total_cuts.py
+py 60  complexity/complexity-field-test/check_three_blocks.py
+py 60  complexity/complexity-field-test/check_extra_visit.py
+py 60  complexity/complexity-field-test/check_group_powers.py
 py 60  complexity/complexity-field-test/promise/check_comparisons.py
 py 60  complexity/complexity-field-test/promise/check_repetition.py
 py 60  complexity/complexity-field-test/promise/check_ordered.py

@@ -9,7 +9,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
 | [DT · Device replacement](#dt) | 150 | 1 exact, 137 proof, 12 ready | [Compare](LITERATURE.md#composition) |
-| [TM · Streaming schedules](#tm) | 43 | 40 proof, 3 ready | [Compare](LITERATURE.md#streams-and-promises) |
+| [TM · Streaming schedules](#tm) | 57 | 52 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
 | [ER · Reversible memory](#er) | 157 | 136 proof, 20 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
@@ -18,7 +18,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 ## Open questions
 
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122)
-- **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32)
+- **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
 - **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
@@ -230,6 +230,20 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="tm41"></a>TM41 | proof | [Two separations of the measurement table give a coin comparison for all width schedules and transfer the polynomial deadline law under a bounded ratio.](complexity-field-test/promise/observation-value.md#tm41--a-comparison-valid-at-all-widths) | [TM40](#tm40) [TM38](#tm38) | [TM43](#tm43) | [script](complexity-field-test/promise/check_observation_value.py) |
 | <a name="tm42"></a>TM42 | proof | [The directed distance between attainable next-state laws equals the worst loss in any one-use continuation with a bounded message and composes under repeated use.](complexity-field-test/promise/measurement-kernels.md#tm42--the-set-of-possible-next-state-laws) | [TM39](#tm39) | [TM43](#tm43) | [script](complexity-field-test/promise/check_observation_value.py) |
 | <a name="tm43"></a>TM43 | proof | [Agreement for every width-k machine at every horizon and on the entire event separation curve can miss a constant versus vanishing bias gap at larger widths.](complexity-field-test/promise/measurement-kernels.md#tm43--all-small-consumers-can-agree-while-larger-ones-separate) | [TM42](#tm42) [TM41](#tm41) | — | [script](complexity-field-test/promise/check_observation_value.py) |
+| <a name="tm44"></a>TM44 | proof | [For any fixed number of cuts, all local tables of two total tasks can be isomorphic while randomized memory differs by a linear amount.](complexity-field-test/total-cuts.md#tm44--hide-a-computation-from-every-small-partition) | — | [TM45](#tm45) [TM53](#tm53) | [script](complexity-field-test/check_total_cuts.py) |
+| <a name="tm45"></a>TM45 | proof | [Any nontrivial monotone family of marked partitions can detect the memory separation on total inputs.](complexity-field-test/total-cuts.md#tm45--prescribing-which-partitions-detect-the-cost) | [TM44](#tm44) | [TM46](#tm46) | [script](complexity-field-test/check_total_cuts.py) |
+| <a name="tm46"></a>TM46 | proof | [A backward capacity calculation and sums of bits determine checkpoint feasibility with scheduled erasure up to additive overhead.](complexity-field-test/total-cuts.md#tm46--what-survives-when-overwriting-is-allowed) | [TM45](#tm45) | — | [script](complexity-field-test/check_total_cuts.py) |
+| <a name="tm47"></a>TM47 | proof | [Half the rank of the symmetrization suffices up to constant bits for a three-party bilinear task.](complexity-field-test/three-blocks.md#tm47--the-part-of-a-bilinear-form-that-three-parties-must-communicate) | — | [TM48](#tm48) | [script](complexity-field-test/check_three_blocks.py) |
+| <a name="tm48"></a>TM48 | proof | [Even with interaction the same rank cost is necessary under a pairwise independent input law.](complexity-field-test/three-blocks.md#tm48--a-lower-bound-even-with-interaction) | [TM47](#tm47) | [TM49](#tm49) [TM50](#tm50) | [script](complexity-field-test/check_three_blocks.py) |
+| <a name="tm49"></a>TM49 | proof | [On any fixed itinerary, reversible memory divides the rank cost by the number of changes of block.](complexity-field-test/three-blocks.md#tm49--reversible-reuse-on-any-itinerary) | [TM48](#tm48) | [TM51](#tm51) | [script](complexity-field-test/check_three_blocks.py) |
+| <a name="tm50"></a>TM50 | proof | [The rank law can hold on binary streams with isomorphic single-cut tables and a constant-space comparison task.](complexity-field-test/three-blocks.md#tm50--a-binary-stream-with-identical-cut-tables) | [TM48](#tm48) | — | [script](complexity-field-test/check_three_blocks.py) |
+| <a name="tm51"></a>TM51 | ready | [For which groups does interactive communication predict one-scan reversible memory up to constant factors?](complexity-field-test/three-blocks.md#tm51--which-local-tests-have-to-agree-across-cuts) | [TM49](#tm49) [TM53](#tm53) | — | — |
+| <a name="tm52"></a>TM52 | proof | [A reversible whole-block scan simulates arbitrary interaction with at most exponential memory overhead.](complexity-field-test/extra-visit.md#tm52--an-exponential-simulation-bound) | — | [TM53](#tm53) | — |
+| <a name="tm53"></a>TM53 | proof | [An extra visit can save an exponential factor even with constant randomized communication at every isolated cut.](complexity-field-test/extra-visit.md#tm53--the-exponential-dependence-is-necessary) | [TM52](#tm52) [TM44](#tm44) | [TM51](#tm51) | [script](complexity-field-test/check_extra_visit.py) |
+| <a name="tm54"></a>TM54 | proof | [A protocol for three group elements yields a weighted sum of local functions on commutator shifts.](complexity-field-test/group-powers.md#tm54--from-communication-to-a-weighted-sum-of-local-functions) | — | [TM55](#tm55) | [script](complexity-field-test/check_group_powers.py) |
+| <a name="tm55"></a>TM55 | proof | [Testing a three-party product in the nth direct power of any finite nonabelian group requires at least order square root of n bits.](complexity-field-test/group-powers.md#tm55--approximate-degree-forces-communication) | [TM54](#tm54) | [TM56](#tm56) | [script](complexity-field-test/check_group_powers.py) |
+| <a name="tm56"></a>TM56 | proof | [The weighted decomposition alone admits a Chebyshev approximation at the square-root scale.](complexity-field-test/group-powers.md#tm56--why-the-same-estimate-stops-at-square-root) | [TM55](#tm55) | [TM57](#tm57) | [script](complexity-field-test/check_group_powers.py) |
+| <a name="tm57"></a>TM57 | ready | [Can a common partition into transcript boxes force a linear lower bound for nonabelian direct powers?](complexity-field-test/group-powers.md#tm57--what-is-missing-from-a-box-decomposition) | [TM56](#tm56) | — | — |
 
 ## RU
 

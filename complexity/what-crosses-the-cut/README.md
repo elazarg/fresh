@@ -7,6 +7,7 @@ A history determines a function of the future. If every future is legal, two his
 | Change to the experiment | Where to look | Finite checks |
 |---|---|---|
 | Choose the cut and what the recipient already knows | [Architecture](architecture.tex) | [Width computations](cut_width.py) |
+| Match every table at a fixed number of cuts and allow error on total inputs | [Compatibility across cuts](../complexity-field-test/total-cuts.md) | [Schedules and local permutations](../complexity-field-test/check_total_cuts.py) |
 | Give the function by a low-degree polynomial | [Quadratic and cubic width](degree.tex) | [Degree](check_degree.py) |
 | Combine several outputs by addition | [Aggregation](aggregation.tex) | [Aggregation](check_aggregation.py) |
 | Reuse the same input in multiple places | [Wiring](wiring.tex) | [Wiring](check_wiring.py) |

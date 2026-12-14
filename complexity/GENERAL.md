@@ -8,6 +8,48 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## Which costs survive a change of machine?
+
+For **total Boolean functions** with public randomness and error at
+most $1/3$ on each input, separate three questions. What can a
+sender compute given the entire past? Can the sender's summary be
+maintained as input arrives? Can an extra visit to an earlier input
+replace the memory?
+
+[TM44–46](complexity-field-test/total-cuts.md) construct two tasks
+whose entire tables agree up to independent renaming within the
+pieces of any partition into at most $k+1$ contiguous parts, for
+any fixed $k$. The easy task uses three bits reversibly. The hard
+task needs linear bits even with unrestricted overwrites. A
+checkpoint formula determines when an erasure allowance changes
+the feasible schedules.
+
+For three blocks, compare public interactive communication with
+the bits of state carried between visits. During a visit the whole
+block is available. The upper bounds work reversibly and the lower
+bounds allow arbitrary overwrites.
+
+| Total task | Interactive bits | One visit per block | One extra visit to the middle block |
+|---|---:|---:|---:|
+| [Bilinear, $2r$ the rank of the symmetrization](complexity-field-test/three-blocks.md) | $r+O(1)$ | $r/2+O(1)$ | $r/3+O(1)$ |
+| [Address lookup with $N$ entries](complexity-field-test/extra-visit.md) | $\Theta(\log N)$ | $\Theta(N)$ | $\Theta(\log N)$ |
+
+The first row extends to $q$ changes of block at cost $r/q+O(1)$.
+Even a hard input law with every pair of blocks independent suffices.
+The second row attains the exponential order of the general simulation
+bound. In both examples every cut between blocks admits a constant-bit
+one-way randomized protocol on its own.
+
+**Direct powers.** [TM54–56](complexity-field-test/group-powers.md)
+give a model-independent obstruction within classical protocol trees.
+To test $XY=Z$ in $H^n$ for a finite nonabelian group $H$, even
+arbitrary interaction with public coins requires more than
+$\sqrt n/4-9$ bits. Any fixed itinerary with $q$ changes of input
+block and $B$ retained bits must pay this in $qB$. The proof
+converts acceptance on shifted products into approximating a Boolean
+function by a low-degree polynomial. Whether the true bound is
+linear remains open here.
+
 ## The value of revising a decision
 
 Suppose each request has a reference allocation across $d$ banks.

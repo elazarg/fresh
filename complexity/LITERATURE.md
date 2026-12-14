@@ -255,6 +255,43 @@ of surviving words is a constant fraction of the schedule size.
 
 [Residual states](what-crosses-the-cut/architecture.tex) are the finite-horizon version of distinguishing states by suffixes. For partial behavior, [Villa, Kam, Brayton and Sangiovanni-Vincentelli, Theorem 2.1](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf#page=8) relate implementations to closed covers. The relevant old distinction is between compatibility of a group and a choice of groups closed under transitions. [The three-symbol example](complexity-field-test/promise/tradeoff.tex) displays it. TM1 makes position public and varies the allowed width across layers. [Du et al.](https://theoryofcomputing.org/articles/v019a010/) separate numbers of players in one-way communication for streaming applications. Their partition model supplies another reason to specify the boundary being priced.
 
+**Total inputs and local tables.** [Du et al.](https://theoryofcomputing.org/articles/v019a010/)
+study the number of players and product distributions in one-way
+communication. [TM44–46](complexity-field-test/total-cuts.md)
+use contiguous pieces in a fixed order. The comparison preserves
+whole tables up to independent local permutations, including on
+inconsistent words. The hard law is correlated. [Efremenko, Kol,
+Saxena and Zhang](https://eccc.weizmann.ac.il/report/2026/060/)
+study white-box adversarial streaming. Here random choices are
+independent of a fixed input, and the caller cannot inspect state.
+
+**Group products and interaction.** [Gowers and Viola](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2022.80)
+study three-party group multiplication, including abelian groups,
+affine groups and lamplighters. Testing $XY=Z$ is equivalent to
+testing a product against the identity by locally inverting $Z$.
+[TM47–50](complexity-field-test/three-blocks.md) use standard
+alternating-form reduction and a signed matrix representation.
+The specific comparison is the additive-constant rank formula
+and its realization by reversible updates along an itinerary.
+[TM53](complexity-field-test/extra-visit.md) uses a short pointer
+chase. Round elimination is classical, as in [Miltersen et al.](https://www.brics.dk/RS/94/41/index.html).
+See also [the ITCS 2025 bounds](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.75).
+The comparison here keeps all single-cut tables locally isomorphic
+to a constant-space task. Priority for these refinements is unverified.
+
+**Direct group powers.** [Gowers and Viola, Theorem 7](https://drops.dagstuhl.de/storage/00lipics/lipics-vol215-itcs2022/LIPIcs.ITCS.2022.80.pdf#page=3)
+give $\Omega(\log n)$ for the three-party identity test in $H^n$
+with nonabelian $H$ and ask about $\Omega(n)$. Their
+[full version](https://eccc.weizmann.ac.il/report/2021/017/download/)
+develops the group Fourier and mixing estimates. Approximate degree
+of OR is classical, see the [Buhrman–de Wolf survey](https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf).
+[TM54–56](complexity-field-test/group-powers.md) use all patterns
+of commutator shifts and bound the total weighted contribution
+of the local functions across a protocol partition. This yields
+$\Omega(\sqrt n)$ and a matching rate for the relaxation. The proof
+is a draft. This comparison with Theorem 7 does not establish the
+best bound elsewhere in the literature.
+
 [Brody and Verbin](https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf) and [Steinberger](https://doi.org/10.1109/CCC.2013.33) study discrimination of product distributions by bounded-width programs. [TM6–10](complexity-field-test/promise/repetition.md) explicitly invoke this machinery. Here the changing words agree on a value, the machine gets fresh private coins, and the lower bound must hold against arbitrary legal words. Use [TM10](complexity-field-test/promise/ordered.md) for the improved three-state exponent $2/7$ rather than the earlier $1/4$.
 
 [TM20–22](complexity-field-test/promise/seed-probes.md) and

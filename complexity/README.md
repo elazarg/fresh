@@ -7,6 +7,21 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Three-party multiplication in a nonabelian group](complexity-field-test/group-powers.md)**
+Three players each hold a list of $n$ elements. Does their product
+equal the identity at every position? A proof draft gives an
+$\Omega(\sqrt n)$ randomized communication lower bound for every
+finite nonabelian group. A matching bound for the polynomial
+relaxation identifies a limitation of the method.
+
+**[Which costs survive a change of machine?](complexity-field-test/README.md)**
+Two total Boolean tasks have [identical tables up to local relabeling](complexity-field-test/total-cuts.md)
+at every cut. With public randomness, one needs three bits or fewer
+and the other needs linear space. A [bilinear family](complexity-field-test/three-blocks.md)
+has a single rank parameter governing interactive communication and
+reversible memory. [One extra visit](complexity-field-test/extra-visit.md)
+can instead save an exponential factor on another family.
+
 **[When can confidence be increased cheaply?](erasure/prediction-trees.md)**
 Two 34-state regular monitors have identical general classification
 results. At 55% success one needs quadratic width and the other
@@ -221,7 +236,7 @@ Six projects have two-letter codes that link their results to the research regis
 | [Structural complexity](structural-complexity/README.md) | DT · What distinguishes devices inside a caller? Deadlines, online simulation and polynomial replacement. | [Composition literature](LITERATURE.md#composition) |
 | [What crosses the cut](what-crosses-the-cut/README.md) | How many states are necessary, and how hard is it to find that number? | [Counting and representation](LITERATURE.md#counting-and-representation) |
 | [Return budgets](complexity-return-budgets/return-budgets.tex) | Which histories can the remaining input still repair? Irreparable histories can merge. | [Finite horizons](LITERATURE.md#streams-and-promises) |
-| [Field test](complexity-field-test/README.md) | TM · Sealed forecasts and a separate theory of compatible memory schedules on promised inputs. | [Repetition with private coins](complexity-field-test/promise/ordered.md) |
+| [Field test](complexity-field-test/README.md) | TM · Total inputs across machine models, compatible memory schedules, promises and sealed forecasts. | [Repetition with private coins](complexity-field-test/promise/ordered.md) |
 | [Princeton algorithm sample](princeton-algorithm-sample/eight.tex) | What state does familiar code keep beyond what its future outputs require? | [Residual states](what-crosses-the-cut/architecture.tex) |
 | [Update cost](update-cost/README.md) | RU · How many gates or table reads can a spare persistent bit save? | [Short streams](update-cost/short.md) |
 | [Erasure](erasure/README.md) | ER · What survives injectivity, bounded mergers or noisy readout? | [Reversibility and noise](LITERATURE.md#reversibility-and-noise) |
