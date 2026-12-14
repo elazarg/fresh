@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What if the whole input is available?** [ER158–162](../complexity/erasure/offline-returns.md)
+price rereading, cleanup and adaptive addresses. [TM58–60](../complexity/complexity-field-test/split-factor.md)
+ask what a low-communication protocol needs to do locally on all
+three inputs at once.
+
 **What survives a change of machine on total inputs?**
 [TM44–46](../complexity/complexity-field-test/total-cuts.md) compare
 entire partition tables. [TM47–53](../complexity/complexity-field-test/three-blocks.md)
@@ -378,6 +383,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM55 | proof | TM54 | [Testing a three-party product in the nth direct power of any finite nonabelian group requires at least order square root of n bits.](../complexity/complexity-field-test/group-powers.md#tm55--approximate-degree-forces-communication) | group_powers |
 | TM56 | proof | TM55 | [The weighted decomposition alone admits a Chebyshev approximation at the square-root scale.](../complexity/complexity-field-test/group-powers.md#tm56--why-the-same-estimate-stops-at-square-root) | group_powers |
 | TM57 | ready | TM56 | [Can a common partition into transcript boxes force a linear lower bound for nonabelian direct powers?](../complexity/complexity-field-test/group-powers.md#tm57--what-is-missing-from-a-box-decomposition) | - |
+| TM58 | proof | TM60 | [Any sublinear group product protocol must have simultaneous exponential nonnegative rank across three local splits on a constant mass of accepting runs.](../complexity/complexity-field-test/split-factor.md#tm58--the-local-test-and-the-transcript-bound) | split_factor |
+| TM59 | proof | TM58 | [On the order-eight group a single party restricted to adaptive parity replies forces linear communication.](../complexity/complexity-field-test/split-factor.md#tm59--the-parity-obstruction-on-eight-elements) | split_factor |
+| TM60 | proof | - | [An entropy proof of the high-error disjointness rectangle estimate supplies a common pair of test distributions.](../complexity/complexity-field-test/split-factor.md#tm60--the-rectangle-estimate-used-above) | split_factor |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -710,6 +718,12 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER155 | proof | ER151,ER149 | [Three paths in a full prediction tree are hardest when they split as soon as possible.](../complexity/erasure/three-runs.md#er155--three-paths-in-a-full-tree) | three_runs |
 | ER156 | proof | ER155,ER147 | [On three four-copy runs cubic width gives supremum 69/256, with exponent 11/3 at equality.](../complexity/erasure/three-runs.md#er156--four-copies-in-arbitrary-order) | three_runs |
 | ER157 | ready | ER156 | [Can changing the order of questions on three runs ever lower optimal success?](../complexity/erasure/three-runs.md#er157--can-order-alone-spoil-the-optimum) | - |
+| ER158 | proof | - | [A clean reversible read schedule works exactly when interacting variables have overlapping read intervals.](../complexity/erasure/offline-returns.md#er158--when-the-same-return-must-work-for-two-paths) | offline_returns |
+| ER159 | proof | ER158 | [The exact clean oblivious read cost is the number of essential inputs plus the vertex cover number of the interaction graph.](../complexity/erasure/offline-returns.md#er159--the-exact-read-cost-is-a-vertex-cover) | offline_returns |
+| ER160 | proof | ER1,ER159 | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](../complexity/erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | offline_returns |
+| ER161 | proof | ER158,TM47 | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](../complexity/erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | offline_returns |
+| ER162 | proof | ER159 | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](../complexity/erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | offline_returns |
+| ER163 | ready | ER160,ER162 | [What is the clean adaptive read cost of the parity of the number of pairs of ones?](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

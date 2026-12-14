@@ -44,6 +44,8 @@ See the [literature comparisons](LITERATURE.md) for related work.
 
 | What changes | What we hold fixed | What the comparison shows |
 |---|---|---|
+| **Reading the past again** | Total Boolean input available from the start, one answer, exact reversible updates | [ER158–162](erasure/offline-returns.md) turn clean fixed schedules into a vertex cover problem. One bit of terminal garbage can save $n-1$ input reads. |
+| **Which local operations an interaction requires** | Three parties, fixed group and public randomness | [TM58–60](complexity-field-test/split-factor.md) force simultaneous complexity in all three local predicates of a cheap transcript. |
 | **Compatibility of summaries** | Total functions, every table from a fixed number of cuts identical up to local permutations | [TM44](complexity-field-test/total-cuts.md) separates three bits from linear memory. [TM46](complexity-field-test/total-cuts.md#tm46--what-survives-when-overwriting-is-allowed) prices erasure in a prescribed schedule. |
 | **Returning to an earlier input** | Three blocks, cheap isolated cuts and worst-case bounded error | [TM49](complexity-field-test/three-blocks.md) divides a rank cost across visits. [TM53](complexity-field-test/extra-visit.md) drops from linear to logarithmic bits in the number of addresses in one extra visit. |
 | **When memory is available** | The best message at every isolated cut is one bit | On promised streams a single evolving state can need linear memory. [TM1](complexity-field-test/promise/timing.md) realizes arbitrary nontrivial monotone requirements on the times of extra memory. |

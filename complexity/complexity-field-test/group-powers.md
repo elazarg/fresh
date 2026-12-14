@@ -185,6 +185,11 @@ for it has been constructed.
 
 ## TM57 · What is missing from a box decomposition?
 
+[TM58–60](split-factor.md) impose a necessary condition on all
+three sides of a common transcript. They settle the linear lower
+bound for the order-eight example when one party is restricted to
+adaptive parity replies.
+
 Is $R_3(H^n)=\Omega(n)$ for every fixed nonabelian $H$, as asked by
 Gowers and Viola? A first test case is the order-eight group in
 [TM51](three-blocks.md#tm51--which-local-tests-have-to-agree-across-cuts)

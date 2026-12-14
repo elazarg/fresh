@@ -7,12 +7,21 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[How much comes from working online?](GENERAL.md#how-much-comes-from-working-online)**
+Give a reversible machine the whole input from the outset. With
+a fixed read schedule and one clean final bit, the optimal number of
+reads is [the number of essential bits plus a minimum vertex cover](erasure/offline-returns.md).
+One leftover bit or a state-dependent choice of address can change
+the answer.
+
 **[Three-party multiplication in a nonabelian group](complexity-field-test/group-powers.md)**
 Three players each hold a list of $n$ elements. Does their product
 equal the identity at every position? A proof draft gives an
 $\Omega(\sqrt n)$ randomized communication lower bound for every
 finite nonabelian group. A matching bound for the polynomial
 relaxation identifies a limitation of the method.
+[Splitting one factor](complexity-field-test/split-factor.md) gives
+a linear bound under a restriction on a single player's replies.
 
 **[Which costs survive a change of machine?](complexity-field-test/README.md)**
 Two total Boolean tasks have [identical tables up to local relabeling](complexity-field-test/total-cuts.md)

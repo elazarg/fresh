@@ -8,6 +8,32 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## How much comes from working online?
+
+Separate the moment a decision is due, the order in which data
+can be accessed, and the obligation to clean up workspace.
+
+| Model | What the algorithm can do | What is charged |
+|---|---|---|
+| [Online revision](structural-complexity/repricing.md) | Keep the entire past, commit before future requests arrive | Peak load with a limited number of price changes |
+| [One-pass computation](complexity-field-test/total-cuts.md) | Defer the only answer to the end, overwrite memory | State carried across a prescribed stream order |
+| [Offline reversible queries](erasure/offline-returns.md) | Start with the entire input, choose a schedule and reread | Reads to finish with a specified amount of garbage |
+| [Interaction](complexity-field-test/group-powers.md) | Revisit any part of each party's local input and adapt communication | Bits exchanged between parties |
+
+In particular, a one-pass memory lower bound need not hold with
+rereading. [TM53](complexity-field-test/extra-visit.md) drops from
+linear to logarithmic memory in the table size in just one extra
+visit. Conversely [ER158–162](erasure/offline-returns.md) give
+a constraint even if all data are available from the start. For
+an exact reversible program with a fixed schedule, one final bit
+and clean workspace, put an edge between two inputs if the XOR of
+the answers on some two-dimensional face is one. The optimum read
+count on $n$ essential variables is $n$ plus the minimum vertex
+cover size. Allowing state-dependent addresses can reduce this
+to logarithmic even on a complete graph. A space bound in a
+read-only Turing machine with unlimited time is a separate question,
+discussed in the [literature comparison](LITERATURE.md#reversibility-and-noise).
+
 ## Which costs survive a change of machine?
 
 For **total Boolean functions** with public randomness and error at
@@ -49,6 +75,13 @@ block and $B$ retained bits must pay this in $qB$. The proof
 converts acceptance on shifted products into approximating a Boolean
 function by a low-degree polynomial. Whether the true bound is
 linear remains open here.
+
+[TM58–60](complexity-field-test/split-factor.md) study the
+same protocol partition before reducing it to a polynomial.
+Any sublinear protocol must have three simultaneously expensive
+local predicates after splitting each group element into factors.
+For the order-eight example even one party with only adaptive
+parity replies forces a linear cost.
 
 ## The value of revising a decision
 

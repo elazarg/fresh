@@ -2438,3 +2438,24 @@ Independent review and a full priority search are outstanding.
 and repeat with `TM46`, `TM49`, `TM50` and `TM53`. The checks exercise
 finite instances and identities, including noncentral shifts in
 the square of the symmetric group on three letters.
+
+## 14 December 2026 · Removing the online constraint
+
+**ER158–163.** [Offline reversible reads](../complexity/erasure/offline-returns.md)
+apply the common injective return argument from the Multitubes rooted
+section theorem. Intersecting read intervals characterize clean fixed
+schedules and a vertex cover determines the exact cost. With terminal
+garbage we get a reduction to one-pass copy counts. Adaptive addresses
+can change the order of the cost even on a complete interaction graph.
+
+**TM58–60.** [Splitting a factor](../complexity/complexity-field-test/split-factor.md)
+uses one pair of test distributions for every accepting leaf even
+when the chosen party changes. A cheap protocol must give rise to
+three hard local matrices together. On the order-eight example,
+restricting one party to affine replies forces a linear lower bound.
+The unrestricted linear bound remains open here.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER162`
+and repeat for `ER160`, `ER161` and `TM59`. The finite checks exercise
+return tests, ranks, adaptive permutations, translated group triples
+and disjointness sampling. The general proofs await independent review.

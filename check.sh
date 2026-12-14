@@ -131,6 +131,7 @@ py 60  complexity/complexity-field-test/check_total_cuts.py
 py 60  complexity/complexity-field-test/check_three_blocks.py
 py 60  complexity/complexity-field-test/check_extra_visit.py
 py 60  complexity/complexity-field-test/check_group_powers.py
+py 60  complexity/complexity-field-test/check_split_factor.py
 py 60  complexity/complexity-field-test/promise/check_comparisons.py
 py 60  complexity/complexity-field-test/promise/check_repetition.py
 py 60  complexity/complexity-field-test/promise/check_ordered.py
@@ -240,6 +241,7 @@ py 60  complexity/erasure/check_seed_algebra.py
 py 60  complexity/erasure/check_refresh.py
 py 60  complexity/erasure/check_prediction_trees.py
 py 60  complexity/erasure/check_three_runs.py
+py 60  complexity/erasure/check_offline_returns.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py

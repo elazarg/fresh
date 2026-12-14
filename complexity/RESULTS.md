@@ -9,9 +9,9 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
 | [DT · Device replacement](#dt) | 150 | 1 exact, 137 proof, 12 ready | [Compare](LITERATURE.md#composition) |
-| [TM · Streaming schedules](#tm) | 57 | 52 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
+| [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 157 | 136 proof, 20 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 163 | 141 proof, 21 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
@@ -20,7 +20,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER163](#er163)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -233,7 +233,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="tm44"></a>TM44 | proof | [For any fixed number of cuts, all local tables of two total tasks can be isomorphic while randomized memory differs by a linear amount.](complexity-field-test/total-cuts.md#tm44--hide-a-computation-from-every-small-partition) | — | [TM45](#tm45) [TM53](#tm53) | [script](complexity-field-test/check_total_cuts.py) |
 | <a name="tm45"></a>TM45 | proof | [Any nontrivial monotone family of marked partitions can detect the memory separation on total inputs.](complexity-field-test/total-cuts.md#tm45--prescribing-which-partitions-detect-the-cost) | [TM44](#tm44) | [TM46](#tm46) | [script](complexity-field-test/check_total_cuts.py) |
 | <a name="tm46"></a>TM46 | proof | [A backward capacity calculation and sums of bits determine checkpoint feasibility with scheduled erasure up to additive overhead.](complexity-field-test/total-cuts.md#tm46--what-survives-when-overwriting-is-allowed) | [TM45](#tm45) | — | [script](complexity-field-test/check_total_cuts.py) |
-| <a name="tm47"></a>TM47 | proof | [Half the rank of the symmetrization suffices up to constant bits for a three-party bilinear task.](complexity-field-test/three-blocks.md#tm47--the-part-of-a-bilinear-form-that-three-parties-must-communicate) | — | [TM48](#tm48) | [script](complexity-field-test/check_three_blocks.py) |
+| <a name="tm47"></a>TM47 | proof | [Half the rank of the symmetrization suffices up to constant bits for a three-party bilinear task.](complexity-field-test/three-blocks.md#tm47--the-part-of-a-bilinear-form-that-three-parties-must-communicate) | — | [TM48](#tm48) [ER161](#er161) | [script](complexity-field-test/check_three_blocks.py) |
 | <a name="tm48"></a>TM48 | proof | [Even with interaction the same rank cost is necessary under a pairwise independent input law.](complexity-field-test/three-blocks.md#tm48--a-lower-bound-even-with-interaction) | [TM47](#tm47) | [TM49](#tm49) [TM50](#tm50) | [script](complexity-field-test/check_three_blocks.py) |
 | <a name="tm49"></a>TM49 | proof | [On any fixed itinerary, reversible memory divides the rank cost by the number of changes of block.](complexity-field-test/three-blocks.md#tm49--reversible-reuse-on-any-itinerary) | [TM48](#tm48) | [TM51](#tm51) | [script](complexity-field-test/check_three_blocks.py) |
 | <a name="tm50"></a>TM50 | proof | [The rank law can hold on binary streams with isomorphic single-cut tables and a constant-space comparison task.](complexity-field-test/three-blocks.md#tm50--a-binary-stream-with-identical-cut-tables) | [TM48](#tm48) | — | [script](complexity-field-test/check_three_blocks.py) |
@@ -244,6 +244,9 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="tm55"></a>TM55 | proof | [Testing a three-party product in the nth direct power of any finite nonabelian group requires at least order square root of n bits.](complexity-field-test/group-powers.md#tm55--approximate-degree-forces-communication) | [TM54](#tm54) | [TM56](#tm56) | [script](complexity-field-test/check_group_powers.py) |
 | <a name="tm56"></a>TM56 | proof | [The weighted decomposition alone admits a Chebyshev approximation at the square-root scale.](complexity-field-test/group-powers.md#tm56--why-the-same-estimate-stops-at-square-root) | [TM55](#tm55) | [TM57](#tm57) | [script](complexity-field-test/check_group_powers.py) |
 | <a name="tm57"></a>TM57 | ready | [Can a common partition into transcript boxes force a linear lower bound for nonabelian direct powers?](complexity-field-test/group-powers.md#tm57--what-is-missing-from-a-box-decomposition) | [TM56](#tm56) | — | — |
+| <a name="tm58"></a>TM58 | proof | [Any sublinear group product protocol must have simultaneous exponential nonnegative rank across three local splits on a constant mass of accepting runs.](complexity-field-test/split-factor.md#tm58--the-local-test-and-the-transcript-bound) | [TM60](#tm60) | [TM59](#tm59) | [script](complexity-field-test/check_split_factor.py) |
+| <a name="tm59"></a>TM59 | proof | [On the order-eight group a single party restricted to adaptive parity replies forces linear communication.](complexity-field-test/split-factor.md#tm59--the-parity-obstruction-on-eight-elements) | [TM58](#tm58) | — | [script](complexity-field-test/check_split_factor.py) |
+| <a name="tm60"></a>TM60 | proof | [An entropy proof of the high-error disjointness rectangle estimate supplies a common pair of test distributions.](complexity-field-test/split-factor.md#tm60--the-rectangle-estimate-used-above) | — | [TM58](#tm58) | [script](complexity-field-test/check_split_factor.py) |
 
 ## RU
 
@@ -274,7 +277,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | ID | Status | Claim or question | Needs | Leads to | Check |
 |---|---|---|---|---|---|
-| <a name="er1"></a>ER1 | proof | [Counting copies of residuals gives all minimum state counts under local erasure caps.](erasure/README.md#counting-copies) | — | [ER2](#er2) [ER3](#er3) [ER6](#er6) [ER99](#er99) | [script](erasure/check.py) |
+| <a name="er1"></a>ER1 | proof | [Counting copies of residuals gives all minimum state counts under local erasure caps.](erasure/README.md#counting-copies) | — | [ER2](#er2) [ER3](#er3) [ER6](#er6) [ER99](#er99) [ER160](#er160) | [script](erasure/check.py) |
 | <a name="er2"></a>ER2 | proof | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](erasure/README.md#an-entropy-formula) | [ER1](#er1) | — | [script](erasure/check.py) |
 | <a name="er3"></a>ER3 | proof | [Interval inequalities characterize all memory and erasure rates for joint copies.](erasure/README.md#the-schedule-theorem) | [ER1](#er1) | — | [script](erasure/check.py) |
 | <a name="er4"></a>ER4 | proof | [The least feasible channel capacity gives the leading storage cost of answering one question about the latest letter.](erasure/noisy.md) | — | [ER5](#er5) [ER8](#er8) [ER10](#er10) [ER11](#er11) [ER51](#er51) | [script](erasure/check.py) |
@@ -431,6 +434,12 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er155"></a>ER155 | proof | [Three paths in a full prediction tree are hardest when they split as soon as possible.](erasure/three-runs.md#er155--three-paths-in-a-full-tree) | [ER151](#er151) [ER149](#er149) | [ER156](#er156) | [script](erasure/check_three_runs.py) |
 | <a name="er156"></a>ER156 | proof | [On three four-copy runs cubic width gives supremum 69/256, with exponent 11/3 at equality.](erasure/three-runs.md#er156--four-copies-in-arbitrary-order) | [ER155](#er155) [ER147](#er147) | [ER157](#er157) | [script](erasure/check_three_runs.py) |
 | <a name="er157"></a>ER157 | ready | [Can changing the order of questions on three runs ever lower optimal success?](erasure/three-runs.md#er157--can-order-alone-spoil-the-optimum) | [ER156](#er156) | — | — |
+| <a name="er158"></a>ER158 | proof | [A clean reversible read schedule works exactly when interacting variables have overlapping read intervals.](erasure/offline-returns.md#er158--when-the-same-return-must-work-for-two-paths) | — | [ER159](#er159) [ER161](#er161) | [script](erasure/check_offline_returns.py) |
+| <a name="er159"></a>ER159 | proof | [The exact clean oblivious read cost is the number of essential inputs plus the vertex cover number of the interaction graph.](erasure/offline-returns.md#er159--the-exact-read-cost-is-a-vertex-cover) | [ER158](#er158) | [ER160](#er160) [ER162](#er162) | [script](erasure/check_offline_returns.py) |
+| <a name="er160"></a>ER160 | proof | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | [ER1](#er1) [ER159](#er159) | [ER163](#er163) | [script](erasure/check_offline_returns.py) |
+| <a name="er161"></a>ER161 | proof | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | [ER158](#er158) [TM47](#tm47) | — | [script](erasure/check_offline_returns.py) |
+| <a name="er162"></a>ER162 | proof | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | [ER159](#er159) | [ER163](#er163) | [script](erasure/check_offline_returns.py) |
+| <a name="er163"></a>ER163 | ready | [What is the clean adaptive read cost of the parity of the number of pairs of ones?](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | [ER160](#er160) [ER162](#er162) | — | — |
 
 ## ES
 

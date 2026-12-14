@@ -9,6 +9,12 @@ can recover the old state**. After $t$ bits the register needs $2^t$
 states. Read the last bit, undo one step, and repeat. The ability to
 answer one question now lets you reconstruct the entire input.
 
+**[What if the machine can read again?](offline-returns.md)**
+For a single final Boolean answer, choosing any fixed schedule
+beforehand, the exact clean read count is the number of essential
+variables plus a minimum vertex cover. The same note considers
+terminal garbage, randomized clean answers and adaptive addresses.
+
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and
 the number of mistakes needed to guess earlier states.

@@ -292,6 +292,16 @@ $\Omega(\sqrt n)$ and a matching rate for the relaxation. The proof
 is a draft. This comparison with Theorem 7 does not establish the
 best bound elsewhere in the literature.
 
+**Testing a split input.** The discussion following Theorem 7 of
+[Gowers and Viola](https://drops.dagstuhl.de/storage/00lipics/lipics-vol215-itcs2022/LIPIcs.ITCS.2022.80.pdf#page=3)
+notes the four-party reduction from disjointness. The high-error
+rectangle estimate used in [TM58–60](complexity-field-test/split-factor.md)
+is a form of [Braun, Fiorini, Pokutta and Steurer's refinement](https://www.dsteurer.org/paper/approxlp/)
+of Razborov's lemma. Here translating and cyclically rotating the
+commutator construction lets us choose the split party separately
+at each leaf of one three-party protocol. The same no distribution
+is used throughout.
+
 [Brody and Verbin](https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf) and [Steinberger](https://doi.org/10.1109/CCC.2013.33) study discrimination of product distributions by bounded-width programs. [TM6–10](complexity-field-test/promise/repetition.md) explicitly invoke this machinery. Here the changing words agree on a value, the machine gets fresh private coins, and the lower bound must hold against arbitrary legal words. Use [TM10](complexity-field-test/promise/ordered.md) for the improved three-state exponent $2/7$ rather than the earlier $1/4$.
 
 [TM20–22](complexity-field-test/promise/seed-probes.md) and
@@ -338,6 +348,24 @@ Two recent examples clarify why the legal future belongs in the model.
 [Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
 
 ## Reversibility and noise
+
+**What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
+uses copying and running a computation backwards to restore auxiliary
+storage. [Lange, McKenzie and Tapp](https://doi.org/10.1006/jcss.1999.1672)
+simulate deterministic Turing space reversibly when there is no
+matching time requirement. [Barrington's permutation programs](https://people.cs.umass.edu/~barring/publications/bwbp.pdf)
+allow repeated input queries and polynomial length for bounded
+width on nonuniform NC¹. [ER158–162](erasure/offline-returns.md)
+instead optimize the number of individual reads with unrestricted
+temporary space, canonical outputs and a fixed schedule, then allow
+terminal garbage or adaptive addresses. The triangular completion
+formula in ER160 is a special case of classical minimum rank
+completion, see [Woerdeman](https://arxiv.org/abs/math/0608130).
+The common-return argument also occurs in the
+[Multitubes rooted transport theorem](https://github.com/elazarg/multitubes/blob/main/Maths/Multitubes/Exact.lean).
+The quantitative read formulas are proof drafts. Priority has
+not been established.
+
 
 **Regular tasks.** The algebraic boundaries have precedents.
 [Barloy, Fact 6.42](https://www.barloy.name/pdfs/these.pdf#page=150)

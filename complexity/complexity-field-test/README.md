@@ -14,6 +14,7 @@ has to maintain a state as the boundary moves.
 | Question | Result |
 |---|---|
 | What transfers to direct powers of every nonabelian group? | [TM54–56](group-powers.md) turn communication into a low-degree approximation and prove a square-root lower bound for testing a three-party product. |
+| What would sublinear communication require locally? | [TM58–60](split-factor.md) force high nonnegative rank on three sides of the same accepting leaf. |
 | Can identical input-output tables hide different memory costs? | [TM44–46](total-cuts.md) match every table from any fixed number of cuts up to local relabeling. One task needs constant space, another linear, even with overwrites. |
 | Can the same quantity govern interactive protocols and reversible memory? | [TM47–50](three-blocks.md) give a rank formula for three vectors and a sharp tradeoff for any fixed sequence of whole-block visits. |
 | Can a single extra visit change the space class? | [TM52–53](extra-visit.md) give an exponential separation using a table whose requested entry becomes known too late. |
