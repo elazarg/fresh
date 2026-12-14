@@ -2608,3 +2608,24 @@ common period actually leads to ambiguity beyond translations.
 **Replay.** Run `.venv/bin/python -B research/track.py --check FC`.
 The [offline explorer](../complexity/explorer.zip) includes the
 four-switch experiment. This round adds a seventh registered track.
+
+## 14 December 2026 · Which old experiments can test the new theory?
+
+[Connections across subjects](../complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
+give three transfers.
+
+* **FC14–15.** The nonabelian ambiguity question has an exact
+  test by homomorphisms into central periods respecting the point
+  stabilizers. Under a further condition the count applies to
+  two earlier families of groups. FC21 retains robustness as open.
+* **FC16–18.** An old reflection identity for pair dials now
+  determines which sites suffice to test a configuration, and
+  forces a depth lower bound with just one fixed test address.
+  One active step also removes a passive time-reversal delay.
+* **FC19–20.** The class-walk proof on the surface gauge groups
+  gives a sharp horizon under partial controls and rational laws
+  with a shared-reference distinction invisible at all solo horizons.
+
+Run `.venv/bin/python -B research/track.py --check FC`. The explorer
+now carries the eight outside source notes used in the proofs and
+comparisons. The cross-subject proofs await independent review.

@@ -7,6 +7,11 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What survives a change of reference?](foundations/README.md#connections-to-the-rest-of-the-workspace)**
+The gauge groups, class-observed walks and invisible flips give
+three tests of the theory. Two random devices can pass every
+comparison in isolation and [fail after one call each](foundations/class-readers.md).
+
 **[Can we find registers without naming the switches?](foundations/deadlines.md)**
 The same 16 states and the same eventual moves can give a unique
 split into two registers, no parallel split or 840 equally fine

@@ -46,6 +46,20 @@ a nonlinear circuit and turning one determinant term into a physical
 permutation even if two partners lie close together. Neither the
 finite replays nor this targeted comparison establish priority.
 
+### Which earlier arguments transfer?
+
+[FC14–15](foundations/shears.md) build on the off-diagonal projections
+of FC13. The applications use the explicit commutator maps of
+the earlier group constructions. [FC16–18](foundations/pair-dials.md)
+combine a reflection identity from the invisible-flips project
+with the reversible window bound. [FC19–20](foundations/class-readers.md)
+use the short zero-sum relations in the class-walk project.
+That note already identifies the even-dimensional horizon with
+a known separating Noether number. The questions for review here
+are what partial controls and multiple devices do to the observable
+equivalence, and why a two-dimensional center changes the rational
+case. See the [cross-project guide](foundations/README.md#connections-to-the-rest-of-the-workspace).
+
 ## Local transport and an untouched record
 
 The [notebook experiment](what-is-returned.md) asks how to tell

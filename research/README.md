@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What can a fixed reference expose?** [FC14–20](../complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
+link the register question to class-observed walks, time reversal,
+invisible flips, word equations and gauge groups. FC21 keeps the
+robustness part of FC14 open.
+
 **Which parts of a computation can we infer?** [Four experimental
 approaches](../complexity/foundations/README.md) compare the smallest
 simulation, component replacement, local transport and the effect of
@@ -797,7 +802,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC11 | proof | FC10,ER172 | [On the aligned ring the optimal error under k random future press opportunities scales as the smaller of one and k divided by depth.](../complexity/foundations/future.md#a-quantitative-experiment-with-random-presses) | fc_future |
 | FC12 | ready | ER175,FC11 | [Do the permutation and depth bounds survive less regular geometry or constant error?](../complexity/foundations/transport.md#what-the-proof-leaves-open) | - |
 | FC13 | proof | FC1 | [Deadline tables determine a unique finest parallel split without common central periods. For bit translations a formula counts every irreducible split.](../complexity/foundations/deadlines.md#a-symmetry-that-obstructs-identification) | fc_deadlines |
-| FC14 | ready | FC3,FC6,FC13 | [Which nonabelian symmetries give multiple splits on the same states and how robustly can the splits be inferred?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
+| FC14 | proof | FC13 | [An alternative fully refined split exists exactly when one factor has a nonzero map to another factor’s common central periods killing its point stabilizer.](../complexity/foundations/shears.md#exact-ambiguity-criterion) | fc_shears |
+| FC15 | proof | FC14 | [When corrections cannot propagate through two maps, a product of Hom sizes counts all splits. Gauge and word-equation groups give explicit families.](../complexity/foundations/shears.md#counting-the-splits-when-periods-cannot-pass-through-two-maps) | fc_shears |
+| FC16 | proof | FC4 | [A single known step reveals cyclic bias with two readings unless shifting twice preserves the marking.](../complexity/foundations/pair-dials.md#the-same-dials-test-the-direction-of-time) | fc_pair_dials |
+| FC17 | proof | FC10 | [Pair readings after individual flips identify every sign pattern up to sign on an odd abelian group exactly when the tested addresses affinely generate it.](../complexity/foundations/pair-dials.md#how-many-sites-must-be-available-for-test-flips) | fc_pair_dials |
+| FC18 | proof | FC17,FC11 | [Adding the readings after one preannounced flip makes the best success probability of a shallow shift exponentially small in circumference divided by depth.](../complexity/foundations/pair-dials.md#one-fixed-address-changes-the-cost-of-transport) | fc_pair_dials |
+| FC19 | proof | FC4 | [With partial control of a class-observed walk, the uncontrolled quotient dimension determines the sharp call horizon for distinguishing device menus.](../complexity/foundations/class-readers.md#exact-equivalence-and-the-price-of-a-missing-direction) | fc_class_readers |
+| FC20 | proof | FC19 | [Two positive rational walks with identical histories at every horizon, unrelated by any relabelling, can be distinguished by adding a shared reference call.](../complexity/foundations/class-readers.md#rational-ambiguity-beyond-any-relabelling) | fc_class_readers |
+| FC21 | ready | FC3,FC6,FC14 | [How robustly can independent splits be inferred under noisy observations and incomplete deadline tables?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

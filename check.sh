@@ -253,6 +253,9 @@ py 60  complexity/foundations/check_audit.py
 py 60  complexity/foundations/check_transport.py
 py 60  complexity/foundations/check_future.py
 py 60  complexity/foundations/check_deadlines.py
+py 60  complexity/foundations/check_shears.py
+py 60  complexity/foundations/check_pair_dials.py
+py 60  complexity/foundations/check_class_readers.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
 py 60  complexity/structural-complexity/check_rate_probes.py

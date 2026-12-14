@@ -14,6 +14,11 @@ Can another machine replace it inside a larger computation?
 registers from sets of available transformations by deadline.
 A symmetry criterion gives uniqueness for transitive reversible
 controls and an exact count of irreducible splits for bit translations.
+[FC14–15](foundations/shears.md) give the exact ambiguity test in
+the nonabelian case. It depends on how the group acts on the states.
+[FC19–20](foundations/class-readers.md) ask how much control a
+comparison of random devices requires when only the current
+conjugacy class is visible.
 
 [Computational parts](foundations/README.md) gives tests for separate
 updates in a smallest simulation, an exact reading threshold for

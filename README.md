@@ -47,6 +47,7 @@ does; links between subjects are normal.
 
 | folder | what it is |
 |---|---|
+| [`foundations/`](complexity/foundations/README.md) | Which physical operations, observations and deadlines let us infer the parts of a computation? [Connections across subjects](complexity/foundations/README.md#connections-to-the-rest-of-the-workspace) |
 | [`erasure/`](complexity/erasure/README.md) | Memory needed when updates must be reversible, and what a small chance of error saves |
 | [`equilibrium-storage/`](complexity/equilibrium-storage/README.md) | How noisy experiments recover the bits in an equilibrium set and how many states retain a game for a later query |
 | [`update-cost/`](complexity/update-cost/README.md) | Sharp tradeoffs between extra memory and the largest circuit needed to process a single input bit |

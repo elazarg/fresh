@@ -62,3 +62,10 @@ Pebody's cyclic 6-deck reconstructs mark sets at every period. Any set of six of
 For a structural approach, form the directed de Bruijn multigraph whose vertices are $(k-1)$-mers and whose edge copies are the observed $k$-mers. Reading its Euler tours gives all circular words with that spectrum. The arrow question asks whether reversal can produce a different spelling when the spectrum is reversal-invariant. Related reconstruction results use interleaved maximal repeats or, for linear factors, $k$-switchings. Any use of a repeat criterion here must distinguish tour permutations that spell the same circle. For example, a single mark at position $n-3$ gives pairs of maximal zero repeats at starts $(0,n-2)$ and $(n-2,n-1)$ of lengths $n-3$ and $n-2$. They interleave under the convention allowing a shared start. Yet every spectrum already gives the total number of marks, and one mark determines the circle up to rotation. [Shomorony, Courtade and Tse on interleaved repeats](https://people.eecs.berkeley.edu/~courtade/pdfs/ReadErrorsDNA_ISIT2015) and [Karhumäki, Puzynina, Rao and Whiteland on $k$-abelian equivalence](https://arxiv.org/abs/1605.03319).
 
 Run `python3 arrow_check.py` for the exact discrete and continuous calculations and the exhaustive necklace checks through period 17 for binary words and period 8 for ternary words. Add `--extended` for the separate bit-packed check of the upper bound at periods 18 through 22.
+
+## Related experiment
+
+[One calibrated displacement](../../complexity/foundations/pair-dials.md#the-same-dials-test-the-direction-of-time)
+changes the passive experiment. Read the sign before a random step
+and again after applying a known clockwise step. The pair law detects
+bias for every marking that is not fixed by shifting twice.

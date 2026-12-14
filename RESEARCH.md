@@ -1,5 +1,19 @@
 # Mathematical search notes
 
+## 14 December 2026 · What can a reference expose?
+
+[The cross-subject map](complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
+joins the latest computational results to earlier experiments.
+
+* The same pair counts govern [invisible flips, a test of time
+  direction and the cost of returning a strip](complexity/foundations/pair-dials.md).
+* [Exact ambiguity of independent registers](complexity/foundations/shears.md)
+  depends on which central moves can be supplied by another factor.
+  The word-equation and gauge groups give examples with explicit counts.
+* [Two random devices](complexity/foundations/class-readers.md) can
+  agree on every history in isolation, yet one call to each on the
+  same state distinguishes them from two calls to the first.
+
 ## 13 December 2026 · Testing a device one bit at a time
 
 **When do yes-or-no tests suffice?** With polynomial-length

@@ -122,6 +122,7 @@ def validate_guides(content):
                  "foundations/README.md", "foundations/parts.md", "foundations/replacement.md",
                  "foundations/audit.md", "foundations/future.md", "foundations/transport.md",
                  "foundations/deadlines.md",
+                 "foundations/shears.md", "foundations/pair-dials.md", "foundations/class-readers.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()
@@ -148,6 +149,12 @@ def explorer(output, items, folders):
     notes = {p.relative_to(HERE).as_posix(): p.read_text()
              for p in sorted(HERE.rglob("*")) if p.suffix in {".md", ".txt", ".tex", ".py"}
              and p.is_file() and not p.is_symlink() and not p.name == "index_results.py"}
+    # Include the mathematical sources used by the cross-subject proofs.
+    for name in ("algebra/word-equation-counts/NOTES.md", "geometry-physics/gauge-orders/NOTES.md",
+                 "observation/invisible-flips/invisible_flips.md", "observation/conjugacy-class-walks/NOTES.md",
+                 "programs/cofixed-points/duals.md", "programs/test-set-principles/NOTES.md",
+                 "time/blind-sampling/README.md", "time/cyclic-time-reversal/arrow.md"):
+        notes["../" + name] = (ROOT / name).read_text()
     for filename in ("jumps.html", "two-times.html", "observation-times.html", "return-width.html", "critical-curve.html", "curve-lower.json", "curve-upper.json"):
         notes["erasure/" + filename] = (HERE / "erasure" / filename).read_text()
     notes["independent-set-search/delay.html"] = (HERE / "independent-set-search/delay.html").read_text()

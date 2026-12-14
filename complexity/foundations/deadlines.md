@@ -2,6 +2,10 @@
 
 [Theory and scope](README.md) · [Labelled controls](parts.md) · [Finite checks](check_deadlines.py)
 
+**Follow-up.** [The full ambiguity test](shears.md) characterizes
+the nonabelian case too. Which central periods can be used depends
+on the stabilizer of a reference state in each register.
+
 Suppose we are given a complete table of which transformations
 a machine can perform by each deadline. The transformations act on
 distinguishable states. Nobody tells us what a single button does,

@@ -72,3 +72,12 @@ For arbitrary real step laws with positive horizontal marginal the same proof gi
 The coefficient products on zero-sum words are the invariant monomials for the diagonal action of the dual of $H$ on the indexed Fourier coefficients. The number $np+1$ is already known in invariant theory as the separating Noether number of $C_p^{2n}$. The proof above realizes it as a history length for positive rational random walks. Exact finite-time mixing by convolution also has an established literature, beginning in particular with square roots of the uniform law studied by Diaconis and Shahshahani. The mixed-word rotation gives a direct proof for this particular signed construction. Priority of the simultaneous endpoint/history example has not been established. [Schefler, Zhao and Zhong on separating invariants](https://arxiv.org/abs/2503.01296) · [Domokos on zero-sum monomials](https://real.mtak.hu/70000/) · [Diaconis and Shahshahani on convolution roots](https://statistics.stanford.edu/technical-reports/square-roots-uniform-distribution-compact-groups)
 
 Run `python3 -B observation/conjugacy-class-walks/check.py` from the repository root for exact finite checks.
+
+## Related experiment
+
+[Partial control and shared references](../../complexity/foundations/class-readers.md)
+extends the return-word argument to controlled directions and several
+step laws used on the same state. On the gauge groups with two central
+dimensions, rationality still allows independent phases on different
+frequency lines. Every solo history can agree while two mixed calls
+distinguish the devices.

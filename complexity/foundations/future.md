@@ -2,6 +2,10 @@
 
 [Theory and scope](README.md) · [Transport](transport.md) · [Finite checks](check_future.py)
 
+[The pair-dial experiment](pair-dials.md#one-fixed-address-changes-the-cost-of-transport)
+uses an entire vector of readings. It needs only one preannounced
+test address to force linear depth.
+
 The notebook in [ER171](../erasure/one-record.md) gives one answer
 about a borrowed strip. Suppose the owner also wants to use the strip
 tomorrow, by changing a few bits and asking the same question again.

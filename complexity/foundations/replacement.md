@@ -2,6 +2,10 @@
 
 [Theory and scope](README.md) · [The borrowed strip](../what-is-returned.md) · [Finite checks](check_replacement.py)
 
+[An experiment outside this model](class-readers.md) has no
+access to arbitrary control operations. Unlimited solo calls can
+miss a difference detected by one call to a reference component.
+
 I can turn the knobs of a machine and read a lamp. I can reverse my
 knob settings. I have no way to initialize a specified internal state.
 You replace a component. If there is *any* way to tell, how complicated

@@ -189,3 +189,13 @@ The Python check uses prime-field ranks of the actual matrices. For $k=1,2,3$ it
 **Independent numerical review.** [The orbit check](orbits.py) avoids the multiplicity table of §6. For $k=1$ identify $X$ with $E^2$ over $E=\mathbb F_{27}$ using the trace-dual basis on one factor. The forms are $\operatorname{Tr}(\det)$ and $\operatorname{Tr}(\theta\det)$, where $f(\theta)=0$. Both are preserved by $\mathrm{SL}_2(E)$. An ordered pair of $X$ coordinates is zero, has rank one with one of 28 projective ratios, or has rank two with one of 26 nonzero determinants. In rank one the nonzero vector can be transported to any other by completing it to a determinant-one basis. In rank two two bases are related by a determinant-one map exactly when their determinants agree. Hence the orbit sizes are respectively $1$, $728$ and $27\cdot728$. The other six coordinates stay free. Computing both matrix ranks on $55\cdot3^6=40{,}095$ representatives covers all $3^{18}=387{,}420{,}489$ summands. Both traces agree with §6. The nonsplit matrix uses the dual-number description below.
 
 Lean checks the termwise comparison of (1) given the Smith orders, the exact comparison when the lists are empty or $[k,k]$ with a hit, and the arbitrary score construction. Use $H(k)=m h_\lambda(k)$ in the sum lemmas. It also proves a separate kernel explanation for the first example. Over $E=F[t]/(f)$ with $\theta=t\bmod f$, the module $F[t]/(f^2)$ is $E[\epsilon]/(\epsilon^2)$ via $t\mapsto\theta+\epsilon$ since $f'(\theta)\ne0$. Evaluation of the pencil there gives a triangular block with diagonal $P(\theta)$ and off-diagonal $A_v$. The split module gives two independent copies of $P(\theta)$. Each kernel vector that lifts has exactly one kernel's worth of lifts. Strict loss occurs precisely when some kernel vector fails to lift. The topology, the derivation of (1), the Smith calculations and the genus bound are written proofs outside Lean.
+
+## Related experiment
+
+The same groups give two experiments about computation. Their
+[register decomposition counts](../../complexity/foundations/shears.md#two-older-constructions-give-exact-numbers)
+ignore the partition parameter. The two-dimensional center also
+allows [positive rational walks](../../complexity/foundations/class-readers.md#rational-ambiguity-beyond-any-relabelling)
+that agree on every class history without any relabelling of the
+steps identifying their probabilities. These applications concern
+the groups themselves, outside the surface theorem.

@@ -65,3 +65,12 @@ Every ordered pair of consecutive readings is different, including across the se
 ## Where familiar mathematics enters
 
 The seven-site configuration is a classical antiferromagnetic Ising ground state on an odd ring. At least one bond must have equal signs in an odd cycle, and the configuration has just one such bond. Each tick moves it by one edge. Equality of autocorrelations is the established notion of homometry. Here the extra requirement is to pass between configurations by a single lamp flip while preserving every displacement separately. The finite-group component classification and the clock comparison above are proved within these notes. Their priority is unverified. [Grimm and Baake on homometry](https://arxiv.org/abs/0808.0094)
+
+## Related experiment
+
+[Testing the pair dials](../../complexity/foundations/pair-dials.md)
+uses the same reflection calculation to compare two possible inputs.
+On an odd abelian group, the original counts and the counts after
+a flip at each of a fixed set of sites recover every word up to
+sign exactly when the sites affinely generate the group. On a ring
+one calibrated site already changes the depth of reversible transport.

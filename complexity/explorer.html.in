@@ -126,8 +126,9 @@ for(const id of ["search","topic","state"])$(id).oninput=()=>{$("rows").scrollTo
 window.onhashchange=()=>{const id=location.hash.slice(1);if(items[id]&&id!==selected)go(id)};
 document.querySelectorAll("[data-doc]").forEach(n=>n.onclick=()=>read(n.dataset.doc));
 function local(path,target){
- const parts=target.split("#");const url=new URL(parts[0]||path,"https://local.invalid/"+(parts[0]?path:""));
- const key=decodeURIComponent(url.pathname.slice(1));
+ const parts=target.split("#");const url=new URL(parts[0]||path,"https://local.invalid/complexity/"+(parts[0]?path:""));
+ const file=decodeURIComponent(url.pathname.slice(1));
+ const key=file.startsWith("complexity/")?file.slice("complexity/".length):"../"+file;
  if(url.hostname==="local.invalid"&&Object.hasOwn(notes,key))return key+(parts[1]?"#"+parts[1]:"");
 }
 function inline(el,line,path){

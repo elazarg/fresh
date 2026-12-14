@@ -17,6 +17,26 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## Connections to the rest of the workspace
+
+A change can preserve every observation of an isolated device and
+still be exposed by the operations of a neighbor. Three earlier
+experiments let us turn that statement into different predictions.
+In each case it matters whether the proposed replacement works
+**in the presence of a fixed reference**.
+
+| Earlier experiment | What travels across the boundary | Result to check |
+|---|---|---|
+| [Invisible flips](../../observation/invisible-flips/invisible_flips.md) and [cyclic time reversal](../../time/cyclic-time-reversal/arrow.md) | The same list of pair counts controls both a spatial ambiguity and the signal of a time-direction experiment. | [Pair dials](pair-dials.md) show that one calibrated step reveals a hidden bias for any marking not fixed by a two-step shift. One fixed test address makes reversible return cost linear depth. |
+| [Gauge groups](../../geometry-physics/gauge-orders/NOTES.md) and [word-equation counts](../../algebra/word-equation-counts/NOTES.md) | Changing register coordinates is possible exactly when moves of one factor can add a central period to another, respecting the reference state. | [Nonabelian registers](shears.md) settles exact ambiguity. The older examples can agree on the numbers of decompositions for every number of copies and disagree on word equations or surface motions. |
+| [Conjugacy-class walks](../../observation/conjugacy-class-walks/NOTES.md) on those same gauge groups | A return to horizontal zero lets an observer compare the relative phases of two random devices. | [Two calls](class-readers.md) can expose a replacement that passes every test with either component alone, even when no relabelling identifies their laws. |
+
+The links have limits. An intervention that stabilizes a point
+of a permutation action, a marked physical site, and a second
+stochastic device supply different kinds of reference. The proofs
+use different mechanisms. The common design question is which
+additional operation would invalidate a proposed equivalence.
+
 ## An experiment with four switches
 
 [Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip),
@@ -190,8 +210,10 @@ The two forms of evidence should be recorded separately.
   simultaneous pressing of two independent buttons as one indivisible
   operation can destroy a split. The [deadline theorem](deadlines.md)
   bypasses that choice for transitive reversible controls with no
-  common central period. Which nonabelian symmetries actually
-  yield multiple splits on the same state set?
+  common central period. [FC14](shears.md) resolves the exact
+  ambiguity test for arbitrary transitive actions. Can we count
+  all the splits when one register's correction affects another
+  correction?
 * **Can we recognize robust parts?** The exact split test is brittle.
   Under a specified noisy preparation and finite observation horizon,
   can nearly independent local controls require a large joint register
@@ -210,7 +232,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the six check scripts plus registered prerequisites.
+This runs the nine check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines
