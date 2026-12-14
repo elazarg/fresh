@@ -260,6 +260,9 @@ py 60  complexity/foundations/check_noisy_registers.py
 py 60  complexity/foundations/check_coalitions.py
 py 60  complexity/foundations/check_hidden_resets.py
 py 60  complexity/foundations/check_pair_learning.py
+py 60  complexity/foundations/check_feedback_search.py
+py 60  complexity/foundations/check_local_erasure.py
+py 60  complexity/foundations/check_cascades.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
 py 60  complexity/structural-complexity/check_rate_probes.py

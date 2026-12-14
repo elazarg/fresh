@@ -6,6 +6,40 @@ The 14 December update covers reversible regular monitoring, recursive counters,
 
 ## Experiments and computational parts
 
+Three starting models come from manuscripts in the companion
+collection `alien`. Each local note restates its experiment and
+identifies the inputs from that manuscript. The comparisons below
+are partial. No priority claim is intended.
+
+* [FC39–41](foundations/feedback-search.md) use the potential
+  representation from *Questions that change their answers*.
+  [Van Zanten](https://repository.tudelft.nl/file/File_f913e2cb-254d-40a6-b90e-1486aa2646b5?preview=1#page=1)
+  gives the equal-weight basis criterion for a constant-change
+  listing of a linear code. The reflected Gray order in FC40 uses
+  the same idea. The local questions concern every prefix length
+  when weights vary, a comparison of two devices under uncertain
+  preparation, and identification of the weights by composition.
+* [FC42–43](foundations/local-erasure.md) start with the single
+  identified pair in *One Mistake*. The prefix inequality and
+  expected length bounds are classical [source coding](https://www.cs.helsinki.fi/group/cosco/Teaching/Information/2014/lectures/lecture3a.pdf).
+  The realization of every allowed vector of costs by one fixed
+  system and the time obstruction from four shared histories
+  require properties of the local rule.
+* [FC44–48](foundations/cascades.md) use the circle, duality and
+  extinction example of *The Last Difference*. FC44 asks for a
+  converse to duality. FC46 is [pool-size constrained group
+  testing](https://arxiv.org/abs/2004.03119) with exactly two
+  targets per label and strong constraints across labels. The
+  counting proof checks that these constraints still permit the
+  stated lower bound. For [additive graph queries, Grebinski
+  and Kucherov](https://doi.org/10.1007/s004530010033) obtain
+  linear nonadaptive cost at bounded degree. The FC47 score is
+  a matching size on two occurrences per name. It adds across
+  disconnected sets and can saturate inside a connected set.
+  The quartic lower bound in FC48 concerns recovery of the
+  **directions** up to global reversal, beyond recovery of
+  the weighted undirected graph.
+
 [FC1–3](foundations/parts.md) start with ordinary deterministic
 minimization and disjoint factorization of labelled transition
 systems. [Devillers, `3](https://fi.episciences.org/8859/pdf#page=7)

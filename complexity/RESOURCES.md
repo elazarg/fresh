@@ -9,6 +9,40 @@ and scope limits across the experiments in this guide.
 separates the number of predictive states, their decomposition and
 the cost of observing change. Each matters for a different use.
 
+## What must the next operation know?
+
+In [a search by button presses](foundations/feedback-search.md)
+a message says which positions are still possible. It is independent
+of the bit we want. Its value comes from the cost of following
+a route through those positions. If the possible positions are
+a binary affine space, list the weights of a lightest independent
+basis in increasing order. For two registers with a single joint
+target, **merge the lists**.
+
+| Weights of independent directions | Candidates | Total travel | With a weight-two partner |
+|---|---:|---:|---:|
+| 1, 4 | 4 | 6 | 12 |
+| 2, 2 | 4 | 6 | 14 |
+
+Testing every one-direction partner recovers the list. These
+times start at a freely chosen candidate. Actual detection from
+a hidden start has an extra cost bounded linearly in the number
+of buttons.
+
+In [the observer experiment](foundations/cascades.md) each
+intervention returns just a count. All the counts together leave
+at most two possible dynamics. **Which counts to ask for** costs
+order $n$ tests with feedback and order $n^4$ without it. Resolving
+the last ambiguity requires permission to omit an observer while
+keeping its name among the objects observed.
+
+A [local model of erasure](foundations/local-erasure.md) makes
+another distinction. The amount lost on every input determines
+a prefix code budget. The schedule must also respect that several
+possible histories use the same rows of the apparatus. With $q^h$
+inputs, the optimal cost is $h$ lost observations and the optimal
+time at that cost is $2h-2$ ticks for $h\ge2$.
+
 ## How much common history do the controls need?
 
 Give the tester every subset of up to $k-1$ buttons, with arbitrary

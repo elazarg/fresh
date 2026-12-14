@@ -1,5 +1,23 @@
 # Mathematical search notes
 
+## 14 December 2026 · What can an experiment tell us to do next?
+
+[Counts can hide a global reversal](complexity/foundations/cascades.md).
+After any deletion we see how many different opinions remain.
+These numbers determine the entire update rule up to one exchange
+of roles. Choosing tests adaptively takes order $n$ queries.
+With tests fixed in advance the optimum is order $n^4$. One more
+kind of intervention selects the right rule.
+
+[Feedback independent of the answer](complexity/foundations/feedback-search.md)
+can halve the exponent in a search. The cost that composes is the
+list of weights of independent directions. Two searches of length
+six need twelve and fourteen moves with the same partner.
+
+[A local law of forgetting](complexity/foundations/local-erasure.md)
+realizes exactly the losses allowed by prefix coding. Tracking
+four histories together gives a sharp deadline at minimum loss.
+
 ## 14 December 2026 · Can a machine tell that history survived?
 
 [One lamp can match the order of cost of a reset flag](complexity/foundations/hidden-resets.md).

@@ -17,6 +17,27 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## How much does it matter who chooses the next test?
+
+Three experiments from the companion collection `alien` led to
+these questions. The notes here include the starting rules.
+
+* [Who disappears next?](cascades.md) A count of distinct replies
+  hides the names of the duplicates. Even the full table misses
+  a global reversal that can decide extinction.
+  Learning everything the counts can tell us takes order $n$
+  adaptive tests or order $n^4$ fixed ones. A single additional
+  row intervention resolves the reversal.
+* [Where should the next press go?](feedback-search.md) A message
+  independent of the answer cuts the search exponent in half.
+  To predict costs with partners we recover a sorted list of
+  movement costs. It distinguishes two equal-length searches even
+  when they have the same number of targets.
+* [How fast can a machine forget?](local-erasure.md) With one
+  pair of objects identified at a time, every feasible budget
+  of lost observations has a prefix code and conversely. At
+  equality four simultaneous histories constrain the deadline.
+
 ## Connections to the rest of the workspace
 
 A change can preserve every observation of an isolated device and
@@ -267,7 +288,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the thirteen check scripts plus registered prerequisites.
+This runs the sixteen check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

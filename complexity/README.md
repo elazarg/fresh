@@ -7,6 +7,18 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[How much does feedback buy?](foundations/cascades.md)** A count
+of the different replies after each intervention can recover a
+whole update rule up to a global reversal. Choosing the next test
+from past answers changes the optimal query count from quartic
+to linear. In a [different search](foundations/feedback-search.md)
+even a message independent of the answer can halve the exponent.
+
+**[How quickly can information disappear?](foundations/local-erasure.md)**
+A local identity rule realizes exactly the loss budgets of prefix
+codes. At minimum loss a four-cycle of simultaneous histories
+can force nearly twice as many ticks as the code depth.
+
 **[How many controls have to meet on one state?](foundations/coalitions.md)**
 Four hidden states can hide a replacement from every four-button
 experiment. Five buttons expose it. Reversing a statistical test

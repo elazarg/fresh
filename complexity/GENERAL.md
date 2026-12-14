@@ -8,6 +8,30 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## What can we infer from costs and counts alone?
+
+[FC39–41](foundations/feedback-search.md) characterize a search
+resource under all independent extensions. For a hidden target
+in a binary affine space, the dimensions spanned by moves of
+each bounded weight determine every optimal prefix of a tour.
+Joint searches add those dimensions. Costs with one-dimensional
+partners suffice to recover them. The formula counts unit moves,
+with a linear allowance for calibration in the device experiment.
+
+[FC42–43](foundations/local-erasure.md) characterize the possible
+vectors of lost observations in a model with one identified pair.
+The lower bound covers any finite implementation. The converse
+constructs a fixed apparatus for an arbitrary map and any feasible
+budget. At minimum loss the optimal erasure time also follows.
+
+[FC44–48](foundations/cascades.md) recover a rule for removing
+duplicate observers from counts after simultaneous interventions.
+Global reversal is the only ambiguity. The proof gives a general
+linear query bound for a finite family of scores additive on
+separated sets of a bounded-degree graph with known weighted
+degrees. The quartic cost of fixing the tests in advance is for
+recovering the dynamics up to reversal, beyond the undirected graph.
+
 ## What can we infer before measuring cost?
 
 [FC13](foundations/deadlines.md) infers independent parallel

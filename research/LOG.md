@@ -2704,3 +2704,43 @@ cases tested. The checks also cover every ordered four-bit basis
 and the local probability bounds in the second moment proof.
 These are internal proof drafts and local checks. Independent
 review and priority remain outstanding.
+
+## 14 December 2026 · What does the next test need to know?
+
+**FC39–41.** [Feedback in a search](../complexity/foundations/feedback-search.md)
+uses a single changed point from a uniform hidden start. One
+calibration message is identical on both devices for each
+start and can still halve the exponent of the press budget.
+For the resulting travel problem we can now derive the quantity
+that composes. Independent extensions merge the lists of greedy
+basis weights, and one-direction partners recover the whole list.
+FC49 asks about shorter messages.
+
+**FC42–43.** [Forgetting by local identifications](../complexity/foundations/local-erasure.md)
+has an exact prefix code criterion per output. A full tree of
+reverse histories meets the coding bound. Its vertices share
+objects, and a four-cycle constrains the number of branches
+that can operate together. FC50 asks whether allowing further
+losses can beat the deadline.
+
+**FC44–48.** [Recovering the rule from counts](../complexity/foundations/cascades.md)
+started with an example where a global reversal preserves every
+count while changing extinction. The converse holds. Local
+orientations follow from triples, and longer paths of reciprocal
+arrows synchronize their choices. We found pairs distinguished
+by just four live sets. This makes quartic cost necessary for
+fixed queries and a boundary argument makes it sufficient.
+Adaptive reconstruction costs linear queries via an approximate
+graph followed by exact repairs. FC51 asks to achieve this with
+polynomial computation. Separate suppression of rows gives a
+second way to recover the full rule, including the reversal.
+
+**Scope and replay.** The three notes credit and restate the
+relevant starting results from the companion collection `alien`.
+The constructions and lower bounds here concern specific finite
+models. Run `.venv/bin/python -B research/track.py --check FC`.
+The checks include both devices at all 256 starts, exact path
+optimization on 66 spaces, 300 eligible four-cycle tests, all
+208,440 labelled rules at size seven and the long path examples
+through size fifteen. They support the proofs on finite instances.
+Independent review and priority checks remain open.

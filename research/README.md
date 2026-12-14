@@ -4,6 +4,13 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What is the value of choosing the next test?** [FC44–48](../complexity/foundations/cascades.md)
+give a linear versus quartic query separation. [FC39–41](../complexity/foundations/feedback-search.md)
+recover a movement cost that composes under joint search.
+[FC42–43](../complexity/foundations/local-erasure.md) characterize
+possible loss budgets and the shortest erasure at minimum loss.
+FC49–51 ask about message structure, extra loss and efficient decoding.
+
 **Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
 close the cost gap for a binary lamp and hidden resets. The
 [clean sample threshold](../complexity/foundations/pair-threshold.md)
@@ -833,6 +840,19 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC36 | proof | FC23,FC34 | [For hidden pairs, even unrestricted statistical tests on groups of fewer than a fixed fraction of r clean moves need exponentially many inverse-polynomial-tolerance queries. Groups of linear size suffice.](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | fc_pair_learning |
 | FC37 | ready | FC33 | [Can a single binary lamp give the optimal cost under hidden resets using only linearly many states?](../complexity/foundations/hidden-resets.md#do-we-need-two-separate-memories) | - |
 | FC38 | ready | FC36 | [What is the least group size for polynomially many statistical queries to recover hidden switch pairs?](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | - |
+| FC39 | proof | FC1,FC26 | [Two button laws indistinguishable on every proper control set from zero require exactly 2ⁿ−1 fixed presses from a uniform start. A message independent of the answer reduces this to order 2^(n/2).](../complexity/foundations/feedback-search.md#fc39--the-price-of-directing-a-search) | fc_feedback_search |
+| FC40 | proof | FC39 | [One walk attains all minimum costs for visiting prescribed numbers of distinct candidates in a binary affine space. This determines the feedback cost at every testing advantage to within 11n+1 presses.](../complexity/foundations/feedback-search.md#fc40--the-cost-to-visit-any-number-of-candidates) | fc_feedback_search |
+| FC41 | proof | FC40 | [Greedy basis weights merge under independent extensions and are exactly what all joint travel costs distinguish. One-dimensional partners recover the whole list.](../complexity/foundations/feedback-search.md#fc41--what-survives-composition) | fc_feedback_search |
+| FC42 | proof | - | [In the single-pair identity model with rows of size at most q+1, loss budgets for any finite function are feasible exactly under a q-ary prefix inequality at each output.](../complexity/foundations/local-erasure.md#fc42--the-precise-cost-is-a-prefix-code) | fc_local_erasure |
+| FC43 | proof | FC42 | [At minimum loss, erasing q^h pair states needs exactly 2h−2 ticks for h at least two. The same holds for minimum mean loss under uniform inputs.](../complexity/foundations/local-erasure.md#fc43--a-sharp-time-bound-at-minimum-loss) | fc_local_erasure |
+| FC44 | proof | FC1 | [In a critical system of binary comparisons, counts after simultaneous restrictions determine the entire deletion rule up to exchanging observers with observed names. A single extra row test removes the ambiguity.](../complexity/foundations/cascades.md#fc44--every-ambiguity-in-the-counts-is-a-global-reversal) | fc_cascades |
+| FC45 | proof | FC44 | [For n at least eight, deleting up to n−4 names per test is necessary and sufficient to recover the rule up to reversal.](../complexity/foundations/cascades.md#fc45--the-sharp-size-of-a-simultaneous-intervention) | fc_cascades |
+| FC46 | proof | FC44 | [With only single-name deletions and up to s extra rows suppressed per test, exact recovery costs order n²/s + n log n adaptive counts.](../complexity/foundations/cascades.md#fc46--what-if-the-experiment-separates-observers-from-objects) | fc_cascades |
+| FC47 | proof | FC45,FC46 | [Linear adaptive count queries recover the rule up to reversal, via a general reconstruction bound for scores additive on disconnected sets of a bounded-degree graph with known weighted degrees.](../complexity/foundations/cascades.md#fc47--linear-query-complexity-with-feedback) | fc_cascades |
+| FC48 | proof | FC45,FC47 | [The same recovery task with all tests fixed in advance requires and admits order n⁴ counts. Some pairs disagree on just four of the 2ⁿ possible tests.](../complexity/foundations/cascades.md#fc48--the-cost-of-fixing-all-queries-in-advance) | fc_cascades |
+| FC49 | ready | FC41 | [Can linear bits of feedback always compete to within a linear additive press cost with arbitrary partitions of the syndrome space?](../complexity/foundations/feedback-search.md#how-much-does-partial-feedback-buy) | - |
+| FC50 | ready | FC43 | [Can extra lost observations buy asymptotically faster erasure in the bounded row model?](../complexity/foundations/local-erasure.md#what-changes-if-loss-is-cheap) | - |
+| FC51 | ready | FC47,FC48 | [Can a polynomial-time decoder achieve linear adaptive query cost for critical systems of observers?](../complexity/foundations/cascades.md#can-we-decode-efficiently) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |
