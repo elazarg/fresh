@@ -277,11 +277,9 @@ communication model.
 
 ## DT148 · Fewer bits than ticks
 
-What is the leading peak with a total of $C<d$ bits and restricted
-revisions? The two endpoints suggest looking first at $C$ a fixed
-fraction of $d$ and $s$ proportional to $L$. A blind tick can be
-used to force concentration or to build a large population of
-freshly loaded banks. Can the controller afford to handle all blind
-ticks early without using up its opportunities to revise?
+**Solved in [DT148–150](scarce-preview.md).** At $s\sim L$, having
+a fraction $u$ of ticks without a guaranteed bit gives a leading
+peak $(1+\sqrt u)L$. The proof accounts for both periods using the
+same pool of revisions.
 
 [Replay checks](check_joint_preview.py) · [Research priorities](../FRONTIERS.md)

@@ -227,6 +227,9 @@ py 60  complexity/erasure/check_progress.py
 py 60  complexity/structural-complexity/check_repricing.py
 py 60  complexity/erasure/check_layers.py
 py 60  complexity/structural-complexity/check_joint_preview.py
+py 60  complexity/erasure/check_forks.py
+py 60  complexity/erasure/check_fractional.py
+py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py

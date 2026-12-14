@@ -111,3 +111,30 @@ def group_height(rows, final, live, reach, component, project=None):
         for i in current:
             levels[i] = h
     return max(levels.values())
+
+
+def closing_fork(rows, final, live):
+    """ER118 with an idle, two-letter launches and a one-letter failure."""
+    letters = range(len(rows[0]))
+    idle = next((a for a in letters if all(rows[i][a] == i for i in live)), None)
+    if idle is None:
+        return None
+    for start in sorted(live):
+        for close in letters:
+            arms = defaultdict(list)
+            for opener, mid in enumerate(rows[start]):
+                end = rows[mid][close]
+                steady = rows[end][opener]
+                if rows[steady][close] == end:
+                    arms[steady in final].append((opener, end))
+            for x, p in arms[False]:
+                for y, q in arms[True]:
+                    if p == q or (p in final) != (q in final):
+                        continue
+                    for v in letters:
+                        s, t = rows[p][v], rows[q][v]
+                        if (rows[s][v] == s and rows[t][v] == t
+                                and (s in final) == (t in final) != (p in final)):
+                            return dict(start=start, idle=idle, openers=[x, y], close=close,
+                                        endpoints=[p, q], failure=v)
+    return None

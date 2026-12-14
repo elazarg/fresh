@@ -23,6 +23,16 @@ counter replaces three.
 storage. [ER113–115](group-layers.md) handle recurring output changes
 by maintaining a group element between changes of level.
 
+[ER117–118](forks.md) refute the conjecture that delay height alone
+suffices. Two different previous reports can prevent a merger even
+when the current answers coincide. In [ER119–120](fork-products.md),
+combining copies makes amplification costly. The leading coefficient
+of $\log_2 n$ changes with the required probability of success.
+[ER121–123](fractional.md) give a fractional coefficient of $5/2$ at
+the first threshold.
+[ER124](top-jump.md) gives $g+1/2$ at the highest interior threshold
+of every product of $g\ge2$ copies.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

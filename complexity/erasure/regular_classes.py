@@ -9,7 +9,7 @@ import sys
 from collections import deque
 from math import inf
 
-from group_layers import delay_analysis, group_height
+from group_layers import closing_fork, delay_analysis, group_height
 
 
 def reachable(start, edges):
@@ -134,6 +134,12 @@ def classify(delta, accept):
         upper = min(upper, layers, refined)
         if all((i in final) == (component[i] in final) for i in live):
             upper = marked  # ER112, even if no group separator fits
+    if lower < 2 <= upper:
+        witness = closing_fork(rows, final, live)
+        if witness is not None:
+            result["closing_fork"] = witness
+            lower = 2
+
     assert lower <= upper
     if lower == upper:
         # If d=1 and there is a backward collision, the permutation lower

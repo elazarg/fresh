@@ -169,7 +169,9 @@ conditions. The [classifier](regular_classes.py) computes both.
 
 [ER111–112](delays.md) now determine the exponent for the whole
 bounded-change case with bounded individual space. For recurring
-changes see [ER113–116](group-layers.md).
+changes see [ER113–116](group-layers.md). The [counterexample](forks.md)
+and [success curve](fork-products.md) show that a general classification
+must take the permitted simultaneous error into account.
 
 The four-state example separates prefix changes from insertion
 alternations. The upper bound can also overcount. With blanks, report

@@ -3,18 +3,17 @@
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
 **Working priorities, 14 December 2026.** Start from the
-[general theorems](GENERAL.md). The timing question now has a leading
-law for two different ways of budgeting communication. The memory
-question has an exact answer for bounded changes with bounded individual
-space, and for central idempotents. Which costs survive when feedback
-gets even scarcer or when the answer changes without bound?
+[general theorems](GENERAL.md). A six-state example refutes the
+delay conjecture. Combining copies shows why any general account of
+reversible memory should include the probability of success. The
+communication laws now cover every total budget in the vector model.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
-| [DT148](structural-complexity/joint-preview.md#dt148--fewer-bits-than-ticks) · What if a total budget provides fewer than one bit per tick? | Pooling bits can halve the peak at scarce revisions. The leading formula covers total budgets of at least the tick count. | Try a fixed fraction of the tick count. Can early decisions without messages consume the revision budget needed later? |
-| [ER116](erasure/group-layers.md#er116--does-the-delay-bound-suffice-for-every-block-group) · Can the two height calculations disagree on a block group? | The delay bound is exact under bounded changes and for central idempotents. Annotating the group test helped in 14 of 3,000 sampled subset actions. | Search for a recurring change that defeats separation even with annotations. [ER107](erasure/progress.md#what-remains-of-er107) also asks what happens outside the individual bounded-space class. |
+| [DT148–150](structural-complexity/scarce-preview.md) · How does the revision law change for sparse requests? | Below one bit per tick on average, a possible future forces capacity to be held in reserve. The proof charges many banks at once. | Restrict both allocations to a single nonzero coordinate. How many ticks does the same threat need, and does one preview bit already protect the selected donor? |
+| [ER125](erasure/top-jump.md#er125--the-remaining-interior-thresholds) · Do the other jumps also cost a half logarithm? | At success $1-2^{-g}$ the coefficient is $g+1/2$ for every $g\ge2$. | Try four copies at $11/16$. How much shared memory do the remaining default sums need? For [ER107](erasure/progress.md#what-remains-of-er107), seek the entire curve of attainable success against width. |
 | [TM16](complexity-field-test/promise/seed-repetition.md) · Can false positives buy time? | With $O(N)$ public seeds and fixed width just after each address, even $N$ times any fixed power of $\ln N$ blocks fail. For one-sided error [TM13](complexity-field-test/promise/seed-lists.md) needs exponentially many blocks in $N$ at fixed width. | Can weak correlations be made useful on every adversarial table? First try the model with unrestricted workspace between checkpoints, then compare with streaming throughout. |
 | [TM32](complexity-field-test/promise/counter-deadline.md) · How many bits suffice at $q^3$ blocks? | At $q^\alpha$ with $2\le\alpha<3$ we have $(3-\alpha)\log_2 q+O_\alpha(1)$ bits. For $\alpha>3$ the leading cost is $\log_2\log_2 q$. At equality the upper bound is $O(\sqrt{\log q})$. | Can recursively allocated time depend on the probability of reaching each counter state? Track the cumulative loss in gain per level. |
 | [TM42–43](complexity-field-test/promise/measurement-kernels.md) · What must a measurement preserve across uses? | The attainable next-state laws characterize one-use substitution at each width. All small tests can agree while wider machines separate. | Can an analogous distance control repeated contact with a device whose hidden state changes with the chosen action? Compare [DT19](structural-complexity/private-coins.md). |

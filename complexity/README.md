@@ -7,6 +7,14 @@ Unzip it and open `complexity.html` in a browser. All six interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Can the error tolerance change the leading memory cost?](erasure/fork-products.md)**
+For one 26-state language, a reversible machine reporting after every
+letter needs $3\log_2 n+O(1)$ bits to be right throughout with
+probability $4/5$. At success $2/3$ it needs $2\log_2 n+O(1)$.
+[Exactly three quarters](erasure/fractional.md) costs
+$\tfrac52\log_2 n+O(1)$ bits. The [six-state example](erasure/forks.md)
+explains why earlier reports can force this extra storage.
+
 **[How often must a controller change its plan?](structural-complexity/repricing.md)**
 Two controllers can issue the same number of instructions, yet one
 needs asymptotically more capacity because its revision times were
@@ -14,6 +22,9 @@ fixed in advance. [The price of a preview](structural-complexity/preview.md)
 depends on how many bits arrive before each decision.
 [Combining both restrictions](structural-complexity/joint-preview.md)
 shows when pooling bits can halve the required capacity.
+[Below one bit per tick on average](structural-complexity/scarce-preview.md),
+a possible future load forces the controller to reserve capacity even
+on runs where that future never arrives.
 
 **[Which regular languages need a history?](erasure/regular-classes.md)**
 Give a finite machine the ability to undo each step given the incoming

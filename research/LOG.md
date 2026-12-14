@@ -2318,3 +2318,31 @@ open.
 then use the same command with `ER114` and `ER115`. These are internal
 checks of examples, identities and finite constructions. Independent
 review of the proofs is still needed.
+
+## 14 December 2026 · When the error tolerance changes the memory exponent
+
+**ER116 refuted.** [ER117–118](../complexity/erasure/forks.md)
+use a disagreement before a common closing letter to rule out a
+merger. The classifier recognizes a sufficient pattern. In
+[ER119–120](../complexity/erasure/fork-products.md) the delay
+height stays one while the simultaneous coefficient grows with
+the number of copies and depends on error.
+
+**ER121–123.** [Exactly three quarters](../complexity/erasure/fractional.md)
+costs $\Theta(n^{5/2})$ states for two copies. Reversing their order
+exposes a forgotten launch. Sampling possible arrival ticks buys just
+enough extra success to cover the error in the conflict test.
+[ER124](../complexity/erasure/top-jump.md) extends the half logarithm
+to the highest interior threshold of every product. The key is to
+choose one decodable prefix per tuple of times, then bound failures
+by counting them on the full input set.
+
+**DT148–150.** [Fewer total bits than ticks](../complexity/structural-complexity/scarce-preview.md)
+gives a square-root law when the average interval length is about
+$\log_2 d$. The lower bound uses a possible continuation as a
+constraint on the prefix. The upper bound moves several banks
+on the same revision.
+
+**Replay.** Use `.venv/bin/python -B research/track.py --check ER120`
+and repeat with `ER118`, `ER121` and `DT148`. These are internal finite
+checks. The general proofs await independent review.

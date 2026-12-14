@@ -224,11 +224,9 @@ The full transition tables are in the replay.
 
 ## ER116 · Does the delay bound suffice for every block group?
 
-When internal transitions can change color, is there always a group
-separator on the annotated delay levels, or a different strategy
-attaining the delay bound? A counterexample to separation alone
-would leave the memory question open. Search for incompatible
-answers that persist even when one forbids sequences of false
-announcements that the same sketch could never generate.
+**Refuted by [ER117](forks.md).** The six-state example needs two
+logarithms even with arbitrary reversible updates. Annotated group
+separation detects this cost. With [several copies](fork-products.md)
+the gap grows and the permitted error itself affects the answer.
 
 [Checks](check_layers.py) · [General results](../GENERAL.md)

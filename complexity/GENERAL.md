@@ -53,6 +53,18 @@ have become expensive. The budget includes signaling whether a
 detailed message is coming. The lower bounds allow many banks to
 incur charges together. Single-bank reads would need another argument.
 
+**What if we cannot even afford all the flags?** Give the controller
+$C\le d$ bits in total with the same prefix-free convention.
+[DT148–150](structural-complexity/scarce-preview.md) give the leading peak
+$$
+         \frac{s+L+\sqrt{(s-L)^2+4(1-C/d)sL}}{2}.
+$$
+When $s\sim L$, cutting the budget from $d$ to $3d/4$ bits raises the
+required capacity by half. Until enough time has passed, a possible
+continuation can force another $L-o(L)$ load on one of the busy banks.
+The controller must budget revisions for that threat even if the
+continuation never occurs.
+
 ## Classes from one restriction on memory
 
 Suppose a computer can always reconstruct its previous state from
@@ -106,6 +118,20 @@ answer changes. For example ask whether all $m$ event types have
 occurred, XORed with the parity of an independent letter. The exact
 coefficient is $m$ and the simultaneous coefficient is one.
 
+**What does amplification cost?** [ER117–118](erasure/forks.md)
+give a six-state counterexample to the conjecture that the delay
+count always suffices when individual answers use bounded space.
+Two runs may agree now but have reported different answers just
+before reading the same letter. Reversibility keeps them apart.
+
+[ER119–120](erasure/fork-products.md) combine $g$ copies with a common
+failure state and a parity report. The delay height stays one.
+At fixed simultaneous success $\alpha\in(1/2,1)$ the coefficient is
+one plus the $\alpha$-quantile of a fair binomial with $g$ trials,
+except possibly at exact cumulative probabilities. Thus raising
+the required success between any two such constants can cost
+arbitrarily many extra units of $\log_2 n$ across this family.
+
 ### Run the classifier
 
 From the repository root, try the question “Was the first nonblank
@@ -120,13 +146,28 @@ witnesses give the two sources, letter index and target in the
 minimized graph or its backward subset graph. It gives the exact
 degree, the fixed clock-free mistake bound and both error classes.
 Its simultaneous degree describes the leading coefficient in bits
-relative to $\log_2 n$. It reports an interval when the proof leaves
-a gap. The delay height is a lower bound. The group and annotated
+relative to $\log_2 n$. A single value holds for every fixed positive
+error below half. It reports an interval when the bounds differ,
+which can reflect genuine dependence on error. Delay height and
+the optional `closing_fork` witness give lower bounds. The group and annotated
 heights are upper bounds when individual space is bounded. The latter
 uses the estimated transitions as extra input to the group computation.
 The backward graph may have exponentially many vertices. This is a classification
 of mutable memory for a single pass with reversible steps. Ordinary
 overwrite memory for all these tasks is constant.
+
+For the family in ER119, give the copy count and error as an exact
+fraction. The intervals here are $(3,3)$, $(2.5,2.5)$ and $(2,2)$.
+[ER121–123](erasure/fractional.md) prove the fractional coefficient
+at equality by comparing runs that visit the copies in opposite orders.
+[ER124](erasure/top-jump.md) gives coefficient $g+1/2$ at
+success $1-2^{-g}$ for every $g\ge2$.
+
+```sh
+for error in 1/5 1/4 1/3; do
+  python3 complexity/erasure/check_forks.py 2 "$error"
+done
+```
 
 ## A machine can use many inputs while retaining almost nothing
 

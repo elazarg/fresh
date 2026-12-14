@@ -161,6 +161,10 @@ limits together. In particular the comparison between a cap of $B$
 bits and a total of $d+B$ counts the cost of signaling at every
 history with more than one possible message. These laws concern
 the supplier's linear price test under arbitrary vector loads.
+[DT148–150](structural-complexity/scarce-preview.md) extend the same
+model to $C\le d$ total bits. The specific claims to compare are the
+capacity reserved against an unused continuation and the matching
+schedule that revises several prices together.
 
 ### Four different experiments
 
@@ -333,6 +337,16 @@ separately are the operational meaning of the delay height, the
 [bounded-change proof](erasure/delays.md), group separation at a
 chosen memory cost, and the use of sketch estimates as annotations.
 These checks do not establish priority.
+
+**Amplification.** Probability hierarchies for recognition of regular
+languages have precedents. [Ambainis, Bonner, Freivalds and Kikusts](https://arxiv.org/abs/quant-ph/9904066)
+study one-way quantum finite automata. [ER117–120](erasure/fork-products.md)
+ask for the polynomial width of classical reversible programs with a
+free clock and random program, requiring correctness throughout the
+run. The [common closing letter](erasure/forks.md), the binomial
+success bound, its matching supremum and the [fractional cost of
+attaining it](erasure/fractional.md) are the specific arguments
+to check for overlap. No priority claim.
 
 **Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
 give linear worst-case energy cost for irreversible regular languages
