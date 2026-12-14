@@ -17,6 +17,25 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## What can an observation change?
+
+[One lamp and hidden resets](folding.md) settle FC37.
+A difference between two devices can require $k$ distinct
+buttons on one uninterrupted run. With survival probability
+$p$ per press, order $p^{-k}$ work is enough. To attain
+that time a prescribed button order per trial needs order
+$k^2$ device states. Let the lamp direct later presses
+and [order $k$ states suffice](order-memory.md).
+
+[A noisy reference](noisy-return.md) is kept apart from a
+reversible computation. It can be compared with a returned
+strip of borrowed bits and a short record. At fixed positive
+noise and correlation, a record of $\lceil\log_2 n\rceil$
+bits can force linear depth on the ring. If the writer
+can see only the shifted data while making the record,
+[order $\sqrt n$ depth suffices](private-addresses.md).
+The final reviewer sees the returned strip in both cases.
+
 ## What changes when the reader has to move?
 
 [Four hidden switches](moving-tests.md) give a binary decision.
@@ -347,10 +366,10 @@ The two forms of evidence should be recorded separately.
   preparation assumptions can we recover an action whose predictions
   remain accurate after further uses? Can every accurate model then
   require a large joint register even for nearly independent controls?
-* **Can we minimize time and states together?** [FC33](hidden-resets.md#fc33--how-much-hidden-memory-does-the-test-need)
-  uses one memory to carry an answer and another to certify a
-  common history. Could a linear number of states do both jobs
-  at the optimal time cost?
+* **How much feedback is actually used?** [The order count](order-memory.md)
+  records how many different plans a trial might follow. How
+  many decisions must be communicated across all the aborted
+  trials too?
 * **Does visible motion survive less regular geometry?** [The transport
   proof](transport.md#what-the-proof-leaves-open) uses two aligned arcs.
   Try independent permutations of both other arcs, or tolerate a fixed
@@ -364,7 +383,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the twenty-six check scripts plus registered prerequisites.
+This runs the twenty-nine check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

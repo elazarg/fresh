@@ -4,6 +4,21 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Can the cheapest implementations coexist?** [ER176–179](../complexity/erasure/correlated-streams.md)
+give an exact erasure rule for linear sources and counterexamples
+beyond them. [ER180–182](../complexity/erasure/compatible-cuts.md)
+separate one and two extra letters of evidence. [ER183](../complexity/erasure/one-dependency.md)
+characterizes a spare bit for one dependency. [ER184](../complexity/erasure/spending-loss.md)
+makes a separate optimum of two states arbitrarily expensive
+even with full support. ER185–186 ask about nonlinear sources
+and slack in the joint budget.
+
+**When can an observer combine two answers?** [FC78 and FC83](../complexity/foundations/noisy-return.md)
+price noise and the size of a record of borrowed memory.
+[FC79 and FC81](../complexity/foundations/private-addresses.md)
+price access to one output before summarizing the other.
+FC84 asks about vanishing correlations.
+
 **What is the value of choosing the next test?** [FC44–48](../complexity/foundations/cascades.md)
 give a linear versus quartic query separation. [FC39–41](../complexity/foundations/feedback-search.md)
 recover a movement cost that composes under joint search.
@@ -38,7 +53,10 @@ close the cost gap for a binary lamp and hidden resets. The
 [clean sample threshold](../complexity/foundations/pair-threshold.md)
 and [noisy parity reduction](../complexity/foundations/pair-noise.md)
 separate the amount of data needed to identify the registers
-from the cost of using that data. FC29, FC31 and FC37–38 remain open.
+from the cost of using that data. [FC37 and FC77](../complexity/foundations/folding.md)
+separate fixed from adaptive orders. [FC80](../complexity/foundations/order-memory.md)
+matches time, states and available orders throughout the range.
+FC29, FC31, FC38 and FC82 remain open.
 
 **What can a fixed reference expose?** [FC14–20](../complexity/foundations/README.md#connections-to-the-rest-of-the-workspace)
 link the register question to class-observed walks, time reversal,
@@ -824,6 +842,17 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER173 | proof | ER172 | [For a linear record, optimal depth is of order one plus the longest interval of independent columns.](../complexity/erasure/one-record.md#er173--when-a-linear-record-leaves-room-to-move) | one_record |
 | ER174 | proof | ER172,ER173 | [Two independent records on disjoint bits each permit a fast shift. Their conjunction can require linear depth.](../complexity/erasure/one-record.md#er174--two-individually-easy-returns-can-conflict) | one_record |
 | ER175 | proof | ER171,ER172,ER173 | [For every middle permutation the least exact depth is of order the least displacement of a triple permutation of winding −1, with linear fallback.](../complexity/foundations/transport.md#a-prediction-from-the-geometry-of-a-record) | fc_transport |
+| ER176 | proof | ER94,ER98 | [With a correlated source the local predecessor loss splits into fully conditioned predictive loss and two nonnegative information terms.](../complexity/erasure/correlated-streams.md#er176--loss-depends-on-who-checks-the-erased-state) | correlated_streams |
+| ER177 | proof | ER176 | [For any linear bit stream, audit horizon and memory profile, interval packing gives the exact minimum loss even allowing nonlinear updates.](../complexity/erasure/correlated-streams.md#er177--the-exact-optimum-for-linear-streams) | correlated_streams |
+| ER178 | proof | ER176 | [Equal entropies on every interval permit a linear gap in optimal local loss. A hidden selector gives the exact memory curve.](../complexity/erasure/correlated-streams.md#er178--identical-interval-entropies-and-different-erasure-costs) | correlated_streams |
+| ER179 | proof | ER177 | [Every packing optimum can be attained even when predicting one return alone needs one plus half the repeat count rounded up in spare bits.](../complexity/erasure/correlated-streams.md#er179--an-expensive-prediction-can-be-free-alongside-others) | correlated_streams |
+| ER180 | proof | ER176 | [At minimum possible loss a conflict graph gives the width at each tick separately. All optima coexist for zero or one extra audit letter or for full support.](../complexity/erasure/compatible-cuts.md#er180--which-histories-may-share-a-state) | compatible_cuts |
+| ER181 | proof | ER180 | [For h extra audit bits the sharp next width under a previous minimum is q^(2^(h−1)) per display with individual minimum q.](../complexity/erasure/compatible-cuts.md#er181--the-exact-price-of-minimizing-one-tick-too-soon) | compatible_cuts |
+| ER182 | proof | ER181 | [Even on a full-support binary source with small fixed excess loss, minimizing earlier width can force order r cubed next where order r squared suffices separately.](../complexity/erasure/compatible-cuts.md#er182--a-gap-with-full-support-and-a-fixed-error-allowance) | compatible_cuts |
+| ER183 | proof | ER178,ER180 | [With one dependency and a uniform law on proper intervals, one spare bit suffices exactly for a class of local XOR sums, with quantitative stability.](../complexity/erasure/one-dependency.md#er183--an-exact-and-stable-test-for-one-spare-bit) | one_dependency |
+| ER184 | proof | ER182 | [At fixed excess and full support, separate width two can become unbounded under the preceding minimum. The whole tradeoff has order 1 + N/w².](../complexity/erasure/spending-loss.md#er184--a-sharp-width-tradeoff-at-fixed-total-excess) | spending_loss |
+| ER185 | ready | ER177,ER178,ER179,ER183 | [Which nonlinear sources with deterministic or fresh conditional bits attain every interval packing optimum?](../complexity/erasure/correlated-streams.md#which-nonlinear-sources-admit-the-interval-rule) | - |
+| ER186 | ready | ER184 | [With twice the individual excess allowance, how much width suffices at the next tick if the first tick uses its individual minimum?](../complexity/erasure/spending-loss.md#why-the-tolerance-matters) | - |
 | FC1 | proof | - | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](../complexity/foundations/parts.md#recovering-the-factors-from-experiments) | fc_parts |
 | FC2 | proof | FC1 | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](../complexity/foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | fc_parts |
 | FC3 | proof | FC2 | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](../complexity/foundations/parts.md#a-threshold-for-local-sensors) | fc_parts |
@@ -860,7 +889,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC34 | proof | FC22,FC23 | [Recovering r scrambled switch pairs at any fixed confidence takes 4r/log₂(4/3) clean examples up to an additive constant.](../complexity/foundations/pair-threshold.md#fc34--the-transition-in-clean-sample-size) | fc_pair_learning |
 | FC35 | proof | FC22 | [Efficiently recovering the hidden pairs with independent noise on one known bit would solve learning parity with noise at the same rate.](../complexity/foundations/pair-noise.md#fc35--a-single-unreliable-bit) | fc_pair_learning |
 | FC36 | proof | FC23,FC34 | [For hidden pairs, even unrestricted statistical tests on groups of fewer than a fixed fraction of r clean moves need exponentially many inverse-polynomial-tolerance queries. Groups of linear size suffice.](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | fc_pair_learning |
-| FC37 | ready | FC33 | [Can a single binary lamp give the optimal cost under hidden resets using only linearly many states?](../complexity/foundations/hidden-resets.md#do-we-need-two-separate-memories) | - |
+| FC37 | proof | FC33 | [A binary lamp and an adaptive order of button presses attain optimal hidden-reset time with only linearly many states.](../complexity/foundations/folding.md#fc37--linear-states-with-adaptive-button-order) | fc_folding |
 | FC38 | ready | FC36 | [What is the least group size for polynomially many statistical queries to recover hidden switch pairs?](../complexity/foundations/pair-noise.md#fc36--averages-can-hide-the-entire-split) | - |
 | FC39 | proof | FC1,FC26 | [Two button laws indistinguishable on every proper control set from zero require exactly 2ⁿ−1 fixed presses from a uniform start. A message independent of the answer reduces this to order 2^(n/2).](../complexity/foundations/feedback-search.md#fc39--the-price-of-directing-a-search) | fc_feedback_search |
 | FC40 | proof | FC39 | [One walk attains all minimum costs for visiting prescribed numbers of distinct candidates in a binary affine space. This determines the feedback cost at every testing advantage to within 11n+1 presses.](../complexity/foundations/feedback-search.md#fc40--the-cost-to-visit-any-number-of-candidates) | fc_feedback_search |
@@ -900,6 +929,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC74 | proof | FC73 | [At linear movement cost, limiting the reader to logarithmically many readings raises the required feedback from log log n to 2 log log n bits up to additive constants.](../complexity/foundations/moving-tests.md#fc74--when-taking-readings-also-costs-something) | fc_moving_tests |
 | FC75 | ready | FC68,FC70 | [Is the limiting ratio of linear to unrestricted travel on the block examples sharp for every fixed feedback shortfall?](../complexity/foundations/linear-penalty.md#what-about-wider-messages) | - |
 | FC76 | ready | FC74 | [How many schedules suffice for linear movement with intermediate reading budgets on the four-name decision?](../complexity/foundations/moving-tests.md#how-does-the-feedback-requirement-change-between-the-endpoints) | - |
+| FC77 | proof | FC27,FC33 | [At optimal time the number of available button orders times the number of states must grow at least quadratically, even with early restarts.](../complexity/foundations/folding.md#fc77--how-much-order-choice-can-replace-hidden-states) | fc_folding |
+| FC78 | proof | ER171,ER173 | [A noisy copy of borrowed memory gives a sharp depth and variation law for every size of joint record of the two returned strips.](../complexity/foundations/noisy-return.md#fc78--what-the-shifted-data-reveal) | fc_noisy_return |
+| FC79 | proof | FC78 | [With fixed positive correlation and noise, a b-bit summary of shifted data alone gives least depth of order square root n plus b.](../complexity/foundations/private-addresses.md#fc79--the-cost-of-separating-the-two-outputs-before-summarizing) | fc_noisy_return |
+| FC80 | proof | FC37,FC77 | [The time, state count and number of possible orders for hidden resets have a matching tradeoff from one order through k.](../complexity/foundations/order-memory.md#fc80--trading-order-choices-for-hidden-states) | fc_order_memory |
+| FC81 | proof | FC79 | [At fixed noise, r adaptive probes or r bits of conversation before writing a b-bit record add order min(r,2^b) inside the depth formula.](../complexity/foundations/private-addresses.md#fc81--how-much-of-the-auxiliary-strip-must-the-writer-inspect) | fc_noisy_return |
+| FC82 | ready | FC80 | [What is the cost of feedback in the reset experiment if the charge includes decisions on abandoned trials?](../complexity/foundations/folding.md#a-remaining-question) | - |
+| FC83 | proof | FC78,FC81 | [For noise p up to one quarter, the depth without a summary is of order min(n,√(n/p)). Joint messages and limited access have sharp extensions.](../complexity/foundations/noisy-return.md#fc83--when-does-a-nearly-perfect-copy-act-like-a-perfect-one) | fc_noisy_return |
+| FC84 | ready | FC78,FC81,FC83 | [Do adaptive probes and communication still cost the same depth when the reference correlation vanishes?](../complexity/foundations/noisy-return.md#how-much-can-weak-correlations-reveal) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

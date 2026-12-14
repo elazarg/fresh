@@ -7,6 +7,13 @@ a physical part, an interaction in a reading and a register of a
 smallest simulator. [One more use](foundations/future.md) connects
 the three on this ring.
 
+**A second way to test the loan.** Keep a [noisy copy](foundations/noisy-return.md)
+of each borrowed bit. Take notes about the returned data
+before the copy arrives. A logarithmic note can force
+linear time on the ring. If [the writer must work separately](foundations/private-addresses.md)
+from the person holding the borrowed strip, square-root
+time can suffice with the very same size note.
+
 ## Start with a disagreement that can be settled
 
 I lend you a strip of memory filled with random bits. You do a

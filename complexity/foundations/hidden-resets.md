@@ -280,15 +280,16 @@ on any resets and the auxiliary clock variables.
 The independent clock and enable variables multiply the number
 of states by $5MD=O_p(k)$. Thus $O_p(k^2)$ states suffice. FC25
 requires at least $k+1$ for symmetric kernels. The orders in bits
-agree. The number of states remains open between linear and
-quadratic for attaining the optimal time order.
+agree. [FC77](folding.md#fc77--how-much-order-choice-can-replace-hidden-states)
+proves the quadratic count necessary for a prescribed order per attempt.
 
 ## Do we need two separate memories?
 
 The construction spends one factor of $k$ on routing the bit and
-one on verifying continuity. Can one set of $O_p(k)$ states do
-both with a single binary lamp? Can we prove an obstruction using
-the information common to the carried bit and the checks? The
+one on verifying continuity. [FC37](folding.md) does both
+with $O_p(k)$ states by choosing the order from earlier
+lamp readings. [FC80](order-memory.md) gives the whole
+tradeoff between orders, states and time. The
 [finite replay](check_hidden_resets.py) compares small ordinary
 transcript laws, the compressed forms and the schedule sum.
 The general bounds come from the proofs above.

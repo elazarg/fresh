@@ -2,6 +2,11 @@
 
 [Observation times](observation-times.md) · [General results](../GENERAL.md) · [Checks](check_hidden_histories.py)
 
+[Correlated letters and cleanup](correlated-streams.md)
+extend the predecessor account of ER94 to an auditor with
+a specified number of future letters. [Successive widths](compatible-cuts.md)
+ask when a single machine can attain all individual optima.
+
 Two observations at times of the observer's choice can limit **which
 input positions the machine ever uses**, across all inputs at once.
 There is no assumption of a mask, a linear representation, a particular

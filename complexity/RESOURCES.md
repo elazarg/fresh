@@ -9,6 +9,15 @@ and scope limits across the experiments in this guide.
 separates the number of predictive states, their decomposition and
 the cost of observing change. Each matters for a different use.
 
+## Which choices have to fit together?
+
+| What is fixed | What a separate optimum forgets |
+|---|---|
+| [An entropy budget](erasure/spending-loss.md) | Two individually optimal encodings can spend the same allowed loss on different parts of the stream. The second width can rise from two states to arbitrarily many. |
+| [Zero excess](erasure/compatible-cuts.md) | Histories that can share one state may require distinct encodings on later branches. Two extra letters available only to the auditor already allow a square gap. |
+| [The size of a record](foundations/private-addresses.md) | A writer who can combine two outputs can identify a changed position where a writer seeing one output cannot. The reviewer eventually sees the same returned strip in either case. |
+| [A fixed number of hidden states](foundations/folding.md) | Selecting the order of later calls lets many possible starting states reach the same place. A fixed order preserving equilibrium cannot concentrate them this way. |
+
 ## Can one resource summary serve all partners?
 
 In the [three-contact erasure model](foundations/shared-outputs.md),
@@ -151,8 +160,11 @@ constant advantage over devices requiring $k$ buttons. At fixed
 survival $p$, it costs order $p^{-k}$ even with a reset flag.
 A single lamp can achieve that order without the flag and while
 paying for fresh starts. [FC33](foundations/hidden-resets.md#fc33--how-much-hidden-memory-does-the-test-need)
-uses quadratically many states. What happens to the time cost if
-we insist on only linearly many states?
+uses quadratically many states. With only linearly many
+states [FC80](foundations/order-memory.md) gives order
+$(k/L)p^{-k}$ work for $1\le L\le k$ available orders.
+It counts the words a controller could follow on one
+attempt, including prefixes that end in an early restart.
 
 ## What can an observer keep from several examples?
 

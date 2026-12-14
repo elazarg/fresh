@@ -2885,3 +2885,58 @@ enumerate 79 connected simple seven-edge graphs and test
 the two measurement protocols on 10,080 ordered cases.
 The finite checks do not certify the general proofs.
 Independent review remains open.
+
+## 14 December 2026 · Three independent starting questions
+
+Three readers chose their own problems after surveying the
+complexity work. The first asked why a machine displaying the
+current bit might keep an extra bit. The second asked what
+survives a noisy comparison with a borrowed strip. The third
+returned to the unresolved state count in the reset experiment.
+
+**ER176–179 and ER183.** [Correlated streams](../complexity/erasure/correlated-streams.md)
+admit an exact interval rule for linear inputs and arbitrary
+causal machines. One expensive prediction can come free beside
+others. [One masked dependence](../complexity/erasure/one-dependency.md)
+led to a stable classification of one spare bit. The separate
+trajectories charge information loss including cleanup. There
+is no identification of those units with thermodynamic work.
+
+**ER180–182 and ER184.** [Compatibility across cuts](../complexity/erasure/compatible-cuts.md)
+arose from checking the equality condition of the first identity.
+With one extra audit bit the individual minima coexist. With two
+the next minimum can be squared. The [fixed tolerance example](../complexity/erasure/spending-loss.md)
+combines quantization and a random parity of one index. It
+lets the later width fall to two in isolation, and spends most
+of the error allowance there. The earlier two-request example
+still matters since it tolerates slack. ER186 asks to separate
+the two causes. Compare [TM1](../complexity/complexity-field-test/promise/timing.md)
+on promised words and a single terminal answer.
+
+**FC37, FC77 and FC80.** [Folding](../complexity/foundations/folding.md)
+moves many starts to the same root. A rank bound over many
+cuts gives a converse even with early abandonment. Separating
+the number of starts from the size of a verification word
+gave [matching costs](../complexity/foundations/order-memory.md)
+even below the state budget for fastest testing. FC82 concerns
+actual communication on unsuccessful attempts.
+
+**FC78–79, FC81 and FC83.** [A noisy reference](../complexity/foundations/noisy-return.md)
+led to two ways of restricting access to the output strips.
+[Using returned bits as a hash seed](../complexity/foundations/private-addresses.md)
+keeps a short data summary from exposing a changed site. A
+signed collision estimate works with either adaptive inspections
+or a bounded conversation before writing. FC83 handles noise
+tending to zero. FC84 asks about correlation tending to zero.
+
+**Replay.** The FC track passed 29 scripts and a prerequisite.
+ER184 and ER185 with dependencies exercised all four new
+erasure checks. FC83 was replayed after adding the small-noise
+test. The checks include 2,211 linear cases against exhaustive
+causal optimization, 528 earlier partitions in the square
+example, all 65,812 functions of one to four inputs in the
+polynomial comparison and all 4,140 partitions of eight indices
+in the probability and parity bounds. Four compressed tests
+sum exact reset mixtures. The smallest noisy experiment enumerates
+all one-bit summaries. These are finite checks of proof drafts.
+Independent review of the general bounds is still needed.

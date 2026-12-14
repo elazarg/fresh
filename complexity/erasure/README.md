@@ -9,6 +9,19 @@ can recover the old state**. After $t$ bits the register needs $2^t$
 states. Read the last bit, undo one step, and repeat. The ability to
 answer one question now lets you reconstruct the entire input.
 
+**[Why save a bit the display never needs again?](correlated-streams.md)**
+On correlated streams a later return of that bit can account for
+its loss. Linear sources admit an exact interval packing rule.
+With [one nonlinear return](one-dependency.md), a spare bit
+suffices exactly for a specified class of Boolean functions.
+
+**[Can the best memories at different times coexist?](compatible-cuts.md)**
+At the least possible total loss, the answer changes between
+one and two extra letters available only to an auditor. With
+a [small positive allowance](spending-loss.md), optimizing
+one tick can make the next arbitrarily expensive even when
+every string has positive probability.
+
 **[What does it mean to return borrowed memory?](../what-is-returned.md)**
 A single record of the past can [prevent a fast local shift](one-record.md)
 even when the entire memory still looks uniformly random.

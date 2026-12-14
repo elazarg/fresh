@@ -7,6 +7,28 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Can the cheapest memories at two times coexist?](erasure/compatible-cuts.md)**
+A machine displays one bit at a time. A later auditor tries to
+reconstruct what each update discarded. At minimum loss, one
+extra letter of evidence lets us minimize every width at once.
+With two, minimizing one width can square the next. With a
+[fixed small loss allowance](erasure/spending-loss.md),
+two states at the next tick can become arbitrarily many.
+This holds even when every string has positive probability.
+
+**[Who gets to write the record?](foundations/private-addresses.md)**
+Borrowed memory on a ring still looks uniform when returned.
+Someone has a noisy copy to check it against. A logarithmic
+note can force linear depth if the writer sees both outputs.
+At fixed positive noise and correlation, seeing only the
+shifted data lets the same computation run in square-root depth.
+
+**[Why remember what nobody needs to display?](erasure/correlated-streams.md)**
+A future input can account for a forgotten bit. For every
+linear source an interval packing gives the exact saving.
+[One nonlinear dependency](erasure/one-dependency.md)
+already distinguishes adjacent from distant interactions.
+
 **[What does it cost to change the test?](foundations/moving-tests.md)**
 One hidden edge can be detected with $O(n)$ switch flips
 if the reader can send $\log_2\log_2 n+O(1)$ bits.
@@ -69,6 +91,8 @@ experiment. Five buttons expose it. Reversing a statistical test
 can lower that threshold. [Hidden resets](foundations/hidden-resets.md)
 make a reliable test exponentially expensive in the number required.
 A single lamp can match the best order of cost of visible flags.
+[Letting the lamp direct the order](foundations/order-memory.md)
+reduces the necessary states from quadratic to linear.
 
 **[Can an incomplete list of moves reveal the registers?](foundations/noisy-registers.md)**
 One deletion can break every exact split, even when the original

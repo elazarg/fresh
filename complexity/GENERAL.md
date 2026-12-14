@@ -8,6 +8,43 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## When can we compose two memory budgets?
+
+[ER176–179](erasure/correlated-streams.md) charge a causal
+display for the uncertainty remaining about each old state
+given the new state and a bounded window of inputs. For
+linear inputs the minimum is the stream length minus an
+interval packing number. The converse allows arbitrary
+nonlinear updates. All interval entropies together can
+miss a linear gap outside that model. [ER183](erasure/one-dependency.md)
+classifies one masked Boolean dependency with a spare bit.
+
+[ER180–182](erasure/compatible-cuts.md) characterize the
+states attaining the source entropy. At $h$ extra binary
+letters of evidence, $h\ge1$, an individual minimum $q$
+for the next display class can cost exactly $q^{2^{h-1}}$
+after the previous minimum. This bound is universal at
+zero excess. With full support the optima coexist.
+
+[ER184](erasure/spending-loss.md) changes the target to a
+fixed small positive excess. Even with full support and
+no future evidence, there is a family where the minimum
+next width is $\Theta(1+N/w^2)$ with $w+1$ previous states.
+The cheapest previous width is order $N^{1/3}$. Compare
+[TM1](complexity-field-test/promise/timing.md), which
+prescribes arbitrary monotone memory schedules for a final
+answer on promised strings. Here the display is correct on
+every string and the restriction concerns accumulated loss.
+
+[FC78–79, FC81 and FC83](foundations/noisy-return.md)
+minimize depth over deterministic reversible ring circuits
+moving data exactly. A reviewer compares returned bits to a
+noisy reference. For fixed noise in $(0,1/2)$, $b$ retained
+bits and $r$ auxiliary inspections before writing, depth
+$\Theta(\sqrt n+b+\min\{r,2^b\})$ is necessary and sufficient
+at small fixed tolerance. The [same law](foundations/private-addresses.md)
+holds for $r$ bits of interaction between the two custodians.
+
 ## What can we infer from costs and counts alone?
 
 [FC39–41](foundations/feedback-search.md) characterize a search
@@ -137,6 +174,11 @@ survival $p$, constant advantage when $k$ controls are necessary
 costs at least order $p^{-k}$ calls. [FC30 and FC33](foundations/hidden-resets.md)
 match the bound with a single binary lamp and $O_p(k^2)$ states,
 even charging for fresh preparations and readings.
+[FC37 and FC77](foundations/folding.md) prove that at this
+time the available orders times the hidden state count
+must be at least order $k^2$. [FC80](foundations/order-memory.md)
+attains this throughout the range down to linear states,
+and gives matching times for smaller products.
 
 [Computational parts](foundations/README.md) gives tests for separate
 updates in a smallest simulation, an exact reading threshold for

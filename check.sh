@@ -273,6 +273,13 @@ py 60  complexity/foundations/check_fixed_scores.py
 py 60  complexity/foundations/check_linear_penalty.py
 py 60  complexity/foundations/check_seven_answers.py
 py 60  complexity/foundations/check_moving_tests.py
+py 60  complexity/foundations/check_folding.py
+py 60  complexity/foundations/check_order_memory.py
+py 60  complexity/foundations/check_noisy_return.py
+py 60  complexity/erasure/check_correlated_streams.py
+py 60  complexity/erasure/check_compatible_cuts.py
+py 60  complexity/erasure/check_one_dependency.py
+py 60  complexity/erasure/check_spending_loss.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
 py 60  complexity/structural-complexity/check_rate_probes.py

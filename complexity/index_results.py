@@ -132,6 +132,11 @@ def validate_guides(content):
                  "foundations/fixed-scores.md",
                  "foundations/linear-penalty.md", "foundations/seven-answers.md",
                  "foundations/moving-tests.md",
+                 "foundations/folding.md", "foundations/order-memory.md",
+                 "foundations/noisy-return.md", "foundations/private-addresses.md",
+                 "erasure/correlated-streams.md", "erasure/compatible-cuts.md",
+                 "erasure/one-dependency.md",
+                 "erasure/spending-loss.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()

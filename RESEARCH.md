@@ -1,5 +1,28 @@
 # Mathematical search notes
 
+## 14 December 2026 · Which choices have to work together?
+
+[One machine at two successive times](complexity/erasure/compatible-cuts.md)
+need not fit the two separately optimal memories. At zero excess
+predecessor loss the boundary is between one and two future
+letters of evidence for an auditor. With a [small positive
+allowance](complexity/erasure/spending-loss.md) there can be
+a gap from two states to arbitrarily many even when every
+string has positive probability. [Linear sources](complexity/erasure/correlated-streams.md)
+give an exact interval packing problem.
+
+[One lamp](complexity/foundations/order-memory.md) can direct
+a test through a machine that forgets its state at random.
+At optimal time, letting the reading choose among $L$ button
+orders reduces the state requirement from order $k^2$ to
+order $k^2/L$ for $1\le L\le k$.
+
+[Two custodians](complexity/foundations/private-addresses.md)
+keep a record of a reversible computation. A logarithmic
+message can require linear depth if both output strips are
+available at writing time. With separate outputs and fixed
+positive noise and correlation, square-root depth suffices.
+
 ## 14 December 2026 · When making a test and moving to it cost different things
 
 [Four hidden names](complexity/foundations/moving-tests.md)

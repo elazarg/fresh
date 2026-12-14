@@ -6,6 +6,10 @@
 between preparation and a possible later comparison. The record already
 exists. Neither writing nor comparing it is included.
 
+[A noisy copy of the whole strip](../foundations/noisy-return.md)
+uses the same window bound. [Changing access to the two outputs](../foundations/private-addresses.md)
+changes how informative a logarithmic record can be.
+
 ## ER171 · Two locally indistinguishable records
 
 Take a ring of $n=6m$ sites with two bits $D_i,A_i$ per site. At each

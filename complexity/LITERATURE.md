@@ -4,6 +4,41 @@
 
 The 14 December update covers reversible regular monitoring, recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
+## Predicting correlated inputs and checking borrowed memory
+
+[ER176–179](erasure/correlated-streams.md) use a conditional
+entropy account with explicit cleanup and evidence available
+only to the auditor. [Boyd, Mandal and Crutchfield](https://arxiv.org/abs/1708.03030)
+connect discarded correlations to thermodynamic modularity.
+The account here by itself predicts no work or heat.
+[Forney's shortest bases](https://arxiv.org/abs/0910.4336)
+relate active spans to minimal linear realizations. ER177
+optimizes partial savings under arbitrary capacities and
+allows nonlinear implementations of a linear source.
+
+[ER180](erasure/compatible-cuts.md) at zero extra letters uses
+the predictive equivalence of [Shalizi and Crutchfield](https://arxiv.org/abs/cond-mat/9907176)
+at finite times, plus the current display. With side information
+a single cut is an instance of [characteristic graph coloring
+for computing](https://pmc.ncbi.nlm.nih.gov/articles/PMC11049120/).
+The value to recover is the conditional law after the side
+information. Compatibility and closure under successors are
+classical issues in [minimizing incompletely specified machines](https://doi.org/10.1109/TEC.1959.5222697).
+The specific questions here are how the number of free letters
+affects compatibility across adjacent cuts and what happens
+at [nonzero total excess](erasure/spending-loss.md).
+
+[FC78 and FC83](foundations/noisy-return.md) use a noisy
+comparison of sparse changes. Compare the square-root scale
+in [Bloch's covert communication model](https://arxiv.org/abs/1503.08778)
+and the projection method in [communication-constrained inference](https://proceedings.mlr.press/v99/acharya19a.html).
+[FC79 and FC81](foundations/private-addresses.md) use the
+[modified Toeplitz hash family](https://arxiv.org/pdf/1101.0064)
+with a seed supplied by the returned auxiliary bits. Here a
+change is forced by an exact local reversible shift. The writer
+may see part of the seed through adaptive probes or a protocol.
+The later reviewer sees it all.
+
 ## Experiments and computational parts
 
 Three starting models come from manuscripts in the companion
@@ -219,6 +254,16 @@ bound needs a sum over all ways of splicing partial readings
 and a small implementation preserving the joint views of two
 successive edges and the lamp. The optimization ranges over
 pairs of machines as well as experiments.
+
+[FC37 and FC77](foundations/folding.md) combine a tree of
+adaptive permutations with a lower bound using ranks of
+prefix and suffix probability matrices. The key constraint
+is vanishing disagreement on **every** shorter experiment.
+[FC80](foundations/order-memory.md) matches the tradeoff by
+varying the number of starts concentrated by the tree and
+the size of the word used to detect breaks in continuity.
+These bounds concern two known candidates, stationary
+preparation and unobserved independent resets.
 
 [FC34](foundations/pair-threshold.md) uses a second moment count
 for pairs of parity functions that avoid one output. A shared
