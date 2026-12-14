@@ -348,6 +348,17 @@ success bound, its matching supremum and the [fractional cost of
 attaining it](erasure/fractional.md) are the specific arguments
 to check for overlap. No priority claim.
 
+**Fractional widths.** [Lee, Pyne and Vadhan](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2023.44)
+study simulations and separations for regular and permutation
+branching programs. Here the stream order is fixed and the event of
+success covers all prefix readouts on a word. The claims to compare
+are the [price at every binomial threshold](erasure/all-jumps.md)
+and the [two different rates of approach](erasure/reliability-window.md).
+The sampling in ER130 is a standard concentration argument. In
+[ER131–133](erasure/no-horizon.md) the issues are maintaining the
+same coefficient with no deadline and extending a single random
+index across deadlines. These comparisons do not establish novelty.
+
 **Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
 give linear worst-case energy cost for irreversible regular languages
 on fixed automata. Their measure charges ambiguous incoming transitions

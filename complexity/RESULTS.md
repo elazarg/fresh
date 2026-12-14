@@ -11,7 +11,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | [DT · Device replacement](#dt) | 150 | 1 exact, 137 proof, 12 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 43 | 40 proof, 3 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 125 | 106 proof, 18 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 134 | 115 proof, 18 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
@@ -20,7 +20,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER125](#er125)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -378,13 +378,22 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er116"></a>ER116 | refuted | [Delay height suffices for all live block groups.](erasure/group-layers.md#er116--does-the-delay-bound-suffice-for-every-block-group) | [ER115](#er115) [ER117](#er117) | — | [script](erasure/check_forks.py) |
 | <a name="er117"></a>ER117 | proof | [A six-state live block group has delay height one and simultaneous degree two at every fixed error below half.](erasure/forks.md#er117--a-six-state-counterexample) | [ER111](#er111) [ER115](#er115) | [ER116](#er116) [ER118](#er118) [ER119](#er119) | [script](erasure/check_forks.py) |
 | <a name="er118"></a>ER118 | proof | [Two repeated blocks with a shared suffix can force quadratic width through disagreement on a previous report.](erasure/forks.md#er118--detecting-this-obstruction-in-other-tasks) | [ER117](#er117) | — | [script](erasure/check_forks.py) |
-| <a name="er119"></a>ER119 | proof | [For independent copies with a common failure state, a binomial quantile determines the degree away from ties.](erasure/fork-products.md#er119--a-binomial-law-for-a-family-of-regular-languages) | [ER117](#er117) | [ER120](#er120) [ER123](#er123) | [script](erasure/check_forks.py) |
+| <a name="er119"></a>ER119 | proof | [For independent copies with a common failure state, a binomial quantile determines the degree away from ties.](erasure/fork-products.md#er119--a-binomial-law-for-a-family-of-regular-languages) | [ER117](#er117) | [ER120](#er120) [ER123](#er123) [ER126](#er126) | [script](erasure/check_forks.py) |
 | <a name="er120"></a>ER120 | proof | [The supremal success curve implies arbitrarily large additive gaps in the coefficient between any two fixed positive error tolerances below half.](erasure/fork-products.md#er120--a-resource-curve-for-amplification) | [ER119](#er119) | [ER107](#er107) [ER122](#er122) | [script](erasure/check_forks.py) |
 | <a name="er121"></a>ER121 | proof | [Exactly three quarters simultaneous success costs width Θ(n^(5/2)) on the same 26-state language.](erasure/fractional.md#er121--the-first-endpoint) | [ER122](#er122) [ER123](#er123) | [ER124](#er124) | [script](erasure/check_fractional.py) |
 | <a name="er122"></a>ER122 | proof | [Comparing opposite orders of the two copies forces a half-power penalty at the endpoint.](erasure/fractional.md#er122--a-collision-in-one-order-costs-success-in-the-other) | [ER120](#er120) | [ER121](#er121) | [script](erasure/check_fractional.py) |
-| <a name="er123"></a>ER123 | proof | [Sampling possible opening ticks for the second exception exactly offsets missed conflicts at width O(n^(5/2)).](erasure/fractional.md#er123--a-small-chance-of-saving-both-exceptions) | [ER119](#er119) | [ER121](#er121) | [script](erasure/check_fractional.py) |
-| <a name="er124"></a>ER124 | proof | [At success 1−2^(−g), every product of g ≥ 2 copies needs width Θ(n^(g+1/2)).](erasure/top-jump.md#er124--the-last-jump-before-exact-computation) | [ER121](#er121) | [ER125](#er125) | [script](erasure/check_fractional.py) |
-| <a name="er125"></a>ER125 | ready | [What is the extra cost at lower interior jumps, starting with four copies at success 11/16?](erasure/top-jump.md#er125--the-remaining-interior-thresholds) | [ER124](#er124) | — | — |
+| <a name="er123"></a>ER123 | proof | [Sampling possible opening ticks for the second exception exactly offsets missed conflicts at width O(n^(5/2)).](erasure/fractional.md#er123--a-small-chance-of-saving-both-exceptions) | [ER119](#er119) | [ER121](#er121) [ER128](#er128) | [script](erasure/check_fractional.py) |
+| <a name="er124"></a>ER124 | proof | [At success 1−2^(−g), every product of g ≥ 2 copies needs width Θ(n^(g+1/2)).](erasure/top-jump.md#er124--the-last-jump-before-exact-computation) | [ER121](#er121) | [ER126](#er126) | [script](erasure/check_fractional.py) |
+| <a name="er125"></a>ER125 | proof | [At the r-th binomial threshold the memory coefficient is r+2−1/(g−r+1). Every reduced denominator occurs above half success.](erasure/all-jumps.md#er125--the-price-at-every-binomial-threshold) | [ER127](#er127) [ER128](#er128) | [ER129](#er129) [ER131](#er131) [ER134](#er134) | [script](erasure/check_jumps.py) |
+| <a name="er126"></a>ER126 | proof | [Inverting a hypothetical closing letter gives consistent predictions and a loss budget across different tests.](erasure/all-jumps.md#er126--a-prediction-determined-by-the-machine-state) | [ER119](#er119) [ER124](#er124) | [ER127](#er127) | [script](erasure/check_jumps.py) |
+| <a name="er127"></a>ER127 | proof | [Bounding repeated collisions one phase at a time forces a multiplicative cost for the remaining default choices.](erasure/all-jumps.md#er127--how-repeated-collisions-multiply-the-cost) | [ER126](#er126) | [ER125](#er125) | [script](erasure/check_jumps.py) |
+| <a name="er128"></a>ER128 | proof | [Choosing the first active copies as exceptions lets the monitor release all unused default sums at once.](erasure/all-jumps.md#er128--how-to-save-an-extra-case-without-keeping-the-unused-sums) | [ER123](#er123) | [ER125](#er125) | [script](erasure/check_jumps.py) |
+| <a name="er129"></a>ER129 | proof | [The two sides of a moving reliability target have different width laws and meet at a common power scale.](erasure/reliability-window.md#er129--approaching-a-threshold-from-either-side) | [ER125](#er125) | [ER130](#er130) | [script](erasure/check_jumps.py) |
+| <a name="er130"></a>ER130 | proof | [Logarithmically many public random bits suffice throughout a neighborhood of each threshold with unrestricted program tables.](erasure/reliability-window.md#er130--how-much-of-the-random-program-must-be-sampled) | [ER129](#er129) | [ER133](#er133) | [script](erasure/check_jumps.py) |
+| <a name="er131"></a>ER131 | proof | [Sampling the first exception attains all fixed thresholds without an announced deadline.](erasure/no-horizon.md#er131--the-horizon-need-not-be-announced) | [ER125](#er125) | [ER132](#er132) [ER133](#er133) | [script](erasure/check_jumps.py) |
+| <a name="er132"></a>ER132 | proof | [A binary encoding preserves all these coefficients even without a known horizon.](erasure/no-horizon.md#er132--two-input-letters-suffice) | [ER131](#er131) | [ER134](#er134) | [script](erasure/check_jumps.py) |
+| <a name="er133"></a>ER133 | proof | [A growing random index of logarithmic length suffices at the thresholds simultaneously for all stopping times.](erasure/no-horizon.md#er133--one-growing-random-index-for-all-deadlines) | [ER130](#er130) [ER131](#er131) | — | [script](erasure/check_jumps.py) |
+| <a name="er134"></a>ER134 | ready | [Can a binary regular task at fixed success realize fractional part one third, or an irrational coefficient?](erasure/all-jumps.md#er134--which-numerators-can-occur) | [ER125](#er125) [ER132](#er132) | — | — |
 
 ## ES
 

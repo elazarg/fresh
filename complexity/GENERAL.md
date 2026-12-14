@@ -128,9 +128,26 @@ before reading the same letter. Reversibility keeps them apart.
 failure state and a parity report. The delay height stays one.
 At fixed simultaneous success $\alpha\in(1/2,1)$ the coefficient is
 one plus the $\alpha$-quantile of a fair binomial with $g$ trials,
-except possibly at exact cumulative probabilities. Thus raising
-the required success between any two such constants can cost
-arbitrarily many extra units of $\log_2 n$ across this family.
+away from exact cumulative probabilities. Raising the required success
+between any two such constants can cost arbitrarily many extra units
+of $\log_2 n$ across this family.
+
+**At equality.** If $\alpha=\Pr[\mathrm{Bin}(g,1/2)\le r]$,
+[ER125–128](erasure/all-jumps.md) give the coefficient
+$$
+                      r+2-\frac{1}{g-r+1}.
+$$
+Every reduced denominator occurs. At four copies the coefficient
+jumps from 3 to $11/3$ to 4 as success passes through $11/16$.
+The extra cost comes from earlier launches that the machine can
+forget only at the risk of mistaking a later conflict for a valid
+start. Each remaining copy multiplies the cost of limiting that risk.
+
+The result survives [binary encoding and unknown deadlines](erasure/no-horizon.md).
+A growing logarithmic random seed suffices with unrestricted read-only
+tables. [Moving targets](erasure/reliability-window.md) give another
+way to vary the exponent, including irrational values if the requested
+success itself approaches the threshold at an appropriate rate.
 
 ### Run the classifier
 
@@ -157,7 +174,7 @@ of mutable memory for a single pass with reversible steps. Ordinary
 overwrite memory for all these tasks is constant.
 
 For the family in ER119, give the copy count and error as an exact
-fraction. The intervals here are $(3,3)$, $(2.5,2.5)$ and $(2,2)$.
+fraction. The first three results are 3, 5/2 and 2. The fourth is 11/3.
 [ER121–123](erasure/fractional.md) prove the fractional coefficient
 at equality by comparing runs that visit the copies in opposite orders.
 [ER124](erasure/top-jump.md) gives coefficient $g+1/2$ at
@@ -167,6 +184,7 @@ success $1-2^{-g}$ for every $g\ge2$.
 for error in 1/5 1/4 1/3; do
   python3 complexity/erasure/check_forks.py 2 "$error"
 done
+python3 complexity/erasure/check_forks.py 4 5/16
 ```
 
 ## A machine can use many inputs while retaining almost nothing

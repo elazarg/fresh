@@ -190,6 +190,8 @@ an invalid word, which cannot simply be absorbed at equality.
 [ER121–123](fractional.md) settle the first case. Two copies at
 error exactly $1/4$ require $\Theta(n^{5/2})$ states. [ER124](top-jump.md) extends
 this to success $1-2^{-g}$ for every $g\ge2$, with width
-$\Theta_g(n^{g+1/2})$. Lower interior endpoints remain open here.
+$\Theta_g(n^{g+1/2})$. [ER125–128](all-jumps.md) settle
+every remaining interior endpoint. Put $k=g-r$. At $F_r$ with
+$1\le r<g$, the coefficient is $r+1+k/(k+1)$.
 
 [Checks and quantile calculator](check_forks.py) · [General results](../GENERAL.md)

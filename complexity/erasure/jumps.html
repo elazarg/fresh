@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exactly at a reliability threshold · ER125</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf6;color:#183a39;font:16px/1.48 system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:clamp(14px,3vw,28px)}small{font-size:12px;font-weight:700;letter-spacing:.12em;color:#006f62}
+h1,h2{font:500 clamp(27px,4vw,39px)/1.14 Georgia,serif;letter-spacing:-.02em;margin:9px 0}
+h2{font-size:23px;margin-top:24px}p{margin:8px 0 14px}b,output{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}select{font:inherit;color:inherit;border:1px solid #78918b;background:white;padding:.28em;border-radius:6px}
+.cards{display:grid;grid-template-columns:1fr 1.35fr 1fr;margin:16px 0 10px}
+.cards div{background:#e7eee9;text-align:center;padding:14px 2px;font-size:clamp(13px,2vw,16px)}
+.cards div:nth-child(2){background:#00675c;color:white}
+.cards output{display:block;font:500 clamp(27px,4vw,40px) Georgia,serif}
+input{accent-color:#00675c;flex:1;min-width:120px}
+svg{width:100%;display:block;font:14px system-ui;color:#31514e}
+.below{color:#00675c}.above{color:#9d4017}footer{border-top:1px solid #cad7d1;margin-top:20px;padding-top:12px;font-size:14px}
+</style>
+<main><small>ER125 &nbsp;/&nbsp; REVERSIBLE MEMORY</small>
+<h1>What does the last bit of reliability cost?</h1>
+<p>A machine reports after every letter. Success means every answer on that word was right. The numbers below multiply log₂ <i>n</i> to give the memory in bits, up to a bounded term.</p>
+<div class="row"><label>Copies <select id="copies"></select></label><label>Success threshold <select id="jump"></select></label></div>
+<div class="cards" aria-live="polite">
+<div>Just below<output id="lo"></output></div>
+<div>Exactly <b id="target"></b><output id="mid"></output></div>
+<div>Just above<output id="hi"></output></div></div>
+<p id="meaning"></p>
+<h2>What if the target changes with stream length?</h2>
+<p>Approach this threshold from <b class="below">below</b> or <b class="above">above</b> by a gap of <i>n</i><sup>−β</sup>. Larger β closes the gap faster.</p>
+<div class="row"><label for="rate">β = <b id="beta"></b></label><input id="rate" type="range" min="1" max="60" value="20">
+<b class="below" id="left"></b><b class="above" id="right"></b></div>
+<svg role="img" id="plot" aria-label="Memory coefficients versus the rate at which the success gap closes"></svg>
+<p id="converge"></p>
+<footer>Each copy reads matching pairs with one fixed opener. Any violation rejects forever. Otherwise the report depends on the parity of pending openings of one type. Updates are reversible given the tick, letter and random program. The limits take the number of copies fixed and stream length <i>n</i> to infinity. See ER125 and ER129 in the explorer.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fraction(a,b){const d=gcd(a,b);return b===d?String(a/d):a/d+"/"+b/d}
+for(let g=2;g<=20;g++)el("copies").add(new Option(g,g));
+el("copies").value=4;
+function options(){
+ const g=+el("copies").value, box=el("jump");box.replaceChildren();
+ let sum=0, c=1;
+ for(let r=0;r<g;r++){
+   sum+=c;c=c*(g-r)/(r+1);
+   if(2*sum>2**g)box.add(new Option(fraction(sum,2**g),r));
+ }
+ draw();
+}
+function draw(){
+ const g=+el("copies").value, r=+el("jump").value,k=g-r;
+ const threshold=el("jump").selectedOptions[0].text, exact=fraction((r+2)*(k+1)-1,k+1);
+ put("target",threshold);put("lo",r+1);put("mid",exact);put("hi",r+2);
+ put("meaning","With a fixed success requirement, hitting this threshold adds "+fraction(k,k+1)+" of a logarithm. Any sufficiently small fixed increase adds the remaining 1/"+(k+1)+".");
+ const u=+el("rate").value, beta=u/100, meet=1/(k+1);
+ const low=r+1+Math.min(k*beta,1-meet), high=r+2-Math.min(beta,meet);
+ put("beta",beta.toFixed(2));
+ put("left","Below "+(beta>=meet?exact:fraction((r+1)*100+u*k,100)));
+ put("right","Above "+(beta>=meet?exact:fraction((r+2)*100-u,100)));
+ put("converge","At β = 1/"+(k+1)+" both costs reach "+exact+" and stay there. The horizontal axis shows β.");
+ const svg=el("plot"),w=Math.max(280,svg.clientWidth), h=187;
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.replaceChildren();
+ function add(tag,attrs,t=""){
+   const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+   for(const [key,v] of Object.entries(attrs))node.setAttribute(key,v);
+   node.textContent=t;svg.append(node)
+ }
+ const x=b=>48+(w-68)*b/.60,y=a=>148-124*(a-r-1);
+ for(const val of [r+1,r+2]){
+   add("text",{x:37,y:y(val)+5,"text-anchor":"end",fill:"currentColor"},val);
+   add("line",{x1:48,x2:w-20,y1:y(val),y2:y(val),stroke:"#c8d6d1"});
+ }
+ for(const b of [0,.2,.4,.6])add("text",{x:x(b),y:174,"text-anchor":"middle",fill:"currentColor"},b);
+ const joint=y(r+2-meet);
+ for(const [start,color] of [[r+1,"#00675c"],[r+2,"#9d4017"]]){
+   add("line",{x1:x(0),x2:x(meet),y1:y(start),y2:joint,stroke:color,"stroke-width":3})
+ }
+ add("line",{x1:x(meet),x2:x(.6),y1:joint,y2:joint,stroke:"#183a39","stroke-width":3});
+ add("line",{x1:x(beta),x2:x(beta),y1:14,y2:151,stroke:"#68817a","stroke-dasharray":"4 3"});
+ for(const [v,c] of [[low,"#00675c"],[high,"#9d4017"]])add("circle",{cx:x(beta),cy:y(v),r:6,fill:beta>=meet?"#183a39":c,stroke:"white","stroke-width":1.5})
+}
+el("copies").onchange=options;el("jump").onchange=el("rate").oninput=window.onresize=draw;options();
+</script></html>

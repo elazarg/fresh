@@ -1,4 +1,4 @@
-"""ER117–121. Finite checks and exact simultaneous degree bounds for the fork family."""
+"""ER117–125. Finite checks and exact simultaneous degrees for the fork family."""
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import permutations, product
@@ -12,14 +12,14 @@ def degree(copies, error):
     """Leading coefficient interval at an exact rational error, 0 <= error < 1/2."""
     if copies < 1 or not 0 <= error < Fraction(1, 2):
         raise ValueError("need positive copies and error in [0,1/2)")
-    if error == Fraction(1, 2**copies):
-        return copies+0.5, copies+0.5  # ER121 and ER124
     target = (1-error)*2**copies
     total = 0
     for r in range(copies+1):
         total += comb(copies, r)
         if total >= target:
-            return r+1, r+1+int(total == target and r < copies)
+            k = copies-r
+            exponent = r+1 + (Fraction(k, k+1) if total == target else 0)
+            return exponent, exponent  # Preserve the earlier interval interface.
     raise AssertionError("incomplete binomial sum")
 
 
@@ -108,7 +108,7 @@ def main():
     if args.copies is not None or args.error is not None:
         if args.copies is None or args.error is None:
             parser.error("give both copies and error, e.g. 2 1/4")
-        print("Leading coefficient interval", degree(args.copies, args.error))
+        print("Leading coefficient of log2(n)", degree(args.copies, args.error)[0])
         return
     automata()
     print("Six-state obstruction verified. Product delays through three copies.")
@@ -116,7 +116,7 @@ def main():
     print("Sparse permutations and default cases", sparse())
     assert degree(2, Fraction(1, 4)) == (2.5, 2.5)
     assert degree(3, Fraction(1, 8)) == (3.5, 3.5)
-    assert degree(4, Fraction(5, 16)) == (3, 4)
+    assert degree(4, Fraction(5, 16)) == (Fraction(11, 3),)*2
     for g, pair in enumerate([(2, 2), (3, 2), (3, 3), (4, 3)], 1):
         for e, expected in zip((Fraction(1, 5), Fraction(1, 3)), pair):
             assert degree(g, e) == (expected, expected)

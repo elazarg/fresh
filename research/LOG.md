@@ -2346,3 +2346,26 @@ on the same revision.
 **Replay.** Use `.venv/bin/python -B research/track.py --check ER120`
 and repeat with `ER118`, `ER121` and `DT148`. These are internal finite
 checks. The general proofs await independent review.
+
+## 14 December 2026 · Every denominator occurs
+
+**ER125–128.** [At each binomial threshold](../complexity/erasure/all-jumps.md)
+the simultaneous coefficient is $r+2-1/(g-r+1)$. The four-copy
+case at success $11/16$ gives $11/3$. Predict the next arm by
+undoing a hypothetical close. This keeps the labels consistent
+across reordered tests. Bounding multiplicity iteratively accounts
+for all remaining default choices.
+
+**ER129–130.** [Moving targets](../complexity/erasure/reliability-window.md)
+have different laws above and below a threshold. A specification
+with a prescribed rate can give an irrational exponent. ER134
+leaves irrationality at fixed success open.
+
+**ER131–133.** [Without a known deadline](../complexity/erasure/no-horizon.md)
+sampling the first exception pays for errors in early sketches.
+The coefficients persist over a binary alphabet. One growing
+logarithmic random seed suffices with free program tables.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER133`
+and open ER125 in the offline explorer. The scripts check finite
+instances and algebraic identities. The proofs need independent review.

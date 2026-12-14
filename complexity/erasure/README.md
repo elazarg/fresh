@@ -33,6 +33,13 @@ the first threshold.
 [ER124](top-jump.md) gives $g+1/2$ at the highest interior threshold
 of every product of $g\ge2$ copies.
 
+[ER125–128](all-jumps.md) give every reduced denominator at fixed
+error. Four copies at success $11/16$ cost $\tfrac{11}3\log_2 n+O(1)$
+bits. [ER129](reliability-window.md) treats success targets that
+change with the horizon. [ER131–133](no-horizon.md) keep the fixed
+thresholds on binary inputs with no advance notice of the deadline.
+[Explore the thresholds](jumps.html) offline.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

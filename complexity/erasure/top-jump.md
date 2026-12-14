@@ -103,10 +103,11 @@ Dividing by $p$ gives $W/p=\Omega(m^{5/2})$, as required.
 ## ER125 · The remaining interior thresholds
 
 At success $F_r$ strictly between $1/2$ and $1-2^{-g}$, what is
-the cost of attaining the supremum? The first such case is four
-copies at $11/16$. The prefix selection above spends the entire
-error allowance on a single difficult choice of arms per slot tuple.
-At lower success one has to account for multiple choices. The sampled
-counter would also have to coexist with unused default sums.
+the cost of attaining the supremum?
+
+**Solved by [ER125–128](all-jumps.md).** The first such case is four
+copies at $11/16$, with coefficient $11/3$. The proof controls
+collisions across many possible prefixes. The extra sampled entry
+occurs only when all unused sums are zero, so they can be dropped.
 
 [Register](../RESULTS.md#er124) · [Research priorities](../FRONTIERS.md)

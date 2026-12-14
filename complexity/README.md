@@ -3,7 +3,7 @@
 [Resources and composition](RESOURCES.md) · [Research priorities](FRONTIERS.md) · [Results and dependencies](RESULTS.md) · [Literature and priority](LITERATURE.md) · [Detailed reading guide](READING.md) · [Earlier review](REVIEW.md) · [Research queue](../research/README.md)
 
 [Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip).
-Unzip it and open `complexity.html` in a browser. All six interactive
+Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
@@ -14,6 +14,9 @@ probability $4/5$. At success $2/3$ it needs $2\log_2 n+O(1)$.
 [Exactly three quarters](erasure/fractional.md) costs
 $\tfrac52\log_2 n+O(1)$ bits. The [six-state example](erasure/forks.md)
 explains why earlier reports can force this extra storage.
+[Combining more copies](erasure/all-jumps.md) gives every denominator
+at fixed error, even on [binary inputs](erasure/no-horizon.md).
+Open ER125 in the explorer to change the number of copies and target.
 
 **[How often must a controller change its plan?](structural-complexity/repricing.md)**
 Two controllers can issue the same number of instructions, yet one
