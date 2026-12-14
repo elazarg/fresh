@@ -4,6 +4,48 @@
 
 The 14 December update covers reversible regular monitoring, recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
+## Experiments and computational parts
+
+[FC1–3](foundations/parts.md) start with ordinary deterministic
+minimization and disjoint factorization of labelled transition
+systems. [Devillers, `3](https://fi.episciences.org/8859/pdf#page=7)
+gives uniqueness of prime factors in a more general setting. The
+local questions concern how the factors change as **sensors** are
+added, including the two-site versus three-site distinction.
+
+[FC13](foundations/deadlines.md) compares all transformations
+available by each deadline. For bit translations, a period of the
+one-tick set gives vertices with equal closed neighborhoods in the
+one-tick Cayley graph. Compare the known uniqueness of coordinates
+for thin strong product graphs in [Hellmuth et al., Theorem 2.3](https://link.springer.com/content/pdf/10.1007/s11786-009-0073-y.pdf#page=4).
+FC13 requires the **same actions** to factor on the same states
+at all deadlines. Its sufficient symmetry test includes transitive
+nonabelian actions.
+
+[Littman, Sutton and Singh](https://papers.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf)
+give predictive representations based on tests. Short identifiers
+appear in [Wigderson and Yehudayoff](https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonYe_ML2016.pdf).
+[FC4–7](foundations/replacement.md) ask for the minimum **total
+readings** against adaptive reuse of a component, with invariant
+preparation and fresh samples from the control group. Removing
+the restriction on components breaks the deterministic bound.
+
+[FC8–9](foundations/audit.md) use reversible encoding, with the
+helper construction of [Barenco et al., Lemma 7.3](https://arxiv.org/pdf/quant-ph/9503016#page=19).
+[Schulman and Vazirani](https://users.cms.caltech.edu/~schulman/Papers/heat-engine.pdf)
+study extracting nearly pure bits from a bias. Here the question
+is which correlated preparations permit a fast reversible shift
+with pointwise restoration. [FC10–11](foundations/future.md) connect
+predictive equivalence to local transport via ER173 and compare
+one randomly drawn future with the requirement to handle all of them.
+
+[ER175](foundations/transport.md) uses the determinant winding idea
+from [Gross et al., Proposition 5](https://arxiv.org/pdf/0910.3675#page=17).
+The steps to review are extracting a binary matrix on triples from
+a nonlinear circuit and turning one determinant term into a physical
+permutation even if two partners lie close together. Neither the
+finite replays nor this targeted comparison establish priority.
+
 ## Local transport and an untouched record
 
 The [notebook experiment](what-is-returned.md) asks how to tell

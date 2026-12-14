@@ -4,6 +4,13 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Which parts of a computation can we infer?** [Four experimental
+approaches](../complexity/foundations/README.md) compare the smallest
+simulation, component replacement, local transport and the effect of
+preparation. [ER175](../complexity/foundations/transport.md) has a
+positive answer for exact shifts. [One future press](../complexity/foundations/future.md)
+can turn the two-layer example into a linear-depth task.
+
 **Can two computations share one unit?** [ER166–170](../complexity/erasure/two-orders.md)
 compare shared, additive and linear costs for leftover memory.
 [RU24–26](../complexity/galactic-hints/two-tables.md) separate
@@ -776,7 +783,21 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER172 | proof | ER171 | [Reflecting the middle arc within halves forces linear depth for the same reversible shift even at two-thirds success.](../complexity/erasure/one-record.md#er172--a-lower-bound-from-incompatible-motions) | one_record |
 | ER173 | proof | ER172 | [For a linear record, optimal depth is of order one plus the longest interval of independent columns.](../complexity/erasure/one-record.md#er173--when-a-linear-record-leaves-room-to-move) | one_record |
 | ER174 | proof | ER172,ER173 | [Two independent records on disjoint bits each permit a fast shift. Their conjunction can require linear depth.](../complexity/erasure/one-record.md#er174--two-individually-easy-returns-can-conflict) | one_record |
-| ER175 | ready | ER171,ER172,ER173 | [For majority records, must a fast exact return also be possible by permuting physical bits?](../complexity/erasure/one-record.md#er175--must-a-fast-return-move-identifiable-bits) | - |
+| ER175 | proof | ER171,ER172,ER173 | [For every middle permutation the least exact depth is of order the least displacement of a triple permutation of winding −1, with linear fallback.](../complexity/foundations/transport.md#a-prediction-from-the-geometry-of-a-record) | fc_transport |
+| FC1 | proof | - | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](../complexity/foundations/parts.md#recovering-the-factors-from-experiments) | fc_parts |
+| FC2 | proof | FC1 | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](../complexity/foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | fc_parts |
+| FC3 | proof | FC2 | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](../complexity/foundations/parts.md#a-threshold-for-local-sensors) | fc_parts |
+| FC4 | proof | - | [For fresh mixtures of reversible controls and an invariant full-support preparation, the least distinguishing reading count is even. One call attains it.](../complexity/foundations/replacement.md#the-even-law) | fc_replacement |
+| FC5 | proof | FC4 | [The output support cap of one call gives a sharp logarithmic reading bound even against arbitrary adaptive reuse.](../complexity/foundations/replacement.md#how-many-readings-can-be-needed) | fc_replacement |
+| FC6 | proof | FC1,FC4 | [With parity lamps, a covering radius determines the worst reading threshold. With singleton and pair lamps a matching gives it.](../complexity/foundations/replacement.md#new-readings-without-new-states) | fc_replacement |
+| FC7 | proof | FC4 | [Reversible components outside the trusted control family can require arbitrarily many readings even when deterministic.](../complexity/foundations/replacement.md#when-the-controls-are-incomplete) | fc_replacement |
+| FC8 | proof | ER172,ER173 | [Bounded-depth shift with pointwise return at fixed success is characterized by one common high-mass set with locally restricted projections.](../complexity/foundations/audit.md#when-exact-return-permits-a-fast-shift) | fc_audit |
+| FC9 | proof | FC8 | [Nonuniform preparations with matching interval entropies through half the ring can need logarithmic versus linear depth.](../complexity/foundations/audit.md#equal-interval-entropies-can-hide-exponentially-different-costs) | fc_audit |
+| FC10 | proof | ER171,ER173,FC1 | [Returning the predictive state of any lamp bank has an interval criterion. For majority records one possible future press already forces linear depth.](../complexity/foundations/future.md#which-state-has-to-come-back) | fc_future |
+| FC11 | proof | FC10,ER172 | [On the aligned ring the optimal error under k random future press opportunities scales as the smaller of one and k divided by depth.](../complexity/foundations/future.md#a-quantitative-experiment-with-random-presses) | fc_future |
+| FC12 | ready | ER175,FC11 | [Do the permutation and depth bounds survive less regular geometry or constant error?](../complexity/foundations/transport.md#what-the-proof-leaves-open) | - |
+| FC13 | proof | FC1 | [Deadline tables determine a unique finest parallel split without common central periods. For bit translations a formula counts every irreducible split.](../complexity/foundations/deadlines.md#a-symmetry-that-obstructs-identification) | fc_deadlines |
+| FC14 | ready | FC3,FC6,FC13 | [Which nonabelian symmetries give multiple splits on the same states and how robustly can the splits be inferred?](../complexity/foundations/README.md#questions-that-would-change-the-theory) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

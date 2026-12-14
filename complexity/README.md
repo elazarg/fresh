@@ -3,9 +3,21 @@
 [Resources and composition](RESOURCES.md) · [Research priorities](FRONTIERS.md) · [Results and dependencies](RESULTS.md) · [Literature and priority](LITERATURE.md) · [Detailed reading guide](READING.md) · [Earlier review](REVIEW.md) · [Research queue](../research/README.md)
 
 [Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip).
-Unzip it and open `complexity.html` in a browser. All seven interactive
+Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
+
+**[Can we find registers without naming the switches?](foundations/deadlines.md)**
+The same 16 states and the same eventual moves can give a unique
+split into two registers, no parallel split or 840 equally fine
+decompositions. Which actions fit together in one tick decides.
+
+**[What makes something a part of a computation?](foundations/README.md)**
+Try **Four switches** in the explorer. Adding lamps can merge and
+split the registers of the smallest exact simulator. Other lamps
+change only the cost of detecting a replacement. On a ring, a
+[single possible future press](foundations/future.md) can turn
+a two-layer return into a linear-depth task.
 
 **[What has to come back unchanged?](what-is-returned.md)**
 A machine borrows a random strip and returns it with exactly the
@@ -265,12 +277,13 @@ At the transition, [integer wagers](erasure/wagers.md) give an exact finite opti
 
 These are conceptual connections. The [index](RESULTS.md) gives the actual recorded prerequisites. In particular an exponential change in **peak gates per update** says little about total time on a long stream. A bound on **probes** allows free computation between probes unless the note explicitly charges it.
 
-## Fifteen projects
+## Project directory
 
-Six projects have two-letter codes that link their results to the research register through the index. The other nine projects keep their results and checks in their own directories. Each row gives an entry point and a comparison to read alongside it.
+Seven projects have two-letter codes that link their results to the research register through the index. The other nine projects keep their results and checks in their own directories. Each row gives an entry point and a comparison to read alongside it.
 
 | Project | Question and main result | Read alongside |
 |---|---|---|
+| [Computational parts](foundations/README.md) | FC · Which computations can be distinguished, split or replaced? | [Physical computation](physical-computation.md) |
 | [Complexity generators](complexity-generators/NOTES.md) | What produces a cost? A synthesis distinguishing naming, visiting and combining possibilities. | [Comparison profiles](comparison-profiles/comparison-profiles.tex) |
 | [Comparison profiles](comparison-profiles/comparison-profiles.tex) | Which factors of independent gap searches can be recovered from weighted depth costs? | [All-prior depth measurements](structural-complexity/calls.md#dt5--when-all-priors-really-do-suffice) |
 | [Structural complexity](structural-complexity/README.md) | DT · What distinguishes devices inside a caller? Deadlines, online simulation and polynomial replacement. | [Composition literature](LITERATURE.md#composition) |
@@ -293,6 +306,6 @@ Six projects have two-letter codes that link their results to the research regis
 
 - [Results](RESULTS.md) links each registered claim to its note, its prerequisites, direct follow-ups and available checks. **Proof** means a written argument. **Exact** means a finite result. Neither label establishes novelty or independent verification.
 - [Literature](LITERATURE.md) distinguishes consequences of prior work, comparable theorems in other models and outstanding checks. It is a dated comparison.
-- The [register](../research/README.md#work-register) is the editable source for the six tracks. After changing it or the project table, run `.venv/bin/python -B complexity/index_results.py --write` from the repository root. Use `--check` to detect drift. Use `--html /tmp/complexity.html` to build a searchable local explorer with prerequisite and follow-up views.
+- The [register](../research/README.md#work-register) is the editable source for the seven tracks. After changing it or the project table, run `.venv/bin/python -B complexity/index_results.py --write` from the repository root. Use `--check` to detect drift. Use `--html /tmp/complexity.html` to build a searchable local explorer with prerequisite and follow-up views.
 - To refresh the GitHub download, stage the source changes first, run `.venv/bin/python -B complexity/index_results.py --bundle` and stage `complexity/explorer.zip`. The bundle uses the Git index, including its version of the generator. The local `--html` command includes working files and is for private previews.
 - To replay one result and its prerequisites use `.venv/bin/python -B research/track.py --check DT68`, substituting the desired ID. A check can be shared by a group of notes. For unregistered projects see the scripts in their folders and the [workspace checks](../check.sh).

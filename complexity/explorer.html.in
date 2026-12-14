@@ -44,7 +44,7 @@ code{font-size:.94em;background:#f3f5f2;padding:2px 4px}
 <header><small>FRESH / COMPLEXITY</small><h1>Computational resources</h1>
 <p id="intro"></p></header>
 <main>
-<nav aria-label="Views"><button id="results" class="on">Results</button><button id="projects">All projects</button><button data-doc="RESOURCES.md">Resources &amp; composition ↗</button><button data-doc="FRONTIERS.md">Priorities ↗</button><button data-doc="LITERATURE.md">Literature ↗</button><button data-doc="README.md">Reading routes ↗</button><button data-doc="REVIEW.md">Review ↗</button><button id="sources">Source files</button></nav>
+<nav aria-label="Views"><button id="results" class="on">Results</button><button id="projects">All projects</button><button data-doc="foundations/switches.html">Four switches ↗</button><button data-doc="RESOURCES.md">Resources &amp; composition ↗</button><button data-doc="FRONTIERS.md">Priorities ↗</button><button data-doc="LITERATURE.md">Literature ↗</button><button data-doc="README.md">Reading routes ↗</button><button data-doc="REVIEW.md">Review ↗</button><button id="sources">Source files</button></nav>
 <div class="bar">
 <input id="search" aria-label="Search" type="search" placeholder="Search a claim, topic, filename or ID">
 <select id="topic" aria-label="Research track"><option value="">All tracks</option></select>
@@ -85,6 +85,7 @@ function describe(id){
  if(mode==="sources"){el.append(make("small","SOURCE"),make("h2",id),doc("Read file",id,"primary"));return}
  const r=items[id];el.append(make("b",id+" · "+r.topic),make("span",r.state,"tag "+r.state),make("h2",r.title));
  const actions=make("div",null,"actions");actions.append(doc("Read note",r.url,"primary"),doc("Literature",r.literature));
+ if(id.startsWith("FC"))actions.append(doc("Four switches","foundations/switches.html"));
  if(["ER53","ER54","ER55","ER56","ER57","ER58","ER59","ER60","ER61"].includes(id))actions.append(doc("Plot bounds","erasure/critical-curve.html"));
  if(["ER69","ER70","ER71","ER72","ER73"].includes(id))actions.append(doc("Explore return error","erasure/return-width.html"));
  if(["ER77","ER78","ER79","ER80","ER84","ER85"].includes(id))actions.append(doc("Compare snapshots","erasure/two-times.html"));
@@ -144,8 +145,8 @@ function read(url,push=true){
  if(push){if(stack.length)stack.at(-1).top=dlg.scrollTop;stack.push({url,top:0})}
  $("path").textContent=path;$("back").disabled=stack.length<2;el.replaceChildren();
  let anchor;
- if(path==="erasure/jumps.html"||path==="erasure/observation-times.html"||path==="erasure/two-times.html"||path==="erasure/return-width.html"||path==="erasure/critical-curve.html"||path==="independent-set-search/delay.html"||path==="independent-set-search/stages.html"){
-   const chart=make("iframe");chart.title=path==="erasure/jumps.html"?"Memory at a reliability threshold":path==="erasure/observation-times.html"?"Four looks at a reversible register":path==="erasure/two-times.html"?"Which observations expose the input?":path==="erasure/return-width.html"?"Borrowing random memory":path.startsWith("erasure/")?"Bounds on the critical curve":path.endsWith("stages.html")?"Two bits, 101 schedules":"The cost of a delayed instruction";
+ if(path==="foundations/switches.html"||path==="erasure/jumps.html"||path==="erasure/observation-times.html"||path==="erasure/two-times.html"||path==="erasure/return-width.html"||path==="erasure/critical-curve.html"||path==="independent-set-search/delay.html"||path==="independent-set-search/stages.html"){
+   const chart=make("iframe");chart.title=path==="foundations/switches.html"?"Which switches belong together?":path==="erasure/jumps.html"?"Memory at a reliability threshold":path==="erasure/observation-times.html"?"Four looks at a reversible register":path==="erasure/two-times.html"?"Which observations expose the input?":path==="erasure/return-width.html"?"Borrowing random memory":path.startsWith("erasure/")?"Bounds on the critical curve":path.endsWith("stages.html")?"Two bits, 101 schedules":"The cost of a delayed instruction";
    chart.setAttribute("sandbox","allow-scripts");chart.style.cssText="width:100%;border:0;height:75vh";
    chart.srcdoc=text;el.append(chart);
  }else if(!path.endsWith(".md"))el.append(make("pre",text));

@@ -1,0 +1,221 @@
+# What makes something a part of a computation?
+
+[Project map](../README.md) · [Proof register](../RESULTS.md#fc) · [Background](../LITERATURE.md#experiments-and-computational-parts) · [Original thought experiment](../what-is-returned.md)
+
+**A theory to try to break.** Start with an apparatus. Tell us how
+to prepare it, which interventions can be made, what can be read,
+and what other systems must continue to work. Can we derive its
+computational states, its independent parts and the operations we
+can safely substitute?
+
+A useful answer would predict the result of **an experiment we did
+not use to construct the description**. For example, can a machine
+that preserves the answer today be lent to someone who will press
+a switch tomorrow? What would force us to revise the description?
+
+These are finite classical models. The theorems are conditional.
+The proposal to use them as a starting point for understanding
+physical computation is open to criticism. No claim of priority.
+
+## An experiment with four switches
+
+[Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip),
+open `complexity.html` and select **Four switches**. Or open the
+[standalone experiment](switches.html) from a checkout. All four
+steps also work on paper.
+
+Four independent switches flip four bits $a,b,c,d$. A lamp labelled
+$ab$ reports $a\oplus b$. Add lamps in the order below, retaining
+the old ones. First find the smallest deterministic machine that can
+predict every lamp under every future sequence of presses. Try to
+split its memory into registers updated independently by different
+groups of switches. A lamp can read several registers.
+
+| Lamps | Predictive states | Finest groups in a smallest simulator | Hardest replacement, in readings |
+|---|---:|---|---:|
+| $ab,cd$ | 4 | $ab$ and $cd$ | 4 |
+| Add $ac$ | 8 | $abcd$ together | 6 |
+| Add $a$ | 16 | $a,b,c,d$ separately | 8 |
+| Add all remaining parities | 16 | $a,b,c,d$ separately | 2 |
+
+Try the row with eight states. Flipping all switches is
+invisible. **No proper nonempty subset** of those flips is invisible.
+In a product of independent registers, a word returning to the
+initial state would do so separately in each register. That gives
+an immediate contradiction to any split. Yet one extra bit of
+memory lets us split the very same computation.
+
+The last column is a second experiment with a **uniform hidden**
+starting setting. Compare components that flip fresh random subsets
+at each use. Count the fewest individual lamp readings needed to get
+different transcript probabilities, in the worst case over
+distinguishable pairs. Arbitrarily many presses, calls and adaptive
+decisions are free. The last two rows have identical predictive
+states, actions and finest groups. What changed is how directly
+a distinction can be measured. See [the split test](parts.md)
+and [the reading theorem](replacement.md#new-readings-without-new-states).
+
+## What if nobody names the switches?
+
+[The deadline experiment](deadlines.md) gives a second way to infer
+a part. List the transformations feasible within one tick, two ticks
+and so on, with no labels telling us which are primitive. Seek registers
+whose individual actions can be combined **at the same deadline**.
+
+On four bits with the same 16 distinguishable states and the same
+eventual flips, the answers can be very different.
+
+| Operations available in one tick, with later ticks composed freely | Finest independent split under this test |
+|---|---|
+| At most one bit flip | One register. Any two useful registers would compete for the tick. |
+| One flip allowed in each of two disjoint pairs | Two uniquely determined registers, one per pair. |
+| Any subset of flips | 840 inequivalent decompositions into four binary registers. |
+
+The [uniqueness theorem](deadlines.md#a-symmetry-that-obstructs-identification)
+identifies the symmetry that makes the last case ambiguous. For
+translations on at least two bits, assuming one-tick moves generate
+the group, ambiguity occurs exactly when some nonidentity move
+can be added to **every** feasible move at every positive deadline
+without changing feasibility. More parallel freedom can erase
+evidence of which parts were originally wired together.
+
+## The proposed description
+
+Keep three things separate.
+
+1. **What a state predicts.** Identify two preparations if every
+   permitted common future control word gives the same readings.
+   For deterministic readings this equivalence is preserved by
+   every control. The classes are the smallest exact predictive
+   states. In a reset experiment they can also be represented by
+   histories starting from the reset.
+2. **What can be done to it.** Keep the actions on these states,
+   the specified primitive interventions and the actual readers.
+   For a physical implementation also keep which actions can be
+   realized locally and together, and which preparations are
+   available. These are inputs to the theory. A quotient alone
+   cannot recover them.
+3. **What has to survive a use.** Name the external records, allowed
+   future questions and the time of handoff. A single current answer,
+   a predictive state and the original microstate can each be the
+   right object to return in different experiments.
+
+This description carries composition rules. If $q:X\to Y$ sends a
+physical configuration to its predictive state, a deterministic
+operation $f$ has a well-defined action $\bar f$ there precisely when
+
+$$
+                 q(x)=q(x')\implies q(fx)=q(fx').
+$$
+
+Then $qf=\bar f q$ and consecutive operations induce the composition
+of their actions. A failed implication supplies two preparations
+and, by definition of $q$, a distinguishing suffix after $f$.
+For example, if only the parity of two toggled bits is visible,
+$00$ and $11$ agree. Resetting the first bit exposes their difference.
+Adding reset to the controls forces a new state description.
+
+For memoryless stochastic actions the corresponding condition is
+equality of the output **laws on classes** within each input class.
+When it holds, the induced kernels multiply, and reading a lamp
+selects the compatible classes. If an external record is retained,
+keep its **joint** law with the classes. Applying the kernel to
+the device coordinate gives the next joint law whenever the
+internal random choices are fresh and independent of the record.
+This rule fails for a hidden seed shared between calls. Two uses
+of one random bit flip always cancel, while independent fair flips
+cancel half the time. The one-call matrices agree.
+
+This gives a concrete test of a proposed computation. Specify the
+encoding, the actions the observer supplies, and the readings in
+advance. Check these implications under changes of preparation
+and composition. A trace labelled after it happened supplies
+almost none of this evidence. A lookup table or a clock can pass
+for suitable tasks. Whether the operations needed to encode and
+decode have already done the work is a separate physical question.
+
+## A prediction across the models
+
+[ER171](../erasure/one-record.md) places a random borrowed strip
+alongside data on a ring. Move all data one site clockwise by
+reversible local gates. Divide the strip into three equal arcs.
+A lamp reports the parity of the majorities of corresponding
+triples. Compare the original and returned strip under the same
+later interventions, unavailable to the circuit.
+
+| What is required at handoff? | Depth on the aligned ring |
+|---|---|
+| Same lamp reading now | Two layers suffice |
+| Same lamp reading now and after **any one** possible press | Linear in the circumference |
+| Same readings after arbitrary further presses | Exactly the same requirement as the preceding row |
+| Same entire strip | Linear in the circumference |
+
+The switch model predicts which changes are invisible under
+**all** future presses. The degree of the lamp polynomial tells us
+that one press already checks the full requirement. The geometry
+of those invisible changes then determines the order of the running
+time. [One more use](future.md) gives the proof and a graded test.
+With $k$ independent random sites, each toggled by a fair coin, the
+best probability of failure at depth $d$ is of order
+$\min(1,k/d)$ for $8\le d\le n/36$ on this ring. One comparison
+is made at the end. Testing **all** possible single presses is
+much stronger than testing one randomly selected press.
+
+The same apparatus has at least three intelligible decompositions.
+The gate geometry has neighboring sites. The mixed differences
+of the lamp detect triples. The smallest predictive simulation
+places **all** toggle controls in one block. A theory identifying
+these three kinds of parts would give wrong predictions even here.
+
+## Four attempts to challenge the theory
+
+| Claim under review | Independent check or possible rejection |
+|---|---|
+| [Parts inferred from controls](parts.md) | With a known state bound and reset, recover the transition table by short trials. Check proposed splits by commutation and deletion. Three changes in the same pair's split status as two-bit sensors are added would contradict the independent toggle model. |
+| [Detecting replacement](replacement.md) | With a full-support invariant preparation, reversible controls and fresh mixtures of those controls, the least number of readings distinguishing any pair is even. An odd minimum rules out the joint assumptions. The finite check independently searches transcript spans over arbitrary repeated uses. |
+| [Identifiable motion](transport.md) | For any permutation of the middle arc, use pair interventions to recover triples. A geometric matching test predicts the order of optimal exact depth. One depth-$d$ circuit with arc length $L\ge60d$ and no matching of winding $-1$ within $5d$ would refute the lower bound. |
+| [The role of preparation](audit.md) | Require the original strip back bit for bit. For arbitrary correlated preparations, bounded depth at a fixed success target is equivalent to a common set of sufficient mass missing at least half the patterns on each fixed-length interval. Equal local entropies can still hide logarithmic versus linear depth. The hard preparations require nonuniform tables. |
+
+These are predictions about controlled experiments. A finite sample
+can reject a well separated statistical prediction. Certifying exact
+equality of transcript laws or a **minimum** over all experiments
+requires additional assumptions or mathematical analysis. A theorem
+can fail because of a proof error. A device violating a theorem's
+prediction can instead expose a wrong assumption about the device.
+The two forms of evidence should be recorded separately.
+
+## Questions that would change the theory
+
+* **How much of the intervention list can be inferred?** Naming the
+  simultaneous pressing of two independent buttons as one indivisible
+  operation can destroy a split. The [deadline theorem](deadlines.md)
+  bypasses that choice for transitive reversible controls with no
+  common central period. Which nonabelian symmetries actually
+  yield multiple splits on the same state set?
+* **Can we recognize robust parts?** The exact split test is brittle.
+  Under a specified noisy preparation and finite observation horizon,
+  can nearly independent local controls require a large joint register
+  in every accurate model? An answer needs to state how errors
+  accumulate under further use.
+* **Does visible motion survive less regular geometry?** [The transport
+  proof](transport.md#what-the-proof-leaves-open) uses two aligned arcs.
+  Try independent permutations of both other arcs, or tolerate a fixed
+  probability of a wrong return.
+
+## Review and replay
+
+From the repository root run
+
+```sh
+.venv/bin/python -B research/track.py --check FC
+```
+
+This runs the six check scripts plus registered prerequisites.
+The proofs, finite checks and negative examples have different
+scopes. The scripts do not prove the asymptotic results. The
+[research log](../../research/LOG.md) records the independent lines
+of investigation, the critical reading of ER171–174 and the
+additional reviews of the transport and deadline arguments. The physical
+interpretation remains a proposal. This work does not establish a
+criterion separating every computation from every other physical
+process.

@@ -5,6 +5,10 @@
 [General theorems](GENERAL.md) gives definitions, quantified statements
 and scope limits across the experiments in this guide.
 
+[The four-switch experiment](foundations/README.md#an-experiment-with-four-switches)
+separates the number of predictive states, their decomposition and
+the cost of observing change. Each matters for a different use.
+
 ## What does returning a resource mean?
 
 [The notebook experiment](what-is-returned.md) asks what a

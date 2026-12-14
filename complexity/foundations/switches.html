@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which switches belong together?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ed;color:#163433;font:16px/1.48 system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:clamp(12px,4vw,34px)}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(27px,5vw,43px)/1.08 Georgia,serif;letter-spacing:-.025em}
+h2{font-size:18px}small,.kicker{font:600 12px/1.45 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:#8b4629;margin-bottom:8px}
+button{cursor:pointer;border:1px solid #78918a;border-radius:8px;color:inherit;font:inherit;padding:7px 11px;background:white}
+button[aria-pressed=true]{background:#134f4b;color:white;border-color:#134f4b}
+button:hover{box-shadow:0 0 0 2px #bb9b4b}button:focus-visible{outline:3px solid #a52a21;outline-offset:2px}
+.flex{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#steps{margin:16px 0}
+.panel{background:#163433;padding:18px;border-radius:13px;color:#f7faf4}
+.panel button{background:#2b4a49;color:#fff;border-color:#658887;font:600 17px monospace;padding:11px 14px}
+.panel button[aria-pressed=true]{background:#f6c275;color:#152e2a}
+#lamps{margin-top:7px}#lamps span{display:inline-flex;align-items:center;background:#244340;padding:5px 9px;border-radius:6px;font-family:monospace}
+#lamps i{display:inline-block;background:#325351;border:1px solid #71918e;width:12px;height:12px;border-radius:50%;margin-right:8px}
+#lamps .lit i{background:#ffd180;box-shadow:0 0 6px #fbc767}
+#values{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}
+#values div{border-top:2px solid #9bb7a8;padding:9px 0}
+strong{display:block;font:normal 28px Georgia,serif;color:#13564d}
+#why{padding:12px 14px;background:#f0e7d3;border-left:3px solid #9b562d;margin:12px 0}
+summary{cursor:pointer;font-weight:bold;margin:10px 0}p:last-child{margin-bottom:0}
+</style>
+<main>
+<div class="kicker">An experiment with four bits</div>
+<h1>Which switches belong together?</h1>
+<p>Press a switch to flip one bit. A lamp lights when an odd number of its named switches are on. Add lamps in order and watch which switches the smallest exact simulator can keep separate.</p>
+<div class="flex" id="steps"></div>
+<section class="panel" aria-label="Control panel">
+<div class="flex" id="switches"></div>
+<div class="flex" id="lamps" aria-live="polite"></div>
+</section>
+<div aria-live="polite">
+<div id="values">
+<div><small>Predictive states</small><strong id="states"></strong></div>
+<div><small>Separate registers</small><strong id="groups"></strong></div>
+<div><small>Hardest comparison</small><strong id="cost"></strong></div>
+</div>
+<p id="why"></p>
+</div>
+<h2>Check the prediction</h2>
+<p id="test"></p>
+<p>Each entry between separators is one register. Registers update separately. A lamp may read several of them. The physical switches are independent throughout.</p>
+<details open><summary>What is the hardest comparison?</summary>
+<p>For this second experiment start with a uniformly random hidden setting. A component flips a fresh random subset of switches on each call. You can press switches and read one lamp at a time. The count is the largest minimum number of readings needed to distinguish two distinguishable components by their transcript probabilities.</p>
+<p id="witness"></p>
+</details>
+<details><summary>How are the numbers computed?</summary>
+<p>This page enumerates the 16 bit patterns. Patterns with identical lamps stay identical under any common presses. To find registers, link all switches in every minimal nonempty set whose simultaneous flip leaves all lamps unchanged. Take the connected groups. To find the reading count, enumerate the parities obtainable by XOR of lamp rows. Double the largest minimum number of rows used. The proofs are in the notes on switches and replacement.</p>
+</details>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const words = Array.from({length:16},(_,i)=>i);
+const bits = [1,2,4,8];
+const nameOf = x => bits.map((b,i)=>x&b?"ABCD"[i]:"").join("");
+const odd = x => (x^(x>>1)^(x>>2)^(x>>3))&1;
+const stages = [[3,12],[3,12,5],[3,12,5,1],words.slice(1)];
+const titles = ["1 · AB and CD","2 · Add AC","3 · Add A","4 · All parities"];
+let setting = 0, stage = 0;
+function button(box, label, action) {
+  const b=document.createElement("button");
+  b.textContent=label; b.onclick=action; el(box).append(b);
+}
+titles.forEach((label,i)=>button("steps",label,()=>{stage=i;render()}));
+bits.forEach(b=>button("switches",nameOf(b),()=>{setting^=b;render()}));
+button("switches","Reset",()=>{setting=0;render()});
+function render(){
+  const lamps=stages[stage];
+  [...el("steps").children].forEach((b,i)=>b.setAttribute("aria-pressed",stage===i));
+  bits.forEach((s,i)=>{
+    const b=el("switches").children[i];
+    b.textContent=nameOf(s)+" "+Number(!!(setting&s));
+    b.setAttribute("aria-pressed",!!(setting&s));
+  });
+  el("lamps").replaceChildren();
+  for(const l of lamps){
+    const on=odd(setting&l), span=document.createElement("span");
+    if(on) span.className="lit";
+    span.append(document.createElement("i"),nameOf(l)+" "+on);
+    el("lamps").append(span);
+  }
+  const invisible=words.filter(x=>lamps.every(l=>!odd(l&x)));
+  const minimal=invisible.filter(x=>x&&!invisible.some(y=>y&&y!==x&&(x&y)===y));
+  let groups=bits.slice();
+  for(const m of minimal){
+    const together=groups.filter(x=>x&m).reduce((x,y)=>x|y,0);
+    groups=groups.filter(x=>!(x&m)).concat(together);
+  }
+  const sums=new Map([[0,[]]]);
+  for(const [x,path] of sums) for(const l of lamps) if(!sums.has(l^x)) sums.set(l^x,[...path,l]);
+  const [hard,path]=[...sums].at(-1);
+  el("states").textContent=16/invisible.length;
+  el("groups").textContent=groups.map(nameOf).sort().join(" | ");
+  el("cost").textContent=2*path.length+" readings";
+  el("why").textContent=[
+    "AB and CD evolve separately. Each register needs just one bit.",
+    "AC links the two pairs in the eight-state simulation. Keeping the pairs separate still works with 16 states.",
+    "A identifies the last hidden choice. Each switch can now have its own register in the smallest simulation.",
+    "The extra lamps reveal no new states. They make every distinguishable replacement visible with only two readings."
+  ][stage];
+  el("test").textContent=minimal.length?
+    "From any setting, flip "+minimal.map(nameOf).join(" or ")+" as a group. All lamps return to their previous values. No nonempty proper subset of that group does this.":
+    "Try any nonempty set of flips. At least one lamp must change. Each of the 16 settings has a different display.";
+  el("witness").textContent="Try two components that choose a uniform flip mask conditioned on "+nameOf(hard)+" having even or odd mask parity. Read "+path.map(nameOf).join(", ")+" before and after one call. The XOR of those readings reveals which component ran.";
+}
+render();
+</script>
+</html>

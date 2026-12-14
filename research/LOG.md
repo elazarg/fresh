@@ -2562,3 +2562,49 @@ the parts we see moving have to coincide with the physical wires.
 **Replay.** Run `.venv/bin/python -B research/track.py --check ER172`.
 This includes local inspections, paired windows, linear routing and
 the split records. The general proofs await independent review.
+
+## 14 December 2026 · Which parts can an experiment recover?
+
+[FC · Computational parts](../complexity/foundations/README.md)
+compares four approaches. Three parallel investigations addressed
+factorization under interventions (FC1–3), replacement in adaptive
+contexts (FC4–7), and a skeptical audit of the notebook argument
+with a separate test using constrained preparations (FC8–9).
+The fourth asked whether moving recognizable bits is necessary for
+a fast exact return (ER175).
+
+**Findings.** The smallest simulator can lose, recover and lose a
+register split as lamps are added. Even preserving all its states,
+actions and factors can miss the cost of detecting a replacement.
+With fresh mixtures of reversible controls and invariant full-support
+preparation the minimum distinguishing reading count is always even.
+A preparation can hide a locally available blank that costs substantial
+time to extract.
+
+**Transport and review.** The audit found no substantive flaw in
+ER171–174. The window proof now specifies opening a full-ring window
+into a line. [ER175](../complexity/foundations/transport.md) is
+resolved for exact return in the three-arc family. Two additional
+agent reviews checked the proof and identified the same imprecise
+comparison of distance conditions. The proof now states the two
+needed inequalities directly. External scrutiny and priority checks
+remain outstanding.
+
+**A joint test.** [FC10–11](../complexity/foundations/future.md)
+combine the definition of predictive state with ER173 and a random
+future experiment. On the aligned ring, keeping the answer correct
+after every possible single press costs linear depth. A random
+opportunity to press gives a quantitative tradeoff. FC12 asks
+about the extension to other geometries and nonzero error.
+
+**Beyond labelled buttons.** [FC13](../complexity/foundations/deadlines.md)
+takes deadline sets of transformations as input. An additional
+agent review checked the common refinement proof and supplied
+the square example limiting the converse. The checks count 840
+splits on four freely parallel bits and examine both regular
+and nonregular actions of a nonabelian group. FC14 asks when a
+common period actually leads to ambiguity beyond translations.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check FC`.
+The [offline explorer](../complexity/explorer.zip) includes the
+four-switch experiment. This round adds a seventh registered track.

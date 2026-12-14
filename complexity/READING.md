@@ -18,7 +18,7 @@ speeding it up cost on the others?
 [What survives composition?](structural-complexity/composition.md)
 asks how much a caller needs to know.
 
-The [research review](REVIEW.md) assesses the fifteen projects,
+The [research review](REVIEW.md) assesses the original fifteen projects,
 identifies gaps in the evidence, and proposes five experiments.
 
 ## Recent results
@@ -179,10 +179,11 @@ of answers grows.
    memory. Even the full list of individual minima and the peak memory
    together can miss which allocations work.
 
-## Fifteen projects by the question they ask
+## Projects by the question they ask
 
 | Question | Project | What to take from it |
 |---|---|---|
+| Where do registers come from? | [Computational parts](foundations/README.md) | One control experiment has distinct decompositions by physical adjacency, interaction in the readout and independent updates in a smallest simulation. |
 | What produced the count? | [Complexity generators](complexity-generators/NOTES.md) | Naming a possibility, visiting every possibility and combining independent choices lead to different cost rules. This is a synthesis of known ideas. |
 | When may one component replace another? | [Structural complexity](structural-complexity/before-counting.tex) | Specify the permitted surrounding computations. Require a distinguishing experiment for every difference a proposed description keeps. [A decision tree interface](structural-complexity/calls.md) gives such a description for adaptive calls. |
 | What can one equilibrium experiment read? | [Equilibrium storage](equilibrium-storage/README.md) | A public choice turns KFOL's grid into a set of independently addressable bits. The [cost of remembering the game](equilibrium-storage/addresses.md) depends on which errors are allowed. |

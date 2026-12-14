@@ -8,6 +8,20 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## What can we infer before measuring cost?
+
+[FC13](foundations/deadlines.md) infers independent parallel
+registers from sets of available transformations by deadline.
+A symmetry criterion gives uniqueness for transitive reversible
+controls and an exact count of irreducible splits for bit translations.
+
+[Computational parts](foundations/README.md) gives tests for separate
+updates in a smallest simulation, an exact reading threshold for
+distinguishing mixtures of controls and a classification of exact
+[transport under a majority record](foundations/transport.md).
+[Preserving all future readings](foundations/future.md) changes
+the classification even for the same physical apparatus.
+
 ## When can two computations share one resource?
 
 Start with two tasks that individually have the same cost, then

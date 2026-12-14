@@ -130,7 +130,8 @@ There are $2^{4d}$ choices. The cut is between $0$ and $1$.
 
 Only outputs on $[-2d+1,2d]$ can change. They agree with the circuit
 truncated to the window by dropping gates that cross its boundary
-or lie outside. This follows by tracing the gates backwards at most
+or lie outside. Even for a window filling the ring, delete the edge
+between its endpoints. This follows by tracing the gates backwards at most
 $d$ steps. Use the following label for each choice.
 
 1. All output bits of the **truncated** circuit on sites $1,\ldots,3d$.
@@ -287,6 +288,12 @@ return while their conjunction prevents it. The resource shared by
 the two tasks here is the ability to move the *same* data strip.
 
 ## ER175 · Must a fast return move identifiable bits?
+
+**Resolved for exact return.** [The proof](../foundations/transport.md)
+derives a replacement by a permutation of physical bits with at
+most a constant factor increase in depth. The proof also covers
+triples with two nearby members. The question below is retained
+in its original form.
 
 For $R_\pi$ with arbitrary permutations of the middle arc, suppose
 the data shift and exact return have bounded depth along a growing

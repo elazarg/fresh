@@ -1,28 +1,51 @@
 # Complexity results by dependency
 
-[Project map](README.md#fifteen-projects) · [Literature](LITERATURE.md) · [Register](../research/README.md#work-register)
+[Project map](README.md#project-directory) · [Literature](LITERATURE.md) · [Register](../research/README.md#work-register)
 
-Generated from the editable register by `index_results.py --write`. The [project table](README.md#fifteen-projects) covers the other directories. Dependencies record the research sequence, including motivations. They need not be logically minimal. A check may cover several entries.
+Generated from the editable register by `index_results.py --write`. The [project table](README.md#project-directory) covers the other directories. Dependencies record the research sequence, including motivations. They need not be logically minimal. A check may cover several entries.
 
 A **proof** is a written argument, **exact** a finite computation, and **ready** a question available to pursue. These are internal labels.
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
+| [FC · Computational parts](#fc) | 14 | 12 proof, 2 ready | [Compare](LITERATURE.md#experiments-and-computational-parts) |
 | [DT · Device replacement](#dt) | 161 | 1 exact, 147 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 26 | 20 proof, 6 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 175 | 151 proof, 23 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 175 | 152 proof, 22 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
 ## Open questions
 
+- **Computational parts** [FC12](#fc12) [FC14](#fc14)
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT161](#dt161)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19) [RU23](#ru23) [RU26](#ru26)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165) [ER169](#er169) [ER175](#er175)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165) [ER169](#er169)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
+
+## FC
+
+**Computational parts** · [Back to questions](#open-questions)
+
+| ID | Status | Claim or question | Needs | Leads to | Check |
+|---|---|---|---|---|---|
+| <a name="fc1"></a>FC1 | proof | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](foundations/parts.md#recovering-the-factors-from-experiments) | — | [FC2](#fc2) [FC6](#fc6) [FC10](#fc10) [FC13](#fc13) | [script](foundations/check_parts.py) |
+| <a name="fc2"></a>FC2 | proof | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | [FC1](#fc1) | [FC3](#fc3) | [script](foundations/check_parts.py) |
+| <a name="fc3"></a>FC3 | proof | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](foundations/parts.md#a-threshold-for-local-sensors) | [FC2](#fc2) | [FC14](#fc14) | [script](foundations/check_parts.py) |
+| <a name="fc4"></a>FC4 | proof | [For fresh mixtures of reversible controls and an invariant full-support preparation, the least distinguishing reading count is even. One call attains it.](foundations/replacement.md#the-even-law) | — | [FC5](#fc5) [FC6](#fc6) [FC7](#fc7) | [script](foundations/check_replacement.py) |
+| <a name="fc5"></a>FC5 | proof | [The output support cap of one call gives a sharp logarithmic reading bound even against arbitrary adaptive reuse.](foundations/replacement.md#how-many-readings-can-be-needed) | [FC4](#fc4) | — | [script](foundations/check_replacement.py) |
+| <a name="fc6"></a>FC6 | proof | [With parity lamps, a covering radius determines the worst reading threshold. With singleton and pair lamps a matching gives it.](foundations/replacement.md#new-readings-without-new-states) | [FC1](#fc1) [FC4](#fc4) | [FC14](#fc14) | [script](foundations/check_replacement.py) |
+| <a name="fc7"></a>FC7 | proof | [Reversible components outside the trusted control family can require arbitrarily many readings even when deterministic.](foundations/replacement.md#when-the-controls-are-incomplete) | [FC4](#fc4) | — | [script](foundations/check_replacement.py) |
+| <a name="fc8"></a>FC8 | proof | [Bounded-depth shift with pointwise return at fixed success is characterized by one common high-mass set with locally restricted projections.](foundations/audit.md#when-exact-return-permits-a-fast-shift) | [ER172](#er172) [ER173](#er173) | [FC9](#fc9) | [script](foundations/check_audit.py) |
+| <a name="fc9"></a>FC9 | proof | [Nonuniform preparations with matching interval entropies through half the ring can need logarithmic versus linear depth.](foundations/audit.md#equal-interval-entropies-can-hide-exponentially-different-costs) | [FC8](#fc8) | — | [script](foundations/check_audit.py) |
+| <a name="fc10"></a>FC10 | proof | [Returning the predictive state of any lamp bank has an interval criterion. For majority records one possible future press already forces linear depth.](foundations/future.md#which-state-has-to-come-back) | [ER171](#er171) [ER173](#er173) [FC1](#fc1) | [FC11](#fc11) | [script](foundations/check_future.py) |
+| <a name="fc11"></a>FC11 | proof | [On the aligned ring the optimal error under k random future press opportunities scales as the smaller of one and k divided by depth.](foundations/future.md#a-quantitative-experiment-with-random-presses) | [FC10](#fc10) [ER172](#er172) | [FC12](#fc12) | [script](foundations/check_future.py) |
+| <a name="fc12"></a>FC12 | ready | [Do the permutation and depth bounds survive less regular geometry or constant error?](foundations/transport.md#what-the-proof-leaves-open) | [ER175](#er175) [FC11](#fc11) | — | — |
+| <a name="fc13"></a>FC13 | proof | [Deadline tables determine a unique finest parallel split without common central periods. For bit translations a formula counts every irreducible split.](foundations/deadlines.md#a-symmetry-that-obstructs-identification) | [FC1](#fc1) | [FC14](#fc14) | [script](foundations/check_deadlines.py) |
+| <a name="fc14"></a>FC14 | ready | [Which nonabelian symmetries give multiple splits on the same states and how robustly can the splits be inferred?](foundations/README.md#questions-that-would-change-the-theory) | [FC3](#fc3) [FC6](#fc6) [FC13](#fc13) | — | — |
 
 ## DT
 
@@ -468,11 +491,11 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er168"></a>ER168 | proof | [High rank on balanced cuts and small bias on large faces force linear space with adaptive addresses and a small linear reread allowance.](erasure/two-orders.md#er168--a-cut-argument-when-the-addresses-themselves-are-adaptive) | [ER161](#er161) [ER162](#er162) | [ER166](#er166) | [script](erasure/check_two_orders.py) |
 | <a name="er169"></a>ER169 | ready | [How close to two full passes does the XOR need with sublinear space?](erasure/two-orders.md#er169--how-close-to-two-visits-are-necessary) | [ER166](#er166) | — | — |
 | <a name="er170"></a>ER170 | proof | [On disjoint three-bit tasks returning the odd triple or an even symbol, one garbage bit per block is necessary even with adaptive interleaving.](erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) | [ER162](#er162) | — | [script](erasure/check_two_orders.py) |
-| <a name="er171"></a>ER171 | proof | [Two records give identical laws for entire local response tables. Mixed differences recover the triples. One arrangement admits a fast collective return.](erasure/one-record.md#er171--two-locally-indistinguishable-records) | — | [ER172](#er172) [ER175](#er175) | [script](erasure/check_one_record.py) |
-| <a name="er172"></a>ER172 | proof | [Reflecting the middle arc within halves forces linear depth for the same reversible shift even at two-thirds success.](erasure/one-record.md#er172--a-lower-bound-from-incompatible-motions) | [ER171](#er171) | [ER173](#er173) [ER174](#er174) [ER175](#er175) | [script](erasure/check_one_record.py) |
-| <a name="er173"></a>ER173 | proof | [For a linear record, optimal depth is of order one plus the longest interval of independent columns.](erasure/one-record.md#er173--when-a-linear-record-leaves-room-to-move) | [ER172](#er172) | [ER174](#er174) [ER175](#er175) | [script](erasure/check_one_record.py) |
+| <a name="er171"></a>ER171 | proof | [Two records give identical laws for entire local response tables. Mixed differences recover the triples. One arrangement admits a fast collective return.](erasure/one-record.md#er171--two-locally-indistinguishable-records) | — | [ER172](#er172) [ER175](#er175) [FC10](#fc10) | [script](erasure/check_one_record.py) |
+| <a name="er172"></a>ER172 | proof | [Reflecting the middle arc within halves forces linear depth for the same reversible shift even at two-thirds success.](erasure/one-record.md#er172--a-lower-bound-from-incompatible-motions) | [ER171](#er171) | [ER173](#er173) [ER174](#er174) [ER175](#er175) [FC8](#fc8) [FC11](#fc11) | [script](erasure/check_one_record.py) |
+| <a name="er173"></a>ER173 | proof | [For a linear record, optimal depth is of order one plus the longest interval of independent columns.](erasure/one-record.md#er173--when-a-linear-record-leaves-room-to-move) | [ER172](#er172) | [ER174](#er174) [ER175](#er175) [FC8](#fc8) [FC10](#fc10) | [script](erasure/check_one_record.py) |
 | <a name="er174"></a>ER174 | proof | [Two independent records on disjoint bits each permit a fast shift. Their conjunction can require linear depth.](erasure/one-record.md#er174--two-individually-easy-returns-can-conflict) | [ER172](#er172) [ER173](#er173) | — | [script](erasure/check_one_record.py) |
-| <a name="er175"></a>ER175 | ready | [For majority records, must a fast exact return also be possible by permuting physical bits?](erasure/one-record.md#er175--must-a-fast-return-move-identifiable-bits) | [ER171](#er171) [ER172](#er172) [ER173](#er173) | — | — |
+| <a name="er175"></a>ER175 | proof | [For every middle permutation the least exact depth is of order the least displacement of a triple permutation of winding −1, with linear fallback.](foundations/transport.md#a-prediction-from-the-geometry-of-a-record) | [ER171](#er171) [ER172](#er172) [ER173](#er173) | [FC12](#fc12) | [script](foundations/check_transport.py) |
 
 ## ES
 

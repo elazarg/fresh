@@ -16,6 +16,7 @@ import track
 
 # Select by source path so that adding a result to a track includes it automatically.
 TOPICS = {
+    "FC": ("Computational parts", "experiments-and-computational-parts"),
     "DT": ("Device replacement", "composition"),
     "TM": ("Streaming schedules", "streams-and-promises"),
     "RU": ("Update costs", "counting-and-representation"),
@@ -28,7 +29,7 @@ LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 
 
 def projects():
-    table = (HERE / "README.md").read_text().split("## Fifteen projects\n")[1].split("\n## ")[0]
+    table = (HERE / "README.md").read_text().split("## Project directory\n")[1].split("\n## ")[0]
     records = []
     for line in table.splitlines():
         if not line.startswith("| ["):
@@ -71,11 +72,11 @@ def markdown(items):
     lines = [
         "# Complexity results by dependency",
         "",
-        "[Project map](README.md#fifteen-projects) · [Literature](LITERATURE.md) · "
+        "[Project map](README.md#project-directory) · [Literature](LITERATURE.md) · "
         "[Register](../research/README.md#work-register)",
         "",
         "Generated from the editable register by `index_results.py --write`. "
-        "The [project table](README.md#fifteen-projects) covers the other directories. "
+        "The [project table](README.md#project-directory) covers the other directories. "
         "Dependencies record the research sequence, including motivations. "
         "They need not be logically minimal. A check may cover several entries.",
         "",
@@ -118,6 +119,9 @@ def validate_guides(content):
     cache = {}
     for name in ("README.md", "RESOURCES.md", "READING.md", "FRONTIERS.md", "LITERATURE.md", "RESULTS.md",
                  "structural-complexity/README.md", "complexity-field-test/README.md",
+                 "foundations/README.md", "foundations/parts.md", "foundations/replacement.md",
+                 "foundations/audit.md", "foundations/future.md", "foundations/transport.md",
+                 "foundations/deadlines.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()
@@ -148,6 +152,7 @@ def explorer(output, items, folders):
         notes["erasure/" + filename] = (HERE / "erasure" / filename).read_text()
     notes["independent-set-search/delay.html"] = (HERE / "independent-set-search/delay.html").read_text()
     notes["independent-set-search/stages.html"] = (HERE / "independent-set-search/stages.html").read_text()
+    notes["foundations/switches.html"] = (HERE / "foundations/switches.html").read_text()
     data = json.dumps(dict(items=items, projects=folders, notes=notes),
                       ensure_ascii=False).replace("<", r"\u003c")
     template = (HERE / "explorer.html.in").read_text()

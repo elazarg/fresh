@@ -2,6 +2,11 @@
 
 [Physical computation](physical-computation.md) · [A ring experiment and proofs](erasure/one-record.md) · [Resources](RESOURCES.md)
 
+**Follow-up.** [Four experiments](foundations/README.md) distinguish
+a physical part, an interaction in a reading and a register of a
+smallest simulator. [One more use](foundations/future.md) connects
+the three on this ring.
+
 ## Start with a disagreement that can be settled
 
 I lend you a strip of memory filled with random bits. You do a
