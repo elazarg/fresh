@@ -99,6 +99,43 @@ needs six logarithms exactly and one with simultaneous error. Reporting
 the parity of progress needs six in both cases. Both tasks need only
 constant space for one randomized answer.
 
+### How many continuations can reuse the same computation?
+
+Draw one random program. Restart it on each of $b$ streams and ask for
+up to $a$ unannounced prefix reports per stream. Demand that every
+requested answer on the list be right together with probability at least
+$1-\epsilon$. Set $T=\min(n,ab/\epsilon)$ and $B=\min(n,b/\epsilon)$.
+[ER136–138](erasure/reuse-paths.md) give the optimal width for minimal
+automata with reachability a partial order, an idle, and monotone
+idempotent letters. It is within a constant factor of
+$$
+                         \max_P T^{v(P)}B^{s(P)} .
+$$
+Here $v$ counts transitions changing the answer and $s$ counts other
+strict transitions along path $P$. Every progress step can be exposed
+by a suitable continuation. A step already visible on the stream
+can be tested at many times without starting a new run. The classifier
+returns the pairs $(v,s)$ as `reuse_visible_silent` on this class.
+For XOR on disjoint alphabets the widths multiply up to constants.
+
+[ER135](erasure/reuse.md) compares reuse with independent restarts
+by minimax. [ER141](erasure/shared-seed.md) gives a strict separation.
+On three fork copies, with two runs and 76% joint success, independent
+programs need coefficient 3 and replay needs 4. Replay at exactly
+75% costs coefficient $7/2$.
+
+[ER143–145](erasure/continuation-cuts.md) give a second interpretation.
+The ordered formula also prices one stream with $ab$ ordinary
+observations and full residual queries at $b$ cuts, capping counts
+at $n$. For tasks with bounded space per individual answer there
+is a test for when this comparison extends to constant reuse with
+all ordinary reports requested. If two reuses cost at most a constant
+times one trajectory with two residual queries at **every** fixed
+success above half and below one, then all constant reuses and
+all such success targets have the same width order.
+
+### How can a machine certify progress?
+
 [ER108–109](erasure/progress.md) give a broader reason that visible
 changes matter. For every regular task with bounded reversible memory
 at individual error there is a constant-memory sketch that can abstain.
@@ -144,8 +181,10 @@ forget only at the risk of mistaking a later conflict for a valid
 start. Each remaining copy multiplies the cost of limiting that risk.
 
 The result survives [binary encoding and unknown deadlines](erasure/no-horizon.md).
-A growing logarithmic random seed suffices with unrestricted read-only
-tables. [Moving targets](erasure/reliability-window.md) give another
+[ER140](erasure/seed-algebra.md) needs only
+$\log_2 n+O_g(\log\log(n+2))$ random bits through tick $n$ with
+unrestricted read-only tables. The lower bound on random bits
+in that note applies specifically to additive subset tests. [Moving targets](erasure/reliability-window.md) give another
 way to vary the exponent, including irrational values if the requested
 success itself approaches the threshold at an appropriate rate.
 

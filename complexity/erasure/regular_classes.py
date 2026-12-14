@@ -92,6 +92,38 @@ def level(rows, component, vertices, weight):
     return max(value.values())
 
 
+def reuse_profile(rows, final, reach):
+    """ER137. Return (visible, silent) terms of max T^visible B^silent.
+
+    Work on the minimal DFA. Keep the longest length at each visible count,
+    then prune terms dominated for T >= B >= 1.
+    """
+    letters = list(zip(*rows))
+    states = range(len(rows))
+    if tuple(states) not in letters:
+        return None
+    if any(i != j and i in reach[j] for i in states for j in reach[i]):
+        return None
+    for f in letters:
+        if any(f[f[i]] != f[i] or any(f[j] not in reach[f[i]] for j in reach[i])
+               for i in states):
+            return None
+    costs = [{} for _ in states]
+    costs[0][0] = 0
+    best = {}
+    for i in sorted(states, key=lambda i: -len(reach[i])):
+        for v, length in costs[i].items():
+            best[v] = max(best.get(v, 0), length)
+            for j in set(rows[i]) - {i}:
+                w = v + ((i in final) != (j in final))
+                costs[j][w] = max(costs[j].get(w, 0), length+1)
+    profile = []
+    for v, length in sorted(best.items(), reverse=True):
+        if not profile or length > sum(profile[-1]):
+            profile.append((v, length-v))
+    return profile
+
+
 def classify(delta, accept):
     rows, final = minimize(delta, accept)
     states = range(len(rows))
@@ -114,6 +146,9 @@ def classify(delta, accept):
               "simultaneous_bits": "linear" if collision else "logarithmic" if d else "bounded"}
     if collision:
         return dict(result, individual_bits="linear")
+    profile = reuse_profile(rows, final, reach)
+    if profile is not None:
+        result["reuse_visible_silent"] = profile
     reverse, subsets = reachable(final & live, lambda subset: (
         frozenset(i for i in live if rows[i][a] in subset) for a in letters))
     back = graph(reverse)[2]

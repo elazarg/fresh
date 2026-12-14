@@ -231,6 +231,8 @@ py 60  complexity/structural-complexity/check_joint_preview.py
 py 60  complexity/erasure/check_forks.py
 py 60  complexity/erasure/check_fractional.py
 py 60  complexity/erasure/check_jumps.py
+py 60  complexity/erasure/check_reuse.py
+py 60  complexity/erasure/check_seed_algebra.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py

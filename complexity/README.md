@@ -7,6 +7,16 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What does it cost to test a different continuation?](erasure/reuse.md)**
+Ask whether five event types have all occurred. With a single sampled
+reversible program, $n$ reports along one stream cost $\Theta(n)$
+states. One report on each of $n$ streams costs $\Theta(n^5)$ states
+per run at the same joint reliability. A [path formula](erasure/reuse-paths.md)
+prices both resources. [Replaying the same random choices](erasure/shared-seed.md)
+can also cost more memory than independent restarts.
+[Two runs test stability](erasure/continuation-cuts.md) under every
+constant number of reuses when individual answers use bounded space.
+
 **[Can the error tolerance change the leading memory cost?](erasure/fork-products.md)**
 For one 26-state language, a reversible machine reporting after every
 letter needs $3\log_2 n+O(1)$ bits to be right throughout with

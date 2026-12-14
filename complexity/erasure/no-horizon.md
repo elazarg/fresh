@@ -167,4 +167,4 @@ between marks and sums is needed. The same proof gives the anytime
 guarantee. Neither the working space to generate the tables nor
 the size of the read-only program is included in the statement.
 
-[Research priorities](../FRONTIERS.md) · [Exact calculator](check_forks.py)
+[A shorter index](seed-algebra.md) · [Research priorities](../FRONTIERS.md) · [Exact calculator](check_forks.py)

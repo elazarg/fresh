@@ -40,6 +40,17 @@ change with the horizon. [ER131–133](no-horizon.md) keep the fixed
 thresholds on binary inputs with no advance notice of the deadline.
 [Explore the thresholds](jumps.html) offline.
 
+[ER135–138](reuse.md) separate the number of reports per run from
+the number of runs that must succeed together. The [weighted path
+formula](reuse-paths.md) composes by multiplication on independent
+alphabets. [ER141](shared-seed.md) separates replay from fresh starts
+even on two streams. [ER139–140](seed-algebra.md) ask a different
+question about randomness. How short can the index of the program be?
+[ER143–145](continuation-cuts.md) compare many continuations of a
+single history with replay on incompatible histories. The two-run
+comparison characterizes stability under amplification when
+individual answers cost bounded space.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

@@ -359,6 +359,23 @@ The sampling in ER130 is a standard concentration argument. In
 same coefficient with no deadline and extending a single random
 index across deadlines. These comparisons do not establish novelty.
 
+**Reuse and observation.** [Hoza's work on adaptive randomness reuse](https://arxiv.org/abs/1611.00783)
+considers randomized estimates. Here the caller sees only Boolean
+reports with a unique correct trace. [ER135](erasure/reuse.md)
+is a finite minimax and union-bound argument. The specific results
+to compare are the [two observation budgets](erasure/reuse-paths.md)
+and [shifted success threshold under replay](erasure/shared-seed.md).
+The ordered class adds monotonicity and idempotence to the reachability
+order discussed by [Masopust and Krötzsch](https://lmcs.episciences.org/7475/pdf).
+
+**Addition and seed length.** [ER139](erasure/seed-algebra.md)
+uses the elementary abelian case of the classical Davenport constant,
+with the standard group algebra proof as in [Antoniou](https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Davenport_Constant.pdf#page=4).
+The static construction amounts to blocking followed by a random
+linear code. ER140 applies this count to nested indices across
+deadlines with changing moduli. No general lower bound on randomness
+for all reversible programs is claimed.
+
 **Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
 give linear worst-case energy cost for irreversible regular languages
 on fixed automata. Their measure charges ambiguous incoming transitions

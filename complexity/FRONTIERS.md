@@ -3,15 +3,19 @@
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
 **Working priorities, 14 December 2026.** Start from the
-[general theorems](GENERAL.md). A six-state example refutes the
-delay conjecture. Combining copies shows why any general account of
-reversible memory should include the probability of success. The
-communication laws now cover every total budget in the vector model.
+[general theorems](GENERAL.md). Separate the reliability required
+on one stream, the number of different continuations to be tested,
+and whether the random choices can be refreshed. A [path formula](erasure/reuse-paths.md)
+settles ordered automata with monotone idempotent letters and an idle.
+The [seed length](erasure/seed-algebra.md) of general monitors achieving
+the best width is still open.
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
+| [ER146](erasure/continuation-cuts.md#er146--what-decides-stability) · Can we recognize when amplification is cheap? | For bounded individual space and complete reporting, comparing two runs to two residual tests on one run at all constant tolerances decides stability under all constant reuses. | Find an algebraic criterion for this comparison on the minimal DFA. Test actions where the delay bound and the best group upper bound differ. |
+| [ER142](erasure/shared-seed.md#er142--when-can-a-program-simulate-independent-runs) · Can one simulate independent choices after two inputs diverge? | On four fork copies at cubic width, the supremal success on two runs with one program lies between $3/8$ and $7/16$. Independent starts reach a supremum of $(11/16)^2$. | Test whether reversing the order of the copies forces a stronger correlation than changing the first arm. |
 | [DT148–150](structural-complexity/scarce-preview.md) · How does the revision law change for sparse requests? | Below one bit per tick on average, a possible future forces capacity to be held in reserve. The proof charges many banks at once. | Restrict both allocations to a single nonzero coordinate. How many ticks does the same threat need, and does one preview bit already protect the selected donor? |
 | [ER134](erasure/all-jumps.md#er134--which-numerators-can-occur) · Which fractions occur at fixed error? | Every denominator occurs even on binary streams, with fractional parts $1-1/q$. | Seek fractional part $1/3$ by changing the cost of gaining a little extra success. For [ER107](erasure/progress.md#what-remains-of-er107), ask whether arbitrary regular tasks also have only finitely many exceptional success levels. |
 | [TM16](complexity-field-test/promise/seed-repetition.md) · Can false positives buy time? | With $O(N)$ public seeds and fixed width just after each address, even $N$ times any fixed power of $\ln N$ blocks fail. For one-sided error [TM13](complexity-field-test/promise/seed-lists.md) needs exponentially many blocks in $N$ at fixed width. | Can weak correlations be made useful on every adversarial table? First try the model with unrestricted workspace between checkpoints, then compare with streaming throughout. |

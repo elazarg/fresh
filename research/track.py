@@ -88,6 +88,8 @@ CHECKS = {
     "fork_products": "complexity/erasure/check_forks.py",
     "fractional_width": "complexity/erasure/check_fractional.py",
     "all_jumps": "complexity/erasure/check_jumps.py",
+    "reuse_paths": "complexity/erasure/check_reuse.py",
+    "seed_algebra": "complexity/erasure/check_seed_algebra.py",
     "scarce_preview": "complexity/structural-complexity/check_scarce_preview.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

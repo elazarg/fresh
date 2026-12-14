@@ -2369,3 +2369,28 @@ logarithmic random seed suffices with free program tables.
 **Replay.** Run `.venv/bin/python -B research/track.py --check ER133`
 and open ER125 in the offline explorer. The scripts check finite
 instances and algebraic identities. The proofs need independent review.
+
+## 14 December 2026 · Reusing a program and testing possible futures
+
+**ER135–138.** [Reuse](../complexity/erasure/reuse.md) separates the
+number of reports from the number of runs. A weighted path gives a
+lower bound for all finite-degree regular tasks. [The ordered class](../complexity/erasure/reuse-paths.md)
+attains it uniformly, and the classifier returns the relevant pairs.
+XOR on disjoint alphabets multiplies the width orders.
+
+**ER139–140.** [Addition and seed length](../complexity/erasure/seed-algebra.md)
+uses the Davenport constant and a block code to compare XOR with
+large-prime addition. One random index of length
+$\log_2 n+O_g(\log\log(n+2))$ suffices at ER125's thresholds at all
+deadlines. A matching leading lower bound applies to the additive
+test in the construction.
+
+**ER141–146.** [Replaying the same seed](../complexity/erasure/shared-seed.md)
+changes the highest fractional threshold. [Residual observations](../complexity/erasure/continuation-cuts.md)
+let a reader ask every continuation question at a cut. For bounded
+individual space, comparison with two reuses at every fixed success
+above half and below one characterizes stability under amplification.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER145`
+and repeat for `ER138` and `ER140`. The checks exercise finite
+constructions and identities. Proofs await independent review.
