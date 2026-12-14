@@ -12,7 +12,10 @@ possible loss budgets and the shortest erasure at minimum loss.
 [FC51](../complexity/foundations/efficient-counts.md) achieves the
 linear adaptive bound in polynomial time. [FC50 and FC52–56](../complexity/foundations/erasure-rate.md)
 give the cost of extra speed and characterize what must stay
-readable. FC49 and FC57–58 remain open.
+readable. [FC57 and FC60](../complexity/foundations/hidden-degrees.md)
+remove the degree data and cover rank queries. [FC58–59 and FC61](../complexity/foundations/shared-outputs.md)
+price sharing and show how one additional output can prevent
+otherwise feasible erasure. FC49 and FC62–63 remain open.
 
 **Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
 close the cost gap for a binary lamp and hidden resets. The
@@ -861,8 +864,13 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC54 | proof | FC50 | [At full speed erasing N initial pairs requires order N objects. Each further tick can add order M inputs up to order M² capacity on M objects.](../complexity/foundations/erasure-rate.md#fc54--the-joint-law-of-time-and-object-count) | fc_erasure_rate |
 | FC55 | proof | FC54 | [Requiring a fixed final pair reduces three-contact capacity from exponential to quadratic in time with ample objects. Four or more contacts retain the full joint time and space bound.](../complexity/foundations/erasure-rate.md#fc55--does-the-final-state-have-to-keep-moving) | fc_erasure_rate |
 | FC56 | proof | FC55 | [At three contacts, a persistent display permits full erasure speed exactly when its reader equates two disjoint pairs. Otherwise capacity is at most quadratic in time.](../complexity/foundations/erasure-rate.md#fc56--exactly-which-readers-force-slow-erasure) | fc_erasure_rate |
-| FC57 | ready | FC53 | [Can a polynomial-time algorithm recover group edge multiplicities in linear matching queries given only an upper bound on the group degrees?](../complexity/foundations/efficient-counts.md#what-remains-when-the-degrees-are-hidden) | - |
-| FC58 | ready | FC56 | [When can different persistent outputs share objects while each fiber erases at full speed?](../complexity/foundations/erasure-rate.md#when-must-different-answers-coexist) | - |
+| FC57 | proof | FC53,FC60 | [Group matching queries still recover all edge multiplicities in deterministic polynomial time and linear queries given only a degree bound and distinct neighbor groups at each vertex.](../complexity/foundations/hidden-degrees.md#fc57--matching-queries-without-the-degrees) | fc_hidden_degrees |
+| FC58 | proof | FC56 | [Two persistent answers with two disjoint pairs each can both erase at full speed exactly when their supports share at most one name. Otherwise at least one capacity is at most quadratic in time.](../complexity/foundations/shared-outputs.md#fc58--two-answers-with-two-pairs-apiece) | fc_shared_outputs |
+| FC59 | proof | FC58 | [For arbitrarily many requested answers every proper subset can run at full speed while the full set cannot. With two pairs per answer, three requests already defeat pairwise testing.](../complexity/foundations/shared-outputs.md#fc59--pairwise-tests-and-arbitrarily-large-obstructions) | fc_shared_outputs |
+| FC60 | proof | FC53 | [For scores additive on separated sets and subadditive on independent sides of a cut, a deterministic polynomial-time algorithm recovers pair scores of bounded weighted degree in linear queries. This includes principal adjacency ranks.](../complexity/foundations/hidden-degrees.md#fc60--learning-pair-values-from-subadditive-counts) | fc_hidden_degrees |
+| FC61 | proof | FC58 | [Universally legal tests with one partner recover exactly the four names of a two-pair answer. Adaptive recovery costs n²/6 + O(n) tests. Fixed lists need all pairs except order n^(3/2).](../complexity/foundations/shared-outputs.md#fc61--learning-the-support-by-trying-partners) | fc_shared_outputs |
+| FC62 | ready | FC59,FC61 | [If every requested answer has exactly two disjoint representations, can testing boundedly many answers at a time certify full speed for the whole set?](../complexity/foundations/shared-outputs.md#how-local-is-the-test-with-only-two-pairs-per-answer) | - |
+| FC63 | ready | FC60 | [Does a fixed list of linear size suffice for the subadditive pair recovery problem with bounded weighted degree?](../complexity/foundations/hidden-degrees.md#can-all-queries-be-chosen-in-advance) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

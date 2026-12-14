@@ -7,6 +7,19 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Can fast computations share objects?](foundations/shared-outputs.md)**
+In a local erasure model, two persistent answers with two disjoint
+representations each can both run at full speed exactly when they
+share at most one name. With more representations for one answer,
+every proper subset of a list of requests can work even when the
+full list fails.
+
+**[What if joint tests lose information?](foundations/hidden-degrees.md)**
+A deterministic decoder learns graphs of bounded degree from
+linear adaptive queries under a general subadditivity condition.
+It works with ranks of principal adjacency submatrices or matching
+sizes. The individual degrees can be unknown.
+
 **[How much does feedback buy?](foundations/cascades.md)** A count
 of the different replies after each intervention can recover a
 whole update rule up to a global reversal. Choosing the next test

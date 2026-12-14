@@ -2776,3 +2776,37 @@ graphs. The erasure checks include direct row quotients, all
 four-object tables with rows of size at most three, and relaxed
 component inequalities at 51 discounts. Independent proof review
 and a comprehensive literature comparison remain outstanding.
+
+## 14 December 2026 · Shared answers and hidden interference
+
+**FC58–59.** [Two outputs](../complexity/foundations/shared-outputs.md)
+with two disjoint pairs apiece admit a sharp intersection test.
+The bound counts how many names a reverse computation can reach
+when at most two rows still mention outside names. The case of
+two parallel chains requires following both alternatives together.
+A different construction gives a failure first visible on any
+prescribed number of requests, allowing one answer a growing
+choice of representations. FC62 asks about a fixed two pairs.
+
+**FC61.** A partner legal for every possible hidden answer can
+test membership of two names at once. This recovers precisely the
+support. A graph of omitted queries characterizes fixed lists.
+The compatibility oracle here asks about existence of a joint
+implementation. Its calls are a different resource from ticks.
+
+**FC57 and FC60.** [Hidden degrees](../complexity/foundations/hidden-degrees.md)
+are handled by testing separate source and target partitions.
+A simple two-by-two example masks a conflict when only the target
+is split. A short list of colorings exposes a constant fraction
+of the conflicts without knowing any individual degree. The
+result extends to subadditive measurements. FC63 asks for the
+nonadaptive cost of learning pair scores.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check FC`.
+The tests check local row tables and all fixed lists on six
+candidate names. The decoder was checked against both rank and
+matching oracles on every support between two triples, plus
+weighted grouped graphs. Its asymptotic guarantee has large
+constants. A switch to direct search cut the calls on the
+160-name cycle from 68,943 to 2,468. Independent review remains
+open.

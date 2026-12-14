@@ -9,6 +9,32 @@ and scope limits across the experiments in this guide.
 separates the number of predictive states, their decomposition and
 the cost of observing change. Each matters for a different use.
 
+## Can one resource summary serve all partners?
+
+In the [three-contact erasure model](foundations/shared-outputs.md),
+give one answer two disjoint possible internal pairs. On its
+own it supports order $3^{T/3}$ inputs at deadline $T$. Try
+another such answer on the same fixed apparatus.
+
+| Shared names | What the two fibers can do together |
+|---|---|
+| Zero or one | Both can have full speed. |
+| Two, three or four | At least one is limited to order $T^2$ inputs or fewer. |
+
+Thus knowing **which four names** suffices for every comparison
+with one partner. Compatibility tests can also recover those names.
+The support law alone cannot certify larger groups. Three requested
+cycles can impose contradictory equations around a triangle.
+When one answer can use many pairs, obstructions can require
+arbitrarily many requests to be visible.
+
+In [graph reconstruction](foundations/hidden-degrees.md) a different
+kind of sharing is at issue. A single test may combine many readings,
+and interference can reduce the score. The instrument can certify
+when every smaller test on the same two groups will add correctly.
+The proof uses this permission to apply ordinary subset-sum
+decoding to a measurement that can be subadditive elsewhere.
+
 ## What must the next operation know?
 
 In [a search by button presses](foundations/feedback-search.md)

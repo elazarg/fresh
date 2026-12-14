@@ -60,6 +60,26 @@ of reachable pairs. The three-contact threshold for persistent
 readings concerns the single identified pair of *One Mistake*.
 It gives no energy bound for a physical device.
 
+[FC57 and FC60](foundations/hidden-degrees.md) remove the need
+for degree data in the matching model. Compare the
+[quantitative reconstruction survey of Bouvel, Grebinski and Kucherov](https://monge.univ-mlv.fr/~koutcher/PAPERS/BouvelGrebinskiKucherov05.pdf#page=9).
+An additive edge count can be split freely. FC60 searches for
+subsets where an initially subadditive instrument permits the
+same operation. The result for principal adjacency rank concerns
+an integer reply. An [MIS oracle](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.66)
+returns an entire maximal independent set, a different observation.
+
+[FC58–59](foundations/shared-outputs.md) concern compatibility
+of persistent outputs under the specific pair update. The
+[FC61 partner experiment](foundations/shared-outputs.md#fc61--learning-the-support-by-trying-partners)
+reduces to [group testing with a threshold](https://proceedings.mlr.press/v151/cheng22a/cheng22a.pdf#page=6)
+of two on pools of exactly two, with four marked names. The
+query bounds use standard [extremal graph theory](https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf),
+including Turán's theorem, the common-neighbor bound and a finite
+plane construction. We make no priority claim for these search
+bounds. The question here is why compatibility with another
+computation supplies precisely that test.
+
 [FC1–3](foundations/parts.md) start with ordinary deterministic
 minimization and disjoint factorization of labelled transition
 systems. [Devillers, `3](https://fi.episciences.org/8859/pdf#page=7)

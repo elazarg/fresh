@@ -570,6 +570,12 @@ weaker sense.
 
 ## When must different answers coexist?
 
+**[FC58–59 give an exact two-answer threshold and an obstruction
+of unbounded size](shared-outputs.md).** Even when every proper
+subset of the answers has full speed, supporting the last answer
+can be impossible. The classification for any number of answers,
+each with only two possible representations, remains open.
+
 FC56 lets the apparatus choose one answer. Suppose instead that
 a prescribed function has many outputs, each of which must
 remain readable forever. Which collections of individually fast

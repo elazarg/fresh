@@ -17,6 +17,23 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## Can the same apparatus serve different users?
+
+[Two persistent answers](shared-outputs.md) can each erase
+exponentially many inputs on one apparatus exactly when their
+four-name supports intersect in at most one name. Here each answer
+has two disjoint possible pairs. The tests with single partners
+recover precisely the support, leaving the pairing hidden.
+Allow more representations for one answer and the number of
+partners needed to expose an obstruction can grow without bound.
+
+[When can measurements be added?](hidden-degrees.md) Even when
+a joint measurement loses contributions, splitting both sides
+of a test can locate the conflicts. The [decoder](score_decoder.py)
+learns bounded-degree graphs in polynomial time and linear
+adaptive queries from scores that include matching sizes and
+principal matrix ranks. Only a degree bound is needed.
+
 ## What must a finished computation keep doing?
 
 In [the local erasure experiment](erasure-rate.md) every input
@@ -307,7 +324,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the eighteen check scripts plus registered prerequisites.
+This runs the twenty check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

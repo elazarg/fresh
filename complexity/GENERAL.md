@@ -47,6 +47,22 @@ total degree and the neighbors of any vertex are in different
 groups. A maximum matching count on the union of chosen groups
 suffices to recover the multiplicities between groups.
 
+[FC57 and FC60](foundations/hidden-degrees.md) extend efficient
+recovery to bounded weighted degree with only a degree bound.
+The score must detect independence, add across disconnected
+pieces and be subadditive when splitting either independent side
+of a bipartite test. This covers principal adjacency ranks and
+pairwise maximum matching sizes on grouped vertices. Multiplicities
+are determined when each vertex has distinct neighbor groups.
+
+[FC58–59 and FC61](foundations/shared-outputs.md) compare the
+resource requirements of multiple persistent results. With two
+possible disjoint pairs per answer, intersection of supports
+completely decides joint full speed for two answers. Larger
+groups can fail even when all pairs succeed. With a growing number
+of representations for one answer, no bounded number of requests
+is enough to test simultaneous feasibility.
+
 ## What can we infer before measuring cost?
 
 [FC13](foundations/deadlines.md) infers independent parallel

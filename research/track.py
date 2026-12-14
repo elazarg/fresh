@@ -120,6 +120,8 @@ CHECKS = {
     "fc_cascades": "complexity/foundations/check_cascades.py",
     "fc_erasure_rate": "complexity/foundations/check_erasure_rate.py",
     "fc_efficient_counts": "complexity/foundations/check_efficient_counts.py",
+    "fc_shared_outputs": "complexity/foundations/check_shared_outputs.py",
+    "fc_hidden_degrees": "complexity/foundations/check_hidden_degrees.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

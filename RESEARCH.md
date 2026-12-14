@@ -1,5 +1,21 @@
 # Mathematical search notes
 
+## 14 December 2026 · How much can partner tests tell us?
+
+[Shared outputs](complexity/foundations/shared-outputs.md) give
+a complete test for two persistent answers, each with two disjoint
+representations. Both run at full speed precisely when they
+share at most one name. Testing one partner at a time recovers
+the support exactly. Three such answers can fail together.
+With more representations for one answer, obstructions can
+be arbitrarily large.
+
+[Finding the measurements that add](complexity/foundations/hidden-degrees.md)
+uses a split on both sides of a query to recover hidden pair
+scores. Principal adjacency ranks and matching sizes now admit
+linear adaptive reconstruction in polynomial time given only
+a degree bound.
+
 ## 14 December 2026 · What must remain true after computation ends?
 
 [Keeping the answer readable](complexity/foundations/erasure-rate.md)

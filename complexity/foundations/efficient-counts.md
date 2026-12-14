@@ -238,9 +238,12 @@ large. Direct singleton measurements are cheaper on small lists.
 
 ## What remains when the degrees are hidden?
 
+**[FC57 and FC60 solve this problem](hidden-degrees.md).** We can
+find the sources losing contributions without measuring their
+degrees. The resulting algorithm works for a broader class of
+subadditive measurements including matrix rank.
+
 In the observer model every degree is four by the defining rule.
-In the more general experiment it is the residual degree that
-lets us certify $s_a=d_a$. If only the upper bound $d$ is given,
-can the same linear query bound be attained? Knowing that a sum
-is unusually large lets us trust many tests collectively. The
-difficulty is identifying exactly which tests we may trust.
+In the more general experiment FC53 used the residual degree
+to certify $s_a=d_a$. The new argument splits both sides of a
+measurement and looks for the contributions that reappear.
