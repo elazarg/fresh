@@ -4,14 +4,28 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**How much does timing matter to composition?** [DT81](../complexity/structural-complexity/hidden-bank.md)
+settles the exponent for a unique answer with simultaneous
+replacements. [DT162](../complexity/structural-complexity/omitted-column.md)
+achieves it with logarithmic addresses and uniformly vanishing
+relative overhead on all standalone search tasks. [DT166–169](../complexity/structural-complexity/tilted-entropy.md)
+give a sharp precision threshold for one-call substitution
+without private representations. DT163–165 are open.
+
+**Where must cancellation occur?** [RU27–30](../complexity/galactic-hints/path-concentration.md)
+force concentration on rare input positions for almost
+every row of a fast Walsh circuit. RU19 remains open at
+bounded first moment.
+
 **Can the cheapest implementations coexist?** [ER176–179](../complexity/erasure/correlated-streams.md)
 give an exact erasure rule for linear sources and counterexamples
 beyond them. [ER180–182](../complexity/erasure/compatible-cuts.md)
 separate one and two extra letters of evidence. [ER183](../complexity/erasure/one-dependency.md)
 characterizes a spare bit for one dependency. [ER184](../complexity/erasure/spending-loss.md)
 makes a separate optimum of two states arbitrarily expensive
-even with full support. ER185–186 ask about nonlinear sources
-and slack in the joint budget.
+even with full support. [ER186–187](../complexity/erasure/advance-answers.md)
+give a sharp exponent with slack and long audits. ER185 and
+ER188 ask about nonlinear inputs and short audits.
 
 **When can an observer combine two answers?** [FC78 and FC83](../complexity/foundations/noisy-return.md)
 price noise and the size of a record of borrowed memory.
@@ -182,7 +196,8 @@ separate exact recovery scores from the ability to answer a particular question.
 and four different substitution guarantees. [DT78–79](../complexity/structural-complexity/many-devices.md)
 separate search cost from search deadlines. [DT80 and DT82](../complexity/structural-complexity/prices.md)
 separate prices fixed in advance from choices that can be
-revised as a computation runs. DT81 is the open exponent question.
+revised as a computation runs. DT81 settles the exponent.
+DT163 asks about exact equality of the standalone costs.
 
 **When is early feedback worth more?** [IS6–7](../complexity/independent-set-search/stages.md)
 give different optimal costs to arrival schedules with equal
@@ -551,7 +566,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT78 | proof | DT58,DT56 | [Separate search bounds suffice for any number of independent replacements with a unique result. Timed search gives a sharp quadratic bound.](../complexity/structural-complexity/many-devices.md) | many |
 | DT79 | proof | DT42,DT7 | [Identical costs for all standalone search tasks still allow a four-label loop to rise from T to T(T+1)/2.](../complexity/structural-complexity/branch-search.md) | many |
 | DT80 | proof | - | [With d simultaneous budgets, agreement at every fixed price can lose d. Unit local replicas lower the sharp loss to order log d / log log d.](../complexity/structural-complexity/prices.md) | prices |
-| DT81 | ready | DT78,DT79 | [Can many replacements force superquadratic cost for a unique output under constant-factor standalone search transfer with binary probes?](../complexity/structural-complexity/many-devices.md#dt81--is-timing-needed-for-the-quadratic-bound) | - |
+| DT81 | proof | DT78,DT79,DT56 | [Every standalone search can transfer with uniformly vanishing relative overhead while one Boolean task on independent devices requires nearly cubic depth.](../complexity/structural-complexity/hidden-bank.md) | hidden_bank |
 | DT82 | proof | DT80 | [If one reply can commit C units to a resource, the worst peak grows as C log d / log(C log d) despite unit reads.](../complexity/structural-complexity/prices.md#how-much-work-must-be-committed-at-once) | prices |
 | DT83 | proof | - | [Thresholds maximize whole-input guessing and every list size at every prior and budget, yet a specified bit can require logarithmically many reads.](../complexity/structural-complexity/entropy-menus.md) | entropy_menus |
 | DT84 | proof | DT83 | [Exact one-read Shannon scores over all priors recover the binary menu without private rows. Balanced tests have sharp resolution.](../complexity/structural-complexity/entropy-menus.md#dt84--one-exact-shannon-experiment-per-proposed-split) | entropy_menus |
@@ -632,6 +647,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT159 | proof | DT156 | [Excess rate bounds a mixture divergence at chosen local histories and controls squared weight changes along many edges.](../complexity/structural-complexity/rare-changes.md#dt159--a-divergence-budget-at-a-chosen-observation) | rare_changes |
 | DT160 | proof | DT159 | [Removing low-degree vertices and integrating a cube boundary bound controls the probability of selecting lost points.](../complexity/structural-complexity/rare-changes.md#dt160--a-large-remaining-graph-controls-the-next-choice) | rare_changes |
 | DT161 | ready | DT158 | [Does inverse-square message excess require quadratically many probes, or can adaptive probes save a factor?](../complexity/structural-complexity/rare-changes.md#dt161--can-small-excess-pay-for-adaptivity) | - |
+| DT162 | proof | DT81 | [The cubic exponent is necessary with logarithmic probe addresses, polynomial-size private inputs and a unique Boolean result.](../complexity/structural-complexity/omitted-column.md#dt162--the-cubic-exponent-with-logarithmic-addresses) | omitted_column |
+| DT163 | ready | DT162 | [Is the exponent three necessary even under exact agreement on every standalone search cost?](../complexity/structural-complexity/omitted-column.md#what-exact-equality-might-change) | - |
+| DT164 | ready | DT162,DT78 | [Does worst-case replacement under constant-factor search transfer cost order t cubed or is a logarithmic saving universal?](../complexity/structural-complexity/many-devices.md#how-close-to-cubic) | - |
+| DT165 | ready | DT87,DT168,DT169 | [At the inverse-square address precision threshold, can the hidden probe cost grow without bound?](../complexity/structural-complexity/tilted-entropy.md#what-is-still-missing) | - |
+| DT166 | proof | DT84 | [For one missing split with side sizes a at most b, optimizing the prior gives a maximum Shannon gap of order 1/(a²b).](../complexity/structural-complexity/tilted-entropy.md#dt166--the-best-prior-for-exposing-a-missing-split-up-to-constants) | tilted_entropy |
+| DT167 | proof | DT166 | [One-call Shannon comparisons to precision ε for all priors give a randomized replacement with worst-input error O((εm²)^(1/3)) for m-bit addresses.](../complexity/structural-complexity/tilted-entropy.md#dt167--from-approximate-scores-to-replacing-an-actual-call) | tilted_entropy |
+| DT168 | proof | DT167,DT87 | [The inverse-square precision threshold for constant one-call error is sharp even testing all priors and all budgets.](../complexity/structural-complexity/tilted-entropy.md#dt168--the-fixed-error-threshold-is-sharp-even-with-all-budgets) | tilted_entropy |
+| DT169 | proof | DT166,DT167 | [A polynomial-size menu forces the cube-root exponent on the Shannon gap up to address factors, with exact scores from depth two onward.](../complexity/structural-complexity/tilted-entropy.md#dt169--the-exponent-in-the-error-bound-is-also-necessary) | tilted_entropy |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -667,6 +690,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | RU24 | proof | RU22,RU25 | [Two parity tables without any common requested half can share almost all subtractions using common intermediate averages.](../complexity/galactic-hints/two-tables.md#ru24--disjoint-requests-that-share-almost-everything) | two_tables |
 | RU25 | proof | RU21 | [Small cross-correlations force twice the single subtraction budget, with field cubing as an explicit example.](../complexity/galactic-hints/two-tables.md#ru25--when-the-second-labeling-costs-a-full-second-budget) | two_tables |
 | RU26 | ready | RU24,RU25 | [Which common partitions determine the subtraction cost of a pair of labelings?](../complexity/galactic-hints/two-tables.md#ru26--what-predicts-the-amount-shared) | - |
+| RU27 | proof | RU18 | [Stopping paths at gates with heavy traffic bounds the unsigned path mass concentrated on rare input positions of any selected Walsh rows.](../complexity/galactic-hints/path-concentration.md#ru27--a-bound-for-every-selection-of-outputs) | path_concentration |
+| RU28 | proof | RU27 | [Any speedup over N log N requires absolute path mass at least three up to vanishing error for almost every output.](../complexity/galactic-hints/path-concentration.md#ru28--consequences-for-fast-circuits) | path_concentration |
+| RU29 | proof | RU28 | [Two units of canceling mass must concentrate on a vanishing fraction of endpoints per typical row. Every normalized higher moment diverges at a quantitative rate.](../complexity/galactic-hints/path-concentration.md#ru29--concentration-even-with-unbounded-total-mass) | path_concentration |
+| RU30 | proof | RU27,RU28 | [Under bounded mean absolute mass the mutual information between the endpoints of a path sampled by absolute weight grows at least logarithmically in the speedup.](../complexity/galactic-hints/path-concentration.md#ru30--the-two-ends-of-a-random-path-become-dependent) | path_concentration |
 | ER1 | proof | - | [Counting copies of residuals gives all minimum state counts under local erasure caps.](../complexity/erasure/README.md#counting-copies) | erasure |
 | ER2 | proof | ER1 | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](../complexity/erasure/README.md#an-entropy-formula) | erasure |
 | ER3 | proof | ER1 | [Interval inequalities characterize all memory and erasure rates for joint copies.](../complexity/erasure/README.md#the-schedule-theorem) | erasure |
@@ -852,7 +879,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER183 | proof | ER178,ER180 | [With one dependency and a uniform law on proper intervals, one spare bit suffices exactly for a class of local XOR sums, with quantitative stability.](../complexity/erasure/one-dependency.md#er183--an-exact-and-stable-test-for-one-spare-bit) | one_dependency |
 | ER184 | proof | ER182 | [At fixed excess and full support, separate width two can become unbounded under the preceding minimum. The whole tradeoff has order 1 + N/w².](../complexity/erasure/spending-loss.md#er184--a-sharp-width-tradeoff-at-fixed-total-excess) | spending_loss |
 | ER185 | ready | ER177,ER178,ER179,ER183 | [Which nonlinear sources with deterministic or fresh conditional bits attain every interval packing optimum?](../complexity/erasure/correlated-streams.md#which-nonlinear-sources-admit-the-interval-rule) | - |
-| ER186 | ready | ER184 | [With twice the individual excess allowance, how much width suffices at the next tick if the first tick uses its individual minimum?](../complexity/erasure/spending-loss.md#why-the-tolerance-matters) | - |
+| ER186 | proof | ER184,ER181 | [Any fixed positive slack bounds the later width by order q^(2^s) under the preceding optimum, for fixed audit horizon and separation s.](../complexity/erasure/advance-answers.md#er186--a-finite-upper-bound-with-any-positive-slack) | advance_answers |
+| ER187 | proof | ER186,ER182 | [At separation s and audit length at least 2s, the exponent 2^s is necessary even on full-support binary streams with twice the small individual loss allowance.](../complexity/erasure/advance-answers.md#er187--the-table-exponent-is-necessary) | advance_answers |
+| ER188 | ready | ER187 | [Does the worst exponent for simultaneous widths decrease for shorter audits, especially with no extra letters?](../complexity/erasure/advance-answers.md#what-can-still-change-the-exponent) | - |
 | FC1 | proof | - | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](../complexity/foundations/parts.md#recovering-the-factors-from-experiments) | fc_parts |
 | FC2 | proof | FC1 | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](../complexity/foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | fc_parts |
 | FC3 | proof | FC2 | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](../complexity/foundations/parts.md#a-threshold-for-local-sensors) | fc_parts |

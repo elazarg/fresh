@@ -14,6 +14,8 @@ the cost of observing change. Each matters for a different use.
 | What is fixed | What a separate optimum forgets |
 |---|---|
 | [An entropy budget](erasure/spending-loss.md) | Two individually optimal encodings can spend the same allowed loss on different parts of the stream. The second width can rise from two states to arbitrarily many. |
+| [Twice that budget](erasure/advance-answers.md) | With $s$ bits between memory limits, the next state can need the information for all $2^s$ possible words even after the actual word is known. |
+| [Every standalone search cost to vanishing relative error](structural-complexity/omitted-column.md) | A caller can use many cheap misses and just one expensive success. Replacements can make every attempted call expensive. The sharp worst exponent is three. |
 | [Zero excess](erasure/compatible-cuts.md) | Histories that can share one state may require distinct encodings on later branches. Two extra letters available only to the auditor already allow a square gap. |
 | [The size of a record](foundations/private-addresses.md) | A writer who can combine two outputs can identify a changed position where a writer seeing one output cannot. The reviewer eventually sees the same returned strip in either case. |
 | [A fixed number of hidden states](foundations/folding.md) | Selecting the order of later calls lets many possible starting states reach the same place. A fixed order preserving equilibrium cannot concentrate them this way. |
@@ -431,6 +433,9 @@ This separates three questions.
 * **Which inputs can still be distinguished?** [DT83–84 and DT87](structural-complexity/entropy-menus.md)
   show how much can be recovered from optimal guessing and
   Shannon information at different levels of precision.
+  [DT167](structural-complexity/tilted-entropy.md) turns
+  one-probe score agreement over all priors into one
+  randomized simulator with a worst-input guarantee.
 * **Which actions can still be taken?** [DT85–88](structural-complexity/bank-games.md)
   give a polynomial rule for compulsory requests with two replicas
   and one read per bank. [DT92–94](structural-complexity/one-repeat.md)
@@ -465,8 +470,8 @@ This separates three questions.
    feasibility separately on each device suffices for
    [any number of independent replacements](structural-complexity/many-devices.md).
    Even at constant-factor standalone cost, a source of depth
-   $t$ can require quadratic cost. The upper bound is cubic,
-   or quadratic with timed search. If either output bit can
+   $t$ can require [order $t^3/\log^2 t$ probes](structural-complexity/omitted-column.md).
+   The upper bound is cubic, or quadratic with timed search. If either output bit can
    be legal, [one replacement can already cost exponentially
    more](structural-complexity/private-paths.md).
 4. **Meet several budgets at once.** Under fixed linear prices
@@ -510,9 +515,9 @@ executable strategy is a separate resource question.
 
 ## Which question would separate the explanations?
 
-* [DT81](structural-complexity/many-devices.md#dt81--is-timing-needed-for-the-quadratic-bound)
-  asks if **timing** can change the exponent when the answer
-  is unique. [DT60](structural-complexity/helper-cube.md#remaining-question)
+* [DT81](structural-complexity/hidden-bank.md) shows **timing**
+  changes the exponent even for one Boolean answer. [DT163](structural-complexity/omitted-column.md#what-exact-equality-might-change)
+  asks if exact agreement rules out this gap. [DT60](structural-complexity/helper-cube.md#remaining-question)
   asks if **search** can be dropped from the standalone tests
   under short addresses. The new argument uses search to buy
   progress, even when the final answer is just one bit.

@@ -39,6 +39,16 @@ change is forced by an exact local reversible shift. The writer
 may see part of the seed through adaptive probes or a protocol.
 The later reviewer sees it all.
 
+[ER186–187](erasure/advance-answers.md) keep the first
+memory optimum and allow positive slack for the two times
+together. The construction uses the familiar idea of fixing
+a quadratic statistic on integer vectors from
+[Behrend's construction in Zhao's notes, section 2.5](https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/).
+Here the whole Gram matrix is fixed. Orthogonality of the
+Walsh signs then prevents recombination of answer lists
+from different arrays. The conclusion concerns near-optimal
+causal encodings of a finite stream.
+
 ## Experiments and computational parts
 
 Three starting models come from manuscripts in the companion
@@ -467,6 +477,15 @@ and optimizes anew at every prior and budget. The quantitative
 argument to check is the uniform approximation by affine grouping
 and a short list of exceptions.
 
+[DT166–169](structural-complexity/tilted-entropy.md) allow the
+target split to be slightly biased. The conversion combines
+finite minimax and a small empirical witness with an entropy
+gap for one requested binary call. Compare the classical
+[small-support strategy argument of Lipton and Young](https://arxiv.org/abs/cs/0205035).
+The dependence on address length and the menu constructions
+matching score bounds at **every** depth are the specific
+comparisons here.
+
 [DT85–89](structural-complexity/bank-games.md) build on the
 [decision tree degree bound](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf).
 [Two-stage robust matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.12/LIPIcs.APPROX-RANDOM.2021.12.pdf#page=19)
@@ -487,6 +506,17 @@ outer task and any number of simultaneous replacements. A direct
 sum would require all component answers. [DT79](structural-complexity/branch-search.md)
 uses partial answers with deadlines and multiple legal outputs.
 Both arguments still require independent review.
+
+[DT81](structural-complexity/hidden-bank.md) answers the
+exponent question in this replacement model. [DT162](structural-complexity/omitted-column.md)
+uses a finite binary code in which any prescribed set of
+positions can be held at zero up to a size limit. Compare
+[Gabizon and Shaltiel on defective memories](https://www.cs.haifa.ac.il/~ronen/online_papers/defects_full.pdf).
+The use here is to delay the choice of a private row in
+one of many independently represented copies. The lower
+bound changes the probe interface. It has no implications
+by itself for deterministic versus randomized decision trees
+on one common interface.
 
 [DT80 and DT82](structural-complexity/prices.md) use the grouping
 construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
@@ -975,6 +1005,16 @@ See the [earlier survey](galactic-hints/NOTES.md) for the tensor,
 counting and multiplication results and [the release history](https://github.com/openai/math/blob/main/history.md)
 for the December extensions. Results outside this repository were
 checked at the level of statements and models.
+
+[RU27–30](galactic-hints/path-concentration.md) use the
+spectral norm of a sign matrix to bound correlation on a
+rectangle, as in the classical discrepancy method. The proof
+stops the backward path distribution at high-traffic gates
+and partitions each resulting rank-one contribution by its
+entry sizes. The conclusions concern absolute products
+**before** cancellation, with unrestricted real gates.
+These implications of a speedup do not depend on accepting
+a particular fast algorithm.
 
 [RU20–22](galactic-hints/negative-gates.md) use an elementary
 signed decomposition and the graph construction of a binary

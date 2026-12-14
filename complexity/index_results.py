@@ -137,6 +137,9 @@ def validate_guides(content):
                  "erasure/correlated-streams.md", "erasure/compatible-cuts.md",
                  "erasure/one-dependency.md",
                  "erasure/spending-loss.md",
+                 "erasure/advance-answers.md", "structural-complexity/hidden-bank.md",
+                 "structural-complexity/omitted-column.md", "structural-complexity/tilted-entropy.md",
+                 "galactic-hints/path-concentration.md",
                  "what-crosses-the-cut/README.md", "queueing-scheduling/NOTES.md"):
         path = HERE / name
         source = content if path == DOC else path.read_text()

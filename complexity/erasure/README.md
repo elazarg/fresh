@@ -22,6 +22,11 @@ a [small positive allowance](spending-loss.md), optimizing
 one tick can make the next arbitrarily expensive even when
 every string has positive probability.
 
+**[What if we double the allowed loss?](advance-answers.md)**
+Then the later memory is bounded in terms of its separate
+optimum. For $s$ intervening bits and a long enough audit,
+the worst leading multiplier in bits is $2^s$.
+
 **[What does it mean to return borrowed memory?](../what-is-returned.md)**
 A single record of the past can [prevent a fast local shift](one-record.md)
 even when the entire memory still looks uniformly random.

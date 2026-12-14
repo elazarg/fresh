@@ -177,3 +177,7 @@ always be achieved at the second tick with twice the total
 allowance and the first individual budget? This separates
 the cost of combining two error accounts from the cost of
 making their encodings work together.
+
+[ER186–187](advance-answers.md) give a bound with any fixed
+positive slack. At two extra audit letters the sharp exponent
+for the next width is two, even with twice the allowance.

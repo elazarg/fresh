@@ -6,6 +6,18 @@ A device has a hidden input, a menu of questions and a label determined by that 
 
 Start with [the loop](composition.md) or [when a continuation acts as a test](continuations.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
 
+**Which exponent survives replacement?** [DT81](hidden-bank.md)
+and [DT162](omitted-column.md) settle this for a unique answer
+with simultaneous independent substitutions. The exponent
+three can be necessary even under vanishing relative overhead
+on every standalone search task. Preserving deadlines as
+well gives the sharp exponent two.
+
+**How accurate does a score need to be?** [DT166–169](tilted-entropy.md)
+give the sharp inverse-square precision threshold in probe
+address length for simulating a specified call with vanishing
+error, using only Shannon comparisons over all priors.
+
 **Who gets to see the coins?** [DT151–154](expectation.md) and [DT155–158](rate-probes.md)
 compare three costs of choosing a test after randomization. How much
 does the test reveal about the sampled program? How many bits name
@@ -37,7 +49,7 @@ The distinction is between **what we tested on the device alone** and **what the
 | Polynomial transfer for exclusion tests | Any search task, polynomially many labels | [DT45](exclusion.md) is a complete test. For unique outputs use Boolean tests [DT46](exclusion.md#dt46--the-answer-changes-for-single-valued-tasks). |
 | Exact agreement on all search costs | One replacement, any search relation, $q$ labels | [DT111–113](choice-budget.md) attain the largest order $\Theta(q)$ even for binary probes. [DT118–121](compact-rows.md) separate private storage from the length of a request. [DT128](library-loss.md) forces a standalone loss of order at least $q/\log q$ for independent plans with polynomial address length, even on a task of polynomial description chosen after the library. |
 | Exact agreement on all search costs | Equality, arbitrary reply sizes | [DT52](gates.md) costs at most four versus at least $N$. One reply can carry a whole label. |
-| Constant-factor transfer for all search costs | Unique output, binary replies, any number of independent replacements | [DT78](many-devices.md) gives cubic cost, quadratic if output deadlines transfer. [DT79](branch-search.md) separates these hypotheses. |
+| Constant-factor transfer for all search costs | Unique output, binary replies, any number of independent replacements | [DT78](many-devices.md) gives cubic cost, quadratic if output deadlines transfer. [DT162](omitted-column.md) forces the larger exponent even with a unique Boolean answer. |
 | Constant-factor transfer for all search costs | Unique output, binary replies, one replacement | [DT50 and DT58](rectangle-transfer.md) bound B by $O(t^2)$. [DT56](private-paths.md) and [DT57](compact-lists.md) attain that order with exact agreement. |
 | Exact agreement on all search costs | Either bit can be legal, binary replies | [DT54 and DT56](private-paths.md) permit exponential loss. [DT58](rectangle-transfer.md#dt58--what-if-the-output-is-ambiguous) counts regions forcing an answer. |
 | Exact agreement on all functions | Unique bit, binary replies, unrestricted addresses | [DT55](functions-only.md) permits exponential loss even for equality. [DT59](functions-only.md#dt59--why-a-short-address-changes-this-example) explains why the addresses matter. |

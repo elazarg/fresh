@@ -2940,3 +2940,65 @@ in the probability and parity bounds. Four compressed tests
 sum exact reset mixtures. The smallest noisy experiment enumerates
 all one-bit summaries. These are finite checks of proof drafts.
 Independent review of the general bounds is still needed.
+
+## 14 December 2026 · A time cost and a memory cost for composition
+
+Three independent readers chose the exponent of simultaneous
+device replacement, calibration of Shannon scores and the cost
+of cancellation. In parallel we tested the previous memory
+example with the allowance doubled. Two results justify
+following up on composition even after this wider search.
+
+**DT81 and DT162.** [One protected transcript per strategy](../complexity/structural-complexity/hidden-bank.md)
+gave a nearly cubic cost for one required Boolean output.
+The first example has huge addresses. In [the second](../complexity/structural-complexity/omitted-column.md)
+one omission per copy suffices. The same missing column
+can avoid the fictitious all-miss paths for every possible
+row. Queries into partially read copies looked problematic.
+One extra exceptional row with its column outside the
+entire transcript handles all of them. A code with many
+possible initial zero replies then reduces address length
+to logarithmic. Relative overhead can vanish uniformly
+over search tasks. DT163 asks about exact equality and
+DT164 about the remaining logarithms in depth.
+
+**ER186–187.** [Two checkpoints](../complexity/erasure/advance-answers.md)
+admit a table of answers and quantized predictions when the
+first budget is large. When it is small one can retain the
+whole earlier state. For necessity, the first checkpoint
+must combine types of histories almost bijectively. Fixing
+a Gram matrix and using orthogonal projections forces the
+histories to originate in the same array. The later state
+can then be decoded many ways. The sharp exponent is $2^s$
+for fixed separation $s$, sufficiently long audit and
+sufficiently small fixed positive tolerance, even with twice
+the individual allowance. ER188 concerns shorter audits.
+
+**DT166–169.** [Tilting the input distribution](../complexity/structural-complexity/tilted-entropy.md)
+improved the precision bound for one missing split. Minimax
+and a short sample turn it into an approximate randomized
+replacement. Two examples cover every prior and every depth.
+The sharpness examples need only two calls for exact recovery.
+DT165 asks whether substantial computational expense can
+remain hidden at this precision.
+
+**RU27–30.** [Counting traffic through gates](../complexity/galactic-hints/path-concentration.md)
+gives a bound for every set of requested rows. It forces
+concentration for almost all outputs even if some paths
+have huge absolute weights. Under bounded average weight,
+the path endpoints carry mutual information about one
+another. The proof leaves the bounded first-moment question
+RU19 open. It is independent of any proposed fast circuit.
+
+**Replay.** The registered checks for DT162, DT165, RU30 and
+ER187 passed, including their dependencies, 22 scripts in all.
+The new cases include 40,000 omission traces, 5,103 recovery
+cases, 1,280 partial-copy completions, 1,355,893 half-slot
+assignments, 96 rational circuit comparisons, 30 exact entropy
+identities and 318 rigid arrays. A negative control finds a
+false recombination when the common Gram matrix is removed.
+The original trial of consecutive coefficient rows failed
+a rank test. The checker now chooses rows by excluding the
+current spans as required in the proof. These finite checks
+do not independently verify the general proofs or establish
+priority.

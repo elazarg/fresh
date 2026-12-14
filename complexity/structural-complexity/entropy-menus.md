@@ -112,6 +112,10 @@ For equal-size sides this is of order $N^{-4}$. This statement
 concerns tests designed to give the target one bit. It does
 not optimize over unbalanced experiments.
 
+[DT166–169](tilted-entropy.md) allow the optimal prior to
+put the target slightly off balance. They give a quantitative
+conversion to one-call simulation and two sharpness examples.
+
 ## DT87 · Near equality at every prior and budget
 
 Let $N=2^m$ with $m$ even, write inputs as pairs of $m/2$-bit

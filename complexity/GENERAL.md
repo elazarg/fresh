@@ -8,6 +8,43 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## Which comparisons let us replace a computation?
+
+[DT81](structural-complexity/hidden-bank.md) and [DT162](structural-complexity/omitted-column.md)
+settle the exponent left open by [DT78](structural-complexity/many-devices.md).
+Over deterministic devices with binary replies, transferring
+**every** standalone search task within a constant factor
+gives an $O(t^3)$ bound for computing a unique answer after
+simultaneously replacing independent devices. With logarithmic
+probe addresses and polynomial-size private representations
+one Boolean task requires $\Omega(t^3/\log^2 t)$ replacement
+probes. Even requiring relative overhead tending to zero still
+rules out every smaller fixed exponent. Preserving each outcome's
+deadline gives the sharp exponent two. These are query bounds.
+The caller may inspect a separate helper, and all combinations
+of legal private inputs are allowed.
+
+[DT166–169](structural-complexity/tilted-entropy.md) remove
+private representations. If B matches the best one-probe
+Shannon score of A from below to within $\epsilon$ bits at
+every prior, then each requested A test has a randomized
+one-probe B implementation with error $O((\epsilon m^2)^{1/3})$
+on every input, for $m$-bit addresses. The proof converts the
+many different maximizing tests to a single mixture. Separate
+examples force the inverse-square threshold for fixed error
+and the exponent $1/3$ up to address factors, even testing
+all priors and budgets.
+
+[RU27–30](galactic-hints/path-concentration.md) concern exact
+binary linear circuits with unrestricted real coefficients.
+Weight a path by the absolute product of its edge coefficients.
+For normalized Walsh transforms and parity-conditioned means,
+speedup $g=N\log_2(N)/s$ tending to infinity forces at least
+$3-o(1)$ total weight for almost every output. If this weight
+stays bounded on average, the two ends of a path sampled
+proportionally to weight have mutual information $\Omega(\log g)$.
+The obstruction is unconditional. No rounding model is assumed.
+
 ## When can we compose two memory budgets?
 
 [ER176–179](erasure/correlated-streams.md) charge a causal
@@ -35,6 +72,16 @@ The cheapest previous width is order $N^{1/3}$. Compare
 prescribes arbitrary monotone memory schedules for a final
 answer on promised strings. Here the display is correct on
 every string and the restriction concerns accumulated loss.
+
+[ER186–187](erasure/advance-answers.md) add a fixed positive
+slack to the individual loss allowance. At checkpoints $s$
+bits apart, with fixed audit length, keeping the previous
+minimum costs at most order $q^{2^s}$ states at the later one
+if its own optimum was $q$. The exponent is sharp for audits
+of length at least $2s$ with sufficiently small fixed positive
+allowance even after doubling it. The lower bound fixes a
+matrix of inner products so compatible histories have a
+unique common completion.
 
 [FC78–79, FC81 and FC83](foundations/noisy-return.md)
 minimize depth over deterministic reversible ring circuits
@@ -704,7 +751,7 @@ interaction. Use the strongest test your application requires.
 | Fresh deterministic calls, full path reported | [DT1](structural-complexity/calls.md) uses achievable per-answer deadlines | Which deadlines hold together matters even if the caller can speculate. |
 | Arbitrary interleaving, worst-case deterministic probe cost | [DT10](structural-complexity/online.md) prices the credit needed to simulate replies online | A single client can expose the entire overhead. |
 | Zero error and worst expected probe cost | [DT19](structural-complexity/private-coins.md) requires one distribution explaining all experiments on each input | An explanation chosen after seeing a random question can bias the cost. |
-| Many independent replacements, unique output | [DT78](structural-complexity/many-devices.md) transfers bounds for all standalone search tasks | With binary replies and constant-factor standalone transfer, cost $t$ becomes at most $O(t^3)$. Joint deadlines improve this to a sharp quadratic bound. |
+| Many independent replacements, unique output | [DT78](structural-complexity/many-devices.md) transfers bounds for all standalone search tasks | With binary replies and constant-factor standalone transfer, cost $t$ becomes at most $O(t^3)$. [DT162](structural-complexity/omitted-column.md) forces the exponent three. Joint deadlines improve it to a sharp quadratic bound. |
 
 These are finite models with free local calculation. A proof of
 transfer in probes need not give an efficient compiler. A useful

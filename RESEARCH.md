@@ -1,5 +1,29 @@
 # Mathematical search notes
 
+## 14 December 2026 · Computing the right answer at the wrong time
+
+[Replacing independent devices](complexity/structural-complexity/omitted-column.md)
+can take almost the cube of the original depth for one
+Boolean answer. This holds even with logarithmic addresses
+when every standalone search task costs within a factor
+tending to one. Preserving the deadlines for partial answers
+instead gives a sharp quadratic ceiling.
+
+[Memory at two times](complexity/erasure/advance-answers.md)
+has a related obstruction. Let $s$ bits arrive between two
+checkpoints. At the second, the machine can need the space
+for all $2^s$ possible requests, even after seeing the actual
+one. This gives the sharp exponent at a sufficiently long
+audit, with twice the individual loss allowance.
+
+[Shannon measurement](complexity/structural-complexity/tilted-entropy.md)
+gives an inverse-square precision threshold in the address
+length for replacing a requested binary call. [Signed path
+weights](complexity/galactic-hints/path-concentration.md)
+give a constraint on every sufficiently fast exact Walsh
+circuit. Almost every output has to concentrate two units
+of canceling weight on a vanishing fraction of the inputs.
+
 ## 14 December 2026 · Which choices have to work together?
 
 [One machine at two successive times](complexity/erasure/compatible-cuts.md)

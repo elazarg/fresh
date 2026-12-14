@@ -49,6 +49,10 @@ gives a single bound for arbitrarily many independent substitutions.
 For binary replies, a unique output and constant-factor transfer
 of standalone search costs, the new cost is $O(t^3)$. Preserving
 deadlines for partial answers improves it to a sharp $O(t^2)$.
+[DT81](hidden-bank.md) and [DT162](omitted-column.md)
+show that the exponent three is necessary even when every
+separate search cost changes by a factor tending to one.
+The latter example uses only logarithmic probe addresses.
 [DT79](branch-search.md) shows that exact standalone agreement
 still lets a loop accepting several answers rise from $T$ to
 $T(T+1)/2$.

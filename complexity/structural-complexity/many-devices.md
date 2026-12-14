@@ -130,15 +130,25 @@ tasks are needed.
 
 ## DT81 · Is timing needed for the quadratic bound?
 
-[DT79](branch-search.md) shows that ordinary search costs do
-not imply timed transfer, even with four labels. Its separating
-caller accepts multiple outputs. For a unique output, with only
-ordinary constant-factor standalone search transfer, can many
-devices force more than quadratic cost? A candidate must use
-unboundedly many devices along some paths. It must also escape
-the timed condition above. The [DT60 question](helper-cube.md#remaining-question)
-is different. It weakens the standalone tests to Boolean functions
-and restricts addresses.
+**Yes for the exponent.** [DT81](hidden-bank.md) constructs
+a total Boolean test where ordinary standalone search transfer
+allows nearly cubic cost. [DT162](omitted-column.md) does so
+with logarithmic addresses and polynomial-size private inputs.
+The relative overhead for every standalone task can even go
+to zero. Exact agreement is [still open](omitted-column.md#what-exact-equality-might-change)
+for this exponent. [DT79](branch-search.md) treats exact agreement
+when the caller accepts multiple outputs. The separate
+[DT60 question](helper-cube.md#remaining-question) weakens the
+standalone tests to Boolean functions and restricts addresses.
+
+### How close to cubic?
+
+For a fixed transfer factor and binary replies the current
+bounds in terms of the source depth $t$ are between
+$\Omega(t^3/\log^2 t)$ along a family and $O(t^3)$ in
+general. The example spends order $\log t$ bits identifying
+a row and consulting the helper on each device. Is some
+such addressing cost intrinsic to forcing the extra factor?
 
 The proof prices queries alone. Finding the replacement trees by
 finite search may require enormous work. No uniform time bound or

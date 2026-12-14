@@ -7,6 +7,29 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Does cheap replacement survive composition?](structural-complexity/omitted-column.md)**
+For every standalone search task, the new device costs
+between the old price and $1+o(1)$ times that price. Replace
+many independent devices at once and the cost of one yes-or-no
+answer can approach the **cube** of the original depth. If
+the replacements also respect the deadlines for individual
+answers, the [sharp exponent is two](structural-complexity/many-devices.md).
+This counts deterministic binary probes, with free local work.
+
+**[Can one measurement replace another?](structural-complexity/tilted-entropy.md)**
+In a different model with no private representations, compare
+the best Shannon scores for every input distribution. With
+$m$-bit probe addresses, discrepancies $o(1/m^2)$ guarantee
+a single randomized replacement with vanishing worst-input
+error. Order $1/m^2$ can hide constant error even with scores
+available at every depth.
+
+**[Where do the subtractions go?](galactic-hints/path-concentration.md)**
+In any exact $o(N\log N)$ linear circuit for normalized Walsh
+averages, almost every output must send at least two units of
+absolute path weight into cancellations on a vanishing fraction
+of the inputs. The required output itself has unit weight.
+
 **[Can the cheapest memories at two times coexist?](erasure/compatible-cuts.md)**
 A machine displays one bit at a time. A later auditor tries to
 reconstruct what each update discarded. At minimum loss, one
@@ -15,6 +38,10 @@ With two, minimizing one width can square the next. With a
 [fixed small loss allowance](erasure/spending-loss.md),
 two states at the next tick can become arbitrarily many.
 This holds even when every string has positive probability.
+[Allow twice the loss](erasure/advance-answers.md). The later
+width is now bounded, but with $s$ intervening input bits,
+a sufficiently long audit can still force a factor approaching
+$2^s$ in the number of memory bits.
 
 **[Who gets to write the record?](foundations/private-addresses.md)**
 Borrowed memory on a ring still looks uniform when returned.
@@ -347,7 +374,9 @@ compares what a machine spends, which actions it can take and
 what a caller can gain from them. [DT78](structural-complexity/many-devices.md)
 transfers polynomial search bounds on individual devices to a
 unique answer using any number of them. [DT79](structural-complexity/branch-search.md)
-isolates the price of late replies. [DT80–82](structural-complexity/prices.md)
+isolates the price of late replies. [DT162](structural-complexity/omitted-column.md)
+shows why that price affects even a single required result.
+[DT80 and DT82](structural-complexity/prices.md)
 compare every fixed price list with simultaneous capacity limits.
 
 **Other experiments.** [Two instruction bits](independent-set-search/stages.md)
