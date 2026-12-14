@@ -333,3 +333,9 @@ of $u,v$ in both graphs. The increments then give the two
 different pair scores, independently of the rest of the
 instrument. Can comparisons like these be shared across
 vertices without knowing which tests to group?
+
+If changing one name costs one move, [FC72–74](moving-tests.md)
+give the fixed-walk price $\Theta(n\log n)$ even for a binary
+decision on four unknown active names. They separate the
+costs of motion, feedback and taking readings. FC63 permits
+arbitrary jumps between queries.

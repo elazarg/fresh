@@ -27,9 +27,9 @@ The support law alone cannot certify larger groups. Three requested
 cycles can impose contradictory equations around a triangle.
 When one answer can use many pairs, obstructions can require
 arbitrarily many requests to be visible.
-[With two disjoint pairs per answer](foundations/bounded-obstructions.md)
-the bound becomes finite. A chain of thirteen users sharing
-only with successive neighbors is already incompatible.
+[With two disjoint pairs per answer](foundations/seven-answers.md)
+seven answers per test suffice. A compatible connected
+component has at most six answers.
 
 In [graph reconstruction](foundations/hidden-degrees.md) a different
 kind of sharing is at issue. A single test may combine many readings,
@@ -42,6 +42,26 @@ suffices to choose all the remaining queries. For every fixed
 $\eta>0$ they can number just $O(n^\eta)$ after a linear
 first batch. Ordinary matching size and adjacency rank
 already suffice with a fixed linear list.
+
+## Three prices for the same decision
+
+In [the four-name experiment](foundations/moving-tests.md)
+there are two possible answers. We can count how often the
+reader looks, how many switches the controller flips and how
+many bits the reader sends to direct the next flips. The three entries of each row below are simultaneously
+attainable. The feedback lower bounds hold for every exact
+deterministic protocol at those budgets.
+
+| Movement | Readings | Required feedback up to $O(1)$ bits |
+|---|---|---:|
+| $O(n\log n)$ | $O(\log n)$ | 0 |
+| $O(n)$ | $O(n)$ | $\log_2\log_2 n$ |
+| $O(n)$ | $O(\log n)$ | $2\log_2\log_2 n$ |
+
+The first row uses a fixed family of colorings and reads
+all color unions. The second reads every step of two sweeps.
+The third reads at block boundaries and spends extra feedback
+on identifying where a second pass must distinguish names.
 
 ## What must the next operation know?
 
@@ -59,6 +79,10 @@ group candidates in a way the walk can traverse cheaply.
 A parity and a majority can leave exactly the same number
 of candidates while only the majority admits a path visiting
 one new candidate at each step.
+[The largest additive travel penalty](foundations/linear-penalty.md)
+for restricting a message to parities is $(2^t-1-t)(m-1)$
+with $t$ bits withheld and $m$ targets per syndrome, allowing
+the number of buttons to vary.
 
 | Weights of independent directions | Candidates | Total travel | With a weight-two partner |
 |---|---:|---:|---:|

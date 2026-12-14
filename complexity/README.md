@@ -7,11 +7,21 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What does it cost to change the test?](foundations/moving-tests.md)**
+One hidden edge can be detected with $O(n)$ switch flips
+if the reader can send $\log_2\log_2 n+O(1)$ bits.
+With only $O(\log n)$ readings available, the leading
+feedback requirement doubles. Without feedback the exact
+deterministic movement cost is of order $n\log n$.
+
 **[What can a short message do?](foundations/message-shape.md)**
 Two searches cost exactly the same with full feedback, even
 with every independent partner. Withhold two bits and their
 costs approach a ratio of $20/17$. A nonlinear bit can make
 it possible to visit every candidate without wasting a step.
+For a single search at that budget the [sharp limiting
+penalty for linear feedback](foundations/linear-penalty.md)
+is a factor of $7/6$ in travel.
 
 **[Can we choose all the tests in advance?](foundations/fixed-scores.md)**
 For ordinary matching size and principal adjacency rank, a
@@ -26,8 +36,8 @@ representations each can both run at full speed exactly when they
 share at most one name. With more representations for one answer,
 every proper subset of a list of requests can work even when the
 full list fails.
-With two disjoint pairs for every answer, a
-[bounded number of answers per test](foundations/bounded-obstructions.md)
+With two disjoint pairs for every answer,
+[testing up to seven answers together](foundations/seven-answers.md)
 suffices to detect any failure.
 
 **[What if joint tests lose information?](foundations/hidden-degrees.md)**

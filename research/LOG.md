@@ -2847,3 +2847,41 @@ on a chain of thirteen answers, and exact score examples.
 These checks test finite steps. The asymptotic proofs still
 need independent review. The fixed-list proofs give no practical
 decoding time guarantee.
+
+## 14 December 2026 · Three ways to spend a short message
+
+**FC70 and FC68.** [Linear feedback](../complexity/foundations/linear-penalty.md)
+can be compared to a single nonlinear cell. Put formal
+endpoints and a physical displacement on every move. A greedy
+basis splits into a tree and kernel returns. The sharp
+additive penalty follows by clearing selected buttons from
+the return paths. Four-point cells tile by translation,
+and a short-cycle analysis gives the sharp limiting ratio.
+FC75 asks about ratios at larger shortfalls.
+
+**FC71.** [Seven answers per test](../complexity/foundations/seven-answers.md)
+suffice. The first argument counted a ball in the intersection
+graph. Grouping display edges instead makes every branch with
+three contacts rigid. The remaining path case uses the
+outside-name lemma at both ends. FC69 now asks for a number
+between three and seven.
+
+**FC72–74.** [Moving tests](../complexity/foundations/moving-tests.md)
+came from trying to combine many increment queries into
+one walk. A monochromatic rectangle prevents a fixed short
+walk from splitting two pairs together. Two passes let
+a reader select a batch of tests. With fewer readings the
+controller must concentrate flips on two regions at once.
+The lower bound keeps two fictitious edges consistent with
+real inputs until both regions receive attention. FC76
+asks for intermediate reading budgets. FC63 still counts
+arbitrary subset queries with free jumps.
+
+**Replay.** `.venv/bin/python -B research/track.py --check FC`
+passed 26 foundations scripts and one prerequisite. The
+checks compare travel on 196,358 four-point cells and
+3,100 eight-point examples, replay 28 sharp block walks,
+enumerate 79 connected simple seven-edge graphs and test
+the two measurement protocols on 10,080 ordered cases.
+The finite checks do not certify the general proofs.
+Independent review remains open.

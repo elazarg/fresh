@@ -24,6 +24,11 @@ are partial. No priority claim is intended.
   union of cosets. The path through the six-button example
   is given explicitly and the bounds use the geometry of
   the allowed moves between cosets.
+  [FC68 and FC70](foundations/linear-penalty.md) attach
+  formal incidence vectors to those moves. Greedy elimination
+  gives a tree on syndromes together with independent returns
+  to the kernel. Counting the lifted components at each
+  distance gives the bound for nonlinear cells.
 * [FC42–43](foundations/local-erasure.md) start with the single
   identified pair in *One Mistake*. The prefix inequality and
   expected length bounds are classical [source coding](https://www.cs.helsinki.fi/group/cosco/Teaching/Information/2014/lectures/lecture3a.pdf).
@@ -90,6 +95,17 @@ FC65 uses bounded witnesses to a **difference between two
 instruments**, allowing this unbounded order. The general
 two-batch result permits arbitrary scores on connected sets.
 
+[FC72–74](foundations/moving-tests.md) use standard
+[perfect hash families and universal sets](https://people.engr.tamu.edu/shsze/shsze/papers/kpath.pdf#page=5).
+For a fixed number of active names, logarithmically many
+colorings suffice to give each possible support separate
+colors somewhere. Here a sequence of tests costs the sum
+of its Hamming distances, including movement from empty.
+The lower bounds use a monochromatic rectangle of flip
+histories and a count of pairs of names that must both
+receive attention on one schedule. These are different
+costs from the number of rows in a separating family.
+
 [FC58–59](foundations/shared-outputs.md) concern compatibility
 of persistent outputs under the specific pair update. The
 [FC61 partner experiment](foundations/shared-outputs.md#fc61--learning-the-support-by-trying-partners)
@@ -105,6 +121,10 @@ row dynamics. Its path argument depends on three contacts
 and the two disjoint representations per answer. The numerical
 bound then follows by counting distance layers in a graph of
 bounded degree.
+
+[FC71](foundations/seven-answers.md) instead groups the
+display edges and uses the requirement of a route into
+each cycle to exclude large connected requests.
 
 [FC1–3](foundations/parts.md) start with ordinary deterministic
 minimization and disjoint factorization of labelled transition

@@ -1,5 +1,21 @@
 # Mathematical search notes
 
+## 14 December 2026 · When making a test and moving to it cost different things
+
+[Four hidden names](complexity/foundations/moving-tests.md)
+give a binary decision separating movement, readings and
+feedback. With matching sizes visible after every move,
+linear movement requires $\log_2\log_2 n+O(1)$ bits to
+direct the experiment. If we can afford only logarithmically
+many readings, the leading feedback term doubles.
+
+[The linear message penalty](complexity/foundations/linear-penalty.md)
+has a sharp additive formula for every shortfall. With two
+bits withheld, the largest limiting travel ratio is $7/6$.
+[Compatibility](complexity/foundations/seven-answers.md)
+now takes at most seven answers per test, down from a bound
+above two billion.
+
 ## 14 December 2026 · Which distinctions survive a limit on feedback?
 
 [Two searches agree under every independent extension](complexity/foundations/message-shape.md)

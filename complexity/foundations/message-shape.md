@@ -255,6 +255,11 @@ So $h\ge N/4$ again. This proves the table.
 
 ## How large a fraction can the message save?
 
+**[FC68 and FC70](linear-penalty.md) answer the ratio question
+below.** With two bits withheld, the sharp limiting travel
+ratio is $7/6$. They also give the exact maximum additive
+penalty at every shortfall for fixed kernel dimension.
+
 For $b=r-2$ the table gives a limiting linear-to-arbitrary
 ratio $37/34$. What is the sharp supremum as the number of
 buttons grows? A cell can have few components and still lack

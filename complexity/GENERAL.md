@@ -25,6 +25,22 @@ feedback bit. Two full-feedback profiles identical under all
 independent extensions can differ by a constant factor with
 two bits withheld. The proofs use arbitrary binary baselines.
 
+[FC68 and FC70](foundations/linear-penalty.md) bound the price
+of using a linear message for the same baseline. For $m$
+candidates per syndrome and $t$ bits withheld, the largest
+additive travel penalty is $(2^t-1-t)(m-1)$ over all ranks.
+When $t=2$ the sharp limiting ratio is $7/6$. The proof
+records moves by both their physical displacement and
+their two endpoints in a graph of syndromes.
+
+[FC72–74](foundations/moving-tests.md) count changes of a
+test set. On the decision between two disjoint edges and
+a four-vertex path, matching size measurements and $b$
+feedback bits give deterministic movement cost
+$\Theta(n+n\log(n)/2^b)$. Under a logarithmic budget
+of readings, the bits required for linear movement rise
+from $\log_2\log_2 n$ to $2\log_2\log_2 n$ up to constants.
+
 [FC42–43](foundations/local-erasure.md) characterize the possible
 vectors of lost observations in a model with one identified pair.
 The lower bound covers any finite implementation. The converse
@@ -82,6 +98,10 @@ is enough to test simultaneous feasibility.
 bound on the number of answers per test with two representations
 per answer. A long induced path confines the possible inputs
 to a bounded set around its middle.
+[FC71](foundations/seven-answers.md) improves this to seven
+answers per test by classifying the possible groups of
+display edges. A compatible connected request can have
+at most six answers.
 
 ## What can we infer before measuring cost?
 

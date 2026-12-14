@@ -17,6 +17,24 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## What changes when the reader has to move?
+
+[Four hidden switches](moving-tests.md) give a binary decision.
+The reader must distinguish two disjoint edges from a path
+using matching sizes. With one switch change per move,
+a fixed experiment needs order $n\log n$ moves. To reduce
+that to order $n$, the amount of feedback depends on how
+often the reader can look.
+
+| Reading budget | Feedback bits needed up to an additive constant |
+|---|---:|
+| After every move | $\log_2\log_2 n$ |
+| Order $\log n$ readings | $2\log_2\log_2 n$ |
+
+In either case one message after two sweeps suffices. The
+reader uses it to select tests that separate the possible
+active names.
+
 ## What makes one bit worth more than another?
 
 [One bit can choose a walk](message-shape.md). On six buttons
@@ -25,6 +43,10 @@ permits a 31-step walk. Every parity costs at least 34. Two
 families whose entire cost profiles agree under full feedback,
 even with arbitrary independent partners, have a limiting cost
 ratio of $20/17$ when the reader must withhold two bits.
+For a **single** system at that shortfall, the
+[sharp linear-to-arbitrary travel ratio](linear-penalty.md)
+is $7/6$ in the limit. The additive penalty also has an exact
+formula for every shortfall.
 
 [One short message can also choose a batch of tests](fixed-scores.md).
 In graph reconstruction the reader can fix a linear first list,
@@ -41,9 +63,9 @@ has two disjoint possible pairs. The tests with single partners
 recover precisely the support, leaving the pairing hidden.
 Allow more representations for one answer and the number of
 partners needed to expose an obstruction can grow without bound.
-With **two pairs for every answer** there is a
-[finite bound](bounded-obstructions.md). Thirteen answers
-in a line already force an obstruction.
+With **two pairs for every answer** the
+[original bound](bounded-obstructions.md) is finite.
+[Seven answers per test](seven-answers.md) suffice.
 
 [When can measurements be added?](hidden-degrees.md) Even when
 a joint measurement loses contributions, splitting both sides
@@ -342,7 +364,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the twenty-three check scripts plus registered prerequisites.
+This runs the twenty-six check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

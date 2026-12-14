@@ -24,7 +24,14 @@ composition law fails. [FC62](../complexity/foundations/bounded-obstructions.md)
 gives a finite bound on joint tests with two pairs per answer.
 [FC65–67](../complexity/foundations/fixed-scores.md) recover graphs
 in two rounds with a logarithmic message, or in one round when
-small disagreements suffice. FC63 and FC68–69 remain open.
+small disagreements suffice.
+
+**What if moving between tests costs work?** [FC72–74](../complexity/foundations/moving-tests.md)
+separate the cost of changing the test, taking a reading and
+directing the next move. [FC68 and FC70](../complexity/foundations/linear-penalty.md)
+give sharp penalties for requiring a linear message. [FC71](../complexity/foundations/seven-answers.md)
+reduces the compatibility bound to seven answers. FC63, FC69
+and FC75–76 remain open.
 
 **Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
 close the cost gap for a binary lamp and hidden resets. The
@@ -884,8 +891,15 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC65 | proof | FC47 | [At bounded degree, linear fixed lists recover pair scores if every disagreement has a bounded witness. Examples include maximum matching size and principal adjacency rank on ordinary graphs.](../complexity/foundations/fixed-scores.md#fc65--one-list-for-scores-determined-by-the-induced-graph) | fc_fixed_scores |
 | FC66 | proof | FC65 | [For arbitrary rational component scores and bounded pair weights and degrees, a linear first batch and O(n^η) further tests for any fixed positive η recover all pair scores. Logarithmically many bits select the second batch.](../complexity/foundations/fixed-scores.md#fc66--a-second-batch-below-any-prescribed-positive-power) | fc_fixed_scores |
 | FC67 | proof | FC60,FC66 | [Typical linear lists of independent sparse or half-density tests fail to distinguish all monotone FC60 instruments even at degree fourteen. The instrument may be chosen last.](../complexity/foundations/fixed-scores.md#fc67--when-the-instrument-can-be-chosen-last) | fc_fixed_scores |
-| FC68 | ready | FC64 | [With two bits withheld from a full syndrome, what is the sharp limiting ratio of linear to arbitrary feedback costs?](../complexity/foundations/message-shape.md#how-large-a-fraction-can-the-message-save) | - |
-| FC69 | ready | FC62 | [How large is the largest minimal incompatible request with two disjoint pairs per answer?](../complexity/foundations/bounded-obstructions.md#how-small-can-a-complete-test-be) | - |
+| FC68 | proof | FC64,FC70 | [With two bits withheld from the syndrome, linear feedback costs at most 7/6 of optimal travel. Three-button blocks attain this ratio in the limit.](../complexity/foundations/linear-penalty.md#fc68--the-linear-penalty-with-two-bits-withheld) | fc_linear_penalty |
+| FC69 | ready | FC71 | [The largest minimal incompatible request with two disjoint pairs per answer has size between three and seven. What is its exact size?](../complexity/foundations/seven-answers.md#why-seven-answers-per-test-suffice) | - |
+| FC70 | proof | FC41,FC64 | [With t bits withheld and m targets per syndrome, the maximum extra travel from linear feedback is (2^t − 1 − t)(m − 1), allowing the rank to vary.](../complexity/foundations/linear-penalty.md#fc70--exact-additive-penalty-at-every-shortfall) | fc_linear_penalty |
+| FC71 | proof | FC62 | [Every compatible connected request with two disjoint representations per answer has at most six answers. Testing all groups of up to seven suffices.](../complexity/foundations/seven-answers.md#fc71--every-compatible-connected-request-has-at-most-six-answers) | fc_seven_answers |
+| FC72 | proof | FC60 | [Visiting every ordered separation of two constant-size sets takes linear switch flips if either size is one and order n log n otherwise.](../complexity/foundations/moving-tests.md#fc72--which-patterns-are-expensive-to-visit) | fc_moving_tests |
+| FC73 | proof | FC72,FC39 | [To distinguish two disjoint edges from a four-vertex path by matching readings, b feedback bits give optimal deterministic movement Θ(n + n log(n)/2^b).](../complexity/foundations/moving-tests.md#fc73--the-price-of-directing-a-moving-experiment) | fc_moving_tests |
+| FC74 | proof | FC73 | [At linear movement cost, limiting the reader to logarithmically many readings raises the required feedback from log log n to 2 log log n bits up to additive constants.](../complexity/foundations/moving-tests.md#fc74--when-taking-readings-also-costs-something) | fc_moving_tests |
+| FC75 | ready | FC68,FC70 | [Is the limiting ratio of linear to unrestricted travel on the block examples sharp for every fixed feedback shortfall?](../complexity/foundations/linear-penalty.md#what-about-wider-messages) | - |
+| FC76 | ready | FC74 | [How many schedules suffice for linear movement with intermediate reading budgets on the four-name decision?](../complexity/foundations/moving-tests.md#how-does-the-feedback-requirement-change-between-the-endpoints) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

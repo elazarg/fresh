@@ -2,6 +2,9 @@
 
 [Foundations](README.md) · [Pair update and two-answer test](shared-outputs.md) · [Checks](check_bounded_obstructions.py)
 
+**Update.** [FC71](seven-answers.md) reduces the sufficient
+number of answers per test from the bound here to **seven**.
+
 A machine promises to erase exponentially many inputs for each
 requested answer and then keep that answer readable forever.
 How many users must try it together to discover an incompatibility?
