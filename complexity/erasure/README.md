@@ -51,6 +51,13 @@ single history with replay on incompatible histories. The two-run
 comparison characterizes stability under amplification when
 individual answers cost bounded space.
 
+[ER147–150](mistake-refresh.md) solve two runs in every order.
+[ER151–154](prediction-trees.md) give a finite test for stability
+on languages built from prediction trees. Two 34-state monitors
+agree on every numerical invariant in the general classifier but
+disagree on stability. [ER155–157](three-runs.md) test how much
+independent changes of order can cost on three runs.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

@@ -7,6 +7,19 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[When can confidence be increased cheaply?](erasure/prediction-trees.md)**
+Two 34-state regular monitors have identical general classification
+results. At 55% success one needs quadratic width and the other
+cubic. A finite game decides stability for this family by asking
+which paths one rule can predict together. Even the intersection of
+two stable binary languages can be unstable.
+
+**[How much does replay cost?](erasure/mistake-refresh.md)**
+On four copies at cubic width the best limiting success is $11/16$
+on one run, $121/256$ for two independent programs, $7/16$ for two
+uses of one program, and [$69/256$ for three uses](erasure/three-runs.md).
+The two-run formula holds for all copy counts, in arbitrary order.
+
 **[What does it cost to test a different continuation?](erasure/reuse.md)**
 Ask whether five event types have all occurred. With a single sampled
 reversible program, $n$ reports along one stream cost $\Theta(n)$

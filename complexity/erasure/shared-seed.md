@@ -104,6 +104,11 @@ $W=\Omega_g(n^{g+1/2})$ as claimed.
 
 ## ER142 · When can a program simulate independent runs?
 
+**Update.** [ER147–150](mistake-refresh.md) attain the upper endpoint
+as a supremum in arbitrary order and give the complete two-run
+curve. For [three runs](three-runs.md) only some cases are settled.
+The original bounds follow.
+
 At earlier thresholds several label strings are costly. The bijection from arms to labels can
 depend on all preceding arms, but preserves their common prefixes.
 Can one compute the exact success curve for $b$ reuses from this

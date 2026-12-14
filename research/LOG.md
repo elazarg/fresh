@@ -2394,3 +2394,24 @@ above half and below one characterizes stability under amplification.
 **Replay.** Run `.venv/bin/python -B research/track.py --check ER145`
 and repeat for `ER138` and `ER140`. The checks exercise finite
 constructions and identities. Proofs await independent review.
+
+## 14 December 2026 · Predicting several histories together
+
+**ER147–150.** [Refreshing predictions on mistakes](../complexity/erasure/mistake-refresh.md)
+settles ER142 and the complete two-run exponent curve. The upper
+bound retains sets of correct guesses only at mistakes.
+
+**ER151–154.** [Prediction trees](../complexity/erasure/prediction-trees.md)
+give a finite test of ER146 on a recognizable subclass. Two 34-state
+DFAs give identical outputs under the prior classifier and different
+stability results. Stability fails under intersection and union.
+
+**ER155–157.** [Three runs](../complexity/erasure/three-runs.md)
+give a formula for full trees in a common order. For four freely
+interleaved copies the cubic threshold is $69/256$. The construction
+at this threshold uses an exhaustive lemma over 73,920 cases.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER156`
+and repeat for `ER153` and `ER154`. The finite tests include rational
+optimization certificates and injectivity checks on small machines.
+The general proofs await independent review.

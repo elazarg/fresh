@@ -128,6 +128,10 @@ immediately implies 1.
 
 ## ER146 · What decides stability?
 
+[ER151–153](prediction-trees.md) give a finite decision procedure
+for a recognizable subclass, and ER154 shows that stability can
+fail under intersection even on binary inputs.
+
 Is there a finite test on the minimal DFA for the equivalent
 properties of ER145? The ordered class passes and the fork products
 with at least two copies fail. Can stability be decided without

@@ -368,6 +368,16 @@ and [shifted success threshold under replay](erasure/shared-seed.md).
 The ordered class adds monotonicity and idempotence to the reachability
 order discussed by [Masopust and Krötzsch](https://lmcs.episciences.org/7475/pdf).
 
+**Prediction trees.** [Filmus, Hanneke, Mehalel and Moran](https://proceedings.mlr.press/v195/filmus23a.html)
+characterize optimal expected mistakes by randomized Littlestone
+dimension using shattered trees. [ER151](erasure/prediction-trees.md)
+specifies the bit order, bounds the probability of exceeding a budget,
+and allows several paths under the same rule. The Strahler recurrence
+and fractional covering duality are standard. The local questions
+are how prediction costs translate to reversible states and whether
+a [change of order](erasure/mistake-refresh.md) requires storing the
+history of correct guesses. This comparison does not settle priority.
+
 **Addition and seed length.** [ER139](erasure/seed-algebra.md)
 uses the elementary abelian case of the classical Davenport constant,
 with the standard group algebra proof as in [Antoniou](https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Davenport_Constant.pdf#page=4).

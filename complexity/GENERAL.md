@@ -134,6 +134,31 @@ times one trajectory with two residual queries at **every** fixed
 success above half and below one, then all constant reuses and
 all such success targets have the same width order.
 
+[ER147–150](erasure/mistake-refresh.md) give the entire two-run
+curve for fork products. The loss in supremal joint success relative
+to independent programs at width $O(n^{r+1})$ is exactly one quarter
+of the squared mass at $r$ in $g-1$ fair binomial trials. Refreshing
+only at mistakes handles different orders on the two streams.
+
+### Can a finite test decide stability?
+
+[ER151–154](erasure/prediction-trees.md) realize any finite binary
+prediction tree as a regular monitor. The supremal success at each
+integer exponent is a fractional covering problem. For positive
+tree rank $d$, stability holds iff every distribution on sets of
+rank below $d$ leaves some path with coverage at most half.
+This test requires one linear program.
+Stability fails to compose under intersection or union.
+
+```sh
+python3 complexity/erasure/check_prediction_trees.py 00 01 10 11
+python3 complexity/erasure/check_refresh.py 4 7/16
+```
+
+[ER155–156](erasure/three-runs.md) give the full-tree value for
+three paths in one order and solve the four-copy cubic threshold
+even when their orders differ.
+
 ### How can a machine certify progress?
 
 [ER108–109](erasure/progress.md) give a broader reason that visible

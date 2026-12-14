@@ -89,7 +89,7 @@ function describe(id){
  if(["ER69","ER70","ER71","ER72","ER73"].includes(id))actions.append(doc("Explore return error","erasure/return-width.html"));
  if(["ER77","ER78","ER79","ER80","ER84","ER85"].includes(id))actions.append(doc("Compare snapshots","erasure/two-times.html"));
  if(["ER88","ER89","ER90","ER91"].includes(id))actions.append(doc("Choose observation times","erasure/observation-times.html"));
- if(/^ER(119|12[0-9]|13[0-4])$/.test(id))actions.append(doc("Explore reliability","erasure/jumps.html"));
+ if(/^ER(119|12[0-9]|13[0-4]|14[12789]|150|156)$/.test(id))actions.append(doc("Explore reliability","erasure/jumps.html"));
  if(id.startsWith("IS"))actions.append(doc("Explore delays","independent-set-search/delay.html"));
  if(id.startsWith("IS"))actions.append(doc("Two-bit schedules","independent-set-search/stages.html"));
  if(r.check)actions.append(doc("View check",r.check));el.append(actions);
