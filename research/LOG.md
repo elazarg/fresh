@@ -2219,3 +2219,35 @@ IS3, IS12, DT122, TM32 and ER91 passed. The four-look example
 checks 70 schedules in each of two encodings. The browser opened
 496 bundled files. Rebuilding reproduced the archive byte for byte.
 These checks support written arguments and do not establish priority.
+
+## 14 December 2026 · General bounds on state updates and observations
+
+[General guide](../complexity/GENERAL.md) collects definitions and
+theorems by their quantifiers. Each comparison states which choices
+the caller or observer is allowed to make.
+
+**ER91–98.** [Hidden histories](../complexity/erasure/hidden-histories.md)
+uses moment rank across all runs to bound the number of responsive
+input positions and the number of distinct trajectories. A separate
+entropy inequality applies to arbitrary deterministic updates with
+independent letters, even with predecessor loss. Combining the two
+settles the order question in ER91 for specialized predictors.
+[Approximate observations](../complexity/erasure/approximate-observations.md)
+give a different leading coefficient at fixed positive error.
+ER95 asks about the remaining coefficients and intermediate accuracy.
+
+**TM39–43.** [Event separation](../complexity/complexity-field-test/promise/observation-value.md)
+prices every two-state classifier of a common label over fresh
+items from any finite measurement table. A bounded ratio between
+relative and absolute separation gives a coin comparison at all
+memory schedules. [Attainable next-state laws](../complexity/complexity-field-test/promise/measurement-kernels.md)
+apply finite statistical comparison to width-constrained substitution.
+All small consumers can agree while larger consumers separate.
+The quantization loss itself has precedents recorded in the
+[literature comparison](../complexity/LITERATURE.md).
+
+**Checks.** All 21 dependency scripts for ER95 and TM43 passed.
+The final ER98 extension was checked in the same history script on
+960 ternary transitions and priors. The browser opened 503 files and
+the archive rebuilt byte for byte. These are finite checks on proof
+drafts. No priority claim.

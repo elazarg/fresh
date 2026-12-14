@@ -2,7 +2,7 @@
 
 **Checked 14 December 2026** · [Map](README.md) · [Results by dependency](RESULTS.md) · [Earlier review](REVIEW.md)
 
-The 14 December update checks the counter and observation-time references. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
+The 14 December update covers recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
 ## What changes the assessment
 
@@ -193,6 +193,27 @@ Here $R_X(C)$ denotes the [DT19 zero-error price of the fixed task](structural-c
 
 ## Streams and promises
 
+[TM39–41](complexity-field-test/promise/observation-value.md)
+concern robust classification at a finite horizon. Compare
+[compound hypothesis testing with finite memory](https://doi.org/10.1016/S0019-9958(79)90402-9)
+on time-invariant rules and [Ho, Tay, Quek and Chong](https://arxiv.org/abs/1501.05847)
+on robust tandem decisions. Here an action can depend on the
+persistent state and public clock. The one-bit comparison uses
+an event ratio regularized by inverse horizon. The hard mixtures
+are common to all actions. Its guarantees allow the underlying
+item to vary independently within the label on every round.
+
+[TM42](complexity-field-test/promise/measurement-kernels.md)
+uses the classical [Blackwell order, restricted decision orders
+and Le Cam deficiency](https://www.mdpi.com/1099-4300/27/1/29).
+The application compares menus of selectable experiments with
+a bound on the outgoing message alphabet. For TM43 the statistical
+loss of quantization is known. [Pensia, Jog and Loh](https://arxiv.org/abs/2206.02765)
+prove tight logarithmic losses for communication-constrained binary
+testing. The comparison here grants the menu of every possible
+small partition, yielding exact equality for all narrow consumers
+and every horizon.
+
 The key external ingredient in [TM14–15](complexity-field-test/promise/seed-fourier.md)
 is the first-level Fourier mass estimate for ordered branching programs
 of [Steinke, Vadhan and Wan, Section 6](https://theoryofcomputing.org/articles/v013a012/v013a012.pdf#page=41).
@@ -274,6 +295,19 @@ correlated with previous observations, requiring only that its
 joint law with them be the same for both inputs. The proof
 uses the signed difference of the two responses. ER85 constructs
 a sequence of reversible updates. Priority is unverified.
+
+[ER92–94](erasure/hidden-histories.md) use the kernel of a moment
+matrix on the union of the supports of the runs. The down-set
+argument is a coarse Hilbert function estimate. [Golovnev, Guo,
+Hatami, Nagargoje and Yan](https://zeyuguo.bitbucket.io/papers/hilbert.pdf)
+give the sharp extremal theory on finite grids. The causal
+restriction on responsive positions and the prediction inequality
+use different facts, respectively a last changing column and a
+conditional entropy calculation. [ER96–97](erasure/approximate-observations.md)
+use the standard log determinant potential and a random table
+construction related to [almost independent random variables](https://johanhastad.se/almostindep.pdf).
+The proof must protect transcripts even when the observer can read
+the base bits themselves.
 
 [ER88–90](erasure/observation-times.md) translate observation
 times in a reversible encoding into degree conditions for products

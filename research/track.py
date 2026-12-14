@@ -77,6 +77,8 @@ CHECKS = {
     "exchangeable": "complexity/erasure/check_exchangeable.py",
     "two_times": "complexity/erasure/check_two_times.py",
     "observation_times": "complexity/erasure/check_observation_times.py",
+    "hidden_histories": "complexity/erasure/check_hidden_histories.py",
+    "observation_value": "complexity/complexity-field-test/promise/check_observation_value.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",
     "terminal": "complexity/erasure/check_terminal.py",

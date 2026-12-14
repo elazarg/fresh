@@ -29,6 +29,11 @@ time. [Choose the observed bits](two-times.html).
 [ER88–90](observation-times.md) let the observer choose when
 to look. [Try four observations](observation-times.html).
 
+[ER91–94](hidden-histories.md) give a lower bound independent
+of the encoding. The key inequality also applies when updates
+lose information. [ER96–97](approximate-observations.md) compare
+exact hiding with a small allowable difference in observed laws.
+
 What if the answer can sometimes be wrong? At 10% error per request,
 the optimal leading cost drops to **0.531 bits per input bit**.
 The [bounded-error theorem](noisy.md) gives a matching construction

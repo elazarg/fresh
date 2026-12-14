@@ -161,4 +161,8 @@ Thus the limiting working bits divided by $\log_2 q$ equal
 $\max(3-\alpha,0)$ throughout the polynomial range. The exact
 cubic deadline is where this normalization loses resolution.
 
+[TM41](observation-value.md#tm41--a-comparison-valid-at-all-widths)
+transfers this polynomial tradeoff to a class of finite measurement
+tables using two separations of the one-round reply laws.
+
 [Finite checks](check_counter_deadline.py) · [Resource comparison](../../RESOURCES.md)

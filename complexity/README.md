@@ -7,6 +7,12 @@ Unzip it and open `complexity.html` in a browser. All six interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[General theorems and useful definitions](GENERAL.md)** collects results
+that hold across implementations. Start with trajectory entropy and lost
+predecessor information, then see how restrictions on observation bound
+the number of input positions any machine can use. A separate comparison
+test asks what probability laws a measurement can pass to its consumer.
+
 **Start with a choice the machine will have to make later.** Two histories can be merged if no legal future distinguishes them. Two devices can be exchanged if no allowed caller detects the difference at the chosen cost. In both questions, changing what the future is allowed to do can change the answer.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
@@ -22,10 +28,11 @@ about $\log_2\log_2 q$ bits. [With three states](complexity-field-test/promise/m
 it takes exponentially many blocks in $q$. The menu and clock
 remain readable throughout.
 
-**What changes if the observer can wait?** In a [reversible
-encoding](erasure/observation-times.md), a fixed number of
-consecutive looks can be hidden with constant extra storage.
-Selectable times need logarithmic storage in the same encoding.
+**What changes if the observer can wait?** For [any reversible
+predictor in the one-known-bit model](erasure/hidden-histories.md)
+selectable times cost logarithmically many extra bits for sustained
+prediction under exact hiding. [Allowing small errors](erasure/approximate-observations.md)
+changes the leading cost.
 [Move the fourth observation one tick](erasure/observation-times.html)
 and watch a hidden parity appear. In a separate
 [feedback experiment](independent-set-search/pairing.md) one bit

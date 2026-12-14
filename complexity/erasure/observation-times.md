@@ -19,8 +19,8 @@ updates of [ER63](one-clean-bit.md). For fixed $s,d$, consecutive
 looks need only **constant** extra space. Selectable times cost
 asymptotically **$\lfloor d/2\rfloor\log_2 n$** mask bits over
 $n$ ticks in this encoding, even allowing nonlinear masks. The
-same number of read bits gives different costs. The lower bounds
-concern the encoding, leaving general reversible programs open.
+same number of read bits gives different costs. The lower bounds here concern the encoding.
+[ER91](hidden-histories.md) treats arbitrary reversible predictors.
 
 ## ER88 · A mask criterion for a sequence of observations
 
@@ -159,9 +159,10 @@ large multiple of $\log l$ and finite enumeration finds such
 columns. Use these extended rows as parity masks. Every relevant
 sum has weight at least $D-1$, sufficient for (1).
 
-**Open.** Does the cost of selectable times persist for a
-machine built solely for prediction, with no static base or
-requirement to support every logical update?
+[ER91–94](hidden-histories.md) show that waiting costs logarithmic
+extra space even for a reversible machine built solely for prediction.
+The leading coefficient remains open. [ER96–97](approximate-observations.md)
+show how strongly this depends on exact observation laws.
 
 [Try four looks](observation-times.html) with $s=1$, $d=4$.
 In the example the eight ticks use names $0,1,2,4,3,6,5,7$.

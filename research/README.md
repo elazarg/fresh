@@ -4,6 +4,13 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Which results survive a change of algorithm?** [The general guide](../complexity/GENERAL.md)
+separates theorems about finite state updates, observation restrictions,
+and substitution in arbitrary continuations. [ER91–98](../complexity/erasure/hidden-histories.md)
+remove the fixed-mask assumption from the observation lower bound.
+[TM39–43](../complexity/complexity-field-test/promise/observation-value.md)
+start from an arbitrary finite measurement menu.
+
 **What can be scheduled?** [TM36–38](../complexity/complexity-field-test/promise/counter-deadline.md)
 price memory against a fixed polynomial deadline. [ER88–90](../complexity/erasure/observation-times.md)
 price the choice of when to observe a reversible register.
@@ -346,6 +353,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM36 | proof | TM33 | [A lazy counter with a slot per active state has linear gain of order m and absolute degree-j coefficient sum at most (Cm)^j.](../complexity/complexity-field-test/promise/counter-deadline.md#tm36--a-counter-with-one-active-state-per-slot) | counter_deadline |
 | TM37 | proof | TM36,TM35 | [The recursive counter retains its linear gain up to constants on changing streams when averaged over the menu.](../complexity/complexity-field-test/promise/counter-deadline.md#tm37--the-errors-stay-bounded-through-recursion) | counter_deadline |
 | TM38 | proof | TM37 | [At q^α blocks, working bits cost (3−α) log₂ q up to bounded error for 2 ≤ α < 3. At cubic time O(√log q) bits suffice. Above cubic the leading cost is log₂ log₂ q.](../complexity/complexity-field-test/promise/counter-deadline.md#tm38--allocate-the-deadline-from-the-bottom-up) | counter_deadline |
+| TM39 | proof | TM3 | [One bit of memory gives optimal bias within universal factors of an event separation at scale 1/r for every finite measurement menu and horizon r.](../complexity/complexity-field-test/promise/observation-value.md#tm39--one-bit-prices-evidence-at-frequency-one-over-time) | observation_value |
+| TM40 | proof | TM39 | [An optimal equal-prior coin classifier can be monotone at every prescribed width schedule. Scaling the coin bias costs a bounded factor.](../complexity/complexity-field-test/promise/observation-value.md#tm40--ordered-decisions-preserve-arbitrary-width-schedules) | observation_value |
+| TM41 | proof | TM40,TM38 | [Two separations of the measurement table give a coin comparison for all width schedules and transfer the polynomial deadline law under a bounded ratio.](../complexity/complexity-field-test/promise/observation-value.md#tm41--a-comparison-valid-at-all-widths) | observation_value |
+| TM42 | proof | TM39 | [The directed distance between attainable next-state laws equals the worst loss in any one-use continuation with a bounded message and composes under repeated use.](../complexity/complexity-field-test/promise/measurement-kernels.md#tm42--the-set-of-possible-next-state-laws) | observation_value |
+| TM43 | proof | TM42,TM41 | [Agreement for every width-k machine at every horizon and on the entire event separation curve can miss a constant versus vanishing bias gap at larger widths.](../complexity/complexity-field-test/promise/measurement-kernels.md#tm43--all-small-consumers-can-agree-while-larger-ones-separate) | observation_value |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -598,7 +610,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER88 | proof | ER85 | [Fourier support of products of masks controls a transcript of multiple observations in a universal reversible encoding.](../complexity/erasure/observation-times.md#er88--a-mask-criterion-for-a-sequence-of-observations) | observation_times |
 | ER89 | proof | ER88 | [For consecutive looks periodic parity masks attain the orthogonal array bound under divisibility.](../complexity/erasure/observation-times.md#er89--consecutive-looks-and-the-cost-of-a-period) | observation_times |
 | ER90 | proof | ER89 | [Letting the observer choose d times costs floor(d/2) log₂ n base bits to leading order in the same encoding for fixed read counts.](../complexity/erasure/observation-times.md#er90--the-cost-of-waiting-between-observations) | observation_times |
-| ER91 | ready | ER90 | [Does waiting between observations still cost logarithmic extra space for a reversible machine specialized to prediction?](../complexity/erasure/observation-times.md#er90--the-cost-of-waiting-between-observations) | - |
+| ER91 | proof | ER90,ER93,ER94 | [Selectable times cost logarithmically many extra bits even for specialized reversible predictors with one known bit.](../complexity/erasure/hidden-histories.md#er91--waiting-costs-space-even-for-specialized-prediction) | hidden_histories |
+| ER92 | proof | ER88 | [Input-independent observable moments bound rank across all runs. With M hidden starts, at most M−1 input positions can affect state under selectable pair observations.](../complexity/erasure/hidden-histories.md#er92--the-observation-family-and-the-rank-of-its-moments) | hidden_histories |
+| ER93 | proof | ER92 | [A fractional cover by lists with every 2h reads allowed bounds the entropy of entire histories via their degree-h Hilbert functions.](../complexity/erasure/hidden-histories.md#er93--from-more-observations-to-a-bound-on-histories) | hidden_histories |
+| ER94 | proof | ER63 | [For arbitrary finite state updates, trajectory entropy and lost predecessor information bound total prediction bias.](../complexity/erasure/hidden-histories.md#er94--a-resource-inequality-for-arbitrary-state-updates) | hidden_histories |
+| ER95 | ready | ER91,ER97 | [What is the leading storage coefficient for specialized reversible prediction under selectable observations at exact and intermediate accuracy?](../complexity/erasure/hidden-histories.md#er91--waiting-costs-space-even-for-specialized-prediction) | - |
+| ER96 | proof | ER92,ER94 | [With small observational error a determinant bound limits the probability of detectable changes along any path.](../complexity/erasure/approximate-observations.md#er96--a-bound-for-observable-changes-on-any-input-path) | hidden_histories |
+| ER97 | proof | ER96,ER91 | [At fixed positive error the optimal leading memory for one-known-bit prediction drops to half log₂ n even at selectable times and with exact snapshot uniformity.](../complexity/erasure/approximate-observations.md#er97--fixed-error-changes-the-leading-cost) | hidden_histories |
+| ER98 | proof | ER94 | [For arbitrary independent letters, trajectory entropy and predecessor loss bound the sum of improvements on all bounded current-letter decisions.](../complexity/erasure/hidden-histories.md#er98--arbitrary-letters-and-arbitrary-decisions) | hidden_histories |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |
