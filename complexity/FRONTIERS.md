@@ -3,18 +3,16 @@
 [Resource guide](RESOURCES.md) · [Results](RESULTS.md#open-questions) · [Earlier review](REVIEW.md) · [Project map](README.md)
 
 **Working priorities, 14 December 2026.** Start from the
-[general theorems](GENERAL.md). Where does the need to hide
-a computation constrain the information it can process? Which
-measurements can be substituted across every future use? The
-first question now has a bound for arbitrary updates, the second
-an exact criterion for finite stochastic measurements at a given
-message width. The next task is to understand what happens when
-a reply also changes hidden state.
+[general theorems](GENERAL.md). We now have classes defined from
+the ability to undo an update. Which aspects of the task set the cost
+of being right throughout a run? In a second direction, which measurements
+can be substituted when the reply also changes the device's hidden state?
 
 ## Current work
 
 | Question | What changed | Next discriminating experiment |
 |---|---|---|
+| [ER107](erasure/random-classes.md#er107--beyond-ordered-state-spaces) · What determines the simultaneous exponent? | On ordered automata with monotone idempotent letters and blanks, state changes price exact storage and answer changes price simultaneous storage. | Separate the number of observable changes along one run from the number of nested subsequence tests needed to describe the language. |
 | [TM16](complexity-field-test/promise/seed-repetition.md) · Can false positives buy time? | With $O(N)$ public seeds and fixed width just after each address, even $N$ times any fixed power of $\ln N$ blocks fail. For one-sided error [TM13](complexity-field-test/promise/seed-lists.md) needs exponentially many blocks in $N$ at fixed width. | Can weak correlations be made useful on every adversarial table? First try the model with unrestricted workspace between checkpoints, then compare with streaming throughout. |
 | [TM32](complexity-field-test/promise/counter-deadline.md) · How many bits suffice at $q^3$ blocks? | At $q^\alpha$ with $2\le\alpha<3$ we have $(3-\alpha)\log_2 q+O_\alpha(1)$ bits. For $\alpha>3$ the leading cost is $\log_2\log_2 q$. At equality the upper bound is $O(\sqrt{\log q})$. | Can recursively allocated time depend on the probability of reaching each counter state? Track the cumulative loss in gain per level. |
 | [TM42–43](complexity-field-test/promise/measurement-kernels.md) · What must a measurement preserve across uses? | The attainable next-state laws characterize one-use substitution at each width. All small tests can agree while wider machines separate. | Can an analogous distance control repeated contact with a device whose hidden state changes with the chosen action? Compare [DT19](structural-complexity/private-coins.md). |

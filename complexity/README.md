@@ -7,6 +7,12 @@ Unzip it and open `complexity.html` in a browser. All six interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Which regular languages need a history?](erasure/regular-classes.md)**
+Give a finite machine the ability to undo each step given the incoming
+letter. Its memory can grow from constant to logarithmic or linear.
+[Two tests on the task](erasure/random-classes.md) predict which cost
+survives randomization. [Classify a transition table](GENERAL.md#classes-from-one-restriction-on-memory).
+
 **[General theorems and useful definitions](GENERAL.md)** collects results
 that hold across implementations. Start with trajectory entropy and lost
 predecessor information, then see how restrictions on observation bound

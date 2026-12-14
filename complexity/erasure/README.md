@@ -9,6 +9,12 @@ can recover the old state**. After $t$ bits the register needs $2^t$
 states. Read the last bit, undo one step, and repeat. The ability to
 answer one question now lets you reconstruct the entire input.
 
+**Which tasks share this cost?** [ER99–101](regular-classes.md)
+classify every regular language by exact reversible memory and
+the number of mistakes needed to guess earlier states.
+[ER102–106](random-classes.md) compare one requested answer with
+a guarantee for every prefix on a run. [Run the classifier](../GENERAL.md#run-the-classifier).
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

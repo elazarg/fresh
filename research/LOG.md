@@ -2251,3 +2251,25 @@ The final ER98 extension was checked in the same history script on
 960 ternary transitions and priors. The browser opened 503 files and
 the archive rebuilt byte for byte. These are finite checks on proof
 drafts. No priority claim.
+
+## 14 December 2026 · Classes from reversible updates
+
+**ER99–101.** [Exact regular monitoring](../complexity/erasure/regular-classes.md)
+gives a task-level meaning to the exponent of reversible width.
+It counts the fewest worst-case mistakes needed when guessing
+predecessors of a constant-state implementation. The finite degrees
+form a strict hierarchy inside the established class ER.
+
+**ER102–107.** A [second collision test](../complexity/erasure/random-classes.md)
+on suffix questions separates bounded and logarithmic space at
+individual error. The classical block-group connection and algebraic
+inputs are recorded in the [literature guide](../complexity/LITERATURE.md#reversibility-and-noise).
+Requiring simultaneous correctness changes the answer. Ordered
+examples rule out retaining every exact coefficient. Next determine
+which visible changes can be forced together beyond this subclass.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER106`.
+The [classifier](../complexity/GENERAL.md#run-the-classifier) and an
+independent principal-ideal calculation agree on all 1,054 minimal
+binary tasks through three states up to renaming. These finite checks
+exercise the arguments and do not establish generality or priority.

@@ -221,6 +221,8 @@ py 60  complexity/structural-complexity/check_shared_verification.py
 py 60  complexity/complexity-field-test/promise/check_counter_deadline.py
 py 60  complexity/erasure/check_hidden_histories.py
 py 60  complexity/complexity-field-test/promise/check_observation_value.py
+py 60  complexity/erasure/check_regular_classes.py
+py 60  complexity/erasure/check_random_classes.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py

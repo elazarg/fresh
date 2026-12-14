@@ -8,6 +8,58 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## Classes from one restriction on memory
+
+Suppose a computer can always reconstruct its previous state from
+its new state, the tick and the letter that just arrived. How many
+bits does it need to report a regular property of a stream at any
+prefix? The program and clock are free. The answer changes with the
+promise the computer makes.
+
+**Exact.** [ER99–101](erasure/regular-classes.md) recover the algebraic
+class $\mathbf{ER}$ as precisely the tasks costing sublinear bits.
+Inside it the optimal cost is $d\log_2 n+O(1)$ for a computable integer
+$d$. The same integer counts the least number of wrong guesses of
+the predecessor that a constant-memory ordinary implementation must
+allow in the worst case. Intersecting two properties can add their
+degrees exactly. Outside the class the cost is linear.
+
+**Randomized.** Give the program free random choices independent of
+the input. [ER102–105](erasure/random-classes.md) classify all regular
+tasks in two experiments. With one answer requested at a fixed time,
+a backward test on possible future questions separates constant and
+logarithmic memory inside $\mathbf{ER}$. With arbitrary blanks the
+constant class is exactly the block groups. Requiring all answers on
+each run to be right together restores the exact division into bounded,
+logarithmic and linear bits. In both cases the error bound is a fixed
+number between zero and one half.
+
+**How many logarithms?** On a [family of ordered automata](erasure/random-classes.md#er106--counting-visible-changes-instead-of-transitions)
+the exact coefficient counts changes of state. The simultaneous
+coefficient counts changes of the answer. Consider an alternating
+subsequence of length six, with blanks allowed. Reporting completion
+needs six logarithms exactly and one with simultaneous error. Reporting
+the parity of progress needs six in both cases. Both tasks need only
+constant space for one randomized answer.
+
+### Run the classifier
+
+From the repository root, try the question “Was the first nonblank
+symbol a 1?” with columns blank, 0, 1 and initial state 0.
+
+```sh
+echo '{"delta":[[0,1,2],[1,1,1],[2,2,2]],"accept":[2]}' | python3 complexity/erasure/regular_classes.py
+```
+
+The [classifier](erasure/regular_classes.py) minimizes first. Merge
+witnesses give the two sources, letter index and target in the
+minimized graph or its backward subset graph. It gives the exact
+degree, the fixed clock-free mistake bound and both error classes.
+It reports a simultaneous degree only where justified. The backward
+graph may have exponentially many vertices. This is a classification
+of mutable memory for a single pass with reversible steps. Ordinary
+overwrite memory for all these tasks is constant.
+
 ## A machine can use many inputs while retaining almost nothing
 
 Take a stream of independent fair bits $X_1,\ldots,X_n$ and a

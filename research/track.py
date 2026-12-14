@@ -79,6 +79,8 @@ CHECKS = {
     "observation_times": "complexity/erasure/check_observation_times.py",
     "hidden_histories": "complexity/erasure/check_hidden_histories.py",
     "observation_value": "complexity/complexity-field-test/promise/check_observation_value.py",
+    "regular_classes": "complexity/erasure/check_regular_classes.py",
+    "random_classes": "complexity/erasure/check_random_classes.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",
     "terminal": "complexity/erasure/check_terminal.py",

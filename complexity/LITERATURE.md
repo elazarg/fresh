@@ -2,7 +2,7 @@
 
 **Checked 14 December 2026** · [Map](README.md) · [Results by dependency](RESULTS.md) · [Earlier review](REVIEW.md)
 
-The 14 December update covers recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
+The 14 December update covers reversible regular monitoring, recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
 ## What changes the assessment
 
@@ -277,6 +277,28 @@ Two recent examples clarify why the legal future belongs in the model.
 [Lu's stable sorting preprint](https://arxiv.org/abs/2612.00043) shows how two prediction schedules with the same frequencies can require very different comparison totals under lookahead deadlines. [Comparison profiles](comparison-profiles/comparison-profiles.tex) keep the input law and vary a depth penalty. [Complexity generators](complexity-generators/NOTES.md) is a synthesis that motivates both questions about what a scalar count loses.
 
 ## Reversibility and noise
+
+**Regular tasks.** The algebraic boundaries have precedents.
+[Barloy, Fact 6.42](https://www.barloy.name/pdfs/these.pdf#page=150)
+identifies componentwise injectivity with $\mathbf{ER}$.
+[Golovkins, slide 14](https://www.lu.lv/fileadmin/user_upload/lu_portal/projekti/datorzinatnes_pielietojumi/publikacijas/konferences/Golovkins_1_5.pdf#page=14)
+reports the block-group characterization for classical acceptance by
+probabilistic reversible automata. [Gaysin and Volkov, Proposition 1
+and Theorem 2](https://nevporyadke.github.io/PDF/Block-groups_and_Hall_relations_AG_MV.pdf#page=3)
+state the Margolis–Pin and Henckell–Rhodes results used in ER102 and ER104.
+[ER99–101](erasure/regular-classes.md) price the number of copies
+needed as the horizon grows, with a clock. [ER102–106](erasure/random-classes.md)
+allow arbitrary horizon-dependent random programs and separate individual
+and simultaneous success. The state versus permutation lower bounds,
+polynomial degrees and simultaneous coefficients are the quantitative
+claims to check for overlap. No priority claim.
+
+**Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
+give linear worst-case energy cost for irreversible regular languages
+on fixed automata. Their measure charges ambiguous incoming transitions
+even when the same predecessor is used repeatedly. ER100 charges a
+mistake only if the nominated predecessor is wrong. For “ever seen a 1”
+the only mistake need be on the first 1.
 
 **One observation or two.** [ER77–80](erasure/integer-vectors.md)
 use the Fourier characterization of snapshot uniformity discussed

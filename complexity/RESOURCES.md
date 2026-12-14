@@ -47,6 +47,8 @@ See the [literature comparisons](LITERATURE.md) for related work.
 | **When memory is available** | The best message at every isolated cut is one bit | On promised streams a single evolving state can need linear memory. [TM1](complexity-field-test/promise/timing.md) realizes arbitrary nontrivial monotone requirements on the times of extra memory. |
 | **Work to maintain a representation** | The information that determines the remaining answer | On long streams, one extra bit computed from the minimal state can reduce peak update size from $\Theta(2^s/s)$ to $O(s)$ gates. A different bit can [defer work](update-cost/README.md) and reduce $\Theta(2^s)$ to three gates. Neither comparison measures total runtime. |
 | **Forgetting and restoration** | The same latest-bit question | Ordinary exact storage takes two states. [Reversible updates](erasure/README.md#counting-copies) require $2^n$ states after $n$ inputs. With error allowed, [returning an actual label](erasure/one-clean-bit.md) costs more than preserving its distribution. |
+| **Guessing the previous state** | Exact regular monitoring with a free clock | [ER100](erasure/regular-classes.md#er100--a-second-meaning-for-the-degree) equates the minimum worst-case number of mistakes at constant width with the polynomial degree of reversible width. |
+| **Which answers must be right together** | One pass, reversible updates, free random program | [ER106](erasure/random-classes.md#er106--counting-visible-changes-instead-of-transitions) gives every simultaneous coefficient from one to the exact degree on tasks with constant memory for an individual answer. |
 | **Access to a past random choice** | The same $2^m$ agreeing inner-product blocks, error at most $1/3$ | A freely replayable random program permits constant memory. [Fresh private coins](complexity-field-test/promise/private.md#the-cost-of-replaying-randomness) require at least $\lceil m/2\rceil$ retained bits. |
 | **Size of a replayable seed** | $N=2^m$ agreeing address lookups, constant width and error at most $1/3$ | [TM18](complexity-field-test/promise/seed-repetition.md) needs $m+\log_2 m+O(1)$ public bits even with free workspace between address checkpoints. With no false positives, [TM13](complexity-field-test/promise/seed-lists.md) buys back the extra term with order $m$ states or exponentially many blocks in $N$. |
 | **Which measurements a run can select** | Unlimited memory, arbitrary repetition, one sign per table | In [TM23–24](complexity-field-test/promise/linear-bank.md) any $3N/2$ exact means identify the answer, yet a run needs access to order $N$ probes for constant advantage. The bound is specific to this measurement interface. |
@@ -258,6 +260,13 @@ This separates three questions.
    units at a time changes the order to $C\ln d/\ln(C\ln d)$.
 
 ## What this says about complexity classes
+
+For a concrete hierarchy consider $\mathcal C_d$, the regular tasks
+with exact reversible width $O(n^d)$ at every prefix. [ER101](erasure/regular-classes.md#er101--a-strict-hierarchy-and-composition-rules)
+shows how to test membership. Complement preserves the level.
+Intersection can require adding levels. Replacing each letter by a
+fixed nonempty word respects every level, while admitting empty
+expansions can cost one more. The union recovers $\mathbf{ER}$.
 
 There are two separate closure operations. With a *fixed*
 polynomial-time algorithm answering a polynomial-time machine's

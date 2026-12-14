@@ -11,7 +11,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | [DT · Device replacement](#dt) | 137 | 1 exact, 124 proof, 12 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 43 | 40 proof, 3 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 16 | 13 proof, 3 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 98 | 82 proof, 16 ready | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 107 | 90 proof, 17 ready | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
@@ -20,7 +20,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -247,7 +247,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | ID | Status | Claim or question | Needs | Leads to | Check |
 |---|---|---|---|---|---|
-| <a name="er1"></a>ER1 | proof | [Counting copies of residuals gives all minimum state counts under local erasure caps.](erasure/README.md#counting-copies) | — | [ER2](#er2) [ER3](#er3) [ER6](#er6) | [script](erasure/check.py) |
+| <a name="er1"></a>ER1 | proof | [Counting copies of residuals gives all minimum state counts under local erasure caps.](erasure/README.md#counting-copies) | — | [ER2](#er2) [ER3](#er3) [ER6](#er6) [ER99](#er99) | [script](erasure/check.py) |
 | <a name="er2"></a>ER2 | proof | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](erasure/README.md#an-entropy-formula) | [ER1](#er1) | — | [script](erasure/check.py) |
 | <a name="er3"></a>ER3 | proof | [Interval inequalities characterize all memory and erasure rates for joint copies.](erasure/README.md#the-schedule-theorem) | [ER1](#er1) | — | [script](erasure/check.py) |
 | <a name="er4"></a>ER4 | proof | [The least feasible channel capacity gives the leading storage cost of answering one question about the latest letter.](erasure/noisy.md) | — | [ER5](#er5) [ER8](#er8) [ER10](#er10) [ER11](#er11) [ER51](#er51) | [script](erasure/check.py) |
@@ -345,6 +345,15 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er96"></a>ER96 | proof | [With small observational error a determinant bound limits the probability of detectable changes along any path.](erasure/approximate-observations.md#er96--a-bound-for-observable-changes-on-any-input-path) | [ER92](#er92) [ER94](#er94) | [ER97](#er97) | [script](erasure/check_hidden_histories.py) |
 | <a name="er97"></a>ER97 | proof | [At fixed positive error the optimal leading memory for one-known-bit prediction drops to half log₂ n even at selectable times and with exact snapshot uniformity.](erasure/approximate-observations.md#er97--fixed-error-changes-the-leading-cost) | [ER96](#er96) [ER91](#er91) | [ER95](#er95) | [script](erasure/check_hidden_histories.py) |
 | <a name="er98"></a>ER98 | proof | [For arbitrary independent letters, trajectory entropy and predecessor loss bound the sum of improvements on all bounded current-letter decisions.](erasure/hidden-histories.md#er98--arbitrary-letters-and-arbitrary-decisions) | [ER94](#er94) | — | [script](erasure/check_hidden_histories.py) |
+| <a name="er99"></a>ER99 | proof | [A weighted path in the minimal DFA gives the precise polynomial degree of exact reversible width. Internal collisions force exponential width.](erasure/regular-classes.md#er99--a-degree-computed-from-the-task) | [ER1](#er1) | [ER100](#er100) [ER101](#er101) [ER103](#er103) [ER106](#er106) | [script](erasure/check_regular_classes.py) |
+| <a name="er100"></a>ER100 | proof | [The degree equals the fewest worst-case mistakes in reconstructing predecessors with constant ordinary memory. Removing the clock can add one.](erasure/regular-classes.md#er100--a-second-meaning-for-the-degree) | [ER99](#er99) | [ER101](#er101) | [script](erasure/check_regular_classes.py) |
+| <a name="er101"></a>ER101 | proof | [The strict polynomial levels have sharp additive intersection bounds and inverse substitution rules. Their union recovers ER.](erasure/regular-classes.md#er101--a-strict-hierarchy-and-composition-rules) | [ER99](#er99) [ER100](#er100) | [ER102](#er102) | [script](erasure/check_regular_classes.py) |
+| <a name="er102"></a>ER102 | proof | [Forward and backward collisions classify reversible memory for all regular languages at individual bounded error.](erasure/random-classes.md#er102--two-tests-determine-the-individual-error-class) | [ER101](#er101) [ER103](#er103) [ER104](#er104) | [ER105](#er105) | [script](erasure/check_random_classes.py) |
+| <a name="er103"></a>ER103 | proof | [Decoding from a state or a whole permutation forces linear or logarithmic bits respectively, even with a free random program.](erasure/random-classes.md#er103--what-information-does-a-reversible-machine-send) | [ER99](#er99) | [ER102](#er102) | [script](erasure/check_random_classes.py) |
+| <a name="er104"></a>ER104 | proof | [Sparse witnesses in products of subsets of finite groups give a constant reversible sketch for every block group.](erasure/random-classes.md#er104--a-reversible-sketch-for-every-block-group) | — | [ER102](#er102) | [script](erasure/check_random_classes.py) |
+| <a name="er105"></a>ER105 | proof | [With simultaneous error, bounded, logarithmic and linear memory coincide in order with exact memory for every regular language.](erasure/random-classes.md#er105--requiring-all-answers-on-one-run) | [ER102](#er102) | [ER106](#er106) | [script](erasure/check_random_classes.py) |
+| <a name="er106"></a>ER106 | proof | [On ordered automata with monotone idempotent letters and an idle, state changes price exact memory and answer changes price simultaneous memory.](erasure/random-classes.md#er106--counting-visible-changes-instead-of-transitions) | [ER105](#er105) [ER99](#er99) | [ER107](#er107) | [script](erasure/check_random_classes.py) |
+| <a name="er107"></a>ER107 | ready | [What determines the simultaneous exponent beyond ordered automata?](erasure/random-classes.md#er107--beyond-ordered-state-spaces) | [ER106](#er106) | — | — |
 
 ## ES
 
