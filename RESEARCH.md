@@ -1,5 +1,20 @@
 # Mathematical search notes
 
+## 14 December 2026 · What must remain true after computation ends?
+
+[Keeping the answer readable](complexity/foundations/erasure-rate.md)
+can limit the speed of erasure. With three contacts per row,
+a reader that can hide two disjoint pairs permits exponential
+capacity in time. Every other reader forces quadratic capacity
+when objects are plentiful. The same work gives the full loss
+curve and the joint dependence on time and object count.
+
+[Learning a rule from counts](complexity/foundations/efficient-counts.md)
+now has a deterministic polynomial-time decoder at optimal linear
+query cost. A general result recovers edge multiplicities between
+groups from the sizes of matchings. Each stage certifies at least
+half the unresolved names for simultaneous tests.
+
 ## 14 December 2026 · What can an experiment tell us to do next?
 
 [Counts can hide a global reversal](complexity/foundations/cascades.md).

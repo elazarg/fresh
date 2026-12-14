@@ -257,7 +257,13 @@ $[a:b]$, taking $[z:x_i]$ as inputs. This proves sharpness.
 
 ## What changes if loss is cheap?
 
-The time proof uses equality of the coding bound. A second loss
+**[FC50–56 answer this question](erasure-rate.md).** Three contacts
+give a strict improvement from $2h-2$ ticks to $3h/\log_2 3+O(1)$
+for $2^h$ inputs. Four or more contacts give at most a constant
+saving. What must be readable after the deadline can change the
+order of growth.
+
+The time proof above uses equality of the coding bound. A second loss
 on one incoming pair invalidates the exclusion on the other rows.
 How many distinct inputs can reach one state in $T$ ticks with
 the same row size bound and **no** loss constraint? Can extra loss

@@ -17,6 +17,25 @@ These are finite classical models. The theorems are conditional.
 The proposal to use them as a starting point for understanding
 physical computation is open to criticism. No claim of priority.
 
+## What must a finished computation keep doing?
+
+In [the local erasure experiment](erasure-rate.md) every input
+must reach one common pair by the deadline. If the pair must
+then stay fixed, an apparatus with three contacts per row
+can erase only quadratically many inputs in the time available.
+If the machine can alternate between two disjoint pairs, it
+can erase exponentially many, given enough objects. The exact
+condition on a [persistent display](erasure-rate.md#fc56--exactly-which-readers-force-slow-erasure)
+is whether it can hide such an alternation. The distinction
+disappears with a fourth contact.
+
+In [the observer experiment](efficient-counts.md), the question
+was whether arranging the tests needed exponential planning.
+A [deterministic decoder](count_decoder.py) now recovers the
+dynamics up to reversal in linear queries and polynomial time.
+It uses aggregate scores to certify which measurements can be
+made together without interfering.
+
 ## How much does it matter who chooses the next test?
 
 Three experiments from the companion collection `alien` led to
@@ -288,7 +307,7 @@ From the repository root run
 .venv/bin/python -B research/track.py --check FC
 ```
 
-This runs the sixteen check scripts plus registered prerequisites.
+This runs the eighteen check scripts plus registered prerequisites.
 The proofs, finite checks and negative examples have different
 scopes. The scripts do not prove the asymptotic results. The
 [research log](../../research/LOG.md) records the independent lines

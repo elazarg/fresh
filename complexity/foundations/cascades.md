@@ -27,8 +27,7 @@ exchange, we get the following bounds.
 | Choice of tests | Worst-case count queries | Computation |
 |---|---:|---|
 | All fixed before any answers | $\Theta(n^4)$ | Polynomial time suffices |
-| Later tests may depend on answers | $\Theta(n)$ | Unrestricted planning and decoding |
-| Adaptive, with efficient decoding | $O(n\log n)$ | Polynomial time |
+| Later tests may depend on answers | $\Theta(n)$ | [Polynomial time also suffices](efficient-counts.md) |
 
 A hard pair disagrees on just **four of the $2^n$ tests**.
 Earlier answers can still guide the choice of a distinguishing
@@ -470,8 +469,12 @@ odd counts exposes the original difference, completing the proof.
 
 ## Can we decode efficiently?
 
+**Yes.** [FC51 and FC53](efficient-counts.md) now attain the
+linear query bound in polynomial time. The proof below describes
+the simpler starting point and the orientation step used by
+the efficient algorithm.
+
 The linear-query result selects from a family of full descriptions.
-Can a polynomial-time procedure achieve the same query order?
 For the graph alone, a simple alternative greedily colors
 the vertices with five colors in linear queries. A proposed color class is independent
 exactly when its score is zero. Within another color class, test

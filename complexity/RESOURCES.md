@@ -34,7 +34,9 @@ intervention returns just a count. All the counts together leave
 at most two possible dynamics. **Which counts to ask for** costs
 order $n$ tests with feedback and order $n^4$ without it. Resolving
 the last ambiguity requires permission to omit an observer while
-keeping its name among the objects observed.
+keeping its name among the objects observed. The [efficient
+decoder](foundations/efficient-counts.md) uses the same counts
+to work out which simultaneous measurements can be added safely.
 
 A [local model of erasure](foundations/local-erasure.md) makes
 another distinction. The amount lost on every input determines
@@ -42,6 +44,23 @@ a prefix code budget. The schedule must also respect that several
 possible histories use the same rows of the apparatus. With $q^h$
 inputs, the optimal cost is $h$ lost observations and the optimal
 time at that cost is $2h-2$ ticks for $h\ge2$.
+
+With at most three contacts per row and enough objects, the
+[erasure capacity](foundations/erasure-rate.md) depends on
+what the caller can check **after the deadline**. Here $T$
+is time and all inputs must reach one common pair at time $T$.
+
+| Future obligation | Maximum number of inputs |
+|---|---:|
+| Stop at the deadline | $\Theta(3^{T/3})$ |
+| Preserve the exact pair forever | $\Theta((T+1)^2)$ |
+| Preserve a reading that equates some two disjoint pairs | $\Theta(3^{T/3})$ |
+| Preserve any other reading forever | $\Theta((T+1)^2)$ |
+
+The fast implementation can terminate in a two-cycle. The
+reader criterion is also necessary, even allowing arbitrarily
+long periods. With a fourth contact a fixed pair already suffices
+for full speed.
 
 ## How much common history do the controls need?
 

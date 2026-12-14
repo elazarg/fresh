@@ -24,6 +24,14 @@ The lower bound covers any finite implementation. The converse
 constructs a fixed apparatus for an arbitrary map and any feasible
 budget. At minimum loss the optimal erasure time also follows.
 
+[FC50 and FC52–56](foundations/erasure-rate.md) quantify the
+remaining choices. A bound on the number of names reached in
+a reverse step controls every implementation. This gives the
+full speed versus loss curve for three contacts and a joint
+bound on time and objects at all contact bounds. In the
+three-contact model every persistent reader falls into one of
+two growth classes according to whether it equates disjoint pairs.
+
 [FC44–48](foundations/cascades.md) recover a rule for removing
 duplicate observers from counts after simultaneous interventions.
 Global reversal is the only ambiguity. The proof gives a general
@@ -31,6 +39,13 @@ linear query bound for a finite family of scores additive on
 separated sets of a bounded-degree graph with known weighted
 degrees. The quartic cost of fixing the tests in advance is for
 recovering the dynamics up to reversal, beyond the undirected graph.
+
+[FC51 and FC53](foundations/efficient-counts.md) achieve the
+linear query bound in deterministic polynomial time. The argument
+works on hidden graphs where each named group has known bounded
+total degree and the neighbors of any vertex are in different
+groups. A maximum matching count on the union of chosen groups
+suffices to recover the multiplicities between groups.
 
 ## What can we infer before measuring cost?
 

@@ -40,6 +40,26 @@ are partial. No priority claim is intended.
   **directions** up to global reversal, beyond recovery of
   the weighted undirected graph.
 
+[FC51 and FC53](foundations/efficient-counts.md) now make the
+linear adaptive bound efficient in the observer model. Detecting
+matrices and polynomial decoding of bounded-integer subset sums
+are established tools. See [Bshouty's account of spring-scale
+weighing](https://www.cs.mcgill.ca/~colt2009/papers/004.pdf#page=2)
+and the [discussion of detecting matrices in Knop, Pilipczuk and
+Wrochna](https://drops.dagstuhl.de/storage/00lipics/lipics-vol126-stacs2019/LIPIcs.STACS.2019.44/LIPIcs.STACS.2019.44.pdf#page=5).
+The local step to compare is converting **matching sizes on
+unions of groups** into exact subset sums. A short list of
+partitions and known degrees certify enough groups in each stage.
+The algorithm addresses this narrower score model within FC47.
+
+[FC50 and FC52–56](foundations/erasure-rate.md) also use classical
+ingredients. The middle of the tradeoff curve is a binary type
+count, and exponential weighting bounds the mean loss by convexity.
+The matching converse needs a separate argument for the geometry
+of reachable pairs. The three-contact threshold for persistent
+readings concerns the single identified pair of *One Mistake*.
+It gives no energy bound for a physical device.
+
 [FC1–3](foundations/parts.md) start with ordinary deterministic
 minimization and disjoint factorization of labelled transition
 systems. [Devillers, `3](https://fi.episciences.org/8859/pdf#page=7)

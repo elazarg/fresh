@@ -118,6 +118,8 @@ CHECKS = {
     "fc_feedback_search": "complexity/foundations/check_feedback_search.py",
     "fc_local_erasure": "complexity/foundations/check_local_erasure.py",
     "fc_cascades": "complexity/foundations/check_cascades.py",
+    "fc_erasure_rate": "complexity/foundations/check_erasure_rate.py",
+    "fc_efficient_counts": "complexity/foundations/check_efficient_counts.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

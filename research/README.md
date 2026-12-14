@@ -9,7 +9,10 @@ give a linear versus quartic query separation. [FC39–41](../complexity/foundat
 recover a movement cost that composes under joint search.
 [FC42–43](../complexity/foundations/local-erasure.md) characterize
 possible loss budgets and the shortest erasure at minimum loss.
-FC49–51 ask about message structure, extra loss and efficient decoding.
+[FC51](../complexity/foundations/efficient-counts.md) achieves the
+linear adaptive bound in polynomial time. [FC50 and FC52–56](../complexity/foundations/erasure-rate.md)
+give the cost of extra speed and characterize what must stay
+readable. FC49 and FC57–58 remain open.
 
 **Can we tell if a common history survived?** [FC30 and FC33](../complexity/foundations/hidden-resets.md)
 close the cost gap for a binary lamp and hidden resets. The
@@ -851,8 +854,15 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | FC47 | proof | FC45,FC46 | [Linear adaptive count queries recover the rule up to reversal, via a general reconstruction bound for scores additive on disconnected sets of a bounded-degree graph with known weighted degrees.](../complexity/foundations/cascades.md#fc47--linear-query-complexity-with-feedback) | fc_cascades |
 | FC48 | proof | FC45,FC47 | [The same recovery task with all tests fixed in advance requires and admits order n⁴ counts. Some pairs disagree on just four of the 2ⁿ possible tests.](../complexity/foundations/cascades.md#fc48--the-cost-of-fixing-all-queries-in-advance) | fc_cascades |
 | FC49 | ready | FC41 | [Can linear bits of feedback always compete to within a linear additive press cost with arbitrary partitions of the syndrome space?](../complexity/foundations/feedback-search.md#how-much-does-partial-feedback-buy) | - |
-| FC50 | ready | FC43 | [Can extra lost observations buy asymptotically faster erasure in the bounded row model?](../complexity/foundations/local-erasure.md#what-changes-if-loss-is-cheap) | - |
-| FC51 | ready | FC47,FC48 | [Can a polynomial-time decoder achieve linear adaptive query cost for critical systems of observers?](../complexity/foundations/cascades.md#can-we-decode-efficiently) | - |
+| FC50 | proof | FC43 | [Without a loss limit, erasure capacity in T ticks grows as 3^(T/3) at three contacts per row and q^(T/2) at q+1 contacts for q at least three, up to constant factors.](../complexity/foundations/erasure-rate.md#fc50--only-three-contacts-give-a-speedup-in-the-leading-term) | fc_erasure_rate |
+| FC51 | proof | FC47,FC48,FC53 | [A deterministic polynomial-time decoder attains the optimal linear adaptive count bound for critical observers. The fixed-query cost remains quartic.](../complexity/foundations/efficient-counts.md#fc51--linear-queries-with-efficient-decoding) | fc_efficient_counts |
+| FC52 | proof | FC50 | [For three contacts the exact asymptotic erasure rate is the same under maximum loss and uniform mean loss. The curved part runs from 1/2 to 5/9 lost observations per tick.](../complexity/foundations/erasure-rate.md#fc52--the-entire-frontier-for-three-contacts) | fc_erasure_rate |
+| FC53 | proof | FC47 | [Given bounded group degrees and distinct neighbor groups at every vertex, maximum matching sizes on unions of independent groups recover all edge multiplicities in deterministic polynomial time and linear queries.](../complexity/foundations/efficient-counts.md#fc53--recovering-a-graph-from-matching-sizes-on-groups) | fc_efficient_counts |
+| FC54 | proof | FC50 | [At full speed erasing N initial pairs requires order N objects. Each further tick can add order M inputs up to order M² capacity on M objects.](../complexity/foundations/erasure-rate.md#fc54--the-joint-law-of-time-and-object-count) | fc_erasure_rate |
+| FC55 | proof | FC54 | [Requiring a fixed final pair reduces three-contact capacity from exponential to quadratic in time with ample objects. Four or more contacts retain the full joint time and space bound.](../complexity/foundations/erasure-rate.md#fc55--does-the-final-state-have-to-keep-moving) | fc_erasure_rate |
+| FC56 | proof | FC55 | [At three contacts, a persistent display permits full erasure speed exactly when its reader equates two disjoint pairs. Otherwise capacity is at most quadratic in time.](../complexity/foundations/erasure-rate.md#fc56--exactly-which-readers-force-slow-erasure) | fc_erasure_rate |
+| FC57 | ready | FC53 | [Can a polynomial-time algorithm recover group edge multiplicities in linear matching queries given only an upper bound on the group degrees?](../complexity/foundations/efficient-counts.md#what-remains-when-the-degrees-are-hidden) | - |
+| FC58 | ready | FC56 | [When can different persistent outputs share objects while each fiber erases at full speed?](../complexity/foundations/erasure-rate.md#when-must-different-answers-coexist) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

@@ -2744,3 +2744,35 @@ optimization on 66 spaces, 300 eligible four-cycle tests, all
 208,440 labelled rules at size seven and the long path examples
 through size fifteen. They support the proofs on finite instances.
 Independent review and priority checks remain open.
+
+## 14 December 2026 · Computing the tests and keeping the answer
+
+**FC51 and FC53.** [Efficient counts](../complexity/foundations/efficient-counts.md)
+closes the decoding gap for critical observers. Instead of
+enumerating possible graphs we score a list of partitions.
+On groups whose degrees are fully accounted for, measurements
+on the opposite side can be added. Coin weighing decodes many
+of them in parallel. FC57 asks whether one can dispense with
+the degree data. The [decoder](../complexity/foundations/count_decoder.py)
+takes only the permitted oracle, including in the orientation step.
+
+**FC50, FC52 and FC54.** [Erasure rates](../complexity/foundations/erasure-rate.md)
+separate the three-contact case. A block with loss lengths
+one, two and two gives a faster rate. Discounted sums on connected
+components bound all histories, including overlapping histories.
+The first-loss count bounds reuse of one apparatus and a line
+feeding a ring meets the space and time bound.
+
+**FC55–56.** Replacing the absorbing two-cycle by a fixed point
+requires extra time at three contacts. A bound on the number of
+names revealed in reverse classifies the possible persistent
+displays. The output must coincide at the deadline in every case.
+FC58 asks how multiple prescribed outputs interact.
+
+**Checks.** Run `.venv/bin/python -B research/track.py --check FC`.
+The decoder checks include all 4,738 legal gap permutations in
+one eight-name order, 40 long-path examples and 100 more general
+graphs. The erasure checks include direct row quotients, all
+four-object tables with rows of size at most three, and relaxed
+component inequalities at 51 discounts. Independent proof review
+and a comprehensive literature comparison remain outstanding.

@@ -8,7 +8,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 | Track | Entries | Status | Literature |
 |---|---:|---|---|
-| [FC · Computational parts](#fc) | 51 | 43 proof, 8 ready | [Compare](LITERATURE.md#experiments-and-computational-parts) |
+| [FC · Computational parts](#fc) | 58 | 50 proof, 8 ready | [Compare](LITERATURE.md#experiments-and-computational-parts) |
 | [DT · Device replacement](#dt) | 161 | 1 exact, 147 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 26 | 20 proof, 6 ready | [Compare](LITERATURE.md#counting-and-representation) |
@@ -18,7 +18,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 ## Open questions
 
-- **Computational parts** [FC12](#fc12) [FC29](#fc29) [FC31](#fc31) [FC37](#fc37) [FC38](#fc38) [FC49](#fc49) [FC50](#fc50) [FC51](#fc51)
+- **Computational parts** [FC12](#fc12) [FC29](#fc29) [FC31](#fc31) [FC37](#fc37) [FC38](#fc38) [FC49](#fc49) [FC57](#fc57) [FC58](#fc58)
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT161](#dt161)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19) [RU23](#ru23) [RU26](#ru26)
@@ -78,11 +78,18 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="fc44"></a>FC44 | proof | [In a critical system of binary comparisons, counts after simultaneous restrictions determine the entire deletion rule up to exchanging observers with observed names. A single extra row test removes the ambiguity.](foundations/cascades.md#fc44--every-ambiguity-in-the-counts-is-a-global-reversal) | [FC1](#fc1) | [FC45](#fc45) [FC46](#fc46) | [script](foundations/check_cascades.py) |
 | <a name="fc45"></a>FC45 | proof | [For n at least eight, deleting up to n−4 names per test is necessary and sufficient to recover the rule up to reversal.](foundations/cascades.md#fc45--the-sharp-size-of-a-simultaneous-intervention) | [FC44](#fc44) | [FC47](#fc47) [FC48](#fc48) | [script](foundations/check_cascades.py) |
 | <a name="fc46"></a>FC46 | proof | [With only single-name deletions and up to s extra rows suppressed per test, exact recovery costs order n²/s + n log n adaptive counts.](foundations/cascades.md#fc46--what-if-the-experiment-separates-observers-from-objects) | [FC44](#fc44) | [FC47](#fc47) | [script](foundations/check_cascades.py) |
-| <a name="fc47"></a>FC47 | proof | [Linear adaptive count queries recover the rule up to reversal, via a general reconstruction bound for scores additive on disconnected sets of a bounded-degree graph with known weighted degrees.](foundations/cascades.md#fc47--linear-query-complexity-with-feedback) | [FC45](#fc45) [FC46](#fc46) | [FC48](#fc48) [FC51](#fc51) | [script](foundations/check_cascades.py) |
+| <a name="fc47"></a>FC47 | proof | [Linear adaptive count queries recover the rule up to reversal, via a general reconstruction bound for scores additive on disconnected sets of a bounded-degree graph with known weighted degrees.](foundations/cascades.md#fc47--linear-query-complexity-with-feedback) | [FC45](#fc45) [FC46](#fc46) | [FC48](#fc48) [FC51](#fc51) [FC53](#fc53) | [script](foundations/check_cascades.py) |
 | <a name="fc48"></a>FC48 | proof | [The same recovery task with all tests fixed in advance requires and admits order n⁴ counts. Some pairs disagree on just four of the 2ⁿ possible tests.](foundations/cascades.md#fc48--the-cost-of-fixing-all-queries-in-advance) | [FC45](#fc45) [FC47](#fc47) | [FC51](#fc51) | [script](foundations/check_cascades.py) |
 | <a name="fc49"></a>FC49 | ready | [Can linear bits of feedback always compete to within a linear additive press cost with arbitrary partitions of the syndrome space?](foundations/feedback-search.md#how-much-does-partial-feedback-buy) | [FC41](#fc41) | — | — |
-| <a name="fc50"></a>FC50 | ready | [Can extra lost observations buy asymptotically faster erasure in the bounded row model?](foundations/local-erasure.md#what-changes-if-loss-is-cheap) | [FC43](#fc43) | — | — |
-| <a name="fc51"></a>FC51 | ready | [Can a polynomial-time decoder achieve linear adaptive query cost for critical systems of observers?](foundations/cascades.md#can-we-decode-efficiently) | [FC47](#fc47) [FC48](#fc48) | — | — |
+| <a name="fc50"></a>FC50 | proof | [Without a loss limit, erasure capacity in T ticks grows as 3^(T/3) at three contacts per row and q^(T/2) at q+1 contacts for q at least three, up to constant factors.](foundations/erasure-rate.md#fc50--only-three-contacts-give-a-speedup-in-the-leading-term) | [FC43](#fc43) | [FC52](#fc52) [FC54](#fc54) | [script](foundations/check_erasure_rate.py) |
+| <a name="fc51"></a>FC51 | proof | [A deterministic polynomial-time decoder attains the optimal linear adaptive count bound for critical observers. The fixed-query cost remains quartic.](foundations/efficient-counts.md#fc51--linear-queries-with-efficient-decoding) | [FC47](#fc47) [FC48](#fc48) [FC53](#fc53) | — | [script](foundations/check_efficient_counts.py) |
+| <a name="fc52"></a>FC52 | proof | [For three contacts the exact asymptotic erasure rate is the same under maximum loss and uniform mean loss. The curved part runs from 1/2 to 5/9 lost observations per tick.](foundations/erasure-rate.md#fc52--the-entire-frontier-for-three-contacts) | [FC50](#fc50) | — | [script](foundations/check_erasure_rate.py) |
+| <a name="fc53"></a>FC53 | proof | [Given bounded group degrees and distinct neighbor groups at every vertex, maximum matching sizes on unions of independent groups recover all edge multiplicities in deterministic polynomial time and linear queries.](foundations/efficient-counts.md#fc53--recovering-a-graph-from-matching-sizes-on-groups) | [FC47](#fc47) | [FC51](#fc51) [FC57](#fc57) | [script](foundations/check_efficient_counts.py) |
+| <a name="fc54"></a>FC54 | proof | [At full speed erasing N initial pairs requires order N objects. Each further tick can add order M inputs up to order M² capacity on M objects.](foundations/erasure-rate.md#fc54--the-joint-law-of-time-and-object-count) | [FC50](#fc50) | [FC55](#fc55) | [script](foundations/check_erasure_rate.py) |
+| <a name="fc55"></a>FC55 | proof | [Requiring a fixed final pair reduces three-contact capacity from exponential to quadratic in time with ample objects. Four or more contacts retain the full joint time and space bound.](foundations/erasure-rate.md#fc55--does-the-final-state-have-to-keep-moving) | [FC54](#fc54) | [FC56](#fc56) | [script](foundations/check_erasure_rate.py) |
+| <a name="fc56"></a>FC56 | proof | [At three contacts, a persistent display permits full erasure speed exactly when its reader equates two disjoint pairs. Otherwise capacity is at most quadratic in time.](foundations/erasure-rate.md#fc56--exactly-which-readers-force-slow-erasure) | [FC55](#fc55) | [FC58](#fc58) | [script](foundations/check_erasure_rate.py) |
+| <a name="fc57"></a>FC57 | ready | [Can a polynomial-time algorithm recover group edge multiplicities in linear matching queries given only an upper bound on the group degrees?](foundations/efficient-counts.md#what-remains-when-the-degrees-are-hidden) | [FC53](#fc53) | — | — |
+| <a name="fc58"></a>FC58 | ready | [When can different persistent outputs share objects while each fiber erases at full speed?](foundations/erasure-rate.md#when-must-different-answers-coexist) | [FC56](#fc56) | — | — |
 
 ## DT
 
