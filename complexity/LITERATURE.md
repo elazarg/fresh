@@ -55,6 +55,12 @@ isoperimetry](https://www.hse.ru/data/2016/11/24/1113029206/Concentration%20ineq
 with a self-contained induction. The rates use free computation
 between experiments and allow a shared random list.
 
+[DT158–160](structural-complexity/rare-changes.md) use a sparse
+random alteration of a constant row. The estimates use the elementary
+cube edge bound, the level-set proof of a Cheeger inequality and
+relative entropy at a stopping time. Their conclusion concerns the
+encoder's probe count in the particular model of DT155.
+
 ## Composition
 
 [DT111–113](structural-complexity/choice-budget.md) compare **all**
@@ -644,6 +650,15 @@ See the [earlier survey](galactic-hints/NOTES.md) for the tensor,
 counting and multiplication results and [the release history](https://github.com/openai/math/blob/main/history.md)
 for the December extensions. Results outside this repository were
 checked at the level of statements and models.
+
+[RU20–22](galactic-hints/negative-gates.md) use an elementary
+signed decomposition and the graph construction of a binary
+[partial spread](https://epub.uni-bayreuth.de/id/eprint/2924/1/upper_bounds_partial_spreads_arxiv.pdf).
+The question counts gates with negative coefficients in exact real
+linear circuits. Normalizing all nonnegative signals is what permits
+the entropy lower bound. Bounded negations in Boolean circuits have
+a different gate set and accounting rule. No priority claim is made
+for the conversion or the entropy argument.
 
 ## How to update this comparison
 

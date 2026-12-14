@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What happens near a resource limit?** [DT158–160](../complexity/structural-complexity/rare-changes.md)
+locate the exponential scale in the probe problem. [RU20–22](../complexity/galactic-hints/negative-gates.md)
+separate the number of signed operations from the range of the
+values they are allowed to produce.
+
 **How much work can optimal compression require?** [DT155–157](../complexity/structural-complexity/rate-probes.md)
 give an exponential lower bound and a sharp regime just above the
 optimal message rate. [RU17–18](../complexity/galactic-hints/expectations.md)
@@ -553,7 +558,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT155 | proof | DT156 | [At the exact information rate, encoding parity failures requires exponentially many probes per row.](../complexity/structural-complexity/rate-probes.md#dt155--exact-rate-requires-exponentially-many-probes) | rate_probes |
 | DT156 | proof | DT154 | [Optimal compression imposes simultaneous weight equalities before every adaptive probe, even with interleaving.](../complexity/structural-complexity/rate-probes.md#dt156--what-optimal-compression-forces-at-every-probe) | rate_probes |
 | DT157 | proof | DT154 | [A small excess message rate permits bounded probes per row, with a sharp inverse dependence and leading constant when the excess dominates the reciprocal input length.](../complexity/structural-complexity/rate-probes.md#dt157--paying-a-little-extra-for-the-message) | rate_probes |
-| DT158 | ready | DT155,DT157 | [At what message excess does the probe cost become exponential?](../complexity/structural-complexity/rate-probes.md#dt158--how-small-a-saving-forces-exponential-work) | - |
+| DT158 | proof | DT157,DT160 | [Exponential work at the encoder occurs exactly at exponentially small message excess for parity failures.](../complexity/structural-complexity/rare-changes.md#dt158--the-exponential-scale) | rare_changes |
+| DT159 | proof | DT156 | [Excess rate bounds a mixture divergence at chosen local histories and controls squared weight changes along many edges.](../complexity/structural-complexity/rare-changes.md#dt159--a-divergence-budget-at-a-chosen-observation) | rare_changes |
+| DT160 | proof | DT159 | [Removing low-degree vertices and integrating a cube boundary bound controls the probability of selecting lost points.](../complexity/structural-complexity/rare-changes.md#dt160--a-large-remaining-graph-controls-the-next-choice) | rare_changes |
+| DT161 | ready | DT158 | [Does inverse-square message excess require quadratically many probes, or can adaptive probes save a factor?](../complexity/structural-complexity/rare-changes.md#dt161--can-small-excess-pay-for-adaptivity) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -582,6 +590,10 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | RU17 | proof | RU18 | [Averaging all parity-conditioned scores costs order N log N nonnegative gates. The signed problem is equivalent to a Walsh transform up to linear cost.](../complexity/galactic-hints/expectations.md#ru17--averaging-versus-signed-arithmetic) | means |
 | RU18 | proof | - | [A rescaled volume bound forces large canceling path contributions for almost every mask in any asymptotically faster circuit for conditional averages.](../complexity/galactic-hints/expectations.md#ru18--where-cancellation-must-occur) | means |
 | RU19 | ready | RU17 | [Can a speedup keep the mean sum of absolute path products bounded?](../complexity/galactic-hints/expectations.md#ru19--how-widespread-must-cancellation-be) | - |
+| RU20 | proof | RU18 | [One negative intermediate value and one subtraction suffice to simulate any linear circuit with nonnegative outputs at linear overhead.](../complexity/galactic-hints/negative-gates.md#ru20--one-negative-value-can-serve-all-outputs) | negative_gates |
+| RU21 | proof | RU17 | [With all intermediate values nonnegative, asymptotically faster parity-conditioned averages require at least one subtraction per input up to lower order.](../complexity/galactic-hints/negative-gates.md#ru21--an-entropy-bound-when-every-value-is-nonnegative) | negative_gates |
+| RU22 | proof | RU20,RU21 | [Grouping masks nearly attains the subtraction bound given fast Walsh circuits. Most optimal signed gates must produce near-uniform distributions on affine subspaces.](../complexity/galactic-hints/negative-gates.md#ru22--approaching-one-subtraction-per-input) | negative_gates |
+| RU23 | ready | RU22 | [Can linearly many subtractions of bounded strength suffice for faster computation with all values genuine averages?](../complexity/galactic-hints/negative-gates.md#ru23--can-the-subtractions-have-bounded-strength) | - |
 | ER1 | proof | - | [Counting copies of residuals gives all minimum state counts under local erasure caps.](../complexity/erasure/README.md#counting-copies) | erasure |
 | ER2 | proof | ER1 | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](../complexity/erasure/README.md#an-entropy-formula) | erasure |
 | ER3 | proof | ER1 | [Interval inequalities characterize all memory and erasure rates for joint copies.](../complexity/erasure/README.md#the-schedule-theorem) | erasure |

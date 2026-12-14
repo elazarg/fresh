@@ -10,6 +10,8 @@ Start with [the loop](composition.md) or [when a continuation acts as a test](co
 compare three costs of choosing a test after randomization. How much
 does the test reveal about the sampled program? How many bits name
 the test? How many probes does it take to decide which test to name?
+[DT158–161](rare-changes.md) locate the exponential transition
+and ask what remains between linear and quadratic work.
 
 ## From a deadline to an interaction
 

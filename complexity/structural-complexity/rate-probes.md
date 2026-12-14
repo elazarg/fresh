@@ -272,6 +272,10 @@ lower bound matches.
 
 ## DT158 · How small a saving forces exponential work?
 
+[The exponential scale is resolved](rare-changes.md). Exponential
+work occurs exactly for exponentially small excess, leaving the
+polynomial cost curve open. The original question follows.
+
 Between $\epsilon=1/n$ and the exact limiting rate, what is the
 probe curve? In particular does inverse-polynomial overhead always
 require order $1/\epsilon$ probes? Can the component constraint

@@ -97,6 +97,8 @@ CHECKS = {
     "scarce_preview": "complexity/structural-complexity/check_scarce_preview.py",
     "expectation": "complexity/structural-complexity/check_expectation.py",
     "rate_probes": "complexity/structural-complexity/check_rate_probes.py",
+    "rare_changes": "complexity/structural-complexity/check_rare_changes.py",
+    "negative_gates": "complexity/galactic-hints/tests/check_negative_gates.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

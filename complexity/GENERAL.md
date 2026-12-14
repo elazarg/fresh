@@ -30,7 +30,11 @@ the algorithm's distribution but independently of the draw.
   encoder observes only final answers, parity needs at least order
   $2^n/\sqrt n$ probes per program at one bit per program. Any
   fixed excess $\epsilon>0$ permits $O(1/\epsilon)$ for small
-  $\epsilon$. The block length tends to infinity before $n$ grows.
+  $\epsilon$. [DT158–160](structural-complexity/rare-changes.md)
+  locate the exponential regime. For positive excess,
+  $\log(1+K)=\Theta(1+\min(n,\log(1/\epsilon)))$ where $K$ is
+  the optimal worst-case mean probe count. The block length tends
+  to infinity before $n$ grows.
 
 A second question is how much it costs to compute expectations
 themselves. [RU17–18](galactic-hints/expectations.md) turn the
@@ -38,7 +42,12 @@ family of all parity-conditioned averages into a Walsh transform.
 For a real score table of size $N$, an algorithm beating
 $\Theta(N\log N)$ gates must use cancellation on almost every
 mask. The speedup itself follows conditionally from the OpenAI
-Fourier preprint.
+Fourier preprint. [RU20–22](galactic-hints/negative-gates.md)
+compare the number of signed operations with the range of intermediate
+values. In any such fast circuit that keeps all values nonnegative,
+at least $(1-o(1))N$ gates must use subtraction. If one intermediate
+may go negative, a single shared subtraction suffices. This uses
+exact arithmetic and unrestricted positive scaling.
 
 ## How much comes from working online?
 

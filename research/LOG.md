@@ -2498,3 +2498,24 @@ and repeat with `RU17`. Tests cover finite conditional divergence
 charges, cube boundaries, edge switches, block code rates, basis
 vectors and path normalization. The asymptotic proofs await
 independent review.
+
+## 14 December 2026 · Small message excess and negative values
+
+**DT158–161.** [Rare changes](../complexity/structural-complexity/rare-changes.md)
+on independent parallel cube edges convert a rate budget into a bound
+on weight differences after adaptive probes. This locates the
+exponential scale. The cost at inverse-square message excess remains
+between linear and quadratic.
+
+**RU20–23.** [Signed gates](../complexity/galactic-hints/negative-gates.md)
+compare unrestricted values with nonnegative signals in exact linear
+circuits. One shared negative signal suffices in the first model.
+For parity-conditioned averages an entropy argument forces almost
+one subtraction per input in the second if one beats the usual
+gate count. A conversion from fast Walsh circuits matches this
+count and explains the affine subspaces seen near equality.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check DT158`
+and repeat with `RU22`. The finite checks cover sparse switches,
+boundary estimates, one-subtraction simulation, support prices
+and mask grouping. The proofs have not had independent review.

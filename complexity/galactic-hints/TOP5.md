@@ -3,6 +3,8 @@
 **14 December follow-up.** [Parity-conditioned averages](expectations.md)
 separate signed arithmetic from genuine averaging, conditional on
 the Fourier upper bound. The path constraint is unconditional.
+[Counting subtractions](negative-gates.md) shows what is gained by
+letting a single intermediate fall outside the range of probabilities.
 
 1. The 4×4 permutation with a routing-versus-cut gap has coded rate exactly 11/24. The unresolved K₂,₃ tensor restriction question is a different instance. [Research note](followups/coding-price-set/README.md)
 

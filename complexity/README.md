@@ -15,12 +15,16 @@ can force only about $75\%$ for large inputs. Across many runs
 the rates agree. [Computing the message](structural-complexity/rate-probes.md)
 at exactly one bit per algorithm needs exponentially many tests
 per algorithm. Any fixed positive excess allows a bounded number.
+[The transition to exponential work](structural-complexity/rare-changes.md)
+occurs precisely at exponentially small excess.
 
 **[Do averages become cheaper if we can subtract?](galactic-hints/expectations.md)**
 Producing every parity-conditioned average of an $N$-entry table
 takes $\Theta(N\log N)$ nonnegative gates. The November Fourier
 preprint implies a faster signed circuit. A volume bound shows
 where cancellation must occur.
+[One shared negative value](galactic-hints/negative-gates.md)
+can reduce the required subtractions from about $N$ to one.
 
 **[How much comes from working online?](GENERAL.md#how-much-comes-from-working-online)**
 Give a reversible machine the whole input from the outset. With

@@ -108,6 +108,11 @@ which equals one for true averaging. Can $o(N\log N)$ gates keep
 the **average** of this quantity bounded by an absolute constant?
 One path of size $N^{-1/2-o(1)}$ per row does not rule this out.
 
+[RU20–22](negative-gates.md) separate two related resources, the
+number of subtractions and whether intermediate values can go below
+zero. Their conversions can increase absolute path sums, so the
+question above remains open.
+
 ## What transfers from the recent results?
 
 * **One direct consequence.** RU17 turns a faster transform into
