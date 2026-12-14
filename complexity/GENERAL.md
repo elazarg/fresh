@@ -18,6 +18,7 @@ requires a fixed second budget.
 |---|---|---|
 | Bits left after a reversible answer | $n$ input reads | [ER166](erasure/two-orders.md) takes two relabelings of one Boolean task. Each separately needs one bit. One pair shares it. Another needs $\Omega(n)$ bits even to report their XOR. |
 | Same resource on disjoint inputs | One layer per input bit in total | [ER170](erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) gives an exact additive cost of one bit per three-bit block with fully adaptive joint computation. |
+| A borrowed strip in a reversible circuit | One data shift, fixed readers, nearest neighbors | [ER174](erasure/one-record.md#er174--two-individually-easy-returns-can-conflict) gives two independent, separately cheap return conditions on disjoint positions. Together they cost constant or linear depth depending on the placement of triples. |
 | Subtractions with all intermediate values in $[0,1]$ | $o(N\log N)$ gates on a single $N$-entry table | [RU24–25](galactic-hints/two-tables.md) give leading costs $N$ or $2N$ when both labelings request different parity halves. The fast upper bounds assume the recent Walsh speedup. |
 
 **Reading together.** Two registers can track a running parity

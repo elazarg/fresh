@@ -11,7 +11,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | [DT · Device replacement](#dt) | 161 | 1 exact, 147 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
 | [RU · Update costs](#ru) | 26 | 20 proof, 6 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 170 | 147 proof, 22 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [ER · Reversible memory](#er) | 175 | 151 proof, 23 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
@@ -20,7 +20,7 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT161](#dt161)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
 - **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19) [RU23](#ru23) [RU26](#ru26)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165) [ER169](#er169)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165) [ER169](#er169) [ER175](#er175)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -468,6 +468,11 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er168"></a>ER168 | proof | [High rank on balanced cuts and small bias on large faces force linear space with adaptive addresses and a small linear reread allowance.](erasure/two-orders.md#er168--a-cut-argument-when-the-addresses-themselves-are-adaptive) | [ER161](#er161) [ER162](#er162) | [ER166](#er166) | [script](erasure/check_two_orders.py) |
 | <a name="er169"></a>ER169 | ready | [How close to two full passes does the XOR need with sublinear space?](erasure/two-orders.md#er169--how-close-to-two-visits-are-necessary) | [ER166](#er166) | — | — |
 | <a name="er170"></a>ER170 | proof | [On disjoint three-bit tasks returning the odd triple or an even symbol, one garbage bit per block is necessary even with adaptive interleaving.](erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) | [ER162](#er162) | — | [script](erasure/check_two_orders.py) |
+| <a name="er171"></a>ER171 | proof | [Two records give identical laws for entire local response tables. Mixed differences recover the triples. One arrangement admits a fast collective return.](erasure/one-record.md#er171--two-locally-indistinguishable-records) | — | [ER172](#er172) [ER175](#er175) | [script](erasure/check_one_record.py) |
+| <a name="er172"></a>ER172 | proof | [Reflecting the middle arc within halves forces linear depth for the same reversible shift even at two-thirds success.](erasure/one-record.md#er172--a-lower-bound-from-incompatible-motions) | [ER171](#er171) | [ER173](#er173) [ER174](#er174) [ER175](#er175) | [script](erasure/check_one_record.py) |
+| <a name="er173"></a>ER173 | proof | [For a linear record, optimal depth is of order one plus the longest interval of independent columns.](erasure/one-record.md#er173--when-a-linear-record-leaves-room-to-move) | [ER172](#er172) | [ER174](#er174) [ER175](#er175) | [script](erasure/check_one_record.py) |
+| <a name="er174"></a>ER174 | proof | [Two independent records on disjoint bits each permit a fast shift. Their conjunction can require linear depth.](erasure/one-record.md#er174--two-individually-easy-returns-can-conflict) | [ER172](#er172) [ER173](#er173) | — | [script](erasure/check_one_record.py) |
+| <a name="er175"></a>ER175 | ready | [For majority records, must a fast exact return also be possible by permuting physical bits?](erasure/one-record.md#er175--must-a-fast-return-move-identifiable-bits) | [ER171](#er171) [ER172](#er172) [ER173](#er173) | — | — |
 
 ## ES
 

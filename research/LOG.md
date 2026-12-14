@@ -2542,3 +2542,23 @@ enumerates the cuts of a 14-variable example and tests backward
 decoding. The second checks shared partitions on 512 points and
 all affine intersections for cubing on 32 points. The general
 proofs await independent review.
+
+## 14 December 2026 · What counts as returning a device?
+
+[The essay](../complexity/what-is-returned.md) asks how a replacement
+can preserve a relationship to an untouched system. [ER171–174](../complexity/erasure/one-record.md)
+compare two one-bit records of a random strip. Full local response
+tables agree in law. Two-site differences recover the grouping.
+A fixed data shift costs constant or linear reversible depth
+depending on the record. The proof counts variations hidden from
+one side of a cut and bounds a signed sum across reflected cuts.
+Linear records admit a classification by independent intervals.
+Two separately cheap returns on disjoint bits can conflict.
+
+**ER175.** Must a fast exact return for these majority records be
+realizable by permuting the auxiliary positions? This tests whether
+the parts we see moving have to coincide with the physical wires.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER172`.
+This includes local inspections, paired windows, linear routing and
+the split records. The general proofs await independent review.

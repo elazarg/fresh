@@ -101,6 +101,7 @@ CHECKS = {
     "negative_gates": "complexity/galactic-hints/tests/check_negative_gates.py",
     "two_tables": "complexity/galactic-hints/tests/check_two_tables.py",
     "two_orders": "complexity/erasure/check_two_orders.py",
+    "one_record": "complexity/erasure/check_one_record.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

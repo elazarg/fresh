@@ -5,6 +5,22 @@
 [General theorems](GENERAL.md) gives definitions, quantified statements
 and scope limits across the experiments in this guide.
 
+## What does returning a resource mean?
+
+[The notebook experiment](what-is-returned.md) asks what a
+computation must leave intact in the world around it. To combine
+two return conditions on the same borrowed strip, intersect the
+allowed pairs of initial and final configurations. To use the strip
+twice, compose the allowed transformations at their common boundary.
+A condition on the final state need only hold when the strip is due.
+
+[ER171–174](erasure/one-record.md) compare these operations for
+reversible gates on a ring. Any fixed number of parity records
+allows a fast shift. Two independent, individually easy nonlinear
+records on disjoint bits can together block it. Even a list of all
+short local changes that preserve a record misses a way to move the
+whole strip.
+
 ## Which resources have we actually separated?
 
 Consider a single bit available at the end of a first batch of

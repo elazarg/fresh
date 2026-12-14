@@ -16,6 +16,11 @@ even after both have been answered in a model. Talk of arbitrarily
 large inputs already involves a scaling assumption. Observing
 one finite machine cannot establish it.
 
+A separate question comes first when deciding what counts as
+the same computation. Which relationships with untouched systems
+must a replacement preserve? [A sealed notebook](what-is-returned.md)
+gives a finite experiment where the answer changes the time needed.
+
 ## A sufficient condition involving only readable outcomes
 
 Consider a uniform effective preparation procedure on inputs

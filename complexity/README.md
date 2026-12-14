@@ -7,6 +7,12 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[What has to come back unchanged?](what-is-returned.md)**
+A machine borrows a random strip and returns it with exactly the
+same distribution. A one-bit note in another room can tell the
+difference. [What the note records](erasure/one-record.md) determines
+whether a local reversible computation takes constant or linear time.
+
 **[When can two computations share one resource?](GENERAL.md#when-can-two-computations-share-one-resource)**
 Two reversible computations that each leave one bit behind can
 [need linear space together](erasure/two-orders.md), even for the

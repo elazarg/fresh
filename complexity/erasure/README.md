@@ -9,6 +9,10 @@ can recover the old state**. After $t$ bits the register needs $2^t$
 states. Read the last bit, undo one step, and repeat. The ability to
 answer one question now lets you reconstruct the entire input.
 
+**[What does it mean to return borrowed memory?](../what-is-returned.md)**
+A single record of the past can [prevent a fast local shift](one-record.md)
+even when the entire memory still looks uniformly random.
+
 **[What if the machine can read again?](offline-returns.md)**
 For a single final Boolean answer, choosing any fixed schedule
 beforehand, the exact clean read count is the number of essential

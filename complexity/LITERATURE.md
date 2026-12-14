@@ -4,6 +4,33 @@
 
 The 14 December update covers reversible regular monitoring, recursive counters, observation times, moment ranks and finite-memory testing. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
+## Local transport and an untouched record
+
+The [notebook experiment](what-is-returned.md) asks how to tell
+whether one process can replace another while leaving the rest
+of the apparatus in place. The question of which counterfactual
+changes a physical implementation supports has a long history.
+See [Chalmers on implementing a computation](https://zoo.cs.yale.edu/classes/cs471/13s/13s-papers/chalmers-computation.pdf).
+
+[Gross, Nesme, Vogts and Werner](https://arxiv.org/abs/0910.3675)
+classify one-dimensional quantum information flow using an index
+and identify shifts as basic examples. Opposite shifts cancelling
+by local swaps is familiar in this setting.
+[Yin, Lucas and Stephen](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.109.052419)
+bound the time for a shift unitary on a finite ring with Hamiltonian
+interactions. [Kutin, Moulton and Smithline](https://cjtcs.cs.uchicago.edu/articles/2007/1/contents.html)
+give linear-depth nearest-neighbor circuits for arbitrary invertible
+binary linear maps on a line.
+
+The comparison to check for [ER171–174](erasure/one-record.md) is
+more specific. In a finite classical reversible circuit, only the
+data motion is prescribed. A second strip can undergo **any** change
+consistent with one external bit at the end. The lower bound tests
+agreement on uniform inputs and allows nonlinear gates. The linear
+case relates the cost to *local* column independence of the record.
+These are proof drafts. The references establish context, with
+priority for these particular statements unresolved.
+
 ## What changes the assessment
 
 | Local target | Assessment | Practical consequence |

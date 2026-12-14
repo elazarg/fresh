@@ -246,6 +246,7 @@ py 60  complexity/erasure/check_prediction_trees.py
 py 60  complexity/erasure/check_three_runs.py
 py 60  complexity/erasure/check_offline_returns.py
 py 60  complexity/erasure/check_two_orders.py
+py 60  complexity/erasure/check_one_record.py
 py 60  complexity/structural-complexity/check_scarce_preview.py
 py 60  complexity/structural-complexity/check_expectation.py
 py 60  complexity/structural-complexity/check_rate_probes.py
