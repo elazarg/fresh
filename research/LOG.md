@@ -2180,3 +2180,42 @@ it agreed with batch gates on all inputs of three small trees and
 150 longer samples. The browser opened all 487 files in the new
 bundle and rebuilding reproduced the archive byte for byte. These
 are written proof drafts with finite tests. No priority claim.
+
+## 14 December 2026 · Four costs of choosing when to act
+
+**TM36–38.** [Counter deadlines](../complexity/complexity-field-test/promise/counter-deadline.md)
+give a sharp polynomial tradeoff below cubic time for the cosine
+sign experiment. Separate slots for different counter states let
+the recursive widths add. Sharing slots at the bottom saves a
+factor of the bottom width in time. At exactly cubic time we
+obtain $O(\sqrt{\log q})$ working bits. TM32 asks whether the
+lower bound of order $\log\log q$ is attainable there.
+
+**ER88–91.** [Observation times](../complexity/erasure/observation-times.md)
+translate a temporal test into a Fourier condition on products
+of masks. Consecutive looks need only constant base size for
+fixed read counts. Selectable times need asymptotically
+$\lfloor d/2\rfloor\log_2 n$ base bits for $d$ looks. The
+converse uses a static base and support for every logical update
+in the encoding. ER91 asks about specialized predictors.
+
+**DT135–137.** [Shared verification](../complexity/structural-complexity/shared-verification.md)
+transfers probes often used in a successful certificate. Random
+sampling can complete one of many disjoint remainders. With a
+linear external menu and full limiting price at unit slope, even
+adaptive solvers need at least logarithmically many extra replies
+at every fixed positive quantile under the hard distribution.
+DT122 still allows larger sublinear searches.
+
+**IS11–13.** [Pairing instructions](../complexity/independent-set-search/pairing.md)
+gives an exact width threshold for a common proportional delay
+strictly below depth. One archived bit attains the full value of
+recall near that threshold. At depth 20,604 and width 10,353 the
+saving is exactly one test. IS3 asks whether the same archive
+suffices farther down.
+
+**Checks.** All 38 scripts in the combined dependency lists of
+IS3, IS12, DT122, TM32 and ER91 passed. The four-look example
+checks 70 schedules in each of two encodings. The browser opened
+496 bundled files. Rebuilding reproduced the archive byte for byte.
+These checks support written arguments and do not establish priority.

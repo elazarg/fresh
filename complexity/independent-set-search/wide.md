@@ -16,6 +16,10 @@ reasons. It can start a particularly long identification before the
 final instruction arrives. Or it can handle a part that never needed
 a first test. These uses compete for slots on the default path.
 
+[IS11–13](pairing.md) sharpen IS10 to an integer threshold for
+a common proportional delay below depth. They also exhibit a
+family where the last archived bit saves exactly one test.
+
 ## Setup
 
 Use the [IS6 experiment](stages.md) with $W=2^k$ final instructions,

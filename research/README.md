@@ -4,6 +4,14 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What can be scheduled?** [TM36–38](../complexity/complexity-field-test/promise/counter-deadline.md)
+price memory against a fixed polynomial deadline. [ER88–90](../complexity/erasure/observation-times.md)
+price the choice of when to observe a reversible register.
+[IS11–13](../complexity/independent-set-search/pairing.md) locate
+the first optimal instruction width and the contribution of one
+archived bit. [DT135–137](../complexity/structural-complexity/shared-verification.md)
+give a logarithmic lower bound even for adaptive verification.
+
 **What can time buy back?** [TM25–35](../complexity/complexity-field-test/promise/menu-memory.md)
 price the working states needed to combine signs from a restricted
 menu. Time can compensate for scarce states, but the
@@ -331,10 +339,13 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | TM29 | proof | TM28 | [The optimal advantage at any horizon r is of order min(q,√r)/N. Order N/q possible menus suffice and are necessary for positive advantage.](../complexity/complexity-field-test/promise/menu-entropy.md#tm29--time-menu-size-and-number-of-possible-menus) | menu_entropy |
 | TM30 | proof | TM29 | [After deleting the most probable cN/q menus the remaining probability multiplies both the time and menu upper bounds.](../complexity/complexity-field-test/promise/menu-entropy.md#tm30--removing-the-most-likely-menus) | menu_entropy |
 | TM31 | proof | TM30 | [A fixed fraction of optimal advantage costs order log(N/q) bits of menu entropy at large N/q. A matching curve includes rare menu choices.](../complexity/complexity-field-test/promise/menu-entropy.md#tm31--pricing-the-entropy-of-the-choice) | menu_entropy |
-| TM32 | ready | TM33,TM35 | [At exactly q³ blocks how many states suffice to reach order q/N advantage in the cosine bank?](../complexity/complexity-field-test/promise/menu-memory.md#tm35--fixed-memory-at-every-horizon) | - |
+| TM32 | ready | TM38 | [At exactly q³ blocks is order log log q working bits sufficient to reach order q/N advantage?](../complexity/complexity-field-test/promise/counter-deadline.md#tm38--allocate-the-deadline-from-the-bottom-up) | - |
 | TM33 | proof | TM29 | [At the shortest time scale q², attaining order q/N advantage costs order q persistent states.](../complexity/complexity-field-test/promise/menu-entropy.md#tm33--memory-at-the-turning-point) | menu_entropy |
 | TM34 | proof | TM7 | [A tree of NOR gates has a uniform bound on all nonlinear coefficients at the inverse scale of its derivative.](../complexity/complexity-field-test/promise/menu-memory.md#tm34--a-tree-for-changing-biases) | menu_memory |
 | TM35 | proof | TM34,TM31 | [At each fixed width w at least two, optimal cosine advantage is of order min(q,log(2r)^(w−2))/N. Polynomial time costs asymptotically log log q bits.](../complexity/complexity-field-test/promise/menu-memory.md#tm35--fixed-memory-at-every-horizon) | menu_memory |
+| TM36 | proof | TM33 | [A lazy counter with a slot per active state has linear gain of order m and absolute degree-j coefficient sum at most (Cm)^j.](../complexity/complexity-field-test/promise/counter-deadline.md#tm36--a-counter-with-one-active-state-per-slot) | counter_deadline |
+| TM37 | proof | TM36,TM35 | [The recursive counter retains its linear gain up to constants on changing streams when averaged over the menu.](../complexity/complexity-field-test/promise/counter-deadline.md#tm37--the-errors-stay-bounded-through-recursion) | counter_deadline |
+| TM38 | proof | TM37 | [At q^α blocks, working bits cost (3−α) log₂ q up to bounded error for 2 ≤ α < 3. At cubic time O(√log q) bits suffice. Above cubic the leading cost is log₂ log₂ q.](../complexity/complexity-field-test/promise/counter-deadline.md#tm38--allocate-the-deadline-from-the-bottom-up) | counter_deadline |
 | DT1 | proof | - | [The minimal per-answer depth vectors characterize worst-case costs of all fresh calls returning the full path, even with speculative queries.](../complexity/structural-complexity/calls.md) | calls |
 | DT2 | proof | DT1 | [For binary answers the caller needs only the worst-case count.](../complexity/structural-complexity/calls.md#dt2--why-the-third-answer-matters) | calls |
 | DT3 | proof | DT1 | [Three answers permit linear versus quadratic loops despite equal worst times and equal optimized means and exponential penalties under every prior.](../complexity/structural-complexity/masked.md) | calls |
@@ -456,7 +467,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT119 | proof | DT118 | [Sharing lookup bits on polynomial graphs preserves the linear gap with a polynomial helper and polynomial private storage throughout.](../complexity/structural-complexity/compact-rows.md#dt119--a-polynomial-helper-with-exponentially-many-possible-lookups) | compact_rows |
 | DT120 | proof | DT119 | [Even adaptive use of a sublibrary of independent plans needs exponentially many address bits to match all standalone search optima.](../complexity/structural-complexity/compact-rows.md#dt120--why-pruning-the-plans-cannot-finish-the-job) | compact_rows |
 | DT121 | proof | DT119 | [With polynomial address length, the linear gap survives exact agreement on standalone optima witnessed by programs within a prescribed polynomial clock.](../complexity/structural-complexity/compact-rows.md#dt121--which-standalone-programs-require-that-library) | - |
-| DT122 | ready | DT134 | [Can a linear external menu attain full limiting advantage at unit slope through shared verification probes or informative failures?](../complexity/structural-complexity/posterior-lists.md#dt134--what-a-hard-search-would-have-to-reveal) | - |
+| DT122 | ready | DT137 | [Can a linear external menu attain full limiting advantage at unit slope using logarithmic or heavier sublinear verification?](../complexity/structural-complexity/shared-verification.md#dt137--adaptive-access-needs-logarithmically-many-extra-replies) | - |
 | DT123 | proof | DT115,DT31 | [Full limiting advantage at unit slope and linear menu forces sublinear entropy of the certificate on any near-hard distribution.](../complexity/structural-complexity/sparse-certificates.md#dt123--counting-partial-assignments-including-their-addresses) | sparse_certificates |
 | DT124 | proof | DT123 | [For uniform signs, prediction within k/8 plus sublinear errors needs k minus sublinear certificate entropy even with sublinear verification work.](../complexity/structural-complexity/sparse-certificates.md#dt124--why-recovering-the-prediction-costs-a-whole-bit-per-sign) | sparse_certificates |
 | DT125 | proof | DT124,DT116 | [For these prediction tasks k/log₂(m/k) expected external reads are sharp to leading constant when the logarithm diverges and is sublinear in k.](../complexity/structural-complexity/sparse-certificates.md#dt125--matching-the-count-with-one-test-per-block) | sparse_certificates |
@@ -469,6 +480,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT132 | proof | DT130 | [A posterior-weighted search transfers cheap noisy lists to a partial exact observation under arbitrary joint priors.](../complexity/structural-complexity/posterior-lists.md#dt132--transferring-a-list-by-a-posterior-calculation) | posterior_lists |
 | DT133 | proof | DT132,DT31 | [Retaining the first mask during fallback saves 9/32 times k per unit of early success probability, up to lower-order and verification costs.](../complexity/structural-complexity/posterior-lists.md#dt133--pay-for-a-preview-only-once) | posterior_lists |
 | DT134 | proof | DT133,DT123,DT131 | [Full limiting price at unit slope rules out even occasional success of sublinear-cost noisy lists when total checking cost is linear.](../complexity/structural-complexity/posterior-lists.md#dt134--what-a-hard-search-would-have-to-reveal) | posterior_lists |
+| DT135 | proof | DT132 | [A partial preview recovers all frequently requested probes in a small hidden set with polynomial overhead.](../complexity/structural-complexity/shared-verification.md#dt135--transferring-the-probes-that-matter-often) | shared_verification |
+| DT136 | proof | DT135,DT134 | [Arbitrarily many certificates may share physical probes. Full replacement price still forbids cheap noisy searches for sufficiently narrow certificates.](../complexity/structural-complexity/shared-verification.md#dt136--many-candidate-checks-using-the-same-physical-probes) | shared_verification |
+| DT137 | proof | DT136 | [With a linear menu and full limiting price, even adaptive source verification needs order log k or more additional replies at every fixed positive quantile.](../complexity/structural-complexity/shared-verification.md#dt137--adaptive-access-needs-logarithmically-many-extra-replies) | shared_verification |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -581,9 +595,13 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER85 | proof | ER84,ER65 | [Alternating two parity masks sustains near-optimal global prediction with logarithmic extra width under the comparison test.](../complexity/erasure/two-times.md#er85--sustained-prediction-just-above-the-threshold) | two_times |
 | ER86 | ready | ER80 | [How many unseen bits suffice to change the snapshot prediction exponent?](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | - |
 | ER87 | ready | ER79,ER83 | [With three missing bits, can arbitrary reversible updates earn superlinear total bias in the physical width?](../complexity/erasure/integer-vectors.md#er80--when-the-number-of-hidden-bits-grows) | - |
+| ER88 | proof | ER85 | [Fourier support of products of masks controls a transcript of multiple observations in a universal reversible encoding.](../complexity/erasure/observation-times.md#er88--a-mask-criterion-for-a-sequence-of-observations) | observation_times |
+| ER89 | proof | ER88 | [For consecutive looks periodic parity masks attain the orthogonal array bound under divisibility.](../complexity/erasure/observation-times.md#er89--consecutive-looks-and-the-cost-of-a-period) | observation_times |
+| ER90 | proof | ER89 | [Letting the observer choose d times costs floor(d/2) log₂ n base bits to leading order in the same encoding for fixed read counts.](../complexity/erasure/observation-times.md#er90--the-cost-of-waiting-between-observations) | observation_times |
+| ER91 | ready | ER90 | [Does waiting between observations still cost logarithmic extra space for a reversible machine specialized to prediction?](../complexity/erasure/observation-times.md#er90--the-cost-of-waiting-between-observations) | - |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
-| IS3 | ready | IS10 | [How much can an archive save when the prefix tree is too narrow to give each large part its own leaf?](../complexity/independent-set-search/wide.md#is9--eliminating-the-archive-under-staged-arrivals) | - |
+| IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |
 | IS4 | proof | IS2 | [One delayed feedback bit has an exact price. Splitting a part can beat every whole-part first batch.](../complexity/independent-set-search/delay.md) | delayed |
 | IS5 | proof | IS4 | [Without an archive a delay of about 29 percent of adaptive depth costs only bounded extra work.](../complexity/independent-set-search/delay.md#how-long-is-waiting-almost-free) | delayed |
 | IS6 | proof | IS5,IS1 | [For a fixed number of feedback bits and linear total delay, prefix capacities determine the cost within bounded error.](../complexity/independent-set-search/stages.md) | stages |
@@ -591,6 +609,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | IS8 | proof | IS7 | [With at least d+1 instructions and one common delay an integer minimum gives the optimum for every archive size.](../complexity/independent-set-search/wide.md#is8--an-exact-formula-when-the-instruction-arrives-all-at-once) | wide |
 | IS9 | proof | IS8 | [Enough descendant leaves under each early prefix eliminate all benefit from recall even for staged arrivals.](../complexity/independent-set-search/wide.md#is9--eliminating-the-archive-under-staged-arrivals) | wide |
 | IS10 | proof | IS9 | [A square-root correction prices early bits. At a single delay ℓ proportional to d and smaller than d, optimal cost needs d/2 + √(ℓ/2) instructions up to order d^(1/4).](../complexity/independent-set-search/wide.md#is10--the-first-correction-when-width-grows) | wide |
+| IS11 | proof | IS10 | [The least number of instructions attaining optimal cost has an exact integer formula for a common linear delay below depth.](../complexity/independent-set-search/pairing.md) | pairing |
+| IS12 | proof | IS11 | [One archived bit saves exactly one test on an infinite family, including depth 20,604.](../complexity/independent-set-search/pairing.md#is12--an-infinite-family-that-needs-the-archive-bit) | pairing |
+| IS13 | proof | IS11 | [Across a square-root window about half depth the cost is determined up to a bounded number of tests uniformly in archive size.](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | pairing |
 
 ## How to work here
 

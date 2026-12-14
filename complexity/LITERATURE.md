@@ -1,8 +1,8 @@
 # How the complexity results compare with the literature
 
-**Checked 13 December 2026** · [Map](README.md) · [Results by dependency](RESULTS.md) · [Earlier review](REVIEW.md)
+**Checked 14 December 2026** · [Map](README.md) · [Results by dependency](RESULTS.md) · [Earlier review](REVIEW.md)
 
-This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
+The 14 December update checks the counter and observation-time references. This is a targeted comparison of theorem statements and models. The recent work below includes preprints. Dates on arXiv items refer to initial submission unless marked otherwise. A matching theorem can settle a local question. A similar exponent, a matching title or a finite replay alone cannot establish priority.
 
 ## What changes the assessment
 
@@ -53,6 +53,13 @@ for the chi-squared characterization and [Makur and Zheng](https://arxiv.org/abs
 for the operator convex version. The application needs a priced
 random list, control of overlapping valid answers, and a fallback
 that reuses the observations.
+
+[DT135–137](structural-complexity/shared-verification.md) prove
+the required reverse hypercontractive estimate on a full-support
+binary pair directly and tensorize it. This transfers frequently
+used individual probes. Packing disjoint remainders then handles
+overlapping certificates. The adaptive lower bound pays for
+unrolling the tree, which limits its reach to logarithmic depth.
 
 ### Rereads and conditional placement
 
@@ -226,6 +233,15 @@ alternating tree strategy from TM7. The additional step controls
 nonlinear terms when conditioning on a menu can reverse the sign
 of the individual biases.
 
+[TM36–38](complexity-field-test/promise/counter-deadline.md)
+adapt the recursive bias amplifier of
+[Braverman, Garg and Zamir, sections II and V](https://ieee-focs.org/FOCS-2021-Papers/pdfs/FOCS2021-5stbVHiOp5jRHWlSl41FkR/205500b068/205500b068.pdf#page=4).
+Their separation of active and dormant states makes widths add.
+Here a coupling for a lazy walk controls the absolute coefficients
+when successive sign biases can change direction. Sharing input
+slots at the bottom prices a fixed polynomial deadline and gives
+a subpolynomial state count at exactly cubic time.
+
 Two recent examples clarify why the legal future belongs in the model.
 
 * [He and Yu, 7 Dec 2026](https://arxiv.org/abs/2612.10650) study histories with equal current softmax output but different partition mass. A bounded common suffix can expose that difference. Compare [return budgets](complexity-return-budgets/return-budgets.tex), where the suffix can only repair some balances. The attention result uses approximation and a specified dictionary.
@@ -258,6 +274,14 @@ correlated with previous observations, requiring only that its
 joint law with them be the same for both inputs. The proof
 uses the signed difference of the two responses. ER85 constructs
 a sequence of reversible updates. Priority is unverified.
+
+[ER88–90](erasure/observation-times.md) translate observation
+times in a reversible encoding into degree conditions for products
+of masks. The static bounds use the [Bierbrauer–Friedman array
+bound](https://digitalcommons.mtu.edu/michigantech-p/3719/),
+orthogonality and the [binary BCH construction](https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec5.pdf#page=5).
+The necessity argument tests every logical update supported by
+the encoding. It does not lower-bound specialized predictors.
 
 [ER69–73](erasure/return-error.md) use the clipped probability
 bounds of [ER52](erasure/threshold.md) twice. In reverse time a
@@ -328,6 +352,10 @@ with decoder storage under the same graph restriction and arrival
 schedule. The width threshold prices enough instructions to achieve
 the unlimited-width optimum. It need not be the threshold where
 an archive first ceases to help.
+[IS11–13](independent-set-search/pairing.md) refine the threshold
+for a common delay using a weight bound for packing the private
+batches. The lower bound permits arbitrary splits in the first
+tests. Matching it needs only two archive labels near the threshold.
 
 [Hintze, Krieg, Scheftelowitsch and Zhu, COLT 2025](https://proceedings.mlr.press/v291/hintze25a.html) give exact linear-regime noisy group-testing thresholds. Their [Theorems 1 and 3](https://arxiv.org/pdf/2411.03839#page=5) imply lower bounds for the all-subsets experiment by choosing a suitable fixed density. [The local deduction](equilibrium-storage/README.md#what-the-group-testing-thresholds-already-imply) spells out the quantifiers and also gives the nonadaptive comparison. Key local issues are [ES1](equilibrium-storage/README.md#es1--a-public-choice-removes-every-unwanted-law), which constrains every allowed game context, and [ES4](equilibrium-storage/README.md#es4--charging-for-repeated-uses), which bounds the number of sensitive deletions. [ES5–9](equilibrium-storage/addresses.md) measure storage before a query arrives, a different experiment.
 

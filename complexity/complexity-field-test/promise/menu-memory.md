@@ -136,8 +136,8 @@ $(1+o(1))\log_2\log_2 q$ bits. At the shortest time scale
 $r=\Theta(q^2)$, [TM33](menu-entropy.md#tm33--memory-at-the-turning-point)
 requires $\log_2 q+O(1)$ bits.
 
-**TM32 remains open between these regimes.** For instance, for
-$r=q^3$ what width suffices? The polynomial-time construction
-above does not control the degree that tightly.
+[TM36–38](counter-deadline.md) use serialized counters to price
+polynomial deadlines on both sides of cubic time. TM32 remains open
+at the cubic deadline itself.
 
 [Checks](check_menu_memory.py) · [Resource comparison](../../RESOURCES.md)

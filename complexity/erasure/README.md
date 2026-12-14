@@ -26,6 +26,8 @@ each fixed number of hidden bits. [ER81–83](exchangeable.md)
 study the additional cost of being able to swap any two hidden
 directions. [ER84–85](two-times.md) add one comparison across
 time. [Choose the observed bits](two-times.html).
+[ER88–90](observation-times.md) let the observer choose when
+to look. [Try four observations](observation-times.html).
 
 What if the answer can sometimes be wrong? At 10% error per request,
 the optimal leading cost drops to **0.531 bits per input bit**.

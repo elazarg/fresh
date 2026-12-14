@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four looks at a reversible register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183532;background:#f6f8f3;font:16px/1.46 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:clamp(12px,4vw,30px)}
+h1{font:500 clamp(28px,5vw,43px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:6px 0}
+small{font-size:12px;font-weight:bold;letter-spacing:.13em;color:#096954}
+p{margin:12px 0}button{background:white;color:#173a35;cursor:pointer;font:inherit;border:1px solid #8eb4a9;border-radius:6px;padding:7px 11px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#grid{display:grid;gap:4px;margin:10px 0}
+#grid button,#sum{display:grid;grid-template-columns:4em repeat(11,1fr);gap:4px;align-items:center;padding:5px 7px;width:100%;font-size:15px}
+#grid button{text-align:left;border-color:#c7d5ce}
+#grid button[aria-pressed=true]{color:white;background:#11594f;border-color:#11594f}
+i{height:17px;border-radius:3px;background:#6a968832}
+i.on{background:#91b5ad}
+[aria-pressed=true] i.on,#sum i.on{background:#73dbbd}
+i.extra.on{background:#c88829}
+[aria-pressed=true] i.extra.on,#sum i.extra.on{background:#ffd374}
+#sum{background:#233c43;color:white;border-radius:5px}
+section{background:#deeee7;border-left:5px solid #0d735e;padding:12px 16px;margin:14px 0}
+section.leak{background:#ffead3;border-color:#ae5517}
+strong{display:block;font-size:20px}
+input{accent-color:#075e50;width:19px;height:19px;vertical-align:middle}
+footer{font-size:14px;color:#415a51}
+</style>
+<main>
+<small>ER90 · OBSERVATION TIMES</small>
+<h1>Four looks at a reversible register</h1>
+<p>Each row hides a logical bit by adding the highlighted random bits modulo two. The same random bits last all eight ticks. Select up to four rows and see which masks cancel.</p>
+<nav><button id="run">Four consecutive</button><button id="wait">Wait one tick</button><button id="reset">Clear</button></nav>
+<label><input type="checkbox" id="extra"> Add three more random bits (gold)</label>
+<div id="grid"></div><div id="sum"></div>
+<section aria-live="polite"><strong id="status"></strong><span id="detail"></span></section>
+<footer id="count"></footer>
+<p>Try “Wait one tick”. The fourth observation moves from tick 4 to tick 5. Each pair still looks independent. Across all four observations every random bit occurs an even number of times, so their XOR gives away the logical parity. Turn on the three extra bits to protect every choice of four times.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), names=[0,1,2,4,3,6,5,7];
+const pop=v=>v.toString(2).split('1').length-1;
+function mul(x,y){
+ let a=0;
+ for(;y;y>>=1){if(y&1)a^=x;x=(x<<1)^((x&4)?11:0)}
+ return a
+}
+function mask(v,extra){
+ let m=0;
+ for(let j=0;j<8;j++)if(pop(v&j)%2===0)m|=1<<j;
+ return m|(extra?mul(mul(v,v),v)<<8:0)
+}
+const cells=(v,extra)=>Array.from({length:extra?11:8},(_,i)=>'<i class="'+(v>>i&1?'on':'')+(i>=8?' extra':'')+'"></i>').join('');
+let chosen=15;
+function show(){
+ const extra=el('extra').checked, rows=names.map(v=>mask(v,extra));
+ const parity=s=>rows.reduce((p,m,i)=>p^((s>>i&1)?m:0),0);
+ const bad=Array.from({length:255},(_,i)=>i+1).filter(s=>pop(s)<=4&&!parity(s));
+ el('grid').replaceChildren();
+ rows.forEach((m,i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='<b>Tick '+(i+1)+'</b>'+cells(m,extra);
+  button.setAttribute('aria-pressed',Boolean(chosen>>i&1));
+  button.setAttribute('aria-label','Tick '+(i+1)+', mask bits '+Array.from({length:11},(_,j)=>j+1).filter(j=>m>>(j-1)&1).join(', '));
+  button.onclick=()=>{if(pop(chosen)===4&&!(chosen>>i&1))chosen&=chosen-1;chosen^=1<<i;show();el('grid').children[i].focus()};
+  el('grid').append(button)
+ });
+ el('sum').innerHTML='<b>XOR</b>'+cells(parity(chosen),extra);
+ const leak=chosen!==0&&!parity(chosen);
+ el('status').parentNode.classList.toggle('leak',leak);
+ el('status').textContent=!chosen?'Select a tick':leak?'Logical parity exposed':'All selected bits look independent';
+ el('detail').textContent=pop(chosen)+' of 4 looks used. '+(chosen?pop(parity(chosen))+' random bits remain in the XOR.':'');
+ el('count').textContent='Across all 70 choices of four times, '+bad.length+' expose parity. '+bad.filter(s=>[15,30,60,120,240].includes(s)).length+' of the 5 consecutive choices do. Selecting a fifth tick replaces the earliest selection.';
+}
+el('run').onclick=()=>{chosen=15;show()};
+el('wait').onclick=()=>{chosen=23;show()};
+el('reset').onclick=()=>{chosen=0;show()};
+el('extra').onchange=show;show();
+</script></html>

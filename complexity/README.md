@@ -3,7 +3,7 @@
 [Resources and composition](RESOURCES.md) · [Research priorities](FRONTIERS.md) · [Results and dependencies](RESULTS.md) · [Literature and priority](LITERATURE.md) · [Detailed reading guide](READING.md) · [Earlier review](REVIEW.md) · [Research queue](../research/README.md)
 
 [Download the offline explorer](https://raw.githubusercontent.com/elazarg/fresh/main/complexity/explorer.zip).
-Unzip it and open `complexity.html` in a browser. All five interactive
+Unzip it and open `complexity.html` in a browser. All six interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
@@ -15,10 +15,21 @@ For a short introduction read [one bit at every cut](complexity-field-test/promi
 a run can choose among $q$ measurements and gets one noisy sign
 per block. At $q^2$ blocks the best advantage has already reached
 order $q/N$, but obtaining it costs about $\log_2 q$ bits of
-working memory. With more polynomial time the cost falls to
+working memory. For [a deadline of $q^\alpha$ blocks](complexity-field-test/promise/counter-deadline.md)
+with $2\le\alpha<3$, the leading cost falls to $(3-\alpha)\log_2 q$
+bits. Above cubic time at any fixed larger exponent it falls to
 about $\log_2\log_2 q$ bits. [With three states](complexity-field-test/promise/menu-memory.md)
 it takes exponentially many blocks in $q$. The menu and clock
 remain readable throughout.
+
+**What changes if the observer can wait?** In a [reversible
+encoding](erasure/observation-times.md), a fixed number of
+consecutive looks can be hidden with constant extra storage.
+Selectable times need logarithmic storage in the same encoding.
+[Move the fourth observation one tick](erasure/observation-times.html)
+and watch a hidden parity appear. In a separate
+[feedback experiment](independent-set-search/pairing.md) one bit
+kept only for the decoder saves exactly one test on an infinite family.
 
 **Can noisy evidence locate a certificate better than perfect samples?**
 [The search experiment](structural-complexity/noisy-shortlists.md)
@@ -26,6 +37,9 @@ separates getting no help from getting a few perfect signs.
 [A posterior calculation](structural-complexity/posterior-lists.md)
 shows how to reuse the signs if the search fails. It rules out
 a class of proposed examples even for correlated inputs.
+Even [shared probes and adaptive feedback](structural-complexity/shared-verification.md)
+require at least logarithmically many extra replies to realize
+the full limiting price with a linear menu.
 
 **Can more repetitions replace more kinds of measurements?**
 In [a bank of random sign probes](complexity-field-test/promise/linear-bank.md)

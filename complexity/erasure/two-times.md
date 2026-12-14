@@ -160,3 +160,5 @@ This uses an unbounded-cost reversible update, a global reader
 and a single comparison. Repeated observations along one run
 are a different constraint. In particular a third snapshot
 could compare two uses of the same mask.
+[ER88–90](observation-times.md) extend the construction to
+longer schedules and price the freedom to wait between reads.

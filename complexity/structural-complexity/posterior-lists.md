@@ -202,4 +202,8 @@ checks can use the same probes. A failed check may also guide the
 next query, so listing every possibility can cost far more than
 one adaptive run. These are still possible routes to [DT122](../FRONTIERS.md).
 
+[DT135–137](shared-verification.md) handle arbitrary sharing
+between narrow certificates and give an unconditional logarithmic
+bound on extra replies under the same price hypothesis and a linear menu.
+
 [Finite checks](check_posterior_lists.py) · [Resource comparison](../RESOURCES.md)
