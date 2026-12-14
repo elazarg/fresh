@@ -8,6 +8,33 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## When can two computations share one resource?
+
+Start with two tasks that individually have the same cost, then
+ask what the two implementations must agree on. The comparison
+requires a fixed second budget.
+
+| Resource | Other budget | What happens together |
+|---|---|---|
+| Bits left after a reversible answer | $n$ input reads | [ER166](erasure/two-orders.md) takes two relabelings of one Boolean task. Each separately needs one bit. One pair shares it. Another needs $\Omega(n)$ bits even to report their XOR. |
+| Same resource on disjoint inputs | One layer per input bit in total | [ER170](erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) gives an exact additive cost of one bit per three-bit block with fully adaptive joint computation. |
+| Subtractions with all intermediate values in $[0,1]$ | $o(N\log N)$ gates on a single $N$-entry table | [RU24–25](galactic-hints/two-tables.md) give leading costs $N$ or $2N$ when both labelings request different parity halves. The fast upper bounds assume the recent Walsh speedup. |
+
+**Reading together.** Two registers can track a running parity
+and a sum of selected pair products in a suitable order. Even a
+program choosing its own next address can fail to reconcile two
+such orders. [ER168](erasure/two-orders.md#er168--a-cut-argument-when-the-addresses-themselves-are-adaptive)
+controls how many sets of previously read inputs one state can hide.
+The linear lower bound allows randomness, uniform inputs, and even
+a small constant fraction of extra reads. Two full passes suffice.
+
+**Averaging together.** In the inexpensive case, the same cells of
+a partition can be named in either labeling and averaged differently.
+In the expensive case, small correlations between all the parity
+tests limit how much the same intermediate value can contribute to
+both lists. Granting permission for one negative value changes both
+counts to a single subtraction by [RU20](galactic-hints/negative-gates.md).
+
 ## Which player gets to see the randomness?
 
 Fix a resource budget and a finite win–lose game. Let $v$ be

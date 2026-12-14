@@ -7,6 +7,12 @@ Unzip it and open `complexity.html` in a browser. All seven interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[When can two computations share one resource?](GENERAL.md#when-can-two-computations-share-one-resource)**
+Two reversible computations that each leave one bit behind can
+[need linear space together](erasure/two-orders.md), even for the
+XOR of their answers. Two lists of averages with no common requested
+half can [share almost every subtraction or require two full budgets](galactic-hints/two-tables.md).
+
 **[What kind of quantifier is expectation?](structural-complexity/expectation.md)**
 Let nature learn something about the sampled algorithm before
 choosing the input. For parity with one query missing, one bit of

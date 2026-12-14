@@ -2519,3 +2519,26 @@ count and explains the affine subspaces seen near equality.
 and repeat with `RU22`. The finite checks cover sparse switches,
 boundary estimates, one-subtraction simulation, support prices
 and mask grouping. The proofs have not had independent review.
+
+## 14 December 2026 · What can two computations share?
+
+**ER166–170.** [Two orders](../complexity/erasure/two-orders.md)
+give a one-bit task whose relabelings can either share a garbage
+bit or need linear space for their XOR. The lower bound allows
+adaptive addresses, uniform error, and a small fraction of extra
+reads. It uses a counting proof for the orders. An independent
+family has an exact additive cost under adaptive interleaving.
+
+**RU24–26.** [Two tables](../complexity/galactic-hints/two-tables.md)
+show that sharing intermediate averages can eliminate almost a
+full subtraction budget even when the two sets of requested
+halves are disjoint. A small-correlation condition forbids this
+saving for field cubing. Fast upper bounds assume the Fourier
+preprint as in RU22.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check ER166`
+and repeat with `RU24`. The first script includes ER170. It
+enumerates the cuts of a 14-variable example and tests backward
+decoding. The second checks shared partitions on 512 points and
+all affine intersections for cubing on 32 points. The general
+proofs await independent review.

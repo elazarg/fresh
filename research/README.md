@@ -4,6 +4,11 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**Can two computations share one unit?** [ER166–170](../complexity/erasure/two-orders.md)
+compare shared, additive and linear costs for leftover memory.
+[RU24–26](../complexity/galactic-hints/two-tables.md) separate
+two pairs of labelings with no shared requested halves.
+
 **What happens near a resource limit?** [DT158–160](../complexity/structural-complexity/rare-changes.md)
 locate the exponential scale in the probe problem. [RU20–22](../complexity/galactic-hints/negative-gates.md)
 separate the number of signed operations from the range of the
@@ -594,6 +599,9 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | RU21 | proof | RU17 | [With all intermediate values nonnegative, asymptotically faster parity-conditioned averages require at least one subtraction per input up to lower order.](../complexity/galactic-hints/negative-gates.md#ru21--an-entropy-bound-when-every-value-is-nonnegative) | negative_gates |
 | RU22 | proof | RU20,RU21 | [Grouping masks nearly attains the subtraction bound given fast Walsh circuits. Most optimal signed gates must produce near-uniform distributions on affine subspaces.](../complexity/galactic-hints/negative-gates.md#ru22--approaching-one-subtraction-per-input) | negative_gates |
 | RU23 | ready | RU22 | [Can linearly many subtractions of bounded strength suffice for faster computation with all values genuine averages?](../complexity/galactic-hints/negative-gates.md#ru23--can-the-subtractions-have-bounded-strength) | - |
+| RU24 | proof | RU22,RU25 | [Two parity tables without any common requested half can share almost all subtractions using common intermediate averages.](../complexity/galactic-hints/two-tables.md#ru24--disjoint-requests-that-share-almost-everything) | two_tables |
+| RU25 | proof | RU21 | [Small cross-correlations force twice the single subtraction budget, with field cubing as an explicit example.](../complexity/galactic-hints/two-tables.md#ru25--when-the-second-labeling-costs-a-full-second-budget) | two_tables |
+| RU26 | ready | RU24,RU25 | [Which common partitions determine the subtraction cost of a pair of labelings?](../complexity/galactic-hints/two-tables.md#ru26--what-predicts-the-amount-shared) | - |
 | ER1 | proof | - | [Counting copies of residuals gives all minimum state counts under local erasure caps.](../complexity/erasure/README.md#counting-copies) | erasure |
 | ER2 | proof | ER1 | [Reversible width is the exponential of the largest sum of terminal and predecessor entropies.](../complexity/erasure/README.md#an-entropy-formula) | erasure |
 | ER3 | proof | ER1 | [Interval inequalities characterize all memory and erasure rates for joint copies.](../complexity/erasure/README.md#the-schedule-theorem) | erasure |
@@ -759,6 +767,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER163 | proof | ER162 | [Twice the certificate size minus sensitivity bounds clean adaptive reads from below and settles the leading factor for pair parity.](../complexity/erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | offline_returns |
 | ER164 | proof | ER163 | [Even vanishing error just on weights zero through two forces asymptotically twice as many adaptive clean layers as variables.](../complexity/erasure/offline-returns.md#er164--a-local-test-with-errors) | offline_returns |
 | ER165 | ready | ER161,ER164 | [Does constant error permit a fractional saving in clean adaptive reads for pair parity?](../complexity/erasure/offline-returns.md#er165--can-constant-error-save-a-fraction-of-the-reads) | - |
+| ER166 | proof | ER163,ER167,ER168 | [Two one-bit reversible tasks on shared data can share the bit or require linear leftover space together, even for their XOR.](../complexity/erasure/two-orders.md#er166--the-price-of-one-common-run) | two_orders |
+| ER167 | proof | - | [Two alternately ordered triangular matrices can retain linear rank across every balanced cut after XOR.](../complexity/erasure/two-orders.md#er167--two-triangular-matrices-that-stay-hard-across-all-cuts) | two_orders |
+| ER168 | proof | ER161,ER162 | [High rank on balanced cuts and small bias on large faces force linear space with adaptive addresses and a small linear reread allowance.](../complexity/erasure/two-orders.md#er168--a-cut-argument-when-the-addresses-themselves-are-adaptive) | two_orders |
+| ER169 | ready | ER166 | [How close to two full passes does the XOR need with sublinear space?](../complexity/erasure/two-orders.md#er169--how-close-to-two-visits-are-necessary) | - |
+| ER170 | proof | ER162 | [On disjoint three-bit tasks returning the odd triple or an even symbol, one garbage bit per block is necessary even with adaptive interleaving.](../complexity/erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) | two_orders |
 | IS1 | proof | - | [With fixed feedback alphabet the two-batch price of decoder memory is determined to within a constant for every archive size.](../complexity/independent-set-search/feedback.md) | feedback |
 | IS2 | proof | IS1 | [One feedback bit admits an exact formula and whole-part first tests on the hardest graph.](../complexity/independent-set-search/one-bit.md) | feedback |
 | IS3 | ready | IS13 | [Does one archived bit still suffice when the instruction width falls below the optimum threshold by order square root of depth?](../complexity/independent-set-search/pairing.md#is13--crossing-half-the-depth) | - |

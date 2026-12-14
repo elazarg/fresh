@@ -10,8 +10,8 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 |---|---:|---|---|
 | [DT · Device replacement](#dt) | 161 | 1 exact, 147 proof, 13 ready | [Compare](LITERATURE.md#composition) |
 | [TM · Streaming schedules](#tm) | 60 | 55 proof, 5 ready | [Compare](LITERATURE.md#streams-and-promises) |
-| [RU · Update costs](#ru) | 23 | 18 proof, 5 ready | [Compare](LITERATURE.md#counting-and-representation) |
-| [ER · Reversible memory](#er) | 165 | 143 proof, 21 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
+| [RU · Update costs](#ru) | 26 | 20 proof, 6 ready | [Compare](LITERATURE.md#counting-and-representation) |
+| [ER · Reversible memory](#er) | 170 | 147 proof, 22 ready, 1 refuted | [Compare](LITERATURE.md#reversibility-and-noise) |
 | [ES · Equilibrium experiments](#es) | 9 | 7 proof, 2 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 | [IS · Feedback and recall](#is) | 13 | 1 exact, 11 proof, 1 ready | [Compare](LITERATURE.md#group-testing-and-feedback) |
 
@@ -19,8 +19,8 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 
 - **Device replacement** [DT11](#dt11) [DT28](#dt28) [DT34](#dt34) [DT35](#dt35) [DT36](#dt36) [DT41](#dt41) [DT60](#dt60) [DT63](#dt63) [DT81](#dt81) [DT107](#dt107) [DT114](#dt114) [DT122](#dt122) [DT161](#dt161)
 - **Streaming schedules** [TM9](#tm9) [TM16](#tm16) [TM32](#tm32) [TM51](#tm51) [TM57](#tm57)
-- **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19) [RU23](#ru23)
-- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165)
+- **Update costs** [RU10](#ru10) [RU15](#ru15) [RU16](#ru16) [RU19](#ru19) [RU23](#ru23) [RU26](#ru26)
+- **Reversible memory** [ER7](#er7) [ER12](#er12) [ER14](#er14) [ER21](#er21) [ER23](#er23) [ER28](#er28) [ER29](#er29) [ER44](#er44) [ER48](#er48) [ER50](#er50) [ER58](#er58) [ER62](#er62) [ER68](#er68) [ER86](#er86) [ER87](#er87) [ER95](#er95) [ER107](#er107) [ER134](#er134) [ER146](#er146) [ER157](#er157) [ER165](#er165) [ER169](#er169)
 - **Equilibrium experiments** [ES7](#es7) [ES8](#es8)
 - **Feedback and recall** [IS3](#is3)
 
@@ -285,9 +285,12 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="ru18"></a>RU18 | proof | [A rescaled volume bound forces large canceling path contributions for almost every mask in any asymptotically faster circuit for conditional averages.](galactic-hints/expectations.md#ru18--where-cancellation-must-occur) | — | [RU17](#ru17) [RU20](#ru20) | [script](galactic-hints/tests/check_expectations.py) |
 | <a name="ru19"></a>RU19 | ready | [Can a speedup keep the mean sum of absolute path products bounded?](galactic-hints/expectations.md#ru19--how-widespread-must-cancellation-be) | [RU17](#ru17) | — | — |
 | <a name="ru20"></a>RU20 | proof | [One negative intermediate value and one subtraction suffice to simulate any linear circuit with nonnegative outputs at linear overhead.](galactic-hints/negative-gates.md#ru20--one-negative-value-can-serve-all-outputs) | [RU18](#ru18) | [RU22](#ru22) | [script](galactic-hints/tests/check_negative_gates.py) |
-| <a name="ru21"></a>RU21 | proof | [With all intermediate values nonnegative, asymptotically faster parity-conditioned averages require at least one subtraction per input up to lower order.](galactic-hints/negative-gates.md#ru21--an-entropy-bound-when-every-value-is-nonnegative) | [RU17](#ru17) | [RU22](#ru22) | [script](galactic-hints/tests/check_negative_gates.py) |
-| <a name="ru22"></a>RU22 | proof | [Grouping masks nearly attains the subtraction bound given fast Walsh circuits. Most optimal signed gates must produce near-uniform distributions on affine subspaces.](galactic-hints/negative-gates.md#ru22--approaching-one-subtraction-per-input) | [RU20](#ru20) [RU21](#ru21) | [RU23](#ru23) | [script](galactic-hints/tests/check_negative_gates.py) |
+| <a name="ru21"></a>RU21 | proof | [With all intermediate values nonnegative, asymptotically faster parity-conditioned averages require at least one subtraction per input up to lower order.](galactic-hints/negative-gates.md#ru21--an-entropy-bound-when-every-value-is-nonnegative) | [RU17](#ru17) | [RU22](#ru22) [RU25](#ru25) | [script](galactic-hints/tests/check_negative_gates.py) |
+| <a name="ru22"></a>RU22 | proof | [Grouping masks nearly attains the subtraction bound given fast Walsh circuits. Most optimal signed gates must produce near-uniform distributions on affine subspaces.](galactic-hints/negative-gates.md#ru22--approaching-one-subtraction-per-input) | [RU20](#ru20) [RU21](#ru21) | [RU23](#ru23) [RU24](#ru24) | [script](galactic-hints/tests/check_negative_gates.py) |
 | <a name="ru23"></a>RU23 | ready | [Can linearly many subtractions of bounded strength suffice for faster computation with all values genuine averages?](galactic-hints/negative-gates.md#ru23--can-the-subtractions-have-bounded-strength) | [RU22](#ru22) | — | — |
+| <a name="ru24"></a>RU24 | proof | [Two parity tables without any common requested half can share almost all subtractions using common intermediate averages.](galactic-hints/two-tables.md#ru24--disjoint-requests-that-share-almost-everything) | [RU22](#ru22) [RU25](#ru25) | [RU26](#ru26) | [script](galactic-hints/tests/check_two_tables.py) |
+| <a name="ru25"></a>RU25 | proof | [Small cross-correlations force twice the single subtraction budget, with field cubing as an explicit example.](galactic-hints/two-tables.md#ru25--when-the-second-labeling-costs-a-full-second-budget) | [RU21](#ru21) | [RU24](#ru24) [RU26](#ru26) | [script](galactic-hints/tests/check_two_tables.py) |
+| <a name="ru26"></a>RU26 | ready | [Which common partitions determine the subtraction cost of a pair of labelings?](galactic-hints/two-tables.md#ru26--what-predicts-the-amount-shared) | [RU24](#ru24) [RU25](#ru25) | — | — |
 
 ## ER
 
@@ -455,11 +458,16 @@ A **proof** is a written argument, **exact** a finite computation, and **ready**
 | <a name="er158"></a>ER158 | proof | [A clean reversible read schedule works exactly when interacting variables have overlapping read intervals.](erasure/offline-returns.md#er158--when-the-same-return-must-work-for-two-paths) | — | [ER159](#er159) [ER161](#er161) | [script](erasure/check_offline_returns.py) |
 | <a name="er159"></a>ER159 | proof | [The exact clean oblivious read cost is the number of essential inputs plus the vertex cover number of the interaction graph.](erasure/offline-returns.md#er159--the-exact-read-cost-is-a-vertex-cover) | [ER158](#er158) | [ER160](#er160) [ER162](#er162) | [script](erasure/check_offline_returns.py) |
 | <a name="er160"></a>ER160 | proof | [One-pass terminal multiplicities determine the read versus garbage tradeoff. No third read is needed.](erasure/offline-returns.md#er160--allowing-garbage-reduces-exactly-to-one-pass-problems) | [ER1](#er1) [ER159](#er159) | — | [script](erasure/check_offline_returns.py) |
-| <a name="er161"></a>ER161 | proof | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | [ER158](#er158) [TM47](#tm47) | [ER165](#er165) | [script](erasure/check_offline_returns.py) |
-| <a name="er162"></a>ER162 | proof | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | [ER159](#er159) | [ER163](#er163) | [script](erasure/check_offline_returns.py) |
-| <a name="er163"></a>ER163 | proof | [Twice the certificate size minus sensitivity bounds clean adaptive reads from below and settles the leading factor for pair parity.](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | [ER162](#er162) | [ER164](#er164) | [script](erasure/check_offline_returns.py) |
+| <a name="er161"></a>ER161 | proof | [For quadratic functions on clean schedules covering all inputs, a rank after deletions gives optimal randomized success.](erasure/offline-returns.md#er161--a-different-rank-controls-random-clean-computation) | [ER158](#er158) [TM47](#tm47) | [ER165](#er165) [ER168](#er168) | [script](erasure/check_offline_returns.py) |
+| <a name="er162"></a>ER162 | proof | [Adaptive reversible addressing can reduce the clean cost on a complete interaction graph from linear to logarithmic.](erasure/offline-returns.md#er162--choosing-the-address-from-the-state) | [ER159](#er159) | [ER163](#er163) [ER168](#er168) [ER170](#er170) | [script](erasure/check_offline_returns.py) |
+| <a name="er163"></a>ER163 | proof | [Twice the certificate size minus sensitivity bounds clean adaptive reads from below and settles the leading factor for pair parity.](erasure/offline-returns.md#er163--when-does-adaptive-addressing-save-reads) | [ER162](#er162) | [ER164](#er164) [ER166](#er166) | [script](erasure/check_offline_returns.py) |
 | <a name="er164"></a>ER164 | proof | [Even vanishing error just on weights zero through two forces asymptotically twice as many adaptive clean layers as variables.](erasure/offline-returns.md#er164--a-local-test-with-errors) | [ER163](#er163) | [ER165](#er165) | [script](erasure/check_offline_returns.py) |
 | <a name="er165"></a>ER165 | ready | [Does constant error permit a fractional saving in clean adaptive reads for pair parity?](erasure/offline-returns.md#er165--can-constant-error-save-a-fraction-of-the-reads) | [ER161](#er161) [ER164](#er164) | — | — |
+| <a name="er166"></a>ER166 | proof | [Two one-bit reversible tasks on shared data can share the bit or require linear leftover space together, even for their XOR.](erasure/two-orders.md#er166--the-price-of-one-common-run) | [ER163](#er163) [ER167](#er167) [ER168](#er168) | [ER169](#er169) | [script](erasure/check_two_orders.py) |
+| <a name="er167"></a>ER167 | proof | [Two alternately ordered triangular matrices can retain linear rank across every balanced cut after XOR.](erasure/two-orders.md#er167--two-triangular-matrices-that-stay-hard-across-all-cuts) | — | [ER166](#er166) | [script](erasure/check_two_orders.py) |
+| <a name="er168"></a>ER168 | proof | [High rank on balanced cuts and small bias on large faces force linear space with adaptive addresses and a small linear reread allowance.](erasure/two-orders.md#er168--a-cut-argument-when-the-addresses-themselves-are-adaptive) | [ER161](#er161) [ER162](#er162) | [ER166](#er166) | [script](erasure/check_two_orders.py) |
+| <a name="er169"></a>ER169 | ready | [How close to two full passes does the XOR need with sublinear space?](erasure/two-orders.md#er169--how-close-to-two-visits-are-necessary) | [ER166](#er166) | — | — |
+| <a name="er170"></a>ER170 | proof | [On disjoint three-bit tasks returning the odd triple or an even symbol, one garbage bit per block is necessary even with adaptive interleaving.](erasure/two-orders.md#er170--one-bit-per-block-even-under-adaptive-interleaving) | [ER162](#er162) | — | [script](erasure/check_two_orders.py) |
 
 ## ES
 

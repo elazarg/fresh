@@ -40,6 +40,15 @@ categories overlap. A separation in one model does not establish
 an independent primitive of computation or historical priority.
 See the [literature comparisons](LITERATURE.md) for related work.
 
+## What must two computations agree on?
+
+[Three joint costs](GENERAL.md#when-can-two-computations-share-one-resource)
+compare the order in which bits can be accessed and the partitions
+used for averaging. A joint budget can equal one standalone cost,
+equal the sum, or exceed the sum by a growing factor. In the last
+example both algorithms compete for one allowance of input reads.
+Giving each its own pass removes that conflict.
+
 ## What a single number leaves out
 
 | What changes | What we hold fixed | What the comparison shows |

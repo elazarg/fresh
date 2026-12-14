@@ -35,7 +35,7 @@ Their work also puts the leakage function before the mixture in a
 separate weak model. The interpretation of ER135 as a list of tests
 uses the strong order.
 
-[Mikkelsen, `8](https://arxiv.org/pdf/1511.05886#page=44) proves
+[Mikkelsen, section 8](https://arxiv.org/pdf/1511.05886#page=44) proves
 advice lower bounds for repeated matrix games, with sharp tradeoffs
 in specific games. DT153 is a direct random covering argument for
 binary games with a separate program per coordinate. Its finite
@@ -394,6 +394,19 @@ Two recent examples clarify why the legal future belongs in the model.
 
 ## Reversibility and noise
 
+**Two orders.** [Beame, Jayram and Saks](https://homes.cs.washington.edu/~beame/papers/branch.pdf)
+give exponential size lower bounds for branching programs at
+length $(1+\epsilon)n$. [Ajtai](https://theoryofcomputing.org/articles/v001a008/v001a008.pdf)
+handles arbitrary constant multiples of $n$ for a different
+function. Variable-order conflicts are familiar from work on
+[decision diagrams with changing orders](https://drops.dagstuhl.de/storage/00lipics/lipics-vol066-stacs2017/LIPIcs.STACS.2017.43/LIPIcs.STACS.2017.43.pdf).
+[ER166–168](erasure/two-orders.md) focus on the XOR of **two
+relabelings of one width-four reversible program**. The upper
+bound at $2n$ prevents an all-linear-length lower bound here.
+The hard orders are existential. ER168 compares uniform error,
+space at one specified layer and, for reversible machines, terminal
+storage even with unbounded workspace.
+
 **What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 uses copying and running a computation backwards to restore auxiliary
 storage. [Lange, McKenzie and Tapp](https://doi.org/10.1006/jcss.1999.1672)
@@ -659,6 +672,13 @@ linear circuits. Normalizing all nonnegative signals is what permits
 the entropy lower bound. Bounded negations in Boolean circuits have
 a different gate set and accounting rule. No priority claim is made
 for the conversion or the entropy argument.
+
+[RU24–25](galactic-hints/two-tables.md) compare two labelings
+of the same real table. The small Walsh correlation for cubing
+in odd dimension is the classical [Gold spectrum](https://link.springer.com/article/10.1007/s12095-021-00541-8).
+The application uses this correlation to control the entropy
+contributions of shared intermediate distributions. The fast
+constructions use the same external premise as RU22.
 
 ## How to update this comparison
 

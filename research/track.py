@@ -99,6 +99,8 @@ CHECKS = {
     "rate_probes": "complexity/structural-complexity/check_rate_probes.py",
     "rare_changes": "complexity/structural-complexity/check_rare_changes.py",
     "negative_gates": "complexity/galactic-hints/tests/check_negative_gates.py",
+    "two_tables": "complexity/galactic-hints/tests/check_two_tables.py",
+    "two_orders": "complexity/erasure/check_two_orders.py",
     "means": "complexity/galactic-hints/tests/check_expectations.py",
     "smoothing": "complexity/erasure/check_smoothing.py",
     "curve": "complexity/erasure/check_curve.py",

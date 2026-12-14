@@ -18,6 +18,12 @@ terminal garbage, randomized clean answers and adaptive addresses.
 bound adaptive clean reads by twice local certificate size minus
 sensitivity and give an error-tolerant example.
 
+**[Can two computations share one garbage bit?](two-orders.md)**
+Even when the second task is just the first with renamed inputs,
+one pair shares the bit and another needs linear space together.
+A disjoint-block example has an exact additive cost under adaptive
+interleaving.
+
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and
 the number of mistakes needed to guess earlier states.
