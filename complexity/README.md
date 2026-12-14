@@ -11,6 +11,22 @@ and [result index](RESULTS.md) are readable directly on GitHub.
 
 For a short introduction read [one bit at every cut](complexity-field-test/promise/timing.md), then [one spare bit](update-cost/README.md), then [one lookup between calls](structural-complexity/commitment.md). They isolate three different costs. A summary has to be maintainable. Maintaining it can require work. A caller may need to retain a choice until another input is available.
 
+**How much memory can time replace?** In the [cosine experiment](complexity-field-test/promise/menu-entropy.md)
+a run can choose among $q$ measurements and gets one noisy sign
+per block. At $q^2$ blocks the best advantage has already reached
+order $q/N$, but obtaining it costs about $\log_2 q$ bits of
+working memory. With more polynomial time the cost falls to
+about $\log_2\log_2 q$ bits. [With three states](complexity-field-test/promise/menu-memory.md)
+it takes exponentially many blocks in $q$. The menu and clock
+remain readable throughout.
+
+**Can noisy evidence locate a certificate better than perfect samples?**
+[The search experiment](structural-complexity/noisy-shortlists.md)
+separates getting no help from getting a few perfect signs.
+[A posterior calculation](structural-complexity/posterior-lists.md)
+shows how to reuse the signs if the search fails. It rules out
+a class of proposed examples even for correlated inputs.
+
 **Can more repetitions replace more kinds of measurements?**
 In [a bank of random sign probes](complexity-field-test/promise/linear-bank.md)
 any $3N/2$ of the $4N$ exact means determine the answer. With

@@ -180,7 +180,7 @@ need not use these observations at all. The optimal two-sided time at
 linear seed support in [TM16](seed-repetition.md) remains open.
 
 [TM23–24](linear-bank.md) give a different bank for which the
-number of accessible probes must grow linearly in $N$. They leave
-the sharp order for this cosine family open.
+number of accessible probes must grow linearly in $N$. [TM26–29](menu-entropy.md)
+settle the sharp order for this cosine family as well.
 
 [Checks](check_seed_probes.py) · [Complexity map](../../README.md)

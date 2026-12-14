@@ -43,6 +43,17 @@ selected after the sample. [DT126–128](structural-complexity/library-loss.md)
 use deferred exposure of random sets. The claim is a limitation
 on one library architecture and allows nonuniform advice.
 
+[DT129–131](structural-complexity/noisy-shortlists.md) use the
+two-point hypercontractive inequality with a direct proof near
+exponent one. The sharpness example ranks noisy block sums.
+[DT132–134](structural-complexity/posterior-lists.md) use the
+classical less-noisy comparison of a binary symmetric channel
+and an erasure channel. See [Makur and Polyanskiy](https://arxiv.org/abs/1609.06877)
+for the chi-squared characterization and [Makur and Zheng](https://arxiv.org/abs/1510.01844)
+for the operator convex version. The application needs a priced
+random list, control of overlapping valid answers, and a fallback
+that reuses the observations.
+
 ### Rereads and conditional placement
 
 [DT104](structural-complexity/threshold-witnesses.md#dt104--rounding-almost-unanimous-choices)
@@ -201,6 +212,19 @@ and a coupling of coefficients shared across a whole stream. The
 inputs have the same marginal law for each seed within each label
 experiment. The coupling can vary with the menu. A lower bound in
 this sign-only model does not cover general streaming algorithms.
+
+[TM26–31](complexity-field-test/promise/menu-entropy.md) use
+projection onto the available angles, followed by a random
+translation shared across blocks. A modified projection kills the
+most probable menus exactly. For memory, [Braverman, Garg and Zamir,
+Lemma VI.13 and its consequence](https://ieee-focs.org/FOCS-2021-Papers/pdfs/FOCS2021-5stbVHiOp5jRHWlSl41FkR/205500b068/205500b068.pdf#page=11)
+give the cubic size bound for distinguishing biased coins.
+TM33 applies it after amplifying small advantage with a stopped
+walk. [TM34–35](complexity-field-test/promise/menu-memory.md)
+use Steinberger's product-distribution bound and the classical
+alternating tree strategy from TM7. The additional step controls
+nonlinear terms when conditioning on a menu can reverse the sign
+of the individual biases.
 
 Two recent examples clarify why the legal future belongs in the model.
 

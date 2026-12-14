@@ -5,6 +5,10 @@ binary probes can exhibit the full limiting advantage at one source
 probe per device. Here is an obstruction and a sharp bound for the
 [Hamming prediction](hamming-tests.md) approach.
 
+[DT129–131](noisy-shortlists.md) and [DT132–134](posterior-lists.md)
+address search for the certificate itself, including correlated inputs
+in the second argument.
+
 * With a linear menu, near equality forces almost all hard inputs
   to be solvable by a list of $2^{o(k)}$ certificates. This holds
   for every task on the eight-sign devices.

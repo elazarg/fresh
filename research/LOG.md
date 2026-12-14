@@ -2142,3 +2142,41 @@ conditional counting histories, 8,008 exact minor checks and
 174,976 simultaneous shifts. The browser opened all 477 bundled
 files and a rebuild reproduced the ZIP byte for byte. These are
 finite checks on proof drafts, with no historical priority claim.
+
+## 14 December 2026 · The cost of accumulating weak evidence
+
+**TM25–31.** The [cosine bank](../complexity/complexity-field-test/promise/cosine-menus.md)
+admits a common hidden distribution whose signal can be cancelled on
+a small menu with small probability of coupling failure. A
+[random residue menu](../complexity/complexity-field-test/promise/menu-entropy.md)
+and a bounded vote attain order $\min(q,\sqrt r)/N$ advantage.
+Projecting away the most common menus also gives a sharp curve
+up to constants for the entropy of the initial menu choice.
+This settles TM25 under the one-sign restriction. TM16 is open.
+
+**TM33–35.** At $q^2$ blocks, attaining the best order needs order
+$q$ states. A [tree of NOR gates](../complexity/complexity-field-test/promise/menu-memory.md)
+uses only order $\log q$ states at a larger polynomial horizon.
+The proof handles biases of either sign conditional on the menu.
+For each fixed width $w\ge2$, the advantage is of order
+$\min(q,(\ln(2r))^{w-2})/N$, with constants depending on width.
+TM32 now targets the intermediate horizon $q^3$.
+
+**DT129–134.** A [noisy search](../complexity/structural-complexity/noisy-shortlists.md)
+has sharp list exponent $7/16$ for uniform true signs under the
+unguided search hypothesis. The matching example is easy for the
+replacement. A [second argument](../complexity/structural-complexity/posterior-lists.md)
+transfers a cheap noisy list to a partial preview under arbitrary
+priors. Reuse those purchases in the fallback. At unit slope this
+rules out the full replacement price whenever all candidates
+together cost only linear work to check and the cheap list succeeds
+with probability bounded away from zero. DT122 remains open for
+shared probes and informative failures.
+
+**Checks.** All 28 scripts in the combined dependency lists of
+DT114, DT122 and TM32 passed. A streaming simulation initially
+skipped the transition ending an enclosing gate. After correction
+it agreed with batch gates on all inputs of three small trees and
+150 longer samples. The browser opened all 487 files in the new
+bundle and rebuilding reproduced the archive byte for byte. These
+are written proof drafts with finite tests. No priority claim.

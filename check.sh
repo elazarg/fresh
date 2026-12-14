@@ -210,6 +210,11 @@ py 60  complexity/structural-complexity/check_library_loss.py
 py 60  complexity/structural-complexity/check_sparse_certificates.py
 py 60  complexity/complexity-field-test/promise/check_linear_bank.py
 py 60  complexity/complexity-field-test/promise/check_seed_probes.py
+py 60  complexity/structural-complexity/check_posterior_lists.py
+py 60  complexity/structural-complexity/check_noisy_shortlists.py
+py 60  complexity/complexity-field-test/promise/check_cosine_menus.py
+py 60  complexity/complexity-field-test/promise/check_menu_entropy.py
+py 60  complexity/complexity-field-test/promise/check_menu_memory.py
 py 60  complexity/independent-set-search/check_wide.py
 py 120 complexity/structural-complexity/check_online.py
 py 60  complexity/structural-complexity/check_composition.py

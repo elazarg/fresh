@@ -164,7 +164,8 @@ matching order with all probes available.
 The obstruction uses hidden table averages shared across the
 stream. Exact interpolation uses more simultaneous means than
 are available in these coupled experiments. The claim is about
-the stipulated bank, leaving open both the rate for the original
-cosine bank and the unrestricted [checkpoint problem](seed-repetition.md).
+the stipulated bank. [TM26–29](menu-entropy.md) settle the original
+cosine bank. The unrestricted [checkpoint problem](seed-repetition.md)
+remains open.
 
 [Checks](check_linear_bank.py) · [Resource comparison](../../RESOURCES.md)
