@@ -33,16 +33,25 @@ For example, with $d/\ln d$ opportunities the first row loses a
 factor of order $\ln d/\ln\ln d$ against the second. Both can retain
 the entire past. At $k=d$, the last two rows separate.
 
-**How much current information matters?** [DT142–143](structural-complexity/preview.md)
-let the controller request a $B$-bit summary of the current reference.
-It can tailor the question to its entire history. At $k=d$ the peak is
-$$
- (1+o(1))\left(F+\max\{0,\log_2(d/(B+1))\}\right).
-$$
-The same law holds with $d+B$ total bits in a prefix-free code at
-each tick. The budget includes signaling whether a detailed message
-is coming. The lower bound lets many banks incur charges together.
-A theorem restricted to single-bank reads would need another argument.
+**How much current information matters?** Give the controller a
+$B$-bit summary of the current reference, with the question tailored
+to the past. Put $L=\log_2 d$ and $p=\max(0,\log_2(d/(B+1)))$.
+[DT144–147](structural-complexity/joint-preview.md) determine the
+least peak up to a factor $1+o(1)$.
+
+| Communication rule | Leading peak |
+|---|---|
+| $B$ bits per request | $s+F+p$ |
+| $d+B$ total bits, prefix-free at each tick | $\min(s+F+p,\max(L,s+F))$ |
+
+At $k=d$ the two costs agree to leading order as in
+[DT143](structural-complexity/preview.md). At $k=\lceil d/L\rceil$
+one bit on each tick costs about $2L$, while $d+1$ bits across the
+run cost about $L$. The controller can commit to many early decisions
+without a message, then spend the saved bits on the few banks that
+have become expensive. The budget includes signaling whether a
+detailed message is coming. The lower bounds allow many banks to
+incur charges together. Single-bank reads would need another argument.
 
 ## Classes from one restriction on memory
 
@@ -86,6 +95,17 @@ a new component is reached. Any other state it reports can reach the
 truth by a continuation. Thus it can announce permanent progress
 without having to remain exactly right at every intervening tick.
 
+**Which delays cost a logarithm?** In [ER111–112](erasure/delays.md)
+a block takes two states to the same destination, where it can be
+repeated. Somewhere during the block, possibly at its start, the
+answers differ. The maximum number of such delays along a path gives
+the exact simultaneous coefficient for tasks with bounded individual
+space and bounded answer changes. [ER113–115](erasure/group-layers.md)
+also settle the case of central idempotents, even with unbounded
+answer changes. For example ask whether all $m$ event types have
+occurred, XORed with the parity of an independent letter. The exact
+coefficient is $m$ and the simultaneous coefficient is one.
+
 ### Run the classifier
 
 From the repository root, try the question “Was the first nonblank
@@ -101,9 +121,10 @@ minimized graph or its backward subset graph. It gives the exact
 degree, the fixed clock-free mistake bound and both error classes.
 Its simultaneous degree describes the leading coefficient in bits
 relative to $\log_2 n$. It reports an interval when the proof leaves
-a gap. [ER110](erasure/progress.md#er110--one-counter-can-serve-many-marked-observations)
-closes one such gap when a single counter can schedule several
-observations. The backward graph may have exponentially many vertices. This is a classification
+a gap. The delay height is a lower bound. The group and annotated
+heights are upper bounds when individual space is bounded. The latter
+uses the estimated transitions as extra input to the group computation.
+The backward graph may have exponentially many vertices. This is a classification
 of mutable memory for a single pass with reversible steps. Ordinary
 overwrite memory for all these tasks is constant.
 

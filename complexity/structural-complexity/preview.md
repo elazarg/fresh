@@ -249,6 +249,9 @@ no cost, the argument forcing blind ticks need no longer apply.
 
 ## DT144 · Can all three costs be forced together?
 
+**Resolved.** [DT145–147](joint-preview.md) give a three-term sum
+for a per-tick cap and a different leading law for a pooled budget.
+
 What is the sharp leading peak when $s$, $F(d)$ and
 $\log_2(d/(B+1))$ have comparable sizes? DT141 and DT143 establish
 two pairwise sums. The first construction spreads early reference

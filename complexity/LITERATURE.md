@@ -156,6 +156,12 @@ not address an oracle that sees the future. The limited revisions,
 the current information budget, and their combined cost are the
 claims needing further comparison.
 
+[DT144–147](structural-complexity/joint-preview.md) address both
+limits together. In particular the comparison between a cap of $B$
+bits and a total of $d+B$ counts the cost of signaling at every
+history with more than one possible message. These laws concern
+the supplier's linear price test under arbitrary vector loads.
+
 ### Four different experiments
 
 For the new helper results see [DT69](structural-complexity/patches.md)
@@ -316,6 +322,17 @@ study the Boolean hierarchy over positive subsequence tests.
 ER109's example distinguishes alternation under arbitrary insertions
 from alternation along one run. The quantitative claim concerns
 reversible memory for simultaneous answers.
+
+**Recurring changes.** [ER113 and ER115](erasure/group-layers.md)
+use [Place and Zeitoun, Theorem 8](https://arxiv.org/pdf/2205.01632#page=5)
+for the finite group separation test, including its inverse edges
+and cancellation paths. [Amarilli and Paperman](https://lmcs.episciences.org/12431/pdf#page=2)
+discuss the established variety $\mathbf{ZE}$ of central idempotents
+and distinguish it from $\mathbf{ZG}$. The claims here to assess
+separately are the operational meaning of the delay height, the
+[bounded-change proof](erasure/delays.md), group separation at a
+chosen memory cost, and the use of sketch estimates as annotations.
+These checks do not establish priority.
 
 **Cost of forgetting.** [Kıyak and Say, Theorem 8](https://arxiv.org/pdf/2204.06025#page=14)
 give linear worst-case energy cost for irreversible regular languages

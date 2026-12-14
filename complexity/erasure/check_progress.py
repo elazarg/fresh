@@ -82,7 +82,7 @@ def markers():
         rows.extend([(yes, yes, yes, dead), (dead,)*4])
         result = classify(rows, [yes])
         assert result["exact_degree"] == r+1
-        assert result["simultaneous_degree_bounds"] == [1, 2]
+        assert result["simultaneous_degree"] == 1
     return 8
 
 

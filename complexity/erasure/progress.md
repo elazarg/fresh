@@ -167,6 +167,10 @@ conditions. The [classifier](regular_classes.py) computes both.
 
 ### What remains of ER107
 
+[ER111–112](delays.md) now determine the exponent for the whole
+bounded-change case with bounded individual space. For recurring
+changes see [ER113–116](group-layers.md).
+
 The four-state example separates prefix changes from insertion
 alternations. The upper bound can also overcount. With blanks, report
 whether the number of $a$'s is exactly one. Two answer changes are
@@ -220,8 +224,7 @@ They can all still reach Yes, unlike Dead. Every progress step has
 weight one, and the last transition from Yes to Dead adds one.
 The entry into Yes has weight zero. Exiting early to Dead cannot
 do better. Thus exact degree is $r+1$ while the simultaneous exponent
-remains one. This is a composition argument. The transition-table
-classifier reports the general path bounds without requiring the
-marked decomposition as input.
+remains one. This is a composition argument. The [updated classifier](regular_classes.py)
+also recovers exponent one directly via ER112.
 
 [Replay the support calculations](check_progress.py) · [Research priorities](../FRONTIERS.md)

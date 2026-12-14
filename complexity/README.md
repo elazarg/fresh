@@ -12,12 +12,16 @@ Two controllers can issue the same number of instructions, yet one
 needs asymptotically more capacity because its revision times were
 fixed in advance. [The price of a preview](structural-complexity/preview.md)
 depends on how many bits arrive before each decision.
+[Combining both restrictions](structural-complexity/joint-preview.md)
+shows when pooling bits can halve the required capacity.
 
 **[Which regular languages need a history?](erasure/regular-classes.md)**
 Give a finite machine the ability to undo each step given the incoming
 letter. Its memory can grow from constant to logarithmic or linear.
 [Two tests on the task](erasure/random-classes.md) predict which cost
-survives randomization. [Classify a transition table](GENERAL.md#classes-from-one-restriction-on-memory).
+survives randomization. [Counting delays](erasure/delays.md) gives
+the exact leading memory for several families when every answer
+must be right together. [Classify a transition table](GENERAL.md#classes-from-one-restriction-on-memory).
 
 **[General theorems and useful definitions](GENERAL.md)** collects results
 that hold across implementations. Start with trajectory entropy and lost

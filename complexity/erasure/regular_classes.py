@@ -9,6 +9,8 @@ import sys
 from collections import deque
 from math import inf
 
+from group_layers import delay_analysis, group_height
+
 
 def reachable(start, edges):
     seen = {start: 0}
@@ -119,15 +121,20 @@ def classify(delta, accept):
     if back:
         i, j, a, q = back
         result["backward_merge"] = (sorted(subsets[i]), sorted(subsets[j]), a, sorted(subsets[q]))
-    # ER109. A marked crossing permits independent delays. Within a component
-    # we count no marks, even if its output can fluctuate indefinitely.
-    marked = level(rows, component, live, lambda p, a, q: int(
-        p in reach[p] and rows[q][a] == q and (p in final) != (q in final)))
+    marked, project = delay_analysis(rows, final, live, reach, component)
+    result["delay_height"] = marked
     lower = max(marked, int(d > 0))  # ER105 guarantees at least one power up to o(1)
     upper = d
-    if not back and all((p in final) == (component[p] in final) for p in live):
-        changes = level(rows, component, live, lambda p, a, q: int((p in final) != (q in final)))
-        upper = min(upper, changes)
+    if not back:
+        layers = group_height(rows, final, live, reach, component)
+        result["group_height"] = layers
+        refined = (group_height(rows, final, live, reach, component, project)
+                   if layers > marked else layers)
+        result["annotated_height"] = refined
+        upper = min(upper, layers, refined)
+        if all((i in final) == (component[i] in final) for i in live):
+            upper = marked  # ER112, even if no group separator fits
+    assert lower <= upper
     if lower == upper:
         # If d=1 and there is a backward collision, the permutation lower
         # bound is n/log n. Report a leading coefficient, not a Theta claim.

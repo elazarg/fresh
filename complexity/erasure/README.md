@@ -19,6 +19,10 @@ a guarantee for every prefix on a run. [Run the classifier](../GENERAL.md#run-th
 progress over an entire run. In the four-state example a single
 counter replaces three.
 
+[ER111–112](delays.md) count the changes that force a logarithm of
+storage. [ER113–115](group-layers.md) handle recurring output changes
+by maintaining a group element between changes of level.
+
 What if the initial state has only one known bit, with all
 the rest uniformly random? [ER63–67](one-clean-bit.md) show
 that the extra bits help even if they stay uniform after

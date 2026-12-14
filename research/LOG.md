@@ -2295,3 +2295,26 @@ The simultaneous exponent is still open in general (ER107).
 and `.venv/bin/python -B research/track.py --check DT143`. The checks
 cover finite instances and accounting identities. The general bounds
 are written proofs awaiting independent review.
+
+## 14 December 2026 · Paying for three limits and counting delays
+
+**DT144–148.** [Joint preview](../complexity/structural-complexity/joint-preview.md)
+resolves DT144. Load a bank without spending its own reference. The
+same bank can then pay for limited preview and online rounding.
+Pooling communication across ticks can save a factor two with scarce
+revisions. The formula for pooled communication assumes at least one
+bit per tick on average and counts prefix-free signaling.
+
+**ER111–116.** The [delay count](../complexity/erasure/delays.md)
+handles observable differences inside a repeated block. The progress
+sketch and one color bit attain the bound when individual space and
+answer changes are bounded. [Separation within levels](../complexity/erasure/group-layers.md)
+settles central idempotents. The annotated version closed all 14
+ordinary group gaps in a deterministic sample of 3,000 subset actions
+over the symmetric group on three elements. General equality remains
+open.
+
+**Replay.** Run `.venv/bin/python -B research/track.py --check DT144`,
+then use the same command with `ER114` and `ER115`. These are internal
+checks of examples, identities and finite constructions. Independent
+review of the proofs is still needed.
