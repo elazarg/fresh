@@ -57,6 +57,9 @@ The latter example uses only logarithmic probe addresses.
 exact standalone equality using longer addresses.
 [DT170](deadline-levels.md) permits $q$ deadline values per
 test with bounded stretch. The sharp exponent is $2+1/q$.
+[DT181](exact-levels.md) attains this even with exact deadlines
+and logarithmic addresses. Under bounded stretch [DT177](deadline-threshold.md)
+requires order $\log t$ deadlines for a uniform quadratic bound.
 [DT79](branch-search.md) shows that exact standalone agreement
 still lets a loop accepting several answers rise from $T$ to
 $T(T+1)/2$.

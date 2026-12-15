@@ -3060,3 +3060,61 @@ doubles at each sampled step. The exact growth factor includes
 a squared ratio of logarithms. The corrected check uses integer
 cross-products and the lower bound $2(8/9)^2>3/2$ throughout
 the sampled range. The proof only needs divergence.
+
+## 15 December 2026 · How much variation in a computation is useful?
+
+**Composition.** [DT177](../complexity/structural-complexity/deadline-threshold.md)
+settles the logarithmic number of deadlines needed for a
+quadratic guarantee under bounded stretch. A failure skips
+a whole interval of candidates proportional to the cost of
+that attempt. Charging jumps by the deepest region of a
+tree reached lets the proof retain only a short path prefix.
+An index into a family of matrices handles the resulting
+mixture of dense and sparse requirements. Charging every
+possible test along the original path would lose the bound.
+
+[DT181](../complexity/structural-complexity/exact-levels.md)
+answers DT174 and DT175. For fixed numbers of deadlines,
+the sharp exponent holds with exact agreement and logarithmic
+addresses. The proof gives each device its own projection
+of the helper label, limits the shapes of the hit sets and
+reduces the cost of earlier data after buying a new key.
+[DT182](../complexity/structural-complexity/random-omissions.md)
+shows why the same deterministic lower bound fails with private
+coins. A random omission is cheap to retry. Guessing a useful
+key still takes many calls. The result concerns the examples.
+DT183 asks for a universal randomized bound. DT184 asks
+whether the logarithmic threshold of DT177 survives exact
+preservation for growing numbers of deadlines.
+
+**Information.** [DT178–180](../complexity/structural-complexity/anchor-entropy.md)
+put one share of the prior on each of several individual names
+and reserve a single share for a distribution of other names.
+Comparisons with all probes at every depth force bounded
+randomized cost for every predicate. With only one added
+predicate, scores at two depths suffice for logarithmic cost.
+The hard distribution argument applies indistinguishability
+to the union of the tests down a path in one step. Paying
+separately for each mask would give a weaker bound. The
+constant versus logarithmic gap remains DT165.
+
+**Read addresses.** [ER192–195](../complexity/erasure/visit-counts.md)
+answer ER169. The adaptive schedule spends extra visits on
+the smaller of two complementary sets in each chunk. Parity
+corrections are available during the other order's mandatory
+reads. A second construction uses masked coefficients and
+a reversible schedule whose completion time can vary.
+Typical orders require linear variation even in the total
+visit counts for any constant saving at sublinear space.
+ER196 asks about larger savings and ER197 about exact
+reversibility in sublinear space.
+
+**Replay.** The checks for DT183, DT165 and ER196 with their
+dependencies passed, 22 distinct scripts. The new cases
+include 17,011 interval walks, 34,770 repaired words, 5,512
+retry arrays, 240 adaptive key trees, 97,029 leaf allocations,
+196,560 tilted-set comparisons, 120 recursive packing trials,
+18,976 order and input cases, and 256 reversible transitions
+checked on all 2,432 configurations. These are finite tests of
+ingredients. The asymptotic arguments are proof drafts and
+priority has not been established.

@@ -51,8 +51,10 @@ logarithm in this lower bound.
 
 The last row uses the uniform upper bound and the [quadratic
 example](private-paths.md) respecting individual deadlines.
-For $q>1$ this permits arbitrarily small relative overhead. Exact
-preservation of those tests remains a separate question.
+[DT181](exact-levels.md) now attains every fixed-$q$ exponent
+with exact preservation and logarithmic probe addresses.
+[DT177](deadline-threshold.md) settles the growth rate of $q$
+needed for a quadratic guarantee under bounded stretch.
 
 ### What two deadlines miss
 
@@ -287,9 +289,9 @@ $$
 $$
 
 The table menu can be enormous. No efficient compilation
-algorithm follows. Can the intermediate exponents already occur
-under exact deadline preservation, or with logarithmic probe
-addresses?
+algorithm follows. [DT181](exact-levels.md) gives both exact
+deadline preservation and logarithmic probe addresses using
+a different construction.
 
 ## DT176 · When can one guarantee quadratic cost?
 
@@ -329,7 +331,7 @@ below $q$. All those tests transfer by the preceding construction.
 
 ### Is the extra logarithm needed?
 
-Does some fixed multiple of $\log t/\log\log t$ distinct
-deadlines already force $O(t^2)$ cost at bounded stretch?
-A positive answer would require a stronger use of the tests
-than rounding every stopping time separately.
+[DT177](deadline-threshold.md) shows that no fixed multiple
+of $\log t/\log\log t$ suffices. By skipping intervals and
+compressing the constraints on the active position it obtains
+a superquadratic ratio for every $q=o(\log t)$.

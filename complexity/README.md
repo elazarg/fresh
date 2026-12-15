@@ -7,33 +7,35 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
-**[How many deadlines does a caller need?](structural-complexity/deadline-levels.md)**
-Two devices can tie on [every standalone search task](structural-complexity/exact-depths.md).
-Replace many independent devices at once and the cost of one
-yes-or-no answer can approach the **cube** of the original depth.
-Let each search test assign up to $q$ different deadlines to
-its answers. Under bounded stretch the sharp exponent is
-$2+1/q$. Two deadlines already give $5/2$. Preserving all
-individual deadlines gives [exponent two](structural-complexity/many-devices.md).
+**[How many deadlines does a caller need?](structural-complexity/deadline-threshold.md)**
+Test every standalone search problem using up to $q$ distinct
+deadlines for its possible answers. Even if two devices [pass
+exactly the same tests](structural-complexity/exact-levels.md),
+replacing many independent devices can increase the depth
+needed for one Boolean answer from $t$ to nearly $t^{2+1/q}$
+for fixed $q$. Under bounded relative delays the number of
+deadlines needed to guarantee $O(t^2)$ is of order $\log t$.
 This counts deterministic binary probes with free local work.
+[Random retries](structural-complexity/random-omissions.md)
+save a factor equal to the number of devices in the exact example.
 
-**[Can one measurement replace another?](structural-complexity/tilted-entropy.md)**
-In a different model with no private representations, compare
-the best Shannon scores for every input distribution. With
-$m$-bit probe addresses, discrepancies $o(1/m^2)$ guarantee
-a single randomized replacement with vanishing worst-input
-error. Order $1/m^2$ can hide constant error even with scores
-available at every depth.
-Through [any fixed range of depths](structural-complexity/universal-entropy.md)
-that precision can hide a bit costing order $\log N$ calls on
-$N$ inputs. The constant depends on the range.
+**[What does one extra Shannon measurement tell us?](structural-complexity/anchor-entropy.md)**
+Compare the best Shannon scores for every input distribution
+before and after adding a particular binary question. For $m$
+address bits, error $O(1/m^2)$ through [any fixed range of depths](structural-complexity/universal-entropy.md)
+can hide a question costing order $\log N$ calls on $N$ inputs.
+Check depths one and $\lceil\log_2(100m)\rceil$ instead. There
+is now a randomized implementation with $O(\log m)$ calls
+and error at most a third on every input. Here inputs have
+no private representations.
 
-**[What can one leftover bit buy?](erasure/explicit-orders.md)**
-For two readings of the same quadratic computation in different
-orders, clean reversible evaluation needs nearly two passes.
-Allowing one bit to remain saves half the second pass with
-linear workspace. With sublinear workspace, typical orders
-still require nearly two passes on every fixed schedule.
+**[Can choosing where to read save half a pass?](erasure/visit-counts.md)**
+Two quadratic tasks on the same input each fit in one pass.
+Together they typically [need nearly two](erasure/explicit-orders.md)
+on any fixed schedule with sublinear workspace. Adapting the
+addresses lets every pair finish in one and a half passes with
+square-root space. A reversible version with small error uses
+logarithmic space and $o(n)$ extra reads.
 
 **[Where do the subtractions go?](galactic-hints/path-concentration.md)**
 In any exact $o(N\log N)$ linear circuit for normalized Walsh

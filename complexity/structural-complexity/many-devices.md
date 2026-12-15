@@ -138,7 +138,11 @@ The relative overhead for every standalone task can even go
 to zero. [DT163](exact-depths.md) obtains exact agreement
 with longer addresses. [DT170](deadline-levels.md) shows
 that allowing $q$ distinct deadlines in each test gives
-sharp exponent $2+1/q$ under bounded stretch. [DT79](branch-search.md) treats exact agreement
+sharp exponent $2+1/q$ under bounded stretch. [DT181](exact-levels.md)
+attains it with exact transfer and logarithmic addresses.
+[DT177](deadline-threshold.md) proves that the logarithmic
+number of deadlines sufficient for the quadratic bound is
+necessary under bounded stretch. [DT79](branch-search.md) treats exact agreement
 when the caller accepts multiple outputs. The separate
 [DT60 question](helper-cube.md#remaining-question) weakens the
 standalone tests to Boolean functions and restricts addresses.

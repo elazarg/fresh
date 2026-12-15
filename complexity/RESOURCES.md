@@ -16,7 +16,8 @@ the cost of observing change. Each matters for a different use.
 | [An entropy budget](erasure/spending-loss.md) | Two individually optimal encodings can spend the same allowed loss on different parts of the stream. The second width can rise from two states to arbitrarily many. |
 | [Twice that budget](erasure/advance-answers.md) | With $s$ bits between memory limits, the next state can need the information for all $2^s$ possible words even after the actual word is known. |
 | [Every standalone search cost exactly](structural-complexity/exact-depths.md) | A caller can use many cheap misses and just one expensive success. The sharp exponent for simultaneous replacement is three. |
-| [Up to $q$ distinct deadlines per search test](structural-complexity/deadline-levels.md) | At bounded stretch the sharp exponent is $2+1/q$ for fixed $q$. One representative passes from each successful group to the next level. |
+| [Up to $q$ distinct deadlines per search test](structural-complexity/exact-levels.md) | Even with exact agreement the sharp exponent is $2+1/q$ for fixed $q$. [Random retries](structural-complexity/random-omissions.md) reduce it by one in the example. |
+| [A fixed address schedule](erasure/visit-counts.md) | Adaptive reads save half a pass on a pair of tasks even when each bit plays both a mandatory and a conditional role. |
 | [Zero excess](erasure/compatible-cuts.md) | Histories that can share one state may require distinct encodings on later branches. Two extra letters available only to the auditor already allow a square gap. |
 | [The size of a record](foundations/private-addresses.md) | A writer who can combine two outputs can identify a changed position where a writer seeing one output cannot. The reviewer eventually sees the same returned strip in either case. |
 | [A fixed number of hidden states](foundations/folding.md) | Selecting the order of later calls lets many possible starting states reach the same place. A fixed order preserving equilibrium cannot concentrate them this way. |
@@ -518,9 +519,10 @@ executable strategy is a separate resource question.
 
 * [DT81](structural-complexity/hidden-bank.md) shows **timing**
   changes the exponent even for one Boolean answer. [DT163](structural-complexity/exact-depths.md)
-  retains the gap under exact standalone agreement. Can the
-  [intermediate exponents](structural-complexity/deadline-levels.md)
-  survive exact preservation of more deadlines? [DT60](structural-complexity/helper-cube.md#remaining-question)
+  retains the gap under exact standalone agreement. The
+  [intermediate exponents](structural-complexity/exact-levels.md)
+  survive exact preservation of more deadlines. Can [randomized
+  callers](structural-complexity/random-omissions.md) always save a factor? [DT60](structural-complexity/helper-cube.md#remaining-question)
   asks if **search** can be dropped from the standalone tests
   under short addresses. The new argument uses search to buy
   progress, even when the final answer is just one bit.

@@ -396,3 +396,10 @@ address bits. [DT165](tilted-entropy.md#what-is-still-missing)
 asks whether an absolute inverse-square bound can hide growing
 cost when every budget is checked. The fixed-depth theorem
 excludes arguments using any fixed initial range alone.
+
+[DT178–180](anchor-entropy.md) show why the unrestricted
+construction cannot extend uniformly. At all budgets every
+predicate then has bounded randomized cost. For one additional
+probe, tests at one and at a logarithmically growing depth
+already limit its randomized cost to $O(\log m)$ for $m$-bit
+addresses and a fixed inverse-square constant.

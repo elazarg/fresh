@@ -10,28 +10,32 @@ Can another machine replace it inside a larger computation?
 
 ## Which comparisons let us replace a computation?
 
-[DT81](structural-complexity/hidden-bank.md) and [DT162](structural-complexity/omitted-column.md)
-settle the exponent left open by [DT78](structural-complexity/many-devices.md).
-Over deterministic devices with binary replies, transferring
-**every** standalone search task within a constant factor
-gives an $O(t^3)$ bound for computing a unique answer after
-simultaneously replacing independent devices. With logarithmic
-probe addresses and polynomial-size private representations
-one Boolean task requires $\Omega(t^3/\log^2 t)$ replacement
-probes. [DT163](structural-complexity/exact-depths.md) attains
-the same lower bound under exact agreement on every standalone
-cost with longer addresses. [DT170](structural-complexity/deadline-levels.md)
-gives a hierarchy. If each test can assign up to $q$ different
-deadlines to its outputs and B respects them within a bounded
-factor, the sharp exponent is $2+1/q$ for each fixed $q$.
-Preserving all deadlines gives the sharp exponent two.
-[DT176](structural-complexity/deadline-levels.md#dt176--when-can-one-guarantee-quadratic-cost)
-distinguishes a quadratic bound from an exponent tending to
-two. Even $c\log t/\log\log t$ distinct deadlines per test
-can leave an unbounded ratio to $t^2$ for $0<c<1/2$.
-These are query bounds. The caller can inspect a separate
-helper, and all combinations
-of legal private inputs are allowed.
+[DT78](structural-complexity/many-devices.md) asks what an
+outer task can cost when many independent devices are replaced
+at once. Count deterministic binary probes, with free local
+work, an unchanged helper and no restrictions between private
+inputs. Give the possible outputs of a standalone search problem
+up to $q$ distinct deadlines. Suppose every such test feasible
+on A transfers to B with at most a constant factor of delay.
+
+* For a unique answer the [sharp exponent](structural-complexity/deadline-levels.md)
+  is $2+1/q$ for fixed $q$. [DT181](structural-complexity/exact-levels.md)
+  attains it on a Boolean task with **exact** deadline agreement,
+  logarithmic addresses and polynomial-size private inputs.
+  The lower bound allows logarithmic losses.
+* [DT177](structural-complexity/deadline-threshold.md) gives the
+  sharp threshold for guaranteeing a uniform quadratic bound
+  under bounded stretch. It takes order $\log t$ deadlines at
+  original cost $t$. A failing probe can rule out an interval
+  of candidates proportional to the price of that attempt.
+  No smaller order suffices even with vanishing relative delay.
+  This construction allows very large probe menus.
+* [DT182](structural-complexity/random-omissions.md) prices
+  randomization on the exact examples. With $n=k^q$ devices
+  the deterministic cost $\Theta_q(n^2 k\log k)$ becomes
+  $\Theta_q(nk\log k)$ both in worst-input expected cost
+  without error and with bounded error at fixed depth.
+  The inputs are fixed before the coins.
 
 [DT166–169](structural-complexity/tilted-entropy.md) remove
 private representations. If B matches the best one-probe
@@ -50,6 +54,16 @@ $\log\log N+\min(N,\epsilon^{-1/2})$. At inverse-square precision
 even comparison through any fixed number of calls can hide
 a predicate requiring order $\log N$ randomized calls, with a
 precision constant depending on the tested horizon.
+
+[DT178–180](structural-complexity/anchor-entropy.md) fix the
+inverse-square constant and let the tested depth grow. If
+the comparison is with the unrestricted optimum at every
+budget, each predicate has bounded randomized cost. For one
+added probe, just depths one and $\lceil\log_2(100m)\rceil$
+give a randomized implementation with $O(\log m)$ probes,
+with constants depending on the precision constant. The
+deeper test uses a prior whose optimal tree devotes all but
+one leaf to individual names.
 
 [RU27–30](galactic-hints/path-concentration.md) concern exact
 binary linear circuits with unrestricted real coefficients.
@@ -277,6 +291,14 @@ pairs with sublinear workspace need nearly two even with
 error on fixed schedules. Any constant saving with adaptive
 addresses forces linear entropy in the sets of locations read
 during a constant number of blocks.
+[ER192–195](erasure/visit-counts.md) show how to achieve
+the saving. Adaptive schedules with overwrites give an exact
+solution in $3m+3$ reads for $n=2m+3$, using $O(\sqrt n)$
+bits. A reversible schedule gives both answers with vanishing
+error on every input using $o(n)$ more reads and $O(\log n)$
+bits. For typical orders the total counts of visits already
+have linear entropy in any successful sublinear-space program
+saving a constant fraction of the second pass.
 
 **Averaging together.** In the inexpensive case, the same cells of
 a partition can be named in either labeling and averaged differently.

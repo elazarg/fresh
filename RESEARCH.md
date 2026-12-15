@@ -1,5 +1,26 @@
 # Mathematical search notes
 
+## 15 December 2026 · What changes when a caller chooses the next read?
+
+[Exact deadline tests](complexity/structural-complexity/exact-levels.md)
+still allow the full exponent $2+1/q$ for each fixed $q$, even
+with short addresses. To force a quadratic guarantee under
+bounded stretch takes [order $\log t$ deadlines](complexity/structural-complexity/deadline-threshold.md).
+[Randomly choosing which column to omit](complexity/structural-complexity/random-omissions.md)
+saves a factor equal to the number of devices on the exact
+examples, even with zero error and expected probe cost.
+
+[Adaptive visits](complexity/erasure/visit-counts.md) save
+half a pass on every pair of the conflicting quadratic orders.
+With sublinear space, typical pairs require nearly two passes
+on any fixed schedule. The counts of visits must vary widely
+even if one forgets when they occurred.
+
+[Testing information at two depths](complexity/structural-complexity/anchor-entropy.md)
+puts a logarithmic upper bound on the randomized cost of an
+extra predicate. The proof uses a distribution chosen to
+leave exactly one leaf for a diffuse set of inputs.
+
 ## 15 December 2026 · How many different times must a test observe?
 
 [Timing of partial answers](complexity/structural-complexity/deadline-levels.md)

@@ -199,5 +199,7 @@ The private data have polynomial size. A probe can specify
 $m$ columns, each of $50p$ bits, and one $m$-bit key. This
 gives $O(k\log^2 k)$ bits per address. [DT162](omitted-column.md)
 uses $O(\log k)$ but permits small relative error in standalone
-cost. Can logarithmic addresses and exact equality coexist at
-exponent three?
+cost. [DT181](exact-levels.md) achieves both logarithmic
+addresses and exact equality by guessing a small key one
+candidate at a time and checking local projections of the
+helper label.

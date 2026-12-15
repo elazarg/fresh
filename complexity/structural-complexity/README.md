@@ -6,22 +6,22 @@ A device has a hidden input, a menu of questions and a label determined by that 
 
 Start with [the loop](composition.md) or [when a continuation acts as a test](continuations.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
 
-**Which exponent survives replacement?** [DT81](hidden-bank.md)
-and [DT162](omitted-column.md) settle this for a unique answer
-with simultaneous independent substitutions. The exponent
-three can be necessary even under [exact agreement](exact-depths.md)
-on every standalone search depth. Give each test up to $q$
-distinct deadlines. For fixed $q$ and bounded stretch [DT170](deadline-levels.md)
-gives sharp exponent $2+1/q$. Unrestricted deadlines give
-exponent two.
+**Which exponent survives replacement?** [DT170](deadline-levels.md)
+shows that up to $q$ distinct deadlines per search test give
+sharp exponent $2+1/q$ for fixed $q$. [DT181](exact-levels.md)
+attains it with exact agreement and logarithmic addresses.
+[DT182](random-omissions.md) gives the randomized costs of
+these same examples. Under bounded stretch [DT177](deadline-threshold.md)
+shows that order $\log t$ deadline values are necessary and
+sufficient for a uniform quadratic guarantee.
 
 **How accurate does a score need to be?** [DT166–169](tilted-entropy.md)
-give the sharp inverse-square precision threshold in probe
-address length for simulating a specified call with vanishing
-error, using only Shannon comparisons over all priors.
-[DT171–173](universal-entropy.md) show that even the best
-scores through any fixed finite range of depths can hide
-a growing cost at the threshold.
+give the sharp inverse-square threshold in address length
+for vanishing one-call error. At that threshold, [DT171–173](universal-entropy.md)
+hide growing cost through any fixed number of depths.
+[DT178–180](anchor-entropy.md) limit the cost of one additional
+predicate to logarithmically many calls by testing just two
+depths, one of which grows.
 
 **Who gets to see the coins?** [DT151–154](expectation.md) and [DT155–158](rate-probes.md)
 compare three costs of choosing a test after randomization. How much

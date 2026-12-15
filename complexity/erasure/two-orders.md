@@ -288,7 +288,8 @@ space. [ER189–191](explicit-orders.md) construct explicit
 orders with the rank property of ER167 and save half the
 second pass on that pair. For typical orders the same saving
 with sublinear working space would need a highly variable
-access schedule. Can unrestricted adaptivity achieve it?
+access schedule. [ER192–195](visit-counts.md) achieve this
+saving for every pair using such a schedule.
 
 ## ER170 · One bit per block even under adaptive interleaving
 

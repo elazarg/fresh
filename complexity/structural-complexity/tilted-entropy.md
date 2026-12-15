@@ -272,4 +272,7 @@ sharp precision here and the computational gap of DT87 together.
 [DT171–173](universal-entropy.md) obtain the growing cost
 through **any fixed finite range** of budgets. The constant
 in the discrepancy estimate depends on the range. The
-all-budget version remains open.
+all-budget version for a single added probe remains open.
+[DT178–180](anchor-entropy.md) give a logarithmic upper
+bound from just two depths and a constant bound against the
+unrestricted menu at every depth.

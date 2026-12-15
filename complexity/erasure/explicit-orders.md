@@ -363,7 +363,10 @@ Two complete fixed passes suffice with constant memory. For typical
 orders, saving a constant fraction with sublinear working memory
 would have to exploit input-dependent addressing with linearly
 many bits of variation already visible in a constant number of
-sets. Can this variation actually help? ER189 also gives a warning
+sets. [ER192–195](visit-counts.md) now give a matching
+adaptive saving of half a pass for every pair and show
+how much variation remains even in total visit counts.
+ER189 also gives a warning
 about possible lower bounds. Linear rank across every balanced cut
 alone is consistent with saving half the second pass at constant
 working memory.

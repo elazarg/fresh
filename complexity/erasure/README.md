@@ -46,8 +46,11 @@ one pair shares the bit and another needs linear space together.
 [ER189–191](explicit-orders.md) give explicit hard orders.
 Keeping one bit saves half the second pass with linear workspace.
 For typical orders, a fixed schedule with sublinear workspace
-needs nearly two passes. A disjoint-block example has an exact
-additive cost under adaptive interleaving.
+needs nearly two passes. [ER192–195](visit-counts.md)
+save half of the second pass for every pair by adapting the
+read addresses. Exact computation uses square-root working
+space with overwrites. Reversible computation with error
+uses logarithmic working space.
 
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and

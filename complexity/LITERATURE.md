@@ -498,6 +498,15 @@ partitions that works uniformly and to measure how expensive
 a specified predicate can remain. The finite-horizon estimate
 has a constant depending on the horizon.
 
+[DT178–180](structural-complexity/anchor-entropy.md) turn the
+tables around. A test puts equal masses on individual names
+and reserves one share for a distribution over other names.
+The leaf estimate is the entropy deficit from uniformity
+written as a sum of nonnegative terms. The step to check is
+packing these distinguished names into the available menu
+under the hypothesis that the two classes are hard to tell
+apart. The logarithmic conclusion uses nesting of the menus.
+
 [DT85–89](structural-complexity/bank-games.md) build on the
 [decision tree degree bound](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf).
 [Two-stage robust matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.12/LIPIcs.APPROX-RANDOM.2021.12.pdf#page=19)
@@ -542,6 +551,19 @@ search relations with up to $q$ distinct output deadlines,
 then bounds deterministic depth for a caller of independent
 devices. It allows unbounded probe descriptions and free local
 work. The proof drafts have no priority claim.
+
+[DT177](structural-complexity/deadline-threshold.md) uses
+a covering construction. Compare [Naor, Schulman and Srinivasan
+on universal sets](https://users.cms.caltech.edu/~schulman/Papers/splitters.pdf).
+Here rows forced to be all ones and rows with a prescribed
+sparse pattern have different costs. A bound on the sum of
+these costs replaces a bound on the number of coordinates.
+[DT181](structural-complexity/exact-levels.md) achieves exact
+transfer at any fixed number of deadlines with polynomial
+menus. [DT182](structural-complexity/random-omissions.md) isolates
+the benefit of coins hidden from the input on these examples.
+The interval and exact constructions give different guarantees.
+Neither proves a randomized composition theorem in general.
 
 [DT80 and DT82](structural-complexity/prices.md) use the grouping
 construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
@@ -783,6 +805,17 @@ estimate rank through the component counts of their edge
 sets. The near-two-pass lower bound uses typical orders and a
 different submatrix property. It allows adaptive schedules
 having low entropy in a coarse record of address sets.
+
+[ER192–195](erasure/visit-counts.md) exploit a parity correction
+available because each optional bit also occurs in a mandatory
+role. For the necessity of variation in the number of visits,
+compare [Beame, Saks, Sun and Vee, Sections 4.1 and 4.5](https://homes.cs.washington.edu/~beame/papers/randomts.pdf#page=11)
+on embedded rectangles. The additional argument recovers
+the shared addresses from one side's transcript and predictions
+of total visit counts. It allows an address's own bit as free
+input to its predictor. The bound concerns this pair of tasks
+and a restriction on the variability of access, with no claim
+of a general branching-program lower bound.
 
 **What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 uses copying and running a computation backwards to restore auxiliary
