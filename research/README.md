@@ -4,6 +4,18 @@
 
 [Complexity project map](../complexity/README.md) · [Complexity results by dependency](../complexity/RESULTS.md) · [Literature comparison](../complexity/LITERATURE.md)
 
+**What does a long computation cost per operation?**
+[DT193–194](../complexity/structural-complexity/many-answers.md)
+give the sharp success threshold and exponential rate for
+independent answers. [DT195](../complexity/structural-complexity/long-computations.md)
+identifies repeated parity as a complete test of the limiting
+cost of arbitrary adaptive callers without private rows.
+[DT196–198](../complexity/structural-complexity/count-boundaries.md)
+give exact limits for two-sided OR, majority and moving
+thresholds. DT199 asks about fixed thresholds above one.
+See the [scope and literature comparison](../complexity/LITERATURE.md#which-amortized-limits-are-known).
+
+
 **How much does timing matter to composition?** [DT170](../complexity/structural-complexity/deadline-levels.md)
 gives sharp exponent $2+1/q$ for $q$ deadline values per search
 test. [DT177](../complexity/structural-complexity/deadline-threshold.md)
@@ -15,7 +27,8 @@ determines the randomized costs on those examples.
 recover the full exponent against private coins with long addresses.
 [DT184](../complexity/structural-complexity/exact-threshold.md)
 settles the deterministic logarithmic threshold even with exact
-agreement. DT164 and DT190 remain open.
+agreement. [DT200–201](../complexity/structural-complexity/shared-vector.md)
+close one of two logarithms in DT164. DT190 remains open.
 
 **Which information scores predict cost?** [DT166–169](../complexity/structural-complexity/tilted-entropy.md)
 give the one-call precision threshold.
@@ -105,7 +118,10 @@ from working space when rereading is allowed.
 [ER192–195](../complexity/erasure/visit-counts.md) save half
 the second pass adaptively. [ER198–200](../complexity/erasure/sparse-cuts.md)
 force at least four thirds of a pass on typical orders.
-ER196–197 ask for the sharp cost and exact reversibility.
+[ER201–203](../complexity/erasure/marked-visits.md) give
+the sharp three halves when visits can be designated from
+the transcript with sublinear memory. ER196–197 ask for the
+general cost and exact reversibility.
 [RU24–26](../complexity/galactic-hints/two-tables.md) separate
 two pairs of labelings with no shared requested halves.
 
@@ -670,7 +686,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT161 | ready | DT158 | [Does inverse-square message excess require quadratically many probes, or can adaptive probes save a factor?](../complexity/structural-complexity/rare-changes.md#dt161--can-small-excess-pay-for-adaptivity) | - |
 | DT162 | proof | DT81 | [The cubic exponent is necessary with logarithmic probe addresses, polynomial-size private inputs and a unique Boolean result.](../complexity/structural-complexity/omitted-column.md#dt162--the-cubic-exponent-with-logarithmic-addresses) | omitted_column |
 | DT163 | proof | DT162 | [Exact equality of all standalone search depths permits a nearly cubic change in the cost of a total Boolean answer.](../complexity/structural-complexity/exact-depths.md) | exact_depths |
-| DT164 | ready | DT163,DT78 | [Does worst-case replacement under constant-factor search transfer cost order t cubed or is a logarithmic saving universal?](../complexity/structural-complexity/many-devices.md#how-close-to-cubic) | - |
+| DT164 | ready | DT200,DT201,DT78 | [Does simultaneous replacement under constant-factor search transfer require cubic cost or is a logarithmic saving universal?](../complexity/structural-complexity/many-devices.md#how-close-to-cubic) | - |
 | DT165 | proof | DT185,DT173 | [At inverse-square precision, agreement of all optimal Shannon scores rules out growing randomized cost for one added predicate.](../complexity/structural-complexity/protected-samples.md) | protected_samples |
 | DT166 | proof | DT84 | [For one missing split with side sizes a at most b, optimizing the prior gives a maximum Shannon gap of order 1/(a²b).](../complexity/structural-complexity/tilted-entropy.md#dt166--the-best-prior-for-exposing-a-missing-split-up-to-constants) | tilted_entropy |
 | DT167 | proof | DT166 | [One-call Shannon comparisons to precision ε for all priors give a randomized replacement with worst-input error O((εm²)^(1/3)) for m-bit addresses.](../complexity/structural-complexity/tilted-entropy.md#dt167--from-approximate-scores-to-replacing-an-actual-call) | tilted_entropy |
@@ -699,6 +715,15 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT190 | ready | DT189,DT182 | [Do logarithmic probe addresses force a smaller randomized replacement exponent under exact agreement of deterministic deadline tests?](../complexity/structural-complexity/hidden-rows.md#dt190--what-if-addresses-have-logarithmic-length) | - |
 | DT191 | proof | DT188,DT173 | [With Shannon error C/m² the least sufficient test horizon grows as log C. Its leading coefficient lies between a half and one for binary logarithms.](../complexity/structural-complexity/balanced-cells.md#dt191--the-least-sufficient-horizon) | balanced_cells |
 | DT192 | ready | DT191 | [What is the leading constant for the least sufficient Shannon horizon?](../complexity/structural-complexity/balanced-cells.md#dt191--the-least-sufficient-horizon) | - |
+| DT193 | proof | - | [The exact one-copy mean is the sharp hard-cap threshold for all answers and for Boolean XOR, with exponential decay below it and exact mean limits.](../complexity/structural-complexity/many-answers.md#dt193--four-limits-and-a-strong-converse) | many_answers |
+| DT194 | proof | DT193 | [For every finite relation the one-copy discounted score gives the entire exponential success rate up to polynomial factors, including worst inputs.](../complexity/structural-complexity/many-answers.md#dt194--the-whole-success-exponent-at-a-fixed-budget) | many_answers |
+| DT195 | proof | DT193,DT188 | [Repeated parity prices arbitrary long adaptive replacement exactly in the limit. Exponentially close Shannon scores can still hide an unbounded rate on whole cubes.](../complexity/structural-complexity/long-computations.md) | long_computations |
+| DT196 | proof | - | [Two-sided OR has an exact amortized cost determined by a one-sided test with the rescaled miss allowance.](../complexity/structural-complexity/count-boundaries.md#dt196--two-sided-or) | count_boundaries |
+| DT197 | proof | DT193 | [Majority and arbitrary moving boundaries far from both endpoints have exact cap and mean rates determined by the most expensive boundary proportion.](../complexity/structural-complexity/count-boundaries.md#dt197--majority-and-moving-count-boundaries) | count_boundaries |
+| DT198 | proof | DT196,DT197 | [A growing sublinear threshold can force the full exact negative-input price even when detecting one positive costs strictly less.](../complexity/structural-complexity/count-boundaries.md#dt198--a-discontinuity-even-for-a-one-bit-slot) | count_boundaries |
+| DT199 | ready | DT198 | [What are the two-sided amortized rates for at least k positives with fixed k greater than one?](../complexity/structural-complexity/count-boundaries.md#dt198--a-discontinuity-even-for-a-one-bit-slot) | - |
+| DT200 | proof | DT183,DT181 | [With exact standalone costs and no helper, simultaneous replacement can take order at least t³/log t via first disagreement in a hidden order.](../complexity/structural-complexity/shared-vector.md) | shared_vector |
+| DT201 | proof | DT200 | [On a variant allowing short lists per flag query a matching algorithm learns a logarithmic block per pass.](../complexity/structural-complexity/shared-vector.md#dt201--a-matching-algorithm-for-a-variant) | shared_vector |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -933,11 +958,14 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER193 | proof | ER192 | [Two random bits give reversible XOR with success at least three quarters in three half-passes and logarithmic space.](../complexity/erasure/visit-counts.md#er193--reversible-schedules-with-a-small-chance-of-running-late) | visit_counts |
 | ER194 | proof | ER191,ER193 | [Linear variation in the total visit counts is necessary for saving a fixed fraction of the second pass on typical orders with sublinear space.](../complexity/erasure/visit-counts.md#er194--how-much-variation-in-visit-counts-is-essential) | visit_counts |
 | ER195 | proof | ER192,ER193 | [Complementing coefficients gives similar adaptive savings for two procedures with nonlinear bit emissions and arbitrary permutations.](../complexity/erasure/visit-counts.md#er195--which-tasks-admit-the-same-saving) | visit_counts |
-| ER196 | ready | ER198,ER199,ER192 | [Where between four thirds and three halves is the sharp adaptive cost with sublinear memory on typical orders?](../complexity/erasure/sparse-cuts.md#what-remains-of-er196) | - |
+| ER196 | ready | ER201,ER202,ER199,ER192 | [Can an adaptive algorithm beat three half-passes with sublinear memory when it cannot identify a designated visit to each bit?](../complexity/erasure/marked-visits.md#what-remains-of-er196-and-er197) | - |
 | ER197 | ready | ER190,ER193 | [Can exact reversible computation attain the same three half-passes with sublinear working memory for every pair?](../complexity/erasure/visit-counts.md) | - |
 | ER198 | proof | ER194,ER200 | [With sublinear working memory on typical orders, constant advantage needs at least four thirds of a pass asymptotically, on both lists at once.](../complexity/erasure/sparse-cuts.md) | sparse_cuts |
 | ER199 | proof | ER198 | [Below five thirds of a pass by fixed slack, visit counts on each list require linear entropy even allowing each bit to help predict its own count.](../complexity/erasure/sparse-cuts.md#the-task-and-bounds) | sparse_cuts |
 | ER200 | proof | ER191 | [For typical alternating orders, sampling a small fraction of the columns retains nearly full rank on any fixed small linear set of rows with high probability.](../complexity/erasure/sparse-cuts.md#er200--almost-full-rank-from-a-sparse-sample) | sparse_cuts |
+| ER201 | proof | ER198,ER192 | [Three half-passes are optimal on typical orders when a sublinear-memory observer can mark one visit per address even retrospectively.](../complexity/erasure/marked-visits.md#er201--a-sharp-bound-when-visits-have-designated-roles) | marked_visits |
+| ER202 | proof | ER203 | [An exact four-thirds algorithm would hide whether an observed bit was read elsewhere even from a predictor seeing almost the entire input.](../complexity/erasure/marked-visits.md#er202--how-much-can-a-local-view-predict) | marked_visits |
+| ER203 | proof | ER198,ER200 | [Weighting sampled sets by local scores gives a quadratic bound on total predicted exclusivity.](../complexity/erasure/marked-visits.md#er203--a-weighted-estimate-on-the-sampled-addresses) | marked_visits |
 | FC1 | proof | - | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](../complexity/foundations/parts.md#recovering-the-factors-from-experiments) | fc_parts |
 | FC2 | proof | FC1 | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](../complexity/foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | fc_parts |
 | FC3 | proof | FC2 | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](../complexity/foundations/parts.md#a-threshold-for-local-sensors) | fc_parts |

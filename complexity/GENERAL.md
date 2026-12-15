@@ -8,6 +8,49 @@ quantify over all implementations in their stated models. They
 ask different questions. Can a machine respond? Can it predict?
 Can another machine replace it inside a larger computation?
 
+## What price survives repeated use?
+
+Fix a finite relation on legal binary inputs. Each query reads
+one bit of one slot. Any combination of inputs is legal. A
+randomized algorithm may interleave reads as it likes. For
+a fixed error $0<\varepsilon<1/2$, use the maximum cost over
+inputs and coins as the cap, and the maximum expected cost
+over inputs as the mean.
+
+[DT193–194](structural-complexity/many-answers.md) use the
+optimal discounted probability of success. At zero discount
+the slope gives the exact one-copy mean $R_0$. Requiring all
+answers makes this the threshold for success. Below the
+threshold the formula gives the exponent of success up to
+a polynomial factor. See the [comparison to the current
+literature](LITERATURE.md#which-amortized-limits-are-known).
+
+| Answer requested on $n$ slots | Limiting cap per slot | Limiting mean per slot |
+|---|---:|---:|
+| All answers | $R_0$ | $(1-\varepsilon)R_0$ |
+| XOR of a Boolean task | $R_0$ | $(1-2\varepsilon)R_0$ |
+| Majority of a Boolean task | $C(1/2)$ | $(1-2\varepsilon)C(1/2)$ |
+| OR of a Boolean task | $c_b$ | $(1-\varepsilon)c_b$ |
+
+In [DT196–198](structural-complexity/count-boundaries.md),
+$C(p)$ minimizes the weighted sum of the worst mean costs
+on each sign, in proportions $1-p,p$, over one common
+always-correct implementation. $c_b$ minimizes the worst
+mean on negatives, allowing no false positives and miss
+probability at most $b=\varepsilon/(1-\varepsilon)$.
+For general symmetric outer tasks whose transition counts
+diverge from both endpoints, use the largest $C(p)$ among
+the transition fractions, up to a vanishing error.
+
+[DT195](structural-complexity/long-computations.md) applies
+these limits to replacement of all deterministic computations
+on independent slots with no private representations. The
+limiting worst cap per source query is the supremum of the
+$R_0$ costs of the individual operations. Repeated parity
+achieves the same supremum. Exponentially close optimal
+Shannon scores at every depth need not bound that rate.
+
+
 ## Which comparisons let us replace a computation?
 
 [DT78](structural-complexity/many-devices.md) asks what an
@@ -44,6 +87,11 @@ on A transfers to B with at most a constant factor of delay.
   private coins. This allows long addresses but polynomial
   private descriptions. The source depth and the standalone
   comparisons remain deterministic.
+* [DT200–201](structural-complexity/shared-vector.md)
+  sharpen the one-deadline deterministic lower bound to
+  $\Omega(t^3/\log t)$ without a helper. Each device
+  supplies one bit of a vector. A hidden order of first
+  disagreement forces a hit somewhere on that vector.
 
 [DT166–169](structural-complexity/tilted-entropy.md) remove
 private representations. If B matches the best one-probe
@@ -330,6 +378,13 @@ inputs, with arbitrary adaptive reads and overwrites. Below
 $5n/3$ by fixed linear slack, the vector of read counts in
 **each** list separately must have linear entropy even given
 the program's coins.
+[ER201–203](erasure/marked-visits.md) reach three halves
+for programs where one visit per address can be marked
+by a sublinear-space observer of the transcript. The observer
+can even make a constant number of forward or reverse scans.
+At four thirds a hypothetical exact program must make it hard
+to predict whether a bit observed during sampled intervals
+was visited elsewhere.
 
 **Averaging together.** In the inexpensive case, the same cells of
 a partition can be named in either labeling and averaged differently.

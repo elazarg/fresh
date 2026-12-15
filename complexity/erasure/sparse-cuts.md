@@ -379,3 +379,8 @@ At the threshold, roughly half the touched addresses could be
 private and each chosen address can cost a whole bit to identify.
 Does computing **both** answers place a stricter constraint on
 these choices than computing their XOR?
+
+[ER201–203](marked-visits.md) get three halves for the XOR
+itself under a condition on recognizing one visit per address.
+They also give a necessary prediction bound at four thirds
+without that condition.

@@ -55,6 +55,11 @@ uses logarithmic working space.
 thirds of a pass for typical pairs, even on adaptive programs
 with constant advantage. Below five thirds the counts of
 visits must have linear entropy in each list separately.
+[ER201–203](marked-visits.md) make three halves optimal
+if one designated read per address can be recovered by
+a sublinear-memory observer. An exact program at the
+four-thirds limit would have to hide which observed
+addresses occur elsewhere.
 
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and

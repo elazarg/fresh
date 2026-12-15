@@ -34,10 +34,10 @@ conclusion goes both ways.
 
 Taking $B=2+C$, we can use
 
-$
+$$
  h(C)\le\log_2 B+O(1),\quad J(C)=O(B\log^2 B),\quad
  D(C)=O(B\log^5 B).
-$
+$$
 
 There is a sharper $D(C)=O(B\log^3 B)$ bound in the nested
 case. All constants implicit here are absolute. These are
@@ -248,3 +248,7 @@ else? In the test above each negative name has mass of order
 $1/m$. Moving one into the special leaf costs order $k/m^2$
 in entropy. A lower horizon would have to expose a larger
 loss, or avoid relying on this single leaf.
+
+For the separate question of replacing many calls together,
+[DT195](long-computations.md) shows that even exponentially
+close scores at **every depth** can hide an unbounded price.

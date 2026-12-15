@@ -7,6 +7,27 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
+**[Which price survives a long computation?](structural-complexity/long-computations.md)**
+Suppose one machine replaces another, with deterministic
+binary operations and no hidden representations. Give the
+replacement private coins and allow one third error on the
+final bit. For long computations, the worst limiting cost
+per source call under a hard cap is exactly the largest
+expected cost of implementing one operation **without error**.
+A single test family witnesses the entire rate. Ask for the
+parity of the same operation applied to independent inputs.
+
+**[Which answers have to survive?](structural-complexity/many-answers.md)**
+On many copies of a fixed finite task, the same threshold
+governs complete success. Below it by any fixed fraction
+the success probability decays exponentially. But [counting
+just enough positives](structural-complexity/count-boundaries.md)
+can have a different price. At error one third, detecting
+one yes among $n$ bits costs half a pass. Requiring a growing
+sublinear number of yeses costs a full pass to leading order.
+See the [comparison to open questions](LITERATURE.md#which-amortized-limits-are-known).
+
+
 **[Can a score tell us what we can compute?](structural-complexity/balanced-cells.md)**
 Give each probe an $m$-bit address. Compare the most Shannon
 information two menus can reveal at each prior on the inputs.
@@ -17,6 +38,8 @@ to compare depth one and a second depth of order $\log(2+C)$.
 [Fix the depths first](structural-complexity/universal-entropy.md)
 and let $C$ depend on them, and the cost can grow without bound.
 Here inputs are their own labels.
+Even [exponentially smaller discrepancies](structural-complexity/long-computations.md#tiny-entropy-discrepancies-can-still-conceal-a-growing-rate)
+at all depths can leave the rate for long computations unbounded.
 
 **[How many deadlines does a caller need?](structural-complexity/exact-threshold.md)**
 Test every standalone deterministic search problem using
@@ -40,6 +63,9 @@ logarithmic space and $o(n)$ extra reads.
 For typical orders the [adaptive lower bound](erasure/sparse-cuts.md)
 is now four thirds of a pass, even for constant advantage
 over guessing the XOR under the uniform distribution.
+If a small-memory observer can [identify one designated visit](erasure/marked-visits.md)
+to each address, even retrospectively, the lower bound rises
+to one and a half passes.
 
 **[Where do the subtractions go?](galactic-hints/path-concentration.md)**
 In any exact $o(N\log N)$ linear circuit for normalized Walsh

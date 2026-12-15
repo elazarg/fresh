@@ -151,10 +151,11 @@ standalone tests to Boolean functions and restricts addresses.
 
 For a fixed transfer factor and binary replies the current
 bounds in terms of the source depth $t$ are between
-$\Omega(t^3/\log^2 t)$ along a family and $O(t^3)$ in
-general. The example spends order $\log t$ bits identifying
-a row and consulting the helper on each device. Is some
-such addressing cost intrinsic to forcing the extra factor?
+[$\Omega(t^3/\log t)$ along a family](shared-vector.md)
+and $O(t^3)$ in general. The lower bound needs no helper.
+Each device contributes one bit to a common vector. The
+remaining logarithm pays for excluding a whole round of
+candidate vectors at once. Is it necessary?
 
 The proof prices queries alone. Finding the replacement trees by
 finite search may require enormous work. No uniform time bound or

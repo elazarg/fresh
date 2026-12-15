@@ -3159,3 +3159,46 @@ adaptive coded-block prefixes, 65,814 pattern families,
 7,440 run decompositions and 35,504 weighted rectangles.
 These check finite ingredients of proof drafts. No priority
 claim or formal verification is intended.
+
+## 15 December 2026 · Discounting, reliability and the requested answer
+
+**Repetition.** [DT193–194](../complexity/structural-complexity/many-answers.md)
+use the derivative of the discounted score to give proposed
+limits for (3), (5), (6) of Suruga's August 2026 preprint.
+The hard-cap success exponent for all answers follows from
+a policy chosen for a guessed histogram, tilting the successful
+runs and rounding counts down within each group. Independent
+review in this session checked the derivative and histogram
+arguments. External mathematical scrutiny is still needed.
+
+**Composing individual calls.** [DT195](../complexity/structural-complexity/long-computations.md)
+turns parity into a necessary and sufficient test for a bounded
+limiting rate without private representations. The worst
+rate is a supremum over probes. Restarts are needed to make
+the upper bound uniform over arbitrary finite menus. A cube
+of raw bits encoding sparse errors shows the limits of the
+Shannon comparison even at exponentially high precision.
+
+**Counting.** [DT196–198](../complexity/structural-complexity/count-boundaries.md)
+address two-sided OR and majority. A conditional frequency
+argument recovers a one-sided policy for OR. Exact resolution
+of almost every slot is necessary on a nonvanishing fraction
+of runs for adjacent layers far from both endpoints. DT199
+asks about fixed positive thresholds above one.
+
+**Other branches.** [DT200–201](../complexity/structural-complexity/shared-vector.md)
+close one logarithm in DT164 by committing an entire fresh
+block after a round of simultaneous misses. [ER201–203](../complexity/erasure/marked-visits.md)
+settle the three-halves bound under recoverable visit
+designations. The unrestricted gap and ER197 remain open.
+
+**Replay.** DT194, DT195, DT199, DT164 and ER196 passed with
+their dependencies, 30 distinct scripts. New checks include
+2,910 discounted cap comparisons, 2,548 rounded histograms,
+1,969 planted likelihoods, 754 mode and adjacent-mass tests,
+12,285 one-bit OR layers, two-sign transcript checks, hidden
+order completion and prefix extension, and 50,557 weighted
+rectangles. A first toy test used fewer available indices than
+addresses. Restricting the test to the construction's parameter
+range leaves an unused index as required. All checks are
+finite tests of proof ingredients. No priority claim is made.

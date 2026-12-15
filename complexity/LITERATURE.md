@@ -582,6 +582,12 @@ use a shared hidden list to prevent this saving and standard
 to limit private descriptions. [DT184](structural-complexity/exact-threshold.md)
 combines exact transfer with the growing-deadline lower bound.
 All these standalone comparisons use deterministic tests.
+[DT200–201](structural-complexity/shared-vector.md) use a common
+vector and the first disagreement in a hidden order. The
+hidden order is part of a label. A device need only provide
+a hit when that disagreement designates it. The proof uses
+the ability to add other hits freely to transfer standalone
+search costs.
 
 [DT80 and DT82](structural-complexity/prices.md) use the grouping
 construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
@@ -657,6 +663,56 @@ transfer of query costs.
 | [Pednekar and Podder, 5 Nov 2026, Theorem 15 and Corollary 2](https://arxiv.org/pdf/2611.08574#page=15) | The preprint claims $\Omega(R(f)R(g)/\log(n+1))$ for possibly partial Boolean functions, with $n$ the outer arity. | Both claims can hold. The two logarithms use different parameters. Neither paper compares two implementations agreeing on all standalone relations. |
 | [Kothari, 2 Dec 2026, Theorem 1](https://arxiv.org/pdf/2612.04325#page=1) | The preprint gives $D(f)=O(R(f)^{2.943})$ for total Boolean functions, improving the classical cubic estimate. | The same function is evaluated under two randomness conventions. [DT57](structural-complexity/compact-lists.md) compares two deterministic devices. Its promised representations are substantive. |
 | [Dektiarev, 2 Dec 2026](https://arxiv.org/abs/2612.04697) | Ordered fooling sets yield exact costs for equality, disjointness and greater-than in adversarial half-duplex communication. | Compare the crossed inputs of [DT58](structural-complexity/rectangle-transfer.md#dt58--what-if-the-output-is-ambiguous). Communication rounds and local probes have different prices. |
+
+### Which amortized limits are known?
+
+Use a fixed finite total relation on a subset of a Boolean
+cube. All answers must be correct together, with allowed
+failure probability $\varepsilon$. The distributional convention
+uses a fixed product prior. The randomized convention requires
+a guarantee on every tuple. The following comparison is with
+[Suruga's August 2026 preprint, Theorem 1](https://arxiv.org/pdf/2608.04152#page=3)
+and [open questions in Section 1.4](https://arxiv.org/pdf/2608.04152#page=6).
+Here $D_\mu$ and $R_0$ both denote one-copy **expected** costs
+at zero error, under the prior and in the worst-input sense
+respectively. Take $0<\varepsilon<1$.
+
+| Equation | Quantity per copy | Status in that version | Limit in [DT193](structural-complexity/many-answers.md) |
+|---|---|---|---|
+| (3) | Distributional mean | Bounds on lower and upper limits | $(1-\varepsilon)D_\mu$ |
+| (4) | Randomized mean | Exact limit proved | $(1-\varepsilon)R_0$ |
+| (5) | Distributional cap | Bounds on lower and upper limits | $D_\mu$ |
+| (6) | Randomized cap | Bounds on lower and upper limits | $R_0$ |
+
+The main prior tool is the [discounted score and its tensorization
+in Ben-David and Blais, Lemma 5](https://arxiv.org/pdf/2512.08268#page=8).
+See also [Agarwal, Ben-David and Blais, Lemma 5.2](https://arxiv.org/pdf/2609.12164#page=25)
+for the information-cost setting. DT193 uses a finite envelope
+at zero discount to isolate the exact price. [DT194](structural-complexity/many-answers.md#dt194--the-whole-success-exponent-at-a-fixed-budget)
+adds a lower bound matching the discounted upper bound to
+polynomial factors. The key issue for worst-case success
+is finding a common distribution of algorithms without
+knowing the positions or frequencies of the input names.
+A polynomial-size set of histograms suffices for fixed $X$.
+
+For XOR compare [Brody, Kim, Lerdputtipongporn and Srinivasulu](https://www.theoryofcomputing.org/articles/v019a011/),
+who relate the cost up to constant factors to the one-copy
+cost at a much smaller error, even when the inner task varies.
+The sharp limit here holds for fixed inner task.
+[DT195](structural-complexity/long-computations.md) passes to
+a family by fixing a witness for the lower bound and obtaining
+a uniform tail bound for the upper bound via restarts.
+
+[DT196–198](structural-complexity/count-boundaries.md) use
+the one-sided test cost of [Suruga, Theorem 2](https://arxiv.org/pdf/2608.04152#page=16)
+for two-sided OR. The proof extracts a local randomized test
+from query frequencies conditioned on the final no answer.
+For majority and moving boundaries it instead compares the
+transcript laws on neighboring Hamming layers. These are
+proposed answers in the finite query model. None establishes
+a quantum or communication analogue. The literature check
+is incomplete and the arguments need independent scrutiny.
+
 
 **A consequence for a fixed client.** Suppose A, B and the helper all use binary probes, and the helper's full reply vector determines its input. Encode each input by its whole legal reply vector. Distinct device representations with identical vectors have the same label by [DT10](structural-complexity/online.md#model). The helper assumption prevents hidden differences in legal output sets from disappearing when error is allowed. On this finite domain the allowed outputs of a fixed client $C$ form a total relation, in the sense of [Suruga's definition](https://arxiv.org/pdf/2608.04152#page=7). Every legal input has an allowed output. Under those conventions let $E_X(k,\varepsilon)$ be the maximum expected cost optimized over algorithms for $k$ independent copies using device $X$, with all answers required and joint failure at most $\varepsilon$. Applying the paper's limit separately and subtracting gives
 
@@ -843,6 +899,11 @@ the outside intervals alone. This gives the ratio of two
 binomial coefficients in the four-thirds bound. The estimates
 apply to typical pairs of alternating orders. Priority for
 these quantitative bounds has not been established.
+[ER201–203](erasure/marked-visits.md) restrict candidate
+sets using designated reads and weight the two sides of a
+rectangle by local predictions. The three-halves lower bound
+requires recoverable designations. The prediction bound at
+four thirds assumes exact computation.
 
 **What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 uses copying and running a computation backwards to restore auxiliary

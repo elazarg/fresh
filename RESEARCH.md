@@ -1,5 +1,30 @@
 # Mathematical search notes
 
+## 15 December 2026 · Repeated parity prices arbitrary callers
+
+[The composition result](complexity/structural-complexity/long-computations.md)
+answers which single-operation price controls long computations
+in the deterministic probe model without private rows. With a
+bounded-error randomized replacement and a hard cap, the answer
+is the worst **zero-error mean** of one operation. Repeated
+parity alone forces this rate. Even exponentially close optimal
+Shannon scores can coexist with an unbounded rate on full cubes.
+
+[Product limits](complexity/structural-complexity/many-answers.md)
+and [count boundaries](complexity/structural-complexity/count-boundaries.md)
+give proposed answers to amortization questions for classical
+queries. See the [equation-by-equation comparison](complexity/LITERATURE.md#which-amortized-limits-are-known).
+At error one third, detecting one yes among $n$ bits needs
+$\lceil n/2\rceil$ queries in the worst case. Requiring a
+growing sublinear number of yeses needs $n-o(n)$.
+
+Two other branches progressed. [A hidden order](complexity/structural-complexity/shared-vector.md)
+gives $\Omega(t^3/\log t)$ simultaneous replacement without a
+helper when private rows are allowed. [Designated visits](complexity/erasure/marked-visits.md)
+give a sharp bound of three halves of a pass on typical pairs
+of orders when an observer with small memory can identify one
+designated read per address.
+
 ## 15 December 2026 · How far does an information test need to look?
 
 [Two Shannon comparisons](complexity/structural-complexity/balanced-cells.md)

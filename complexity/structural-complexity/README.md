@@ -6,6 +6,14 @@ A device has a hidden input, a menu of questions and a label determined by that 
 
 Start with [the loop](composition.md) or [when a continuation acts as a test](continuations.md). Then choose the kind of comparison you need. Here $t$ is the source cost, and replacement is in one direction, from A to B. Unless a note says otherwise, the devices are finite, local computation is free and the cost is the number of probes.
 
+**Can many cheap predictions be composed?** [DT193–194](many-answers.md)
+give the exact amortized limits for every answer and for parity.
+[DT195](long-computations.md) turns parity into a test for
+all deterministic callers when inputs are their own labels.
+[DT196–198](count-boundaries.md) explain how OR, majority
+and moving thresholds choose different single-input costs.
+
+
 **Which exponent survives replacement?** [DT170](deadline-levels.md)
 shows that up to $q$ distinct deadlines per search test give
 sharp exponent $2+1/q$ for fixed $q$. [DT181](exact-levels.md)
@@ -18,6 +26,9 @@ longer addresses. [DT177](deadline-threshold.md) and
 threshold for a quadratic guarantee under bounded stretch
 and exact deadlines respectively. Both take order $\log t$
 distinct deadline values per test.
+With one deadline, [DT200–201](shared-vector.md) reach
+$\Omega(t^3/\log t)$ for exact standalone costs without
+a helper, leaving a single logarithm in DT164.
 
 **How accurate does a score need to be?** [DT166–169](tilted-entropy.md)
 give the sharp inverse-square threshold in address length
