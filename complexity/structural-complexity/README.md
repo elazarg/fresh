@@ -11,17 +11,23 @@ shows that up to $q$ distinct deadlines per search test give
 sharp exponent $2+1/q$ for fixed $q$. [DT181](exact-levels.md)
 attains it with exact agreement and logarithmic addresses.
 [DT182](random-omissions.md) gives the randomized costs of
-these same examples. Under bounded stretch [DT177](deadline-threshold.md)
-shows that order $\log t$ deadline values are necessary and
-sufficient for a uniform quadratic guarantee.
+these same examples. [DT183 and DT189](hidden-rows.md)
+recover the full exponent against randomized callers with
+longer addresses. [DT177](deadline-threshold.md) and
+[DT184](exact-threshold.md) settle the deterministic
+threshold for a quadratic guarantee under bounded stretch
+and exact deadlines respectively. Both take order $\log t$
+distinct deadline values per test.
 
 **How accurate does a score need to be?** [DT166–169](tilted-entropy.md)
 give the sharp inverse-square threshold in address length
-for vanishing one-call error. At that threshold, [DT171–173](universal-entropy.md)
-hide growing cost through any fixed number of depths.
-[DT178–180](anchor-entropy.md) limit the cost of one additional
-predicate to logarithmically many calls by testing just two
-depths, one of which grows.
+for vanishing one-call error. [DT185–187](protected-samples.md)
+resolve DT165 for one added probe by packing many names into
+one leaf. [DT188 and DT191](balanced-cells.md) cover arbitrary
+menus with two-sided one-call comparisons. At error $C/m^2$
+on $m$-bit addresses the horizon needed for bounded randomized
+cost grows as $\log(2+C)$. [DT173](universal-entropy.md)
+gives the lower bound.
 
 **Who gets to see the coins?** [DT151–154](expectation.md) and [DT155–158](rate-probes.md)
 compare three costs of choosing a test after randomization. How much

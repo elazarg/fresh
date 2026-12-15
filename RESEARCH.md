@@ -1,5 +1,30 @@
 # Mathematical search notes
 
+## 15 December 2026 · How far does an information test need to look?
+
+[Two Shannon comparisons](complexity/structural-complexity/balanced-cells.md)
+can certify a bounded-cost randomized implementation of every
+probe, even between menus with no inclusion. Fix error $C/m^2$
+bits on $m$-bit addresses, for each prior. Test depth one
+and one further depth of order $\log(2+C)$. The trick is
+to leave one name just enough room in its leaf to carry
+a [sample of the hard inputs](complexity/structural-complexity/protected-samples.md).
+The conclusion is for one probe when inputs are their own labels.
+
+[Hidden rows](complexity/structural-complexity/hidden-rows.md)
+show that even private coins can leave the full replacement
+exponent $2+1/q$ intact when the devices agree on deterministic
+search tests. [Exact agreement](complexity/structural-complexity/exact-threshold.md)
+also needs order $\log t$ deadlines per test to guarantee a
+quadratic cost at source depth $t$.
+
+[Adaptive reads](complexity/erasure/sparse-cuts.md) take
+at least four thirds of a pass for typical pairs of orders
+with sublinear memory. The upper bound is three halves.
+Any program achieving it must vary the total counts of visits
+to each list substantially, even allowing each bit to help
+predict its own count.
+
 ## 15 December 2026 · What changes when a caller chooses the next read?
 
 [Exact deadline tests](complexity/structural-complexity/exact-levels.md)

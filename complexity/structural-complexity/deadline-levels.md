@@ -55,6 +55,10 @@ example](private-paths.md) respecting individual deadlines.
 with exact preservation and logarithmic probe addresses.
 [DT177](deadline-threshold.md) settles the growth rate of $q$
 needed for a quadratic guarantee under bounded stretch.
+[DT184](exact-threshold.md) gives the same threshold under
+exact agreement. [DT183](hidden-rows.md) shows the sharp
+exponent persists even for a randomized joint caller when
+the standalone tests are deterministic.
 
 ### What two deadlines miss
 

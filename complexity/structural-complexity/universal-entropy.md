@@ -202,8 +202,8 @@ $$
 attains within $O(1/r^2)$ bits of unrestricted optimum for
 **every prior and every depth at most $t$**. The constants here
 are absolute. Thus DT172 extends to every fixed finite horizon.
-Any positive answer asserting bounded simulation cost from the
-inverse-square test in DT165 would have to exploit growing budgets.
+The common precision constant can grow with the horizon.
+[DT191](balanced-cells.md) explains why this qualification matters.
 
 ### A random assignment to many bins
 
@@ -390,16 +390,9 @@ just that bit. The lower bound already follows at depth one.
 
 ### What remains in DT165?
 
-The price of checking through depth $t$ in this construction is
-a factor $O(t^2 4^t)$ in the discrepancy bound expressed in
-address bits. [DT165](tilted-entropy.md#what-is-still-missing)
-asks whether an absolute inverse-square bound can hide growing
-cost when every budget is checked. The fixed-depth theorem
-excludes arguments using any fixed initial range alone.
-
-[DT178–180](anchor-entropy.md) show why the unrestricted
-construction cannot extend uniformly. At all budgets every
-predicate then has bounded randomized cost. For one additional
-probe, tests at one and at a logarithmically growing depth
-already limit its randomized cost to $O(\log m)$ for $m$-bit
-addresses and a fixed inverse-square constant.
+The price of checking through depth $t$ here is a factor
+$O(t^2 4^t)$ in the discrepancy bound expressed in address
+bits. [DT185–187](protected-samples.md) resolve DT165. If the
+discrepancy coefficient is fixed **before** choosing the
+horizon, two depths suffice. [DT191](balanced-cells.md)
+compares the bounds as the coefficient grows.

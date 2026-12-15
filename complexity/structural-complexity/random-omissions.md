@@ -139,3 +139,8 @@ a factor of order $k$. Does preservation of every deterministic
 search test with $q$ deadlines force a better universal upper
 bound for randomized callers than the deterministic exponent
 $2+1/q$?
+
+[DT183](hidden-rows.md) answers no. It uses one hidden list
+shared by many copies, so a fresh attempt can repeat a failure
+until enough of the list is known. Whether the same exponent
+is necessary with short addresses remains DT190.

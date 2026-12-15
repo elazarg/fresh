@@ -289,6 +289,11 @@ py 60  complexity/structural-complexity/check_exact_levels.py
 py 60  complexity/structural-complexity/check_random_omissions.py
 py 60  complexity/structural-complexity/check_anchor_entropy.py
 py 60  complexity/erasure/check_visit_counts.py
+py 60  complexity/structural-complexity/check_hidden_rows.py
+py 60  complexity/structural-complexity/check_exact_threshold.py
+py 60  complexity/structural-complexity/check_protected_samples.py
+py 60  complexity/structural-complexity/check_balanced_cells.py
+py 60  complexity/erasure/check_sparse_cuts.py
 py 60  complexity/galactic-hints/tests/check_path_concentration.py
 py 60  complexity/erasure/check_advance_answers.py
 py 60  complexity/structural-complexity/check_tilted_entropy.py

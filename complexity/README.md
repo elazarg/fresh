@@ -7,27 +7,28 @@ Unzip it and open `complexity.html` in a browser. All eight interactive
 examples are included. The [resource comparison](RESOURCES.md#what-a-single-number-leaves-out)
 and [result index](RESULTS.md) are readable directly on GitHub.
 
-**[How many deadlines does a caller need?](structural-complexity/deadline-threshold.md)**
-Test every standalone search problem using up to $q$ distinct
-deadlines for its possible answers. Even if two devices [pass
-exactly the same tests](structural-complexity/exact-levels.md),
-replacing many independent devices can increase the depth
-needed for one Boolean answer from $t$ to nearly $t^{2+1/q}$
-for fixed $q$. Under bounded relative delays the number of
-deadlines needed to guarantee $O(t^2)$ is of order $\log t$.
-This counts deterministic binary probes with free local work.
-[Random retries](structural-complexity/random-omissions.md)
-save a factor equal to the number of devices in the exact example.
+**[Can a score tell us what we can compute?](structural-complexity/balanced-cells.md)**
+Give each probe an $m$-bit address. Compare the most Shannon
+information two menus can reveal at each prior on the inputs.
+If the scores agree within $C/m^2$ bits, every probe of either
+menu costs only a bounded number of randomized calls to the
+other, with error at most a third on each input. It suffices
+to compare depth one and a second depth of order $\log(2+C)$.
+[Fix the depths first](structural-complexity/universal-entropy.md)
+and let $C$ depend on them, and the cost can grow without bound.
+Here inputs are their own labels.
 
-**[What does one extra Shannon measurement tell us?](structural-complexity/anchor-entropy.md)**
-Compare the best Shannon scores for every input distribution
-before and after adding a particular binary question. For $m$
-address bits, error $O(1/m^2)$ through [any fixed range of depths](structural-complexity/universal-entropy.md)
-can hide a question costing order $\log N$ calls on $N$ inputs.
-Check depths one and $\lceil\log_2(100m)\rceil$ instead. There
-is now a randomized implementation with $O(\log m)$ calls
-and error at most a third on every input. Here inputs have
-no private representations.
+**[How many deadlines does a caller need?](structural-complexity/exact-threshold.md)**
+Test every standalone deterministic search problem using
+up to $q$ distinct deadlines for its possible answers.
+Even with exact agreement, replacing independent devices
+can raise the depth for one Boolean answer from $t$ to nearly
+$t^{2+1/q}$ for fixed $q$. [Private randomness](structural-complexity/hidden-rows.md)
+leaves this exponent intact in the worst case, although
+[retries](structural-complexity/random-omissions.md) can
+help on particular families. A quadratic guarantee takes
+order $\log t$ deadlines in the deterministic model.
+The price measures binary probes with free local work.
 
 **[Can choosing where to read save half a pass?](erasure/visit-counts.md)**
 Two quadratic tasks on the same input each fit in one pass.
@@ -36,6 +37,9 @@ on any fixed schedule with sublinear workspace. Adapting the
 addresses lets every pair finish in one and a half passes with
 square-root space. A reversible version with small error uses
 logarithmic space and $o(n)$ extra reads.
+For typical orders the [adaptive lower bound](erasure/sparse-cuts.md)
+is now four thirds of a pass, even for constant advantage
+over guessing the XOR under the uniform distribution.
 
 **[Where do the subtractions go?](galactic-hints/path-concentration.md)**
 In any exact $o(N\log N)$ linear circuit for normalized Walsh

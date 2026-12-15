@@ -331,11 +331,10 @@ No change to any standalone device is needed.
 
 ### What the threshold leaves open
 
-For exact preservation and **growing** $q$, can a sublogarithmic
-number of deadlines suffice? The present lower bound uses
-vanishing but positive relative overhead. The exact argument
-in [DT181](exact-levels.md) has costs depending on $q$.
-
+[DT184](exact-threshold.md) closes the gap for exact preservation
+when $q$ grows. Varying the row densities compensates for a
+discount on earlier data. The resulting menus are large.
+Can the exact threshold be attained with logarithmic addresses?
 
 The upper bound uses the worst error from rounding individual
 deadlines. The lower bound spends about $\log k$ bits of

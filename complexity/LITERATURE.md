@@ -507,6 +507,20 @@ packing these distinguished names into the available menu
 under the hypothesis that the two classes are hard to tell
 apart. The logarithmic conclusion uses nesting of the menus.
 
+[DT185–187](structural-complexity/protected-samples.md) combine
+a shattering count with a uniform empirical approximation.
+The count follows the Sauer–Shelah argument, included in the
+note. The use of a protected sample allows the tree to keep
+using different probes without accumulating losses at each
+split. [DT188](structural-complexity/balanced-cells.md) uses
+a version of the [dense model argument of Reingold, Trevisan,
+Tulsiani and Vadhan](https://people.seas.harvard.edu/~salil/research/pseudodense-abs.html).
+A cell of one probe tree need only have appreciable probability.
+The other menu may be unable to recognize it. We just require
+a matching distribution supported on the opposite sign, which
+permits a short minimax proof. This gives a two-depth
+score comparison even without nesting.
+
 [DT85–89](structural-complexity/bank-games.md) build on the
 [decision tree degree bound](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf).
 [Two-stage robust matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.12/LIPIcs.APPROX-RANDOM.2021.12.pdf#page=19)
@@ -562,8 +576,12 @@ these costs replaces a bound on the number of coordinates.
 transfer at any fixed number of deadlines with polynomial
 menus. [DT182](structural-complexity/random-omissions.md) isolates
 the benefit of coins hidden from the input on these examples.
-The interval and exact constructions give different guarantees.
-Neither proves a randomized composition theorem in general.
+[DT183 and DT189](structural-complexity/hidden-rows.md)
+use a shared hidden list to prevent this saving and standard
+[bounded independence by interpolation](https://people.seas.harvard.edu/~salil/pseudorandomness/pseudorandomness-published-Dec12.pdf#page=75)
+to limit private descriptions. [DT184](structural-complexity/exact-threshold.md)
+combines exact transfer with the growing-deadline lower bound.
+All these standalone comparisons use deterministic tests.
 
 [DT80 and DT82](structural-complexity/prices.md) use the grouping
 construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
@@ -816,6 +834,15 @@ of total visit counts. It allows an address's own bit as free
 input to its predictor. The bound concerns this pair of tasks
 and a restriction on the variability of access, with no claim
 of a general branching-program lower bound.
+
+[ER198–200](erasure/sparse-cuts.md) return to the same
+rectangle method. A sampled set of columns retains almost
+all the row rank at a smaller scale. Each input appears in
+many rectangles, with inverse multiplicity determined from
+the outside intervals alone. This gives the ratio of two
+binomial coefficients in the four-thirds bound. The estimates
+apply to typical pairs of alternating orders. Priority for
+these quantitative bounds has not been established.
 
 **What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 uses copying and running a computation backwards to restore auxiliary

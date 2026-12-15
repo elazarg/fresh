@@ -3118,3 +3118,44 @@ retry arrays, 240 adaptive key trees, 97,029 leaf allocations,
 checked on all 2,432 configurations. These are finite tests of
 ingredients. The asymptotic arguments are proof drafts and
 priority has not been established.
+
+## 15 December 2026 · Holding the error coefficient fixed
+
+**Information.** [DT185–187](../complexity/structural-complexity/protected-samples.md)
+resolve DT165. A finite representative sample can stay in
+one leaf while nearby probes realize every code needed on
+the remaining names. Several names per leaf let the test depth
+depend only on the precision coefficient $C$.
+[DT188 and DT191](../complexity/structural-complexity/balanced-cells.md)
+give order $\log C$ as $C$ grows.
+A dense model argument works even in conditioning cells
+the simulator cannot recognize. This removes nesting using
+two-sided depth-one comparisons. DT192 asks which leading
+constant is right. The result gives a randomized simulator
+for each requested probe. Error across a long run requires
+separate accounting.
+
+**Composition.** [DT183 and DT189](../complexity/structural-complexity/hidden-rows.md)
+use nested attempts on hidden rows, with whole inputs fixed
+before private coins. Polynomially many stored bits suffice.
+The number of available probes remains large. DT190 keeps the
+short-address question separate. [DT184](../complexity/structural-complexity/exact-threshold.md)
+proves the exact logarithmic threshold in the deterministic
+model, charging a cheaper gate to the initial work needed to
+open it. Both proofs compare deterministic standalone tests.
+
+**Adaptive reads.** [ER198–200](../complexity/erasure/sparse-cuts.md)
+narrow ER196 to four thirds versus three halves of a pass.
+Sampling a small group of private addresses and dividing by
+the number of possible groups improves the counting estimate.
+The count vector on either list alone requires linear entropy
+below five thirds with fixed slack. ER197 remains open.
+
+**Replay.** Passed DT190, DT184, DT192 and ER196 with their
+dependencies, 28 distinct scripts. The new checks include
+6,710 conditional row exposures, 64 adaptive field transcripts,
+adaptive coded-block prefixes, 65,814 pattern families,
+26,136 special leaf allocations, 4,706 separating mixtures,
+7,440 run decompositions and 35,504 weighted rectangles.
+These check finite ingredients of proof drafts. No priority
+claim or formal verification is intended.

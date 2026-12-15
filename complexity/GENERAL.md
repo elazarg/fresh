@@ -28,14 +28,22 @@ on A transfers to B with at most a constant factor of delay.
   under bounded stretch. It takes order $\log t$ deadlines at
   original cost $t$. A failing probe can rule out an interval
   of candidates proportional to the price of that attempt.
-  No smaller order suffices even with vanishing relative delay.
-  This construction allows very large probe menus.
+  [DT184](structural-complexity/exact-threshold.md) gives
+  the same threshold for exact agreement by varying the
+  density of rows in the construction. Both results allow
+  very large probe menus.
 * [DT182](structural-complexity/random-omissions.md) prices
   randomization on the exact examples. With $n=k^q$ devices
   the deterministic cost $\Theta_q(n^2 k\log k)$ becomes
   $\Theta_q(nk\log k)$ both in worst-input expected cost
   without error and with bounded error at fixed depth.
   The inputs are fixed before the coins.
+* [DT183 and DT189](structural-complexity/hidden-rows.md)
+  show that this saving is specific to the examples. Shared
+  lists of hidden rows force exponent $2+1/q$ even against
+  private coins. This allows long addresses but polynomial
+  private descriptions. The source depth and the standalone
+  comparisons remain deterministic.
 
 [DT166–169](structural-complexity/tilted-entropy.md) remove
 private representations. If B matches the best one-probe
@@ -64,6 +72,22 @@ give a randomized implementation with $O(\log m)$ probes,
 with constants depending on the precision constant. The
 deeper test uses a prior whose optimal tree devotes all but
 one leaf to individual names.
+
+[DT185–187](structural-complexity/protected-samples.md)
+resolve the cost of an added predicate. Keeping a sample
+together through the tree gives a bounded-cost simulation.
+The comparison only needs priors supported on $O_C(m)$
+names, which cannot be replaced by $o(m)$ in general.
+[DT188 and DT191](structural-complexity/balanced-cells.md)
+let neither menu contain the other. At precision $C/m^2$,
+require the one-call comparison in both directions and
+compare at one further depth in the direction of replacement.
+For $B=2+C$ the second depth can be at most $\log_2 B+O(1)$
+and the randomized simulator costs $O(B\log^5 B)$ probes
+per request with worst-input error at most $1/3$. All inputs
+are their own labels. The horizon is optimal in order as $C$
+grows. This result prices a single request. Simulating a long
+computation by separate requests may require amplification.
 
 [RU27–30](galactic-hints/path-concentration.md) concern exact
 binary linear circuits with unrestricted real coefficients.
@@ -299,6 +323,13 @@ error on every input using $o(n)$ more reads and $O(\log n)$
 bits. For typical orders the total counts of visits already
 have linear entropy in any successful sublinear-space program
 saving a constant fraction of the second pass.
+[ER198–200](erasure/sparse-cuts.md) give a lower bound
+of $(4/3-o(1))n$ reads for typical orders with sublinear
+workspace. This holds for constant advantage on uniform
+inputs, with arbitrary adaptive reads and overwrites. Below
+$5n/3$ by fixed linear slack, the vector of read counts in
+**each** list separately must have linear entropy even given
+the program's coins.
 
 **Averaging together.** In the inexpensive case, the same cells of
 a partition can be named in either labeling and averaged differently.

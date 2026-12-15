@@ -300,9 +300,7 @@ needs a distinct leaf. The contradiction proves DT180.
 
 ### What remains of DT165?
 
-For nested menus the remaining range is between constant cost
-and $O_C(\log m)$. Any example with growing cost needs both
-sides of the extra predicate to contain more than every fixed
-multiple of $m$ names. The proof needs a whole path of masks to
-protect one class of inputs. Can that path be replaced by a
-bounded number of calls?
+[DT185–187](protected-samples.md) close the gap. Protect
+a finite sample whose frequencies suffice for the first two
+replies of any tree. [DT188](balanced-cells.md) also removes
+nesting if the one-call score comparison goes both ways.

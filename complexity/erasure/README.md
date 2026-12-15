@@ -51,6 +51,10 @@ save half of the second pass for every pair by adapting the
 read addresses. Exact computation uses square-root working
 space with overwrites. Reversible computation with error
 uses logarithmic working space.
+[ER198–200](sparse-cuts.md) give a lower bound of four
+thirds of a pass for typical pairs, even on adaptive programs
+with constant advantage. Below five thirds the counts of
+visits must have linear entropy in each list separately.
 
 **Which tasks share this cost?** [ER99–101](regular-classes.md)
 classify every regular language by exact reversible memory and

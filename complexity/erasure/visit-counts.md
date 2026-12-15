@@ -380,3 +380,8 @@ visiting almost all bits must have linearly many singly visited
 bits in **each** list. A possible lower bound would have to use
 the interactions between those two sets even when both are
 selected from the input.
+
+[ER198–200](sparse-cuts.md) narrow this gap to four thirds
+versus three halves of a pass. They count many small subsets
+of the addresses read in one group of intervals, weighting
+each choice using only the other intervals.

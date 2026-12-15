@@ -10,17 +10,21 @@ test. [DT177](../complexity/structural-complexity/deadline-threshold.md)
 settles the logarithmic threshold for a quadratic guarantee
 under bounded stretch. For fixed $q$ [DT181](../complexity/structural-complexity/exact-levels.md)
 gets exact agreement with logarithmic addresses. [DT182](../complexity/structural-complexity/random-omissions.md)
-determines the randomized costs on those examples. DT164,
-DT183 and DT184 remain open.
+determines the randomized costs on those examples.
+[DT183 and DT189](../complexity/structural-complexity/hidden-rows.md)
+recover the full exponent against private coins with long addresses.
+[DT184](../complexity/structural-complexity/exact-threshold.md)
+settles the deterministic logarithmic threshold even with exact
+agreement. DT164 and DT190 remain open.
 
 **Which information scores predict cost?** [DT166–169](../complexity/structural-complexity/tilted-entropy.md)
-give the precision threshold for a single call.
-[DT171–173](../complexity/structural-complexity/universal-entropy.md)
-hide growing cost through any fixed finite range of depths.
-[DT178–180](../complexity/structural-complexity/anchor-entropy.md)
-bound randomized cost by a constant against the unrestricted
-menu at all depths and by a logarithm for one added probe at
-two depths. DT165 asks whether the logarithm is needed.
+give the one-call precision threshold.
+[DT185–187](../complexity/structural-complexity/protected-samples.md)
+answer DT165 for an added probe. With Shannon error $C/m^2$,
+two fixed depths suffice to force bounded randomized cost.
+[DT188 and DT191](../complexity/structural-complexity/balanced-cells.md)
+cover nonnested menus and pin the necessary horizon to order
+$\log C$ as $C$ grows. DT192 asks for the leading constant.
 
 **Where must cancellation occur?** [RU27–30](../complexity/galactic-hints/path-concentration.md)
 force concentration on rare input positions for almost
@@ -99,8 +103,9 @@ compare shared, additive and linear costs for leftover memory.
 explicit conflicting orders and separate terminal garbage
 from working space when rereading is allowed.
 [ER192–195](../complexity/erasure/visit-counts.md) save half
-the second pass adaptively. ER196–197 ask about stronger
-savings and exact reversible computation.
+the second pass adaptively. [ER198–200](../complexity/erasure/sparse-cuts.md)
+force at least four thirds of a pass on typical orders.
+ER196–197 ask for the sharp cost and exact reversibility.
 [RU24–26](../complexity/galactic-hints/two-tables.md) separate
 two pairs of labelings with no shared requested halves.
 
@@ -666,7 +671,7 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT162 | proof | DT81 | [The cubic exponent is necessary with logarithmic probe addresses, polynomial-size private inputs and a unique Boolean result.](../complexity/structural-complexity/omitted-column.md#dt162--the-cubic-exponent-with-logarithmic-addresses) | omitted_column |
 | DT163 | proof | DT162 | [Exact equality of all standalone search depths permits a nearly cubic change in the cost of a total Boolean answer.](../complexity/structural-complexity/exact-depths.md) | exact_depths |
 | DT164 | ready | DT163,DT78 | [Does worst-case replacement under constant-factor search transfer cost order t cubed or is a logarithmic saving universal?](../complexity/structural-complexity/many-devices.md#how-close-to-cubic) | - |
-| DT165 | ready | DT87,DT168,DT169,DT173,DT180 | [For one added predicate, can all-budget inverse-square Shannon agreement hide an unbounded randomized cost below the logarithmic upper bound?](../complexity/structural-complexity/anchor-entropy.md#what-remains-of-dt165) | - |
+| DT165 | proof | DT185,DT173 | [At inverse-square precision, agreement of all optimal Shannon scores rules out growing randomized cost for one added predicate.](../complexity/structural-complexity/protected-samples.md) | protected_samples |
 | DT166 | proof | DT84 | [For one missing split with side sizes a at most b, optimizing the prior gives a maximum Shannon gap of order 1/(a²b).](../complexity/structural-complexity/tilted-entropy.md#dt166--the-best-prior-for-exposing-a-missing-split-up-to-constants) | tilted_entropy |
 | DT167 | proof | DT166 | [One-call Shannon comparisons to precision ε for all priors give a randomized replacement with worst-input error O((εm²)^(1/3)) for m-bit addresses.](../complexity/structural-complexity/tilted-entropy.md#dt167--from-approximate-scores-to-replacing-an-actual-call) | tilted_entropy |
 | DT168 | proof | DT167,DT87 | [The inverse-square precision threshold for constant one-call error is sharp even testing all priors and all budgets.](../complexity/structural-complexity/tilted-entropy.md#dt168--the-fixed-error-threshold-is-sharp-even-with-all-budgets) | tilted_entropy |
@@ -684,8 +689,16 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | DT180 | proof | DT179 | [Testing Shannon scores at just two depths against the menu adding one predicate bounds its worst-input randomized cost by order log m for m address bits.](../complexity/structural-complexity/anchor-entropy.md#dt180--testing-two-budgets-forces-a-logarithmic-simulator) | anchor_entropy |
 | DT181 | proof | DT170,DT163 | [Exact deadline transfer gives sharp exponent 2+1/q for fixed q even with logarithmic addresses, by localizing the helper label.](../complexity/structural-complexity/exact-levels.md) | exact_levels |
 | DT182 | proof | DT181 | [On the exact hierarchy examples, zero-error expected depth and bounded-error depth reduce the replacement exponent to 1+1/q.](../complexity/structural-complexity/random-omissions.md) | random_omissions |
-| DT183 | ready | DT182,DT177 | [Under deterministic transfer with q deadline values, what is the sharp replacement exponent for randomized callers?](../complexity/structural-complexity/random-omissions.md#what-remains-of-timing-after-randomization) | - |
-| DT184 | ready | DT181,DT177 | [Is logarithmic growth of the number of deadline values necessary under exact transfer?](../complexity/structural-complexity/deadline-threshold.md#what-the-threshold-leaves-open) | - |
+| DT183 | proof | DT182,DT170 | [Private randomness cannot improve the sharp exponent 2+1/q under exact agreement of deterministic search tests with q distinct deadline values.](../complexity/structural-complexity/hidden-rows.md) | hidden_rows |
+| DT184 | proof | DT181,DT177,DT56 | [Even exact agreement on deadline tests needs order log t distinct deadline values to guarantee quadratic cost, with unrestricted finite menus.](../complexity/structural-complexity/exact-threshold.md) | exact_threshold |
+| DT185 | proof | DT180 | [At depths one and ceil(log₂(100m)), errors C/m² and b(C)/m suffice for bounded randomized cost of an extra predicate.](../complexity/structural-complexity/protected-samples.md#dt185--a-bounded-cost-simulator) | protected_samples |
+| DT186 | proof | DT185 | [Priors supported on linearly many names in the address length suffice. Sublinear support cannot guarantee a bounded simulation.](../complexity/structural-complexity/protected-samples.md#dt186--how-many-names-must-the-score-tests-use) | protected_samples |
+| DT187 | proof | DT185,DT186 | [Packing several names per leaf permits a fixed second depth once the precision constant is fixed.](../complexity/structural-complexity/protected-samples.md#dt187--a-fixed-second-depth-suffices-once-the-precision-constant-is-known) | protected_samples |
+| DT188 | proof | DT187,DT172 | [Two Shannon tests suffice even for menus with no inclusion if the one-call comparison goes both ways. The simulator cost is polynomial in the precision constant.](../complexity/structural-complexity/balanced-cells.md) | balanced_cells |
+| DT189 | proof | DT183,DT57 | [The hidden-row lower bound survives polynomial private descriptions and polynomial-time probe evaluation, with long addresses.](../complexity/structural-complexity/hidden-rows.md#dt189--how-much-private-memory-do-the-lists-require) | hidden_rows |
+| DT190 | ready | DT189,DT182 | [Do logarithmic probe addresses force a smaller randomized replacement exponent under exact agreement of deterministic deadline tests?](../complexity/structural-complexity/hidden-rows.md#dt190--what-if-addresses-have-logarithmic-length) | - |
+| DT191 | proof | DT188,DT173 | [With Shannon error C/m² the least sufficient test horizon grows as log C. Its leading coefficient lies between a half and one for binary logarithms.](../complexity/structural-complexity/balanced-cells.md#dt191--the-least-sufficient-horizon) | balanced_cells |
+| DT192 | ready | DT191 | [What is the leading constant for the least sufficient Shannon horizon?](../complexity/structural-complexity/balanced-cells.md#dt191--the-least-sufficient-horizon) | - |
 | ES1 | proof | - | [One public choice filters KFOL's equilibrium packing. Every one-use experiment acts as a group test or a constant.](../complexity/equilibrium-storage/README.md) | storage |
 | ES2 | proof | ES1 | [Independent flips force a sharp d ln d divided by the binary divergence for recovering d stored bits.](../complexity/equilibrium-storage/README.md#es2--a-sharp-noise-cost-across-all-subsets) | storage |
 | ES3 | proof | ES2 | [Noisy equilibrium reconstruction requires the logarithmic factor even for adaptive contexts.](../complexity/equilibrium-storage/README.md#es3--unrestricted-reconstruction) | storage |
@@ -920,8 +933,11 @@ Each ID is permanent. Follow its link for definitions, proof or experiment. The 
 | ER193 | proof | ER192 | [Two random bits give reversible XOR with success at least three quarters in three half-passes and logarithmic space.](../complexity/erasure/visit-counts.md#er193--reversible-schedules-with-a-small-chance-of-running-late) | visit_counts |
 | ER194 | proof | ER191,ER193 | [Linear variation in the total visit counts is necessary for saving a fixed fraction of the second pass on typical orders with sublinear space.](../complexity/erasure/visit-counts.md#er194--how-much-variation-in-visit-counts-is-essential) | visit_counts |
 | ER195 | proof | ER192,ER193 | [Complementing coefficients gives similar adaptive savings for two procedures with nonlinear bit emissions and arbitrary permutations.](../complexity/erasure/visit-counts.md#er195--which-tasks-admit-the-same-saving) | visit_counts |
-| ER196 | ready | ER194,ER195 | [Can adaptive schedules save more than half the second pass on typical orders with sublinear working memory?](../complexity/erasure/visit-counts.md#where-is-the-next-threshold) | - |
+| ER196 | ready | ER198,ER199,ER192 | [Where between four thirds and three halves is the sharp adaptive cost with sublinear memory on typical orders?](../complexity/erasure/sparse-cuts.md#what-remains-of-er196) | - |
 | ER197 | ready | ER190,ER193 | [Can exact reversible computation attain the same three half-passes with sublinear working memory for every pair?](../complexity/erasure/visit-counts.md) | - |
+| ER198 | proof | ER194,ER200 | [With sublinear working memory on typical orders, constant advantage needs at least four thirds of a pass asymptotically, on both lists at once.](../complexity/erasure/sparse-cuts.md) | sparse_cuts |
+| ER199 | proof | ER198 | [Below five thirds of a pass by fixed slack, visit counts on each list require linear entropy even allowing each bit to help predict its own count.](../complexity/erasure/sparse-cuts.md#the-task-and-bounds) | sparse_cuts |
+| ER200 | proof | ER191 | [For typical alternating orders, sampling a small fraction of the columns retains nearly full rank on any fixed small linear set of rows with high probability.](../complexity/erasure/sparse-cuts.md#er200--almost-full-rank-from-a-sparse-sample) | sparse_cuts |
 | FC1 | proof | - | [Commutation and deletion recover the finest split of the smallest predictive machine. Separate registers have an exact extra-state cost.](../complexity/foundations/parts.md#recovering-the-factors-from-experiments) | fc_parts |
 | FC2 | proof | FC1 | [Adding sensors can reverse the separation of two controls logarithmically many times in the number of physical states.](../complexity/foundations/parts.md#how-often-can-more-observations-reverse-the-answer) | fc_parts |
 | FC3 | proof | FC2 | [Two-bit sensors allow at most two reversals on independent flips. Three-bit sensors in five consecutive sites allow arbitrarily many.](../complexity/foundations/parts.md#a-threshold-for-local-sensors) | fc_parts |
