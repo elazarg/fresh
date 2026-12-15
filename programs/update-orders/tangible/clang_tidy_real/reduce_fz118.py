@@ -1,7 +1,7 @@
 # Hand reduction of fuzz case fz118: which parts are needed for the 18/19 swap?
 # Writes r.cpp in the current directory; prints WWhile18 WWhile19 WExit18 WExit19 (W = TARGET warned).
-import subprocess, itertools, sys
-M='/home/ubuntu/workspace/fresh/programs/update-orders/tangible/clang_tidy_real/mock'
+import os, subprocess, itertools, sys
+M=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mock')
 def body(form, inner, third, o1set, lead):
     O,E = {'while':('while (c(x)) {','}'),'exit':('for (;;) { if (!c(x)) break;','}')}[form]
     L=['#include <optional>','bool c(int);','void use(int);',

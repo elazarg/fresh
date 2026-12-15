@@ -423,7 +423,7 @@ yet. Suggested line for its owner: `py 120 programs/bit-arithmetic/tests/test_xo
 
 ## 7. Reproduce
 
-All commands run from `programs/bit-arithmetic/`, with `P=/home/ubuntu/workspace/fresh/.venv/bin/python`. bitwuzla 0.11.0
+All commands run from `programs/bit-arithmetic/`, with `P=~/workspace/fresh/.venv/bin/python`. bitwuzla 0.11.0
 and cvc5 1.4.2 were installed into the `.venv` with `pip install bitwuzla cvc5`; z3 is 5.4.1.
 
     $P -I experiments/masking/instances.py                        # list the 120 instances

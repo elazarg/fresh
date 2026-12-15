@@ -8,7 +8,7 @@ Tags: **[proved]** argument written here · **[certified]** exact machine comput
 correctness rests on a stated certificate · **[data]** computed up to a stated bound, no proof ·
 **[failed]** attempt that did not work · **[lit]** known theorem, cited.
 
-All commands are run from this directory with `PY=/home/ubuntu/workspace/fresh/.venv/bin/python`.
+All commands are run from this directory with `PY=~/workspace/fresh/.venv/bin/python`.
 Results of the expensive basis computations are cached in `cache/` (delete to recompute;
 `core.py 2 32 --nocache` takes about a minute).
 

@@ -8,7 +8,7 @@ rule in phylogenetics. This note treats the question as one about tree algebras.
 Tags: **[proved]** proof given here · **[verified, range]** exhaustive machine check on the stated
 range · **[data]** computed, no proof and no exhaustive range · **[known, ref]** in the literature ·
 **[open]**. Nothing here is claimed to be new; "not found" means the searches of §6 found nothing.
-Every script named is in this folder; run with `/home/ubuntu/workspace/fresh/.venv/bin/python X.py`.
+Every script named is in this folder; run with `~/workspace/fresh/.venv/bin/python X.py`.
 
 ## 0. Results at a glance
 

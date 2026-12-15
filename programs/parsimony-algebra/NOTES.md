@@ -542,7 +542,7 @@ Theorem 10 over all triples of nonempty subsets of a 5-set. Three points were co
 
 ---------------------------------------------------------------------------------------------------------
 
-## 14. Files (Python: `/home/ubuntu/workspace/fresh/.venv/bin/python`, run inside this folder)
+## 14. Files (Python: `~/workspace/fresh/.venv/bin/python`, run inside this folder)
 
 | file | what it does | time |
 |---|---|---|

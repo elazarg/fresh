@@ -25,7 +25,7 @@ Reproduce (from this directory; every script runs in under 1.5 GB):
 | `python growth.py` | growth plus cuts against the fragmentation L-system construction | 1 s |
 | `python lrb.py`, `python antimatroid.py` | the two algebraic transfers | 1 s each |
 
-(`python` = `/home/ubuntu/workspace/fresh/.venv/bin/python`; `digest.py` is the shared engine. All twelve
+(`python` = `~/workspace/fresh/.venv/bin/python`; `digest.py` is the shared engine. All twelve
 runs were repeated together at the end, each capped at 1.6 GB of address space: all exit 0 with the numbers
 quoted below.)
 

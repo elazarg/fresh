@@ -333,8 +333,8 @@ only at 1 bit. The C++ rules state such constants relationally, so these are not
 ## 6. Reproduction
 
     cd ~/workspace/fresh/test-set-principles
-    /home/ubuntu/workspace/fresh/.venv/bin/python llvm_folds.py > out/llvm_folds.out          # ~3.5 min
-    /home/ubuntu/workspace/fresh/.venv/bin/python llvm_tests_harvest.py > out/llvm_tests.out  # ~3.5 min
+    ~/workspace/fresh/.venv/bin/python llvm_folds.py > out/llvm_folds.out          # ~3.5 min
+    ~/workspace/fresh/.venv/bin/python llvm_tests_harvest.py > out/llvm_tests.out  # ~3.5 min
 
 `foldcheck.py` is the engine:
 * parser, the four semantics (`evn`, `bv`, `lia`, `lra`), fragment classifier, Theorem W bound;

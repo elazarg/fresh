@@ -13,7 +13,7 @@ the supported subset and differ.  Each instance is
      width-specific ("concrete constant") and it is not generalised;
   3. classified (U / S / K / U+ring / out) and decided at every width as in llvm_folds.py.
 
-Run:  /home/ubuntu/workspace/fresh/.venv/bin/python llvm_tests_harvest.py > out/llvm_tests.out
+Run:  ~/workspace/fresh/.venv/bin/python llvm_tests_harvest.py > out/llvm_tests.out
 """
 import collections
 import glob

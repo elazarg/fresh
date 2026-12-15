@@ -306,7 +306,7 @@ specialisation at `c ∈ C^E`.
 * Graphs with unoriented edges, and digraphs with loops or 2-cycles (where the statement is false as
   it stands, `L_2`), are outside the theorem.
 
-## Files (run from this directory with `/home/ubuntu/workspace/fresh/.venv/bin/python`; nothing outside this directory was edited)
+## Files (run from this directory with `~/workspace/fresh/.venv/bin/python`; nothing outside this directory was edited)
 
 | file | content | time |
 |---|---|---|

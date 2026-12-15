@@ -223,7 +223,7 @@ and it shows up already at 4 atoms.
   times, so they are not single expressions in our fragment.
 
 ## 6. Reproduce
-All commands run from `programs/bit-arithmetic/` with `P=/home/ubuntu/workspace/fresh/.venv/bin/python`.
+All commands run from `programs/bit-arithmetic/` with `P=~/workspace/fresh/.venv/bin/python`.
 The whole set takes about 3 minutes.
 
     mkdir -p external && cd external

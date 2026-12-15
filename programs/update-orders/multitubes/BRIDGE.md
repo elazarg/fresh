@@ -522,7 +522,7 @@ it to graphs with cycles.
 ## 6. Files
 
 * `accumulate.py` — `dag 5` (43 s), `cyc` (2 min), `edge` (2 s), `sub` (45 s), `table` (50 s),
-  `extra` (under a minute), with `/home/ubuntu/workspace/fresh/.venv/bin/python`. Timings are from a
+  `extra` (under a minute), with `~/workspace/fresh/.venv/bin/python`. Timings are from a
   loaded machine.
 * `lean-sketch/Bridge/Soundness.lean`, `lean-sketch/Bridge/Check.lean` — the compiled sketch.
 * `lean-sketch/Maths/…` — the six copied multitubes files (Apache 2.0, unmodified).
