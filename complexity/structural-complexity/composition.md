@@ -53,6 +53,10 @@ deadlines for partial answers improves it to a sharp $O(t^2)$.
 show that the exponent three is necessary even when every
 separate search cost changes by a factor tending to one.
 The latter example uses only logarithmic probe addresses.
+[DT163](exact-depths.md) obtains the same exponent with
+exact standalone equality using longer addresses.
+[DT170](deadline-levels.md) permits $q$ deadline values per
+test with bounded stretch. The sharp exponent is $2+1/q$.
 [DT79](branch-search.md) shows that exact standalone agreement
 still lets a loop accepting several answers rise from $T$ to
 $T(T+1)/2$.

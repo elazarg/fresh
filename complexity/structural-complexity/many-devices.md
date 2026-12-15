@@ -135,8 +135,10 @@ a total Boolean test where ordinary standalone search transfer
 allows nearly cubic cost. [DT162](omitted-column.md) does so
 with logarithmic addresses and polynomial-size private inputs.
 The relative overhead for every standalone task can even go
-to zero. Exact agreement is [still open](omitted-column.md#what-exact-equality-might-change)
-for this exponent. [DT79](branch-search.md) treats exact agreement
+to zero. [DT163](exact-depths.md) obtains exact agreement
+with longer addresses. [DT170](deadline-levels.md) shows
+that allowing $q$ distinct deadlines in each test gives
+sharp exponent $2+1/q$ under bounded stretch. [DT79](branch-search.md) treats exact agreement
 when the caller accepts multiple outputs. The separate
 [DT60 question](helper-cube.md#remaining-question) weakens the
 standalone tests to Boolean functions and restricts addresses.

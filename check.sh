@@ -280,6 +280,10 @@ py 60  complexity/erasure/check_correlated_streams.py
 py 60  complexity/erasure/check_compatible_cuts.py
 py 60  complexity/erasure/check_one_dependency.py
 py 60  complexity/erasure/check_spending_loss.py
+py 60  complexity/structural-complexity/check_exact_depths.py
+py 60  complexity/structural-complexity/check_deadline_levels.py
+py 60  complexity/structural-complexity/check_universal_entropy.py
+py 60  complexity/erasure/check_explicit_orders.py
 py 60  complexity/galactic-hints/tests/check_path_concentration.py
 py 60  complexity/erasure/check_advance_answers.py
 py 60  complexity/structural-complexity/check_tilted_entropy.py

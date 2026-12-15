@@ -3002,3 +3002,61 @@ a rank test. The checker now chooses rows by excluding the
 current spans as required in the proof. These finite checks
 do not independently verify the general proofs or establish
 priority.
+
+## 15 December 2026 · A hierarchy in the number of deadlines
+
+**Composition.** [DT163](../complexity/structural-complexity/exact-depths.md)
+settles the exact standalone question. On a short path the
+simulator can pretend every flag is a hit. A longer path
+repays a private key by inspecting a batch of future guesses.
+An early stop with no repayment is the delicate case. The
+first weighted flag pays for a lookahead, and an unused
+suffix of the depth budget can cover the key. This argument
+uses longer probe addresses than DT162. DT175 asks for both
+strengthenings together.
+
+[DT170 and DT176](../complexity/structural-complexity/deadline-levels.md)
+grew out of asking how many deadlines are needed in the
+timing proof of DT78. Rounding suggested the exponent
+$2+1/q$. For the converse, a tree of representatives keeps
+the source cost small even when private inputs can produce
+arbitrary extra hits. A uniform active leaf charges each
+delayed table in proportion to the number of leaves below
+its node. An additional key on the very deep part of each
+tree replaces a truncation argument and gives stretch tending
+to one. The lower bound permits unrestricted probe addresses.
+DT174 asks about exact preservation for multiple deadlines.
+DT177 asks about the remaining log log factor for strictly
+quadratic cost.
+
+**Information.** [DT171–173](../complexity/structural-complexity/universal-entropy.md)
+give the address cost of universal one-call Shannon menus
+and a hidden hard bit through any fixed number of calls.
+A random permutation cut at a uniform position handles
+diffuse tails better than a fair split. Many cuts need an
+exchange argument at the optimum before prescribing heavy
+atoms. The precision constant grows with the horizon. DT165
+remains open for a single absolute constant at every budget.
+
+**Reversibility.** [ER189–191](../complexity/erasure/explicit-orders.md)
+give explicit hard orders via an expander and two paths.
+With enough workspace one leftover bit saves a linear number
+of reads. Typical orders with sublinear workspace require
+nearly two visits on fixed schedules. An adaptive improvement
+would have to leave linear entropy visible in a coarse record
+of the read addresses. ER169 now asks whether such variation
+can actually help.
+
+**Replay.** The dependency checks for DT174, DT177, DT165
+and ER169 cover 17 distinct scripts. They include 108,956
+deadline sets, 1,196,160 small tournaments, 105,000 chain
+probes, 14,745 optimal multi-bin assignments, 16,384
+exhaustive cuts and 18,976 exact joint evaluations. These
+are finite checks of proof ingredients. The general arguments
+are proof drafts and priority has not been established.
+
+The growing-horizon check initially assumed that a cost ratio
+doubles at each sampled step. The exact growth factor includes
+a squared ratio of logarithms. The corrected check uses integer
+cross-products and the lower bound $2(8/9)^2>3/2$ throughout
+the sampled range. The proof only needs divergence.

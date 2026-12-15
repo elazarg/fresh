@@ -29,8 +29,8 @@ Compare two copies on the same input, up to relabeling the bits.
 
 The hard relabeling exists for all large $m$ by a counting argument.
 Its description is two permutations, and a finite rank test can
-find one by search. The proof gives no efficient deterministic
-construction.
+find one by search. [ER189](explicit-orders.md) now gives a
+polynomial-time construction by a different argument.
 
 ### The task
 
@@ -284,9 +284,11 @@ small. Averaging over programs proves the claim.
 
 At near-minimal length even the XOR needs linear space, while
 two complete passes in different orders suffice with constant
-space. Can a fixed fraction of the second pass be saved with
-sublinear space? Separately, can one give an efficient explicit
-pair of alternating orders with the rank property of ER167?
+space. [ER189–191](explicit-orders.md) construct explicit
+orders with the rank property of ER167 and save half the
+second pass on that pair. For typical orders the same saving
+with sublinear working space would need a highly variable
+access schedule. Can unrestricted adaptivity achieve it?
 
 ## ER170 · One bit per block even under adaptive interleaving
 

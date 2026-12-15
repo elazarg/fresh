@@ -268,3 +268,8 @@ available balanced split, then extend $f$ on the reached half.
 Can $m$-bit addresses hide a **growing** bounded-error probe cost
 behind an all-budget discrepancy of $O(m^{-2})$? This asks for the
 sharp precision here and the computational gap of DT87 together.
+
+[DT171–173](universal-entropy.md) obtain the growing cost
+through **any fixed finite range** of budgets. The constant
+in the discrepancy estimate depends on the range. The
+all-budget version remains open.

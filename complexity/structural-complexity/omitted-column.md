@@ -267,8 +267,9 @@ costs $O(k^2L+D)=O(k^2L)$.
 
 ### What exact equality might change
 
-Can a unique Boolean task still force exponent three if
-**every standalone search depth is identical**? The present
+**Yes, the exponent survives exact equality.** [DT163](exact-depths.md)
+uses longer addresses and pays its startup cost by looking
+ahead at possible probes in a standalone run. The present
 simulation spends up to $9L$ extra probes on a long strategy.
 The relative expense tends to zero with $b=p$, but the
 absolute expense grows. Compare [DT79](branch-search.md)

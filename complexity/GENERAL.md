@@ -18,10 +18,19 @@ gives an $O(t^3)$ bound for computing a unique answer after
 simultaneously replacing independent devices. With logarithmic
 probe addresses and polynomial-size private representations
 one Boolean task requires $\Omega(t^3/\log^2 t)$ replacement
-probes. Even requiring relative overhead tending to zero still
-rules out every smaller fixed exponent. Preserving each outcome's
-deadline gives the sharp exponent two. These are query bounds.
-The caller may inspect a separate helper, and all combinations
+probes. [DT163](structural-complexity/exact-depths.md) attains
+the same lower bound under exact agreement on every standalone
+cost with longer addresses. [DT170](structural-complexity/deadline-levels.md)
+gives a hierarchy. If each test can assign up to $q$ different
+deadlines to its outputs and B respects them within a bounded
+factor, the sharp exponent is $2+1/q$ for each fixed $q$.
+Preserving all deadlines gives the sharp exponent two.
+[DT176](structural-complexity/deadline-levels.md#dt176--when-can-one-guarantee-quadratic-cost)
+distinguishes a quadratic bound from an exponent tending to
+two. Even $c\log t/\log\log t$ distinct deadlines per test
+can leave an unbounded ratio to $t^2$ for $0<c<1/2$.
+These are query bounds. The caller can inspect a separate
+helper, and all combinations
 of legal private inputs are allowed.
 
 [DT166–169](structural-complexity/tilted-entropy.md) remove
@@ -34,6 +43,13 @@ many different maximizing tests to a single mixture. Separate
 examples force the inverse-square threshold for fixed error
 and the exponent $1/3$ up to address factors, even testing
 all priors and budgets.
+[DT171–173](structural-complexity/universal-entropy.md) determine
+the address length for matching every unrestricted depth-one
+score to within $\epsilon$ on $N$ inputs. It is of order
+$\log\log N+\min(N,\epsilon^{-1/2})$. At inverse-square precision
+even comparison through any fixed number of calls can hide
+a predicate requiring order $\log N$ randomized calls, with a
+precision constant depending on the tested horizon.
 
 [RU27–30](galactic-hints/path-concentration.md) concern exact
 binary linear circuits with unrestricted real coefficients.
@@ -254,6 +270,13 @@ such orders. [ER168](erasure/two-orders.md#er168--a-cut-argument-when-the-addres
 controls how many sets of previously read inputs one state can hide.
 The linear lower bound allows randomness, uniform inputs, and even
 a small constant fraction of extra reads. Two full passes suffice.
+[ER189–191](erasure/explicit-orders.md) give explicit hard
+orders. With one garbage bit and linear workspace, every pair
+in this family takes at most one and a half passes. Typical
+pairs with sublinear workspace need nearly two even with
+error on fixed schedules. Any constant saving with adaptive
+addresses forces linear entropy in the sets of locations read
+during a constant number of blocks.
 
 **Averaging together.** In the inexpensive case, the same cells of
 a partition can be named in either labeling and averaged differently.
@@ -751,7 +774,7 @@ interaction. Use the strongest test your application requires.
 | Fresh deterministic calls, full path reported | [DT1](structural-complexity/calls.md) uses achievable per-answer deadlines | Which deadlines hold together matters even if the caller can speculate. |
 | Arbitrary interleaving, worst-case deterministic probe cost | [DT10](structural-complexity/online.md) prices the credit needed to simulate replies online | A single client can expose the entire overhead. |
 | Zero error and worst expected probe cost | [DT19](structural-complexity/private-coins.md) requires one distribution explaining all experiments on each input | An explanation chosen after seeing a random question can bias the cost. |
-| Many independent replacements, unique output | [DT78](structural-complexity/many-devices.md) transfers bounds for all standalone search tasks | With binary replies and constant-factor standalone transfer, cost $t$ becomes at most $O(t^3)$. [DT162](structural-complexity/omitted-column.md) forces the exponent three. Joint deadlines improve it to a sharp quadratic bound. |
+| Many independent replacements, unique output | [DT78](structural-complexity/many-devices.md) transfers bounds for all standalone search tasks | With binary replies and constant-factor standalone transfer, cost $t$ becomes at most $O(t^3)$. [DT163](structural-complexity/exact-depths.md) forces exponent three even with exact standalone equality. [DT170](structural-complexity/deadline-levels.md) gives exponent $2+1/q$ with $q$ deadline values and bounded stretch. |
 
 These are finite models with free local calculation. A proof of
 transfer in probes need not give an efficient compiler. A useful

@@ -1,5 +1,27 @@
 # Mathematical search notes
 
+## 15 December 2026 · How many different times must a test observe?
+
+[Timing of partial answers](complexity/structural-complexity/deadline-levels.md)
+gives a hierarchy. Require every standalone search test with
+up to $q$ distinct deadlines to transfer within a fixed factor.
+For one unique answer after many independent substitutions,
+the sharp exponent in deterministic probe depth is $2+1/q$.
+The lower bound survives vanishing relative overhead. With one
+deadline we have [exact agreement](complexity/structural-complexity/exact-depths.md)
+and still the exponent three.
+
+[Shannon scores](complexity/structural-complexity/universal-entropy.md)
+through any fixed number of calls can hide a predicate that
+needs order $\log N$ calls even with randomization. The error
+bound depends on the number of budgets checked.
+
+[Reversible computation in two orders](complexity/erasure/explicit-orders.md)
+can save half a pass by leaving one bit behind. For typical
+orders with sublinear working memory, any such saving requires
+linear entropy in the sets of addresses accessed in a constant
+number of time blocks.
+
 ## 14 December 2026 · Computing the right answer at the wrong time
 
 [Replacing independent devices](complexity/structural-complexity/omitted-column.md)

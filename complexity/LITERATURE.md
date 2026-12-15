@@ -486,6 +486,18 @@ The dependence on address length and the menu constructions
 matching score bounds at **every** depth are the specific
 comparisons here.
 
+[DT171–173](structural-complexity/universal-entropy.md)
+ask how small a single binary menu can be while approximating
+the unrestricted best entropy for **every** prior. The
+unrestricted benchmark at depth $t$ is entropy maximization
+over functions into $2^t$ bins. Compare
+[Cicalese, Gargano and Vaccaro](https://arxiv.org/abs/1712.07906)
+on entropy bounds for functions of a random variable. The
+additional step here is to exhibit one small collection of
+partitions that works uniformly and to measure how expensive
+a specified predicate can remain. The finite-horizon estimate
+has a constant depending on the horizon.
+
 [DT85–89](structural-complexity/bank-games.md) build on the
 [decision tree degree bound](https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf).
 [Two-stage robust matching](https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.12/LIPIcs.APPROX-RANDOM.2021.12.pdf#page=19)
@@ -517,6 +529,19 @@ one of many independently represented copies. The lower
 bound changes the probe interface. It has no implications
 by itself for deterministic versus randomized decision trees
 on one common interface.
+
+[DT163](structural-complexity/exact-depths.md) pays for a
+private key by testing a batch of guesses predicted from a
+standalone strategy. [DT170](structural-complexity/deadline-levels.md)
+uses a different construction. Its upper bound rounds the
+stopping times in DT78. Its lower bound combines the private
+paths of DT56 with a tree of representatives. Compare the
+[composition theorem for randomized query complexity](https://theoryofcomputing.org/articles/v019a009/).
+The comparison in DT170 quantifies over all standalone
+search relations with up to $q$ distinct output deadlines,
+then bounds deterministic depth for a caller of independent
+devices. It allows unbounded probe descriptions and free local
+work. The proof drafts have no priority claim.
 
 [DT80 and DT82](structural-complexity/prices.md) use the grouping
 construction in [Lattanzi, Lavastida, Moseley and Vassilvitskii,
@@ -745,9 +770,19 @@ function. Variable-order conflicts are familiar from work on
 [ER166–168](erasure/two-orders.md) focus on the XOR of **two
 relabelings of one width-four reversible program**. The upper
 bound at $2n$ prevents an all-linear-length lower bound here.
-The hard orders are existential. ER168 compares uniform error,
+ER168 compares uniform error,
 space at one specified layer and, for reversible machines, terminal
 storage even with unbounded workspace.
+
+[ER189–191](erasure/explicit-orders.md) make the balanced-cut
+obstruction explicit. The construction uses the
+[Gabber–Galil expander bound, Theorem 8.2](https://www.ias.edu/sites/default/files/math/csdm/05-06/shoory_expander_graphs_and_their_applications.pdf#page=69)
+and [Oum's fundamental graph identity, Proposition 3.1 here](https://www.labri.fr/perso/courcell/Textes1/BC-Oum%282007%29.pdf#page=8).
+The remaining steps arrange two alternating orders and
+estimate rank through the component counts of their edge
+sets. The near-two-pass lower bound uses typical orders and a
+different submatrix property. It allows adaptive schedules
+having low entropy in a coarse record of address sets.
 
 **What can rereading change?** [Bennett](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 uses copying and running a computation backwards to restore auxiliary
