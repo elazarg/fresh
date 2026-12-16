@@ -4,7 +4,7 @@ A Lean 4 / Mathlib formalisation of the core results of `../NOTES.md` about poly
 mixed Boolean-arithmetic (MBA) identities: sections 2 (Theorem A), 3 (the distinct-valuations
 lemma) and 4 (Theorem B, the light test set).
 
-* Toolchain `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`
+* Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
   (rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, the same pins as `~/workspace/kraft`).
 * Build: `lake build` (about 20 s from scratch; Mathlib itself is not rebuilt).
 * No `sorry`, no new axioms. `#print axioms` on every main theorem gives only
