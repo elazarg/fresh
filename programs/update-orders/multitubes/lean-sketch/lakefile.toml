@@ -10,7 +10,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.37.0"
+rev = "v4.37.1"
 
 # verbatim copies of six multitubes source files (commit 2639065), so that the sketch is checked
 # against the real definitions without building inside ~/workspace/multitubes
