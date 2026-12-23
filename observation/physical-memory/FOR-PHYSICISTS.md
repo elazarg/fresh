@@ -52,12 +52,14 @@ instantaneous and exact.
    enumeration through seven. [MOTION.md](MOTION.md).
 
 5. **The sign of curvature of the optical geometry is visible.** One program of 171
-   operations on seven bits has an outcome that is possible, for parts at rest, exactly when
-   the space of signal delays has a plane of negative curvature. So it is possible for
-   rigidly accelerated observers, for observers hovering outside a static mass, in the
-   static patch of de Sitter space and for observers moving with an open universe. It is
-   impossible for inertial observers, in anti-de Sitter space and in a flat or closed
-   universe. [ACCELERATION.md](ACCELERATION.md), [OPTICAL.md](OPTICAL.md).
+   operations has an outcome that is possible, for parts at rest, exactly when the space of
+   signal delays has a plane of negative curvature. A second program of 164 operations does
+   the same for positive curvature when that space is simply connected. Together they
+   single out Euclidean space. The first is possible for rigidly accelerated observers, in
+   the static patch of de Sitter space and in an open universe; the second in anti-de
+   Sitter space and in a closed universe; both for observers hovering outside a static
+   mass; neither for inertial observers or in a flat universe.
+   [ACCELERATION.md](ACCELERATION.md), [POSITIVE.md](POSITIVE.md), [OPTICAL.md](OPTICAL.md).
 
 6. **What finite experiments cannot show.** Any open piece of flat spacetime produces every
    outcome of the whole, so finite experiments see no scale and no extent, and do not fix
@@ -83,9 +85,15 @@ Classical, and used as such:
 - finite orders that embed in Minkowski space: Meyer's Minkowski dimension of causal sets,
   sphere orders (Brightwell and Winkler; Felsner, Fishburn and Trotter);
 - the Sagnac effect, the Shapiro delay, optical geometry (Gibbons and Werner; Gibbons and
-  Warnick), Toponogov's comparison theorem;
-- in computing: Lamport's clocks, vector clocks (Mattern; Charron-Bost's lower bound), and
-  the relativistic form of linearizability by Gilbert and Golab.
+  Warnick);
+- comparison geometry: Toponogov's theorem, the inequality of Lang, Schroeder and Sturm for
+  nonnegative curvature, and the quadrilateral inequality of Berg and Nikolaev for
+  nonpositive curvature;
+- in computing: Lamport's clocks, vector clocks (Mattern, who already compares
+  two-component vector time with light cones in one space dimension; Charron-Bost's lower
+  bound), the relativistic form of linearizability by Gilbert and Golab, and Jayanti's
+  theorem (2025) that classically correct algorithms stay correct for every relativistic
+  observer, which is close to item 3.
 
 Possibly new: treating the set of possible outcomes of a fixed finite program as an
 invariant of a spacetime with a family of observers; the exact matches with named memory
@@ -95,7 +103,8 @@ statement; item 6.
 ## What we would ask
 
 1. Is the set of finite outcome patterns a known invariant, for instance in causal set
-   theory, under another name?
+   theory, under another name? For parts at rest the nearest notion we know is Gromov's:
+   the set of all $n$-point metric subspaces of a space.
 2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
    with their curvature. Is there a single statement for stationary spacetimes, where both
    are present?
@@ -115,6 +124,7 @@ Each note names its script. From the repository root, with the Python environmen
 ```
 .venv/bin/python -B observation/physical-memory/optical_check.py
 .venv/bin/python -B observation/physical-memory/acceleration_check.py --show
+.venv/bin/python -B observation/physical-memory/positive_check.py --show
 .venv/bin/python -B observation/physical-memory/rotation_check.py
 ```
 
