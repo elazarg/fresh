@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Programs in space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="start" data-part="Programs">
+<div class="text">
+<h1>What can a program find out about the space it runs in?</h1>
+<p>Put threads and memory cells at different places. Reads and writes travel between them no faster than some maximal speed. Nobody has a clock. All you ever see is the values the reads return.</p>
+<p>Some results are then possible in one kind of space and impossible in another. These slides explain which ones, starting from a program with four operations. Each slide says at the bottom what was known before and what these notes add.</p>
+<ol class="map">
+<li><b>Programs</b> What a program is here, and what counts as a result</li>
+<li><b>Memory models</b> x86 and release-acquire as places to put things</li>
+<li><b>Dimension</b> Light cones, vector clocks, lines and planes</li>
+<li><b>Motion</b> Why steady motion is invisible and rotation is not</li>
+<li><b>Curvature</b> Comparing distances, rockets, stars</li>
+<li><b>Limits</b> What no program can see, and what is new here</li>
+</ol>
+<p class="small">Use the arrow keys or the buttons below. Most figures react to dragging or to a slider.</p>
+</div>
+<figure id="f-start"></figure>
+</section>
+
+<section id="setting" data-part="Programs">
+<div class="text">
+<h2>Threads and memory cells are things at places</h2>
+<p>A <b>write</b> sends a signal from the thread to the cell. The cell changes when the signal gets there.</p>
+<p>A <b>read</b> returns the newest value whose news has had time to come back from the cell to the thread. It never waits, so far away it returns old news.</p>
+<p>One extra rule, as on real processors: a thread always sees its own writes, even while they are still travelling.</p>
+<p>The signal could be light, sound in air, or a message on a chip. The only thing that matters is that nothing in the system is faster.</p>
+</div>
+<figure id="f-setting"></figure>
+<footer><span class="known">Known</span> Delayed visibility is why real processors have weak memory models.</footer>
+</section>
+
+<section id="program" data-part="Programs">
+<div class="text">
+<h2>A program is a short list of reads and writes per thread</h2>
+<p>No loops, no branches, no arithmetic. All cells start at 0. This one has two threads, two cells and four operations:</p>
+<div class="prog"><div><h4>Thread A</h4><code>x := 1</code><code>r1 := y</code></div><div><h4>Thread B</h4><code>y := 1</code><code>r2 := x</code></div></div>
+<table class="kv">
+<tr><th>The program fixes</th><td>the operations, and their order inside each thread</td></tr>
+<tr><th>The world fixes</th><td>what the space is like</td></tr>
+<tr><th>Free to choose</th><td>where the threads and cells are, and when each operation happens</td></tr>
+<tr><th>We observe</th><td>only the values, here <code class="i">r1</code> and <code class="i">r2</code></td></tr>
+</table>
+</div>
+<figure class="plain">
+<pre>Op      = Write Cell Value | Read Cell
+Program = Thread → List Op
+Result  = the value returned by each read
+
+run : Places → Times → Program → Result
+
+<b>possible</b> World P r  ⇔
+    ∃ places in World, ∃ times.
+        run places times P = r</pre>
+<figcaption>A “test” is a program together with one result, such as <code class="i">r1 = 0, r2 = 0</code>. It asks whether that result is possible, so a test is an existential statement. Times must respect each thread’s order, and the threads never learn them.</figcaption>
+</figure>
+<footer><span class="known">Known</span> These are called litmus tests. This one is “store buffering”.</footer>
+</section>
+
+<section id="sb" data-part="Programs">
+<div class="text">
+<h2>Running it: a picture of space and time</h2>
+<p>Left to right is <b>place</b>. Upwards is <b>time</b>. Something at rest is a vertical line. A signal at full speed is a slanted line, always at the same slope.</p>
+<p>Cell <code class="i">x</code> sits with A, and <code class="i">y</code> with B. Each thread writes, waits a little, and reads the other’s cell. If the news is still on the way, the read returns 0.</p>
+<div class="controls">
+<label>Distance <input type="range" id="sb-d" min="0" max="6" step=".1" value="4"></label>
+<label>Wait before reading <input type="range" id="sb-w" min=".3" max="7" step=".1" value="2"></label>
+<label>B starts later by <input type="range" id="sb-s" min="0" max="5" step=".1" value="1"></label>
+</div>
+<div id="sb-out" class="outcomes"></div>
+<p>Try to get <b>0, 0</b>. If all operations took turns in a single order this could not happen, because whoever reads last would see the other’s write. It needs distance.</p>
+</div>
+<figure id="f-sb"></figure>
+<footer><span class="known">Known</span> The picture is the standard spacetime diagram of physics, and also the message diagram of distributed systems.</footer>
+</section>
+
+<section id="evidence" data-part="Programs">
+<div class="text">
+<h2>What a result proves</h2>
+<p>If you <b>see</b> a result, then you live in a world where it is possible. Seeing 0, 0 in the last program proves that not everything is at one point.</p>
+<p>If you <b>don’t</b> see it, you learn nothing. Perhaps the timing was never right.</p>
+<p>So each world has a set of possible results, over all programs. Two worlds with the same set cannot be told apart by any program. This is contextual equivalence, with spaces in the place of program fragments.</p>
+<p>The rest of the talk is of two kinds:</p>
+<ul>
+<li><b>Separation:</b> here is a program and a result possible in this world and not in that one.</li>
+<li><b>Equivalence:</b> no program will ever tell these two apart.</li>
+</ul>
+</div>
+<figure id="f-evidence"></figure>
+<footer><span class="new">Added here</span> Treating the set of possible results of finite programs as a description of a space, as far as our searches show.</footer>
+</section>
+
+<section id="mp" data-part="Memory models">
+<div class="text">
+<h2>A test is a question about distances</h2>
+<div class="prog"><div><h4>Thread A</h4><code>x := 1</code><code>y := 1</code></div><div><h4>Thread B</h4><code>y → 1</code><code>x → 0</code></div></div>
+<p class="small">From here on, <code class="i">y → 1</code> means “read y and get 1”, so the program and the result are written together.</p>
+<p>B sees the second write but not the first. For that, the news about <code class="i">y</code> must overtake the news about <code class="i">x</code>. News travels from A to the cell and then to B, so the condition is</p>
+<p class="formula">A → y → B &nbsp;is shorter than&nbsp; A → x → B</p>
+<p>That is, <code class="i">y</code> is inside the ellipse through <code class="i">x</code> with A and B as its two centres. Drag things around.</p>
+<div class="controls"><button data-mp="far">x far away</button><button data-mp="owner">both cells at A</button><button data-mp="one">both cells at one place</button></div>
+</div>
+<figure id="f-mp"></figure>
+<footer><span class="known">Known</span> The test, “message passing”. <span class="new">Added here</span> Reading each such test as an inequality between path lengths.</footer>
+</section>
+
+<section id="models" data-part="Memory models">
+<div class="text wide">
+<h2>Familiar memory models are answers to “where are the cells?”</h2>
+</div>
+<figure id="f-models" class="wide"></figure>
+<div class="wide">
+<table class="grid models">
+<tr><th></th><th>All at one point</th><th>One shared place</th><th>Each cell with its only writer</th><th>Cells anywhere</th></tr>
+<tr><th>Memory model</th><td>sequential consistency</td><td>x86 (TSO)</td><td>release-acquire</td><td>a weaker one, without a usual name</td></tr>
+<tr><th>Both threads miss each other’s write <small>(store buffering)</small></th><td>no</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td></tr>
+<tr><th>Two readers see two writes in opposite orders</th><td>no</td><td>no</td><td class="y">yes</td><td class="y">yes</td></tr>
+<tr><th>Second write seen, first one missed <small>(message passing)</small></th><td>no</td><td>no</td><td>no</td><td class="y">yes</td></tr>
+<tr><th>Each thread reads what the other writes afterwards <small>(load buffering)</small></th><td>no</td><td>no</td><td>no</td><td>no</td></tr>
+</table>
+<p><b>x86:</b> a write on its way to the shared place is an entry in the store buffer. <b>Release-acquire:</b> if you have heard from me, you can also have heard everything I had heard, because a direct signal is never later than one passed on through me. <b>The last row</b> would need news to arrive before it was sent.</p>
+</div>
+<footer><span class="known">Known</span> The models. <span class="new">Added here</span> The exact matches, proved for programs of reads and writes with threads free to move below signal speed. <span class="sur">How surprising?</span> Not very, once a store buffer is read as travel time. That the matches are exact in both directions was not obvious in advance.</footer>
+</section>
+
+<section id="cone" data-part="Dimension">
+<div class="text">
+<h2>Light cones: who can have heard of what</h2>
+<p>Take one event, say a hand clap. The news spreads at full speed. In the picture of space and time it sweeps out a <b>cone</b>.</p>
+<ul>
+<li>Inside the upper cone: events that can have heard the clap.</li>
+<li>Inside the lower cone: events the clap can have heard of.</li>
+<li>Outside both: neither. No signal can connect them.</li>
+</ul>
+<p>So “can have heard of” is a partial order on events. You know it as <b>happens-before</b>. Events outside each other’s cones are exactly the concurrent ones, and it is a matter of convention which one you call earlier.</p>
+<p>A read sees a write when the write’s arrival at the cell lies in the read’s lower cone. Results of programs therefore depend on this order and on nothing else.</p>
+</div>
+<figure id="f-cone"></figure>
+<footer><span class="known">Known</span> All of it. Light cones are Minkowski’s (1908). Lamport has said that relativity inspired happens-before.</footer>
+</section>
+
+<section id="clocks" data-part="Dimension">
+<div class="text">
+<h2>On a line, two numbers decide everything</h2>
+<p>If space is a line, tilt your head by 45°. The two edges of the cone become two axes. Give each event the pair</p>
+<p class="formula">( time − place , &nbsp;time + place )</p>
+<p>One event can have heard of another exactly when <b>both</b> numbers are at least as big. That is a vector clock with two entries, however many threads there are.</p>
+<p>Drag event P. The shaded area is everything that can have heard of it.</p>
+<div id="ck-out" class="small"></div>
+<p>In a plane the cone is round. No fixed number of such clocks is enough, because news can come from every direction.</p>
+</div>
+<figure id="f-clocks"></figure>
+<footer><span class="known">Known</span> Mattern pointed out this match between vector time and light cones. <span class="new">Added here</span> Its use as an exact test for whole executions with reads, writes and cells.</footer>
+</section>
+
+<section id="nine" data-part="Dimension">
+<div class="text">
+<h2>Nine writes that cannot happen on a line</h2>
+<div class="prog three"><div><h4>Thread 1</h4><code>x := 1</code><code>y := 1</code><code>z := 1</code></div><div><h4>Thread 2</h4><code>y := 2</code><code>z := 2</code><code>x := 2</code></div><div><h4>Thread 3</h4><code>z := 3</code><code>x := 3</code><code>y := 3</code></div></div>
+<p>When everything has arrived, look at the cells: <code class="i">x = 1</code>, <code class="i">y = 2</code>, <code class="i">z = 3</code>. Each thread wrote “its own” cell <b>first</b>, yet that write arrived there <b>last</b>.</p>
+<p>In the plane this is easy: put each cell far from its own thread, at the middle of the opposite side. Move the slider to watch.</p>
+<div class="controls"><label>Time <input type="range" id="nine-t" min="0" max="2" step=".01" value="0.9"></label></div>
+<p>On a line it is impossible, even if everything may move. Being overtaken needs a direction the news comes from, and three threads would each need a different one. A line has two: left and right.</p>
+</div>
+<figure id="f-nine"></figure>
+<footer><span class="new">Added here</span> The program, the proof, and a computer search showing that eight operations are never enough. <span class="sur">How surprising?</span> That a line is special is expected. The size had to be computed.</footer>
+</section>
+
+<section id="five" data-part="Dimension">
+<div class="text">
+<h2>Five countries that would all have to touch</h2>
+<p>Five threads each write a cell next to them. Colour every point of the map by <b>whose news gets there first</b>. The regions are like countries around the writers.</p>
+<p>Now add ten readers, one for each pair of writers. The reader for A and B does this:</p>
+<div class="prog"><div><h4>Reader for A and B</h4><code>a → 1</code><code>b → 1</code><code>c → 0</code><code>d → 0</code><code>e → 0</code></div></div>
+<p>It has heard A and B before the other three, so it stands near a border of A and B. If all ten readers succeed, every two countries share a border.</p>
+<p>On a flat map four countries can do that and five cannot. In three-dimensional space five can.</p>
+<div class="controls"><label>D writes later by <input type="range" id="five-d" min="0" max="3" step=".05"></label><label>E writes later by <input type="range" id="five-e" min="0" max="3" step=".05"></label></div>
+<div id="five-out" class="small"></div>
+</div>
+<figure id="f-five"></figure>
+<footer><span class="known">Known</span> Five mutually touching countries are impossible in the plane, and Scheinerman (1991) has the matching statement for orders. <span class="new">Added here</span> The 55-operation program, and the same argument for other spaces. <span class="sur">How surprising?</span> Little, after the step from readers to a map.</footer>
+</section>
+
+<section id="steady" data-part="Motion">
+<div class="text">
+<h2>Steady motion leaves no trace</h2>
+<p>Two threads stand in a steady wind and shout. Downwind the sound is quick, upwind it is slow. Can a program notice?</p>
+<p>No. Relabel B’s times: call everything at B a bit later. Now both directions take equally long, and every signal still arrives before or after exactly the same operations. The windy world and a calm one give the same values.</p>
+<div class="controls"><label>Wind <input type="range" id="st-v" min="0" max=".6" step=".02" value=".4"></label></div>
+<p>This is a fact about physics, too. Nobody can measure the speed of light <b>one way</b>, because that needs two synchronized clocks, and synchronizing them needs the one-way speed. Only round trips can be measured.</p>
+<p>In more than one dimension you also have to stretch the space along the wind. Relabelling time and stretching space together is the <b>Lorentz transformation</b>, up to a change of scale.</p>
+</div>
+<figure id="f-steady"></figure>
+<footer><span class="known">Known</span> The physics, and the shifting argument in distributed computing (Lundelius and Lynch). <span class="new">Added here</span> Stating it for all programs on shared cells. <span class="sur">How surprising?</span> Not to a physicist. To others, that one-way speed is a convention often is.</footer>
+</section>
+
+<section id="sagnac" data-part="Motion">
+<div class="text">
+<h2>Rotation is different</h2>
+<p>Four stations ride on a turning disc and pass two signals around the ring, one in each direction.</p>
+<p>The signal going <b>with</b> the rotation chases stations that run away from it. The signal going <b>against</b> it meets stations that come towards it. So it gets home first.</p>
+<div class="controls"><label>Rotation <input type="range" id="sg-o" min="-.4" max=".4" step=".05" value=".25"></label><label>Time <input type="range" id="sg-t" min="0" max="8" step=".02" value="3"></label><button id="sg-play">Play</button></div>
+<div id="sg-out" class="small"></div>
+<p>Relabelling clocks cannot hide this. Whatever you add on one leg you take away on another, so around a closed loop the changes cancel and the difference stays.</p>
+<p>It is called the <b>Sagnac effect</b>. Laser gyroscopes in aircraft use it, and satellite navigation has to correct for it.</p>
+</div>
+<figure id="f-sagnac"></figure>
+<footer><span class="known">Known</span> Since 1913.</footer>
+</section>
+
+<section id="loop" data-part="Motion">
+<div class="text">
+<h2>Eight operations that notice rotation</h2>
+<div class="prog"><div><h4>Thread A</h4><code class="hit">y → 2</code><code>y := 1</code><code class="miss">x → 0</code><code>x := 1</code></div><div><h4>Thread B</h4><code>x := 2</code><code>y := 2</code><code class="hit">x → 1</code><code class="miss">y → 2</code></div></div>
+<p>The two <b class="hitc">hits</b> say that some news came early: B’s <code class="i">y</code> reached A, and A’s <code class="i">x</code> reached B. Together these are the trips <b class="hitc">A → x → B → y → A</b>, once around.</p>
+<p>The two <b class="missc">misses</b> say that other news was late: B’s <code class="i">x</code> had not reached A, and A’s <code class="i">y</code> had not reached B. Those are the trips the <b class="missc">other way around</b>.</p>
+<p>Add the four statements and the operation times cancel. What is left is: one sense of the loop is faster than the other. With everything at rest both senses use the same four distances, so the result is impossible wherever the cells are.</p>
+<div class="controls"><label>Rotation <input type="range" id="lp-o" min="-.4" max=".4" step=".05" value=".2"></label></div>
+<div id="lp-out" class="small"></div>
+</div>
+<figure id="f-loop"></figure>
+<footer><span class="new">Added here</span> The program and its proof. Seven operations never suffice. <span class="sur">How surprising?</span> That rotation can show is expected from Sagnac. That a few reads show it, with no clock and no interference, is less so. For four satellites in geostationary orbit the difference is 11.5 microseconds.</footer>
+</section>
+
+<section id="surfaces" data-part="Curvature">
+<div class="text wide">
+<h2>Curvature shows in distances alone</h2>
+<p>Stand at a point and send two walkers off in different directions, straight ahead, for the same distance. How far apart do they end up?</p>
+</div>
+<figure id="f-surfaces" class="wide"></figure>
+<div class="wide cols">
+<p><b>Positive curvature.</b> The walkers end up closer together than on flat ground. On a globe, two people walking south from the pole even meet again.</p>
+<p><b>Zero curvature.</b> School geometry. The distance follows from the angle and the lengths.</p>
+<p><b>Negative curvature.</b> They end up farther apart. There is more room out there than flat geometry allows, as at the frilly edge of a lettuce leaf.</p>
+</div>
+<div class="wide"><p>You never have to look at the surface from outside. A table of distances between a few points can be enough to rule out flat space. And programs are good at comparing distances.</p></div>
+<footer><span class="known">Known</span> All of it.</footer>
+</section>
+
+<section id="delays" data-part="Curvature">
+<div class="text wide">
+<h2>The space that curves is the space of delays</h2>
+<p>A program never sees metres. It sees how long signals take. So draw a map in which “distance” means <b>delay</b>. That map can be curved even when nothing else is.</p>
+</div>
+<figure id="f-rocket"></figure>
+<figure id="f-star"></figure>
+<div><h3>In an accelerating rocket</h3>
+<p>Time runs slower near the floor, so measured in one common beat the same height costs more delay down there. Every box in the picture takes equally long to cross. The quickest path between two points arches upwards, through the big boxes. This map is the <b>hyperbolic plane</b>, with negative curvature everywhere, although the rocket flies through empty flat spacetime.</p></div>
+<div><h3>Near a star</h3>
+<p>Signals passing close to a mass arrive late, as if space there were thick glass. The dots mark equal steps of delay. This is the <b>Shapiro delay</b>, measured with radar past the Sun in the 1960s. The delay map around a mass is curved both ways: negatively in some directions, positively in others.</p></div>
+<footer><span class="known">Known</span> All of it. The physicists’ name for the map is optical geometry. It describes parts at rest relative to one another, so it depends on who the observers are. <span class="sur">How surprising?</span> That mere acceleration, in empty flat spacetime, gives a curved map surprises most people at first.</footer>
+</section>
+
+<section id="closer" data-part="Curvature">
+<div class="text">
+<h2>“B is closer to me than C”, without a clock</h2>
+<div class="prog three"><div><h4>Thread B</h4><code>ping → 1</code><code>pong := 1</code></div><div><h4>Me</h4><code>q := 1</code><code class="sh">ping := 1</code><code class="sh">pong → 1</code><code>p := 0</code><code>p → 1</code></div><div><h4>Thread C</h4><code>p := 1</code><code>q := 0</code><code>q → 1</code></div></div>
+<p><b class="sho">A lower bound.</b> My <code class="i">ping</code> goes to B and B’s <code class="i">pong</code> comes back. Between those two lines at least two trips to B have passed.</p>
+<p><b class="lon">An upper bound.</b> I set <code class="i">p</code> to 0 and then read 1. So C’s 1 landed after my 0, and C can have sent it at most one trip before my 0. The same trick with <code class="i">q</code> goes back one more trip. So my <code class="i">q := 1</code> was at most two trips to C before my <code class="i">p := 0</code>.</p>
+<p>The first stretch lies inside the second. Two trips to B take less time than two trips to C.</p>
+<div class="controls"><label>Distance to B <input type="range" id="cl-b" min="1" max="6" step=".1" value="2.5"></label><label>Distance to C <input type="range" id="cl-c" min="1" max="6" step=".1" value="5"></label></div>
+<div id="cl-out" class="small"></div>
+</div>
+<figure id="f-closer"></figure>
+<footer><span class="new">Added here</span> The building block. It works wherever the four cells are stored. <span class="sur">How surprising?</span> The upper bound is the less obvious half: reading a 1 limits how early somebody else acted.</footer>
+</section>
+
+<section id="ratios" data-part="Curvature">
+<div class="text">
+<h2>Repeat the trick and you measure ratios</h2>
+<p>Fit 5 exchanges with B inside 3 double trips to C, and the result says</p>
+<p class="formula">5 × (distance to B) &nbsp;&lt;&nbsp; 3 × (distance to C)</p>
+<p>So for every fraction p/q there is a program that asks whether C is more than p/q times as far as B. It has 4p + 6q operations.</p>
+<p>With all fractions you can close in on the exact ratio from both sides, like a binary search. More precision costs longer programs.</p>
+<div class="controls"><label>True ratio <input type="range" id="ra-r" min="1.05" max="3" step=".005" value="1.415"></label></div>
+<p>This is how the possible results of <b>all</b> programs pin down all delays between threads and cells. Two things stay open for good: the overall scale, and the clock setting of each thread and cell.</p>
+</div>
+<figure id="f-ratios"></figure>
+<footer><span class="new">Added here</span> The recovery theorem, for fixed positive delays and at least two threads with three cells or three threads with two. Its proof uses related programs, not exactly this one.</footer>
+</section>
+
+<section id="rect" data-part="Curvature">
+<div class="text">
+<h2>A rectangle that only fits in positive curvature</h2>
+<p>In a flat rectangle with sides 3 and 4 the diagonals are exactly 5. Ask four threads at the corners for slightly more than that:</p>
+<div id="rc-tab"></div>
+<p>In flat space all four just fail, because left and right are equal. With positive curvature the sides come out a little too short for their diagonals, and all four hold. With negative curvature the sides are too long.</p>
+<div class="controls"><label>Curvature <input type="range" id="rc-k" min="-.1" max=".1" step=".005" value=".06"></label></div>
+<p>The four blocks one after another are <b>one fixed program of 164 operations</b>. A similar one with a triangle and its centre has 171 and detects negative curvature.</p>
+<details><summary>Show the 164 operations</summary><div id="rc-prog" class="listing"></div></details>
+</div>
+<figure id="f-rect"></figure>
+<footer><span class="known">Known</span> The inequality between sides and diagonals (Berg and Nikolaev). <span class="new">Added here</span> The program. It is also fooled by spaces that close on themselves, such as a circle, so the claim is for spaces without such loops. <span class="sur">How surprising?</span> That curvature affects distances is not. That one fixed program covers every amount of curvature, however slight, is less obvious. It works because the flat rectangle sits exactly on the edge.</footer>
+</section>
+
+<section id="observers" data-part="Curvature">
+<div class="text wide">
+<h2>Who can get all ones?</h2>
+<p>In each program every read should return 1. This table says for which observers, at rest relative to each other, some placement and timing achieves that.</p>
+<table class="grid">
+<tr><th>Observers</th><th>Their map of delays</th><th>Negative-curvature program <small>171 operations</small></th><th>Positive-curvature program <small>164 operations</small></th></tr>
+<tr><th>Floating freely, far from everything</th><td>flat</td><td>no</td><td>no</td></tr>
+<tr><th>In an accelerating rocket</th><td>hyperbolic</td><td class="y">yes</td><td>no</td></tr>
+<tr><th>Hovering near a star</th><td>curved both ways</td><td class="y">yes</td><td class="y">yes</td></tr>
+<tr><th>Galaxies in a closed, sphere-like universe</th><td>sphere</td><td>no</td><td class="y">yes</td></tr>
+<tr><th>Galaxies in an open universe</th><td>hyperbolic</td><td class="y">yes</td><td>no</td></tr>
+<tr><th>Galaxies in a flat universe</th><td>flat</td><td>no</td><td>no</td></tr>
+</table>
+<p>Among smooth, complete spaces without loops, “no, no” happens for flat space and for nothing else.</p>
+<p>The galaxies count as being at rest because the expansion can be absorbed into the common beat. This is a statement of principle. Near the Sun the timing margins are well below a microsecond, and near the Earth far smaller still.</p>
+</div>
+<footer><span class="known">Known</span> The maps of delays. <span class="new">Added here</span> The two columns of answers.</footer>
+</section>
+
+<section id="size" data-part="Limits">
+<div class="text">
+<h2>No finite program sees size</h2>
+<p>Shrink all distances and all times by the same factor. Every signal still arrives before or after the same operations, so the values stay the same.</p>
+<div class="controls"><label>Size <input type="range" id="sz-s" min=".12" max="1" step=".01" value=".6"></label></div>
+<p>So everything a finite program can do in endless flat space, it can also do inside a tiny region for a tiny time. No finite program tells the two apart.</p>
+<p>A known theorem in physics sounds like the opposite: under mild conditions, the order “can have heard of”, taken on <b>all</b> events, determines spacetime up to local scale (Hawking, King and McCarthy; Malament). The catch is the word “all”.</p>
+<p>One <b>infinite</b> program does tell endless flat space from every bounded diamond like the one shown, if space has at least two dimensions.</p>
+</div>
+<figure id="f-size"></figure>
+<footer><span class="known">Known</span> The theorem. <span class="new">Added here</span> What finite programs miss, and the infinite one. <span class="sur">How surprising?</span> The finite half follows at once from rescaling. The infinite half needed a longer argument.</footer>
+</section>
+
+<section id="summary" data-part="Limits">
+<div class="text wide">
+<h2>What was known and what this work adds</h2>
+<table class="grid left">
+<tr><th></th><th>Known before</th><th>Added here</th></tr>
+<tr><th>Memory models</th><td>TSO, release-acquire, litmus tests; the loose analogy with relativity</td><td>exact matches between models and placements</td></tr>
+<tr><th>Dimension</th><td>light cones, two clocks on a line, planar maps</td><td>nine writes for a line, 55 operations for a plane</td></tr>
+<tr><th>Motion</th><td>Lorentz transformation, Sagnac effect</td><td>an eight-operation program for rotation</td></tr>
+<tr><th>Curvature</th><td>distance inequalities, curved delay maps</td><td>one fixed program for each sign</td></tr>
+<tr><th>Limits</th><td>the full order determines spacetime</td><td>finite programs cannot see extent; delays are recoverable up to scale and clock settings</td></tr>
+</table>
+<h3>How far to trust it</h3>
+<ul>
+<li>The physics and geometry in the middle column are textbook or published results.</li>
+<li>Small cases were checked by computer, some of them exhaustively. The programs shown here were replayed.</li>
+<li>The general proofs were written with AI assistants. No person has refereed them.</li>
+<li>“Added here” means that web searches found nothing earlier. That is weak evidence.</li>
+</ul>
+<p class="small">Left out: the part about entanglement, which is the least developed. To read further, begin with “The loop test” in <code class="i">MOTION.md</code>. It is short and shows the method used everywhere else.</p>
+</div>
+</section>
+
+<section id="words" data-part="Limits">
+<div class="text wide">
+<h2>Dictionary</h2>
+<dl>
+<dt>World</dt><dd>A space, together with rules about where cells may be and what may move.</dd>
+<dt>Possible</dt><dd>Some choice of places and times makes the program return these values.</dd>
+<dt>Event</dt><dd>One place at one moment. Issuing a write, its arrival at the cell, and a read are events.</dd>
+<dt>Light cone</dt><dd>Everything an event can affect, or be affected by, at or below maximal speed.</dd>
+<dt>Causal order</dt><dd>“Can have heard of”. Physics’ happens-before, for all signals that could have been sent.</dd>
+<dt>Lorentz transformation</dt><dd>The relabelling of places and times that turns steady motion into rest and keeps every light cone a light cone.</dd>
+<dt>Sagnac effect</dt><dd>On something that turns, the two senses of a loop take different times.</dd>
+<dt>Curvature</dt><dd>How the distance between two straight walkers departs from the flat rule. Positive means closer, negative means farther.</dd>
+<dt>Hyperbolic space</dt><dd>The space with the same negative curvature everywhere. Escher’s “Circle Limit” prints are maps of it.</dd>
+<dt>Delay map</dt><dd>The space in which distance means signal delay, also called the optical metric.</dd>
+<dt>No loops</dt><dd>Every closed path can be shrunk to a point (“simply connected”). A sphere qualifies. A circle and a doughnut do not.</dd>
+</dl>
+</div>
+</section>
+
+</main>
+<nav id="nav" aria-label="Slides"><button id="prev" aria-label="Previous slide">←</button><div id="parts"></div><span id="count"></span><button id="next" aria-label="Next slide">→</button></nav>
+<script src="program.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
