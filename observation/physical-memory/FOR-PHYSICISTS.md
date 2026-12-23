@@ -95,7 +95,8 @@ instantaneous and exact.
     of their world lines.** Take finitely many events on the world lines, their order
     along each line, and for some pairs whether a signal from one arrives before the other
     or after it. Two families of world lines allow the same outcomes exactly when the same
-    such patterns occur on them, provided every signal arrives (no horizons). Each pattern
+    such patterns occur on them. With horizons the same holds, with "has not arrived" in
+    place of "arrives after" (item 11). Each pattern
     has one program. Two world lines that ever separate give the outcomes of two parts at
     rest, so a pass or a meeting of two parts is invisible. For parts free to move, the
     patterns are the finite partial orders that embed in the spacetime, the finite causal
@@ -103,7 +104,21 @@ instantaneous and exact.
     plane and for no motion on a line; at rest it tests the same condition as the
     15-operation program of item 8. [PATTERNS.md](PATTERNS.md).
 
-11. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+11. **A pair of parts shows how often a signal can bounce between them, and cannot show a
+    horizon.** Let two parts never be at the same place, in any spacetime. Count the legs
+    of a signal bounced between them, starting from either. The outcomes depend on that
+    number alone. Without limit they are those of two parts at rest; a smaller number
+    gives strictly fewer. So an inertial part and one that accelerates uniformly for all
+    time allow a message and its reply and never a third message, and one program of 12
+    operations is impossible for them. A part that hovers outside a black hole and one
+    that falls in have the outcomes of parts at rest. Parts that move with the expansion
+    are parts at rest watched for the conformal lifetime $T$; with the usual parameters
+    light covers 62.8 billion light years of present distance in all of time, and two
+    parts at present distance $d$ allow $\lceil 62.8/d\rceil-1$ legs. Parts at rest
+    watched for a finite time show their delays in units of that time, not only their
+    ratios. [HORIZONS.md](HORIZONS.md).
+
+12. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
    deterministic. It does allow a shared object (the Mermin–Peres square) that classical
    parts cannot implement without waiting for signals. This part is the least developed.
    [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
@@ -134,7 +149,8 @@ Possibly new: treating the set of possible outcomes of a fixed finite program as
 invariant of a spacetime with a family of observers; the exact matches with named memory
 models; the specific programs in items 2, 4 and 5 with their proofs; the sup-norm
 statement; item 6; the statements of item 8; the program of item 9; item 10 apart from
-its last sentence on finite orders, which uses classical order theory.
+its last sentence on finite orders, which uses classical order theory; in item 11 the
+number of legs as the only thing a pair shows. The horizons themselves are classical.
 
 ## What we would ask
 
@@ -142,14 +158,17 @@ its last sentence on finite orders, which uses classical order theory.
    theory, under another name? For parts at rest item 8 identifies it: Gromov's curvature
    sets, made free of scale and closed. For moving parts item 10 identifies it when every
    signal arrives: for free parts it is the set of finite causal sets that embed in the
-   spacetime. With horizons we do not know.
+   spacetime. With horizons it is the same set of patterns (item 11); for three or more
+   parts we have no description of it.
 2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
    with their curvature. Is there a single statement for stationary spacetimes, where both
    are present?
 3. Is the reading of item 5 for an expanding universe sound, given horizons and finite
-   conformal time?
+   conformal time? Item 11 gives our answer: the parts are at rest but watched for a
+   finite time, and a test fits if every chain of its bounds is shorter than that time.
+   Is counting the legs of a bounced signal a known invariant of a pair of observers?
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
-5. Does item 11 say anything beyond no-signalling?
+5. Does item 12 say anything beyond no-signalling?
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
    it, known as a test of relative motion?
 
@@ -169,6 +188,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/complete_check.py --show
 .venv/bin/python -B observation/physical-memory/network_check.py --show
 .venv/bin/python -B observation/physical-memory/pattern_check.py --show
+.venv/bin/python -B observation/physical-memory/horizon_check.py --show
 ```
 
 `./check.sh` runs all of them.

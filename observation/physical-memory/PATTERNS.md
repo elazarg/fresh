@@ -17,8 +17,8 @@ programs exactly when the same patterns occur on them.
   and for no motion on a line.
 
 This settles item 1 of the open list in [NETWORKS.md](NETWORKS.md), under the assumption
-made there that every signal arrives. [COMPLETE.md](COMPLETE.md) is the case of parts at
-rest.
+made there that every signal arrives. [HORIZONS.md](HORIZONS.md) removes the assumption.
+[COMPLETE.md](COMPLETE.md) is the case of parts at rest.
 
 ## Setting
 
@@ -309,7 +309,8 @@ The impossibility statements rest on the proofs.
 
 1. Horizons. If a signal can fail to arrive, a refused signal cannot be tested by a write
    that must land later, and a read of 0 tests it only relative to the line of its bit.
-   Theorems 1 and 2 are not claimed there.
+   Settled in [HORIZONS.md](HORIZONS.md): with a third thread the test takes three
+   operations, and Theorems 1 and 2 hold in every world.
 2. Which triples of bodies in free motion on a line have the same outcomes. Proposition 5
    reduces this to two maps of the form $ax+b$ and the strict inequalities they satisfy.
 3. Whether three operations for a pair that misses can be two.

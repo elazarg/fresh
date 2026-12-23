@@ -332,5 +332,7 @@ the script.
    commute.
 3. Bodies in free motion in space that never meet. Their arrival maps are not affine and
    the composite of Theorem 5 was not computed.
-4. Horizons, where arrival maps are not onto. Proposition 4 fails there.
+4. Horizons, where arrival maps are not onto. Proposition 4 fails there. Settled in
+   [HORIZONS.md](HORIZONS.md): two lines that never meet show the number of legs a signal
+   can make between them, and nothing else.
 5. The margins of the curvature programs.

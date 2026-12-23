@@ -120,4 +120,6 @@ Not settled:
    present.
 2. A program for positive curvature that is not fooled by loops (POSITIVE.md).
 3. Whether the expansion of the universe leaves enough conformal time for the schedule is a
-   question about the size of the apparatus, not about the sign.
+   question about the size of the apparatus, not about the sign. [HORIZONS.md](HORIZONS.md)
+   gives the rule: every path of bounds must be shorter than the conformal lifetime. The
+   loop test needs more than 5¼ times the time light takes around the loop.
