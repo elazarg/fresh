@@ -154,11 +154,19 @@ def flatten(prog):
     return ev, val
 
 
-def possible(prog, world):
-    """Can every read return its value, for some lines of the world and some times?"""
+def later(world, which, u, since):
+    """The event at clock reading u of the chosen line is after the time `since`."""
+    return u + on(world, which, u) > 2 * since
+
+
+def possible(prog, world, since=None):
+    """Can every read return its value, for some lines of the world and some times?  With
+    `since`, every operation is done after that time."""
     ev, val = flatten(prog)
     solver = z3.Solver()
     line, t, m = placed(ev, world, solver)
+    if since is not None:
+        solver.add([later(world, line[i], t[e], since) for e, (i, _, _) in enumerate(ev)])
     solver.add([t[a] < t[a + 1] for a in range(len(ev) - 1) if ev[a][0] == ev[a + 1][0]])
     for x in sorted({e[2] for e in ev}, key=str):
         writes = [e for e in range(len(ev)) if ev[e][1:] == ('W', x)]
@@ -181,7 +189,7 @@ def possible(prog, world):
 # ---- patterns.  chains: lists of events in order.  relations: ('S', e, f) the signal of e
 # arrives strictly before f; ('N', e, f) it arrives strictly after f.
 
-def occurs(chains, relations, world, want_model=False):
+def occurs(chains, relations, world, want_model=False, since=None):
     solver = z3.Solver()
     line = [chooser(solver, f'chain_{k}', world) for k in range(len(chains))]
     u, home = {}, {}
@@ -190,6 +198,8 @@ def occurs(chains, relations, world, want_model=False):
             u[e], home[e] = z3.Real(f'u_{e}'), line[k]
         solver.add([u[a] < u[b] for a, b in zip(chain, chain[1:])])
     v = {e: on(world, home[e], u[e]) for e in u}
+    if since is not None:
+        solver.add([u[e] + v[e] > 2 * since for e in u])
     for kind, e, f in relations:
         solver.add(z3.And(u[e] < u[f], v[e] < v[f]) if kind == 'S' else z3.Or(u[e] > u[f], v[e] > v[f]))
     if solver.check() != z3.sat:
@@ -329,7 +339,7 @@ def round_trips():
 
 def worlds():
     rest = [straight(1, 0), straight(1, 1), straight(1, 3)]                  # three points of a line at rest
-    apart = [straight(1, 0), straight(4, 0), straight(F(1, 4), F(3, 4))]     # bodies of NETWORKS.md: passes at -1 and 0
+    apart = [straight(1, 0), straight(4, 0), straight(F(1, 4), F(-3, 4))]    # bodies of NETWORKS.md: passes at -1 and 0
     one_event = [straight(1, 0), straight(4, 0), straight(F(1, 4), 0)]       # all three pass at one event
     turning = [straight(1, 0), Line([(0, 1), (2, 9)], 1, F(1, 2)), straight(2, -3)]
     return {'at rest': rest, 'three passes': apart, 'one pass': one_event, 'one turns': turning}
@@ -541,6 +551,16 @@ def dimension_three(show_it):
     for kind, e, f in relations + [('S', *chain) for chain in chains]:
         lag = where[f][0] - where[e][0] - math.dist(where[e][1], where[f][1])
         assert lag > 0.2 if kind == 'S' else lag < -0.2
+    # the same relations where the signal speed is 1 + x: travel times are distances in a hyperbolic half-plane
+    def travel(p, q):
+        return math.acosh(1 + math.dist(p, q) ** 2 / (2 * (1 + p[0]) * (1 + q[0])))
+    for scale in (0.1, 0.01, 0.001):
+        for kind, e, f in relations + [('S', *chain) for chain in chains]:
+            p, q = ([scale * c for c in where[k][1]] for k in (e, f))
+            lag = scale * (where[f][0] - where[e][0]) - travel(p, q)
+            assert lag > 0.1 * scale if kind == 'S' else lag < -0.1 * scale
+    print(f'speed growing in one direction: small copies of the {len(relations)} relations and 3 chains hold')
+
     paths = [(where[a], where[b]) for a, b in chains]
     when = {e: where[e][0] for e in where}
     full, small = program_of(chains, relations), program_of(chains, kept)

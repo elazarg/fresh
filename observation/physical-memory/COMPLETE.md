@@ -357,6 +357,7 @@ Not settled:
    one dimension agree; whether two different closed manifolds can agree is not known here.
 4. Whether possibility on a line is hard for NP.
 5. The same question for moving parts, where the outcomes are those of
-   [the ladder](LADDER.md). [NETWORKS.md](NETWORKS.md) has a first case: three moving parts
-   allow an outcome that no parts at rest allow. [PATTERNS.md](PATTERNS.md) answers it when
-   every signal arrives.
+   [the ladder](LADDER.md). [PATTERNS.md](PATTERNS.md) answers it when
+   every signal arrives. Moving parts do allow more: eight operations in
+   [FORWARD.md](FORWARD.md) have an outcome that no parts at rest allow, and the 20
+   operations of [NETWORKS.md](NETWORKS.md) show it for more motions.

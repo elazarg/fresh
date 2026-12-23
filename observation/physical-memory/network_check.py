@@ -504,6 +504,30 @@ def replay_moving(rows, home, lines):
     return all((0 if w is None else rows[w][4]) == rows[r][4] for r, w in rf.items())
 
 
+def eight_operations():
+    """Two rounds of message passing with the bits exchanged; both threads at rest at 0, each
+    bit on a body in free motion.  Replayed after both passes, and refused where the round
+    trips do not change their order."""
+    def attempt(late_bit, early_bit, s, t):             # bodies carrying x and y, starts of the two rounds
+        lines, gap = {0: (F(0), F(0)), 1: late_bit, 2: early_bit}, F(1, 10 ** 6)
+        trip = lambda k, r: arrival_on(lines[k], lines[0], arrival_on(lines[0], lines[k], r))
+        r1, r3 = trip(2, s + gap), trip(1, t + gap)
+        if not r1 + gap < t:                            # the second round starts after the first has ended
+            return False
+        rows = [(0, s, 'W', 0, 1), (0, s + gap, 'W', 1, 1), (3, r1, 'R', 1, 1), (3, r1 + gap, 'R', 0, 0),
+                (0, t, 'W', 1, 2), (0, t + gap, 'W', 0, 2), (3, r3, 'R', 0, 2), (3, r3 + gap, 'R', 1, 1)]
+        return replay_moving(rows, {0: 1, 1: 2}, {**lines, 3: lines[0]})
+    slow_first, fast_later = (F(1, 5), F(-10)), (F(3, 5), F(0))
+    assert attempt(slow_first, fast_later, F(1), F(100))
+    tried = 0
+    for one, two in (((F(3, 5), F(-1)), (F(3, 5), F(0))), ((F(1, 5), F(0)), (F(3, 5), F(0)))):
+        for s, k in product(range(1, 11), range(1, 21)):
+            assert not attempt(one, two, F(s), F(50 * s * k)) and not attempt(two, one, F(s), F(50 * s * k))
+            tried += 2
+    print(f'eight operations on three inertial parts: replayed after both passes when the later body is faster; '
+          f'refused from {tried} pairs of start times for equal speeds and for passes at one event')
+
+
 def moving(rng, show):
     lines = {0: (F(0), F(0)), 1: (F(3, 5), F(0)), 2: (F(-3, 5), F(-1))}      # 0 met 2 at time -1 and 1 at time 0
     trip = lambda k, t: arrival_on(lines[k], lines[0], arrival_on(lines[0], lines[k], t))
@@ -563,4 +587,5 @@ if __name__ == '__main__':
     flying_apart(rng)
     accelerated(rng)
     moving(rng, '--show' in sys.argv)
+    eight_operations()
     print('all checks passed')

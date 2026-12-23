@@ -88,6 +88,16 @@ spacetime. With one space dimension these are the orders of dimension at most tw
 $d\ge2$ they are orders of balls in $d$-dimensional space under strict inclusion, the
 sphere orders of Brightwell and Winkler.
 
+**Constant speed cannot be shown.** Let the signal speed in $\mathbb R^d$ be a smooth function of
+position between two positive constants. Every outcome that free parts allow at constant
+speed, they allow there too. Take a pattern that occurs at constant speed. Its conditions
+are strict, and so is the condition that every event of a chain is inside the cone of the
+one before. Shrink the events towards one point, by the same factor in space and time. The
+margins of the conditions shrink in proportion to the copy, and the errors from the changing
+speed shrink with its square, so the conditions hold for a small enough copy. By Theorem 2 the outcomes carry over. This
+says nothing about the converse: a varying speed may allow more, and an outcome may show
+that the speed is not constant.
+
 **Proposition 5 (one clock).** Let a world have $N$ lines. Choose the clocks so that
 signals from line 0 arrive at equal readings. The other arrival maps are then $(N-1)^2$
 increasing bijections of one line: the returns $h_i=\alpha_{i0}$ and the maps
@@ -178,12 +188,42 @@ $w=g\,w'$ holds exactly when there is $z$ with $w'(y)<z$ and $g(z)<x$, by contin
 similarly for the other sign and for inverses. A point can be passed from one line to
 another through line 0 in the same way. $\square$
 
-## Two programs
+## Three programs
 
 **Round trips.** The program of 20 operations in NETWORKS.md is, up to the order of its
 last two reads, the program of a pattern with five events on the first line and two on each of the others, four pairs that reach
 and four that miss. It occurs for the three bodies that pass at two events, and not at
 rest or when all three pass at one event.
+
+**A shorter program for some motions.** Eight operations in [FORWARD.md](FORWARD.md) already
+have an outcome that no parts at rest allow, for any delays:
+
+```
+thread 0:  x := 1;  y := 1;  y := 2;  x := 2
+thread 1:  y -> 1;  x -> 0;  x -> 2;  y -> 1
+```
+
+Put both threads on a line $A$, the bit $x$ on $B$ and $y$ on $C$, with round trips $h_B$ and
+$h_C$ from $A$. The outcome is possible exactly when $h_C(s)<h_B(s)$ and $h_B(s')<h_C(s')$ for
+some $s<s'$.
+
+*Proof.* Let the four writes be at $s_1<s_2<s_3<s_4$ and the reads at $r_1<\dots<r_4$. The
+first two reads give $h_C(s_2)\le r_1<r_2<h_B(s_1)<h_B(s_2)$, and the last two
+$h_B(s_4)\le r_3<r_4<h_C(s_3)<h_C(s_4)$. Conversely write just before $s$ and just before $s'$,
+the bit that is read first being written last, and read just after $h_C(s)$ and $h_B(s')$.
+$\square$
+
+For free motion on a line, after both passes, $h_B(s)=p_B+K_B(s-p_B)$ and likewise for $C$.
+Their difference is linear in $s$.
+
+- If $B$ and $C$ move at different speeds relative to $A$, it can change sign after the
+  passes: when the body that passed later is faster and gets farther
+  away than the other.
+- If the speeds are equal, or all three passed at one event, it does not. In the first case
+  the 20 operations above still detect the motion when the passes are at two events.
+
+So the 20-operation program is not the first of its kind. It works for all speeds, and it
+tells which pass came first.
 
 **No motion on a line.** Take events $A_k$ before $B_k$ on line $k=0,1,2$, with $A_k$
 reaching $B_{k+1}$ and missing $B_{k-1}$, indices modulo 3. Its program:
@@ -206,6 +246,10 @@ thread 2:  f := 1;  c := 1;  read e;  a := 0;  read a
   reverse. It is the loop test of COMPLETE.md with the operations of two threads in
   another order. So for parts at rest it detects rotation, and for moving parts it
   detects that they are not confined to a line.
+
+It is not the shortest test for a line. The nine operations of
+[DIMENSION.md](DIMENSION.md) are impossible for every motion on a line and possible in the
+plane. This program is an example of the general construction.
 
 The same pattern comes out when the order with six elements and dimension three, the
 standard example of order theory, is cut down to the relations a line cannot satisfy.
@@ -252,6 +296,11 @@ by the solver on any lines of the world.
   At rest the 15-operation program is impossible on 30 symmetric tables of delays and on
   12 directed ones, and possible on 12 directed ones, exactly those on which the loop is
   faster one way.
+- **Constant speed.** The 21 relations of the standard example and its three chains hold in
+  a plane where the speed grows linearly in one direction, for copies of size 1/10 and less,
+  with exact travel times.
+- **Eight operations.** `network_check.py` replays them after both passes when the later body
+  is faster, and finds no start times for equal speeds or for one common event.
 
 Most small patterns occur in all four worlds; only the round trips tell them apart.
 The impossibility statements rest on the proofs.
