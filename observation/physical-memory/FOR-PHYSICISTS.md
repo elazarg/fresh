@@ -27,8 +27,10 @@ instantaneous and exact.
 
 ## The same without programs
 
-**The results are about finitely many events on world lines and the relation "can signal"
-between them.** Programs are one way to write such a set of events down.
+**What a world allows can be said with finitely many events on world lines and the
+relation "can signal" between them.** The programs are the tests. The notes ask the
+question of a memory model, with a spacetime and its observers in the place of the
+processor: which outcomes are possible?
 
 - **A pattern.** Take finitely many events on the world lines. For events $e$ and $f$ on
   different lines, $e$ *reaches* $f$ if a signal from $e$ arrives on the line of $f$
@@ -52,8 +54,14 @@ between them.** Programs are one way to write such a set of events down.
   clock or a Doppler shift most questions in the notes are easy. The number of
   operations is the size of the experiment: its emissions and its looks.
 
-Only item 1 below is about computers. It says which worlds the memory models of real
-processors are.
+Three kinds of result below need the programs even to be stated.
+
+- **That tests and patterns match.** A read returns only the newest value, and nobody
+  says where the registers are. Every pattern can be tested all the same.
+- **Sizes.** The least number of operations that shows an effect (item 4), and how hard
+  it is to decide whether an outcome is possible (item 8).
+- **Memory models of processors.** Which worlds they are, and that some outcomes are
+  possible in no world (item 1 and [LADDER.md](LADDER.md)).
 
 ## Results
 
