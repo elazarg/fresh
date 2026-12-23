@@ -71,7 +71,17 @@ instantaneous and exact.
    locations, or three and two, the outcomes of all programs determine the delays up to
    scale and clock offsets. [INVERSE.md](INVERSE.md).
 
-8. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+8. **For parts at rest the outcomes are a complete record of shape, and of nothing else.**
+   Two spaces of signal delays allow the same outcomes exactly when they contain the same
+   finite configurations of points up to scale and limits. Every strict inequality with
+   integer coefficients between delays around closed loops is the possibility of an
+   outcome; a comparison $q\,d(A,C)>p\,d(A,B)$ is one fixed program of $4p+6q$ operations.
+   One program of 15 operations on three observers is possible exactly when no setting of
+   the clocks makes the delays symmetric. One of 180 operations is possible in Euclidean
+   space and not in a plane. Deciding whether an outcome is possible in the plane is
+   complete for the existential theory of the reals. [COMPLETE.md](COMPLETE.md).
+
+9. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
    deterministic. It does allow a shared object (the Mermin–Peres square) that classical
    parts cannot implement without waiting for signals. This part is the least developed.
    [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
@@ -89,6 +99,9 @@ Classical, and used as such:
 - comparison geometry: Toponogov's theorem, the inequality of Lang, Schroeder and Sturm for
   nonnegative curvature, and the quadrilateral inequality of Berg and Nikolaev for
   nonpositive curvature;
+- distance geometry: Gromov's curvature sets (all $n$-point configurations of a space),
+  Menger's theorem on subsets of a line, and the hardness of realizing rankings by
+  Euclidean distance (Peters);
 - in computing: Lamport's clocks, vector clocks (Mattern, who already compares
   two-component vector time with light cones in one space dimension; Charron-Bost's lower
   bound), the relativistic form of linearizability by Gilbert and Golab, and Jayanti's
@@ -98,20 +111,20 @@ Classical, and used as such:
 Possibly new: treating the set of possible outcomes of a fixed finite program as an
 invariant of a spacetime with a family of observers; the exact matches with named memory
 models; the specific programs in items 2, 4 and 5 with their proofs; the sup-norm
-statement; item 6.
+statement; item 6; the statements of item 8.
 
 ## What we would ask
 
 1. Is the set of finite outcome patterns a known invariant, for instance in causal set
-   theory, under another name? For parts at rest the nearest notion we know is Gromov's:
-   the set of all $n$-point metric subspaces of a space.
+   theory, under another name? For parts at rest item 8 identifies it: Gromov's curvature
+   sets, made free of scale and closed. For moving parts we do not know.
 2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
    with their curvature. Is there a single statement for stationary spacetimes, where both
    are present?
 3. Is the reading of item 5 for an expanding universe sound, given horizons and finite
    conformal time?
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
-5. Does item 8 say anything beyond no-signalling?
+5. Does item 9 say anything beyond no-signalling?
 
 Likely readers: causal set theory, mathematical relativity, time and frequency metrology,
 quantum foundations (causal inequalities), and relativistic distributed computing.
@@ -126,6 +139,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/acceleration_check.py --show
 .venv/bin/python -B observation/physical-memory/positive_check.py --show
 .venv/bin/python -B observation/physical-memory/rotation_check.py
+.venv/bin/python -B observation/physical-memory/complete_check.py --show
 ```
 
 `./check.sh` runs all of them.

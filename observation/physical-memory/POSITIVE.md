@@ -151,6 +151,10 @@ Sato 2009; it is Enflo's roundness 2). The program, the statement and the coroll
 Euclidean space are new as far as a search shows. The impossibility proof above has been
 read by two sessions and by no person.
 
+[COMPLETE.md](COMPLETE.md) gives another schedule, for which one program of 164 operations
+returns all ones on every four points that satisfy the four inequalities, not only near
+the flat rectangle.
+
 Not settled:
 
 1. Neither size is claimed minimal. The 48 bits can probably be reduced by reusing bits as
