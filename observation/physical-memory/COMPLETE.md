@@ -309,7 +309,9 @@ placement. So some outcomes that are possible in the plane need placements that 
 - The curvature programs are systems of comparisons, one of them with a bit in the place
   of a thread. The statements "flat is least" and "an open piece has all outcomes of the
   whole" of [MOTION.md](MOTION.md) follow for parts at rest.
-- Nothing here covers moving parts or the named memory models.
+- Nothing here covers the named memory models. [NETWORKS.md](NETWORKS.md) relates the
+  normal form to potentials on graphs, gives the timing margin of an execution, and takes
+  up moving parts.
 
 ## Checks
 
@@ -355,4 +357,5 @@ Not settled:
    one dimension agree; whether two different closed manifolds can agree is not known here.
 4. Whether possibility on a line is hard for NP.
 5. The same question for moving parts, where the outcomes are those of
-   [the ladder](LADDER.md).
+   [the ladder](LADDER.md). [NETWORKS.md](NETWORKS.md) has a first case: three moving parts
+   allow an outcome that no parts at rest allow.

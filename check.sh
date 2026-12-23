@@ -368,6 +368,7 @@ py 60  observation/physical-memory/positive_check.py
 py 240 observation/physical-memory/optical_check.py
 py 60  observation/physical-memory/diamond_check.py
 py 120 observation/physical-memory/complete_check.py
+py 60  observation/physical-memory/network_check.py
 py 60  observation/physical-memory/view_check.py
 if [ "$SLOW" = 1 ]; then
   py 600 observation/physical-memory/line_check.py --full
