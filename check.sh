@@ -357,6 +357,21 @@ py 60  observation/binary-verification/exact_errors_check.py
 py 60  observation/binary-verification/reversible_invariants_check.py
 py 60  observation/binary-verification/verifier_coalitions_check.py
 py 60  observation/causal-diamond-observers/check.py
+py 60  observation/physical-memory/check.py
+py 60  observation/physical-memory/inverse_check.py
+py 90  observation/physical-memory/quantum_check.py
+py 120 observation/physical-memory/seven_check.py
+py 120 observation/physical-memory/dimension_check.py
+py 240 observation/physical-memory/rotation_check.py
+py 60  observation/physical-memory/view_check.py
+if [ "$SLOW" = 1 ]; then
+  py 600 observation/physical-memory/line_check.py --full
+  py 600 observation/physical-memory/forward_check.py --full
+  py 600 observation/physical-memory/ladder_check.py
+else
+  py 120 observation/physical-memory/line_check.py
+  py 120 observation/physical-memory/forward_check.py
+fi
 py 60  observation/energy-exchange-tomography/check.py
 py 60  observation/drifting-spring-probes/check.py
 py 60  observation/invisible-flips/group_silent_check.py

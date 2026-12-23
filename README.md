@@ -74,6 +74,7 @@ does; links between subjects are normal.
 | `adic-observers/` | The same question for chains of random linear maps |
 | `markov-observers/` | Can a coin flip give equilibrium an arrow? |
 | `causal-diamond-observers/` | Individual causal-diamond volumes can miss curvature that joint counts recover |
+| [`physical-memory/`](observation/physical-memory/NOTES.md) | [Untimed reads recover delay ratios](observation/physical-memory/INVERSE.md). [Motion matters at eight operations](observation/physical-memory/FORWARD.md). [Nine writes rule out a line](observation/physical-memory/DIMENSION.md) and [98 operations tell a sphere from a plane](observation/physical-memory/GEOMETRY.md). [Eight operations show that an apparatus is turning](observation/physical-memory/MOTION.md) |
 | `masked-nonequilibrium/` | A prescribed sequence of sensors can reveal a hidden arrow of time |
 | `static-current-probes/` | Detecting stationary currents with calibrated static fields |
 | `tilt-current-audit/` | A command that audits whether steady-state occupancy checks can rule out hidden circulation |
