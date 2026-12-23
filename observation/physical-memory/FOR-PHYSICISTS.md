@@ -134,7 +134,22 @@ instantaneous and exact.
     one-dimensional universe attain the factor two; on a rotating circle in flat
     spacetime we find at most 1.804. [TRIPLES.md](TRIPLES.md).
 
-13. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+13. **Three observers show the order of radar echoes at one of them, and with it their
+    relative speeds.** A flash of one observer has four echoes: from each of the two
+    others, and round the loop both ways. The four return times as functions of the
+    proper time of the flash, up to a reparametrization of that time, are a complete
+    description of three world lines for our purpose, and they are arbitrary apart from
+    two inequalities. For two observers there is one echo and only the number of
+    possible repetitions survives (item 11). Three observers in free flight on a line
+    from one event show the ratio of their rapidities (Milne's kinematic equivalence
+    makes them as good as at rest). After passes at different events, and watched after
+    the last one, they show both Bondi factors exactly. Two observers at rest are a
+    light clock: one program of 24 operations is possible exactly when a third recedes
+    faster than a third of the speed of light. In general no finite list of numbers is
+    complete: the motion of one observer can encode any binary sequence, and programs
+    read every finite piece of it. [ECHOES.md](ECHOES.md).
+
+14. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
    deterministic. It does allow a shared object (the Mermin–Peres square) that classical
    parts cannot implement without waiting for signals. This part is the least developed.
    [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
@@ -167,8 +182,11 @@ models; the specific programs in items 2, 4 and 5 with their proofs; the sup-nor
 statement; item 6; the statements of item 8; the program of item 9; item 10 apart from
 its last sentence on finite orders, which uses classical order theory; in item 11 the
 number of legs as the only thing a pair shows; in item 12 the statement about arrival
-times, the three-part examples and the factor two. The horizons themselves are
-classical, and so is the fact that they cannot be found in finite time.
+times, the three-part examples and the factor two; in item 13 the two inequalities, the
+exact speeds from programs without clocks, and the binary sequence. The horizons
+themselves are classical, and so is the fact that they cannot be found in finite time.
+Signal functions between observers and the regraduation of clocks are Milne's and
+Whitrow's, and the echo factor is the square of Bondi's $k$.
 
 ## What we would ask
 
@@ -189,9 +207,12 @@ classical, and so is the fact that they cannot be found in finite time.
    finite time, and a test fits if every chain of its bounds is shorter than that time.
    Is counting the legs of a bounced signal a known invariant of a pair of observers?
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
-5. Does item 13 say anything beyond no-signalling?
+5. Does item 14 say anything beyond no-signalling?
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
    it, known as a test of relative motion?
+7. Item 13: are the two inequalities on radar echoes of three observers in the
+   literature of Milne, Whitrow or Walker? The speed test holds only if the observers
+   are watched after the third has passed. Is there a version that survives a pass?
 
 Likely readers: causal set theory, mathematical relativity, time and frequency metrology,
 quantum foundations (causal inequalities), and relativistic distributed computing.
@@ -211,6 +232,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/pattern_check.py --show
 .venv/bin/python -B observation/physical-memory/horizon_check.py --show
 .venv/bin/python -B observation/physical-memory/triple_check.py --show
+.venv/bin/python -B observation/physical-memory/echo_check.py --show
 ```
 
 `./check.sh` runs all of them.

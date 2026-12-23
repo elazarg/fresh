@@ -404,6 +404,8 @@ impossibility statements rest on the proofs.
    bodies in flat spacetime keep the ratio above 1.804?
 2. Three lines on which an answer can be answered. Theorem 1 and the patterns are all we
    have. On a line, Proposition 5 of PATTERNS.md reduces the question to two return maps.
+   [ECHOES.md](ECHOES.md) describes three lines by four echoes on one clock and shows
+   that no list of numbers can describe them in general.
 3. The borderline cases of Theorem 4: $f_B=f_C$ or $l_B=l_C$ without mirror symmetry,
    where the steps of part 3 never end.
 4. Whether the program of a route is possible for every route, that is, whether the
