@@ -358,4 +358,5 @@ Not settled:
 4. Whether possibility on a line is hard for NP.
 5. The same question for moving parts, where the outcomes are those of
    [the ladder](LADDER.md). [NETWORKS.md](NETWORKS.md) has a first case: three moving parts
-   allow an outcome that no parts at rest allow.
+   allow an outcome that no parts at rest allow. [PATTERNS.md](PATTERNS.md) answers it when
+   every signal arrives.

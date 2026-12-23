@@ -91,7 +91,19 @@ instantaneous and exact.
    pass came first. The timing accuracy that any of these experiments needs is a least
    ratio over the cycles of its constraints. [NETWORKS.md](NETWORKS.md).
 
-10. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+10. **For moving parts the outcomes are a complete record of the finite causal patterns
+    of their world lines.** Take finitely many events on the world lines, their order
+    along each line, and for some pairs whether a signal from one arrives before the other
+    or after it. Two families of world lines allow the same outcomes exactly when the same
+    such patterns occur on them, provided every signal arrives (no horizons). Each pattern
+    has one program. Two world lines that ever separate give the outcomes of two parts at
+    rest, so a pass or a meeting of two parts is invisible. For parts free to move, the
+    patterns are the finite partial orders that embed in the spacetime, the finite causal
+    sets it contains. One program of 15 operations is possible for bodies moving in a
+    plane and for no motion on a line; at rest it tests the same condition as the
+    15-operation program of item 8. [PATTERNS.md](PATTERNS.md).
+
+11. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
    deterministic. It does allow a shared object (the Mermin–Peres square) that classical
    parts cannot implement without waiting for signals. This part is the least developed.
    [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
@@ -121,21 +133,23 @@ Classical, and used as such:
 Possibly new: treating the set of possible outcomes of a fixed finite program as an
 invariant of a spacetime with a family of observers; the exact matches with named memory
 models; the specific programs in items 2, 4 and 5 with their proofs; the sup-norm
-statement; item 6; the statements of item 8; the program of item 9.
+statement; item 6; the statements of item 8; the program of item 9; item 10 apart from
+its last sentence on finite orders, which uses classical order theory.
 
 ## What we would ask
 
 1. Is the set of finite outcome patterns a known invariant, for instance in causal set
    theory, under another name? For parts at rest item 8 identifies it: Gromov's curvature
-   sets, made free of scale and closed. For moving parts we do not know; item 9 is a first
-   case.
+   sets, made free of scale and closed. For moving parts item 10 identifies it when every
+   signal arrives: for free parts it is the set of finite causal sets that embed in the
+   spacetime. With horizons we do not know.
 2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
    with their curvature. Is there a single statement for stationary spacetimes, where both
    are present?
 3. Is the reading of item 5 for an expanding universe sound, given horizons and finite
    conformal time?
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
-5. Does item 10 say anything beyond no-signalling?
+5. Does item 11 say anything beyond no-signalling?
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
    it, known as a test of relative motion?
 
@@ -154,6 +168,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/rotation_check.py
 .venv/bin/python -B observation/physical-memory/complete_check.py --show
 .venv/bin/python -B observation/physical-memory/network_check.py --show
+.venv/bin/python -B observation/physical-memory/pattern_check.py --show
 ```
 
 `./check.sh` runs all of them.

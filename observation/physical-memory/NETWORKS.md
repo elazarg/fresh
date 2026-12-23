@@ -197,6 +197,9 @@ $\alpha_{BA}\alpha_{AB}(s)>s$ for all $s$. Then with suitable clocks both arriva
 the translation by $1/2$. So two parts in any motion have exactly the outcomes of two
 parts at rest at a positive distance.
 
+[PATTERNS.md](PATTERNS.md) removes the condition that they never meet: it is enough that
+they are not together for all time.
+
 *Proof.* The round trip $h=\alpha_{BA}\alpha_{AB}$ is an increasing bijection of $A$'s
 clock without fixed points. Take any increasing bijection $\varphi$ from an interval
 $[s_0,h(s_0)]$ onto $[0,1]$ and extend it by $\varphi(h(s))=\varphi(s)+1$. Use $\varphi$ on
@@ -322,7 +325,8 @@ the script.
 ## Not settled
 
 1. A statement like Theorem 4 of COMPLETE.md for moving parts: which families of arrival
-   maps have the same outcomes.
+   maps have the same outcomes. Settled in [PATTERNS.md](PATTERNS.md): those on which the
+   same finite patterns of events occur.
 2. Whether a fixed program, with no choice of orders, detects that two round trips do not
    commute. The comparison programs of COMPLETE.md are fixed because the trips there
    commute.
