@@ -1,6 +1,7 @@
-"""Regenerate the five-letter codes and check the recursive bound and filter."""
+"""Regenerate the five-letter codes and check the tree, distance and box bounds."""
 from argparse import ArgumentParser
 from collections import Counter
+from fractions import Fraction
 from functools import cache
 from itertools import product, combinations
 from math import comb, cos, log2, pi, prod, sqrt
@@ -263,6 +264,93 @@ def check_spectrum(seed):
     print("Fourier box bound checked. Base", q)
 
 
+def box_threshold():
+    # c=cos(pi/7) is the root in (4/5,1), where the cubic is increasing.
+    c = Fraction(900969, 10**6)
+    assert 8*c**3-4*c**2-4*c+1 > 0
+    t = Fraction(331767, 10**5)
+    assert 7*c/(1+c) < t
+    R, u = t/Fraction(32588, 10**4), 2*t/7
+    assert R**2*u < 1 and R**749*u**251 < 1
+    print("Box relaxation cutoff 749/1000 verified by rational comparisons.")
+
+
+def check_boxes():
+    """Compare (3) with its Fourier formula and construct actual local mixtures."""
+    c = cos(pi/7)
+    p = c/(1+c)
+    t, u = 7*p, 2*p
+    # Only three letters per word. Composite Simpson integration is exact
+    # for the quadratics in (3) and the piecewise polynomial cover weights.
+    grid = [(i/4, w/12) for i, w in enumerate((1, 4, 2, 4, 1))]
+    words = list(product(range(7), repeat=3))
+    zero = (0, 0, 0)
+    h = {x: (c+cos(6*pi*x/7))/(1+c) for x in (2, 3, 4, 5)}
+    def integral(x, trigger, factor):
+        return sum(w*trigger(x[i])*prod(factor(x[j], z) for j in range(3) if i != j)
+                   for i in range(3) for z, w in grid)
+    F = {x: int(x == zero) + integral(x, lambda a: h.get(a, 0),
+                                     lambda a, z: (1-z)*(a == 0)+z*p)
+         for x in words}
+    assert F[zero] == 1 and all(not v or x == zero or not near(x, zero)
+                                for x, v in F.items())
+    for freq in words:
+        left = sum(v*cos(2*pi*sum(a*b for a, b in zip(x, freq))/7) for x, v in F.items())
+        right = t**3*(freq == zero) + integral(
+            freq, lambda a: 7/(2*(1+c))*(a in (3, 4)),
+            lambda a, z: 1-z+z*t*(a == 0))
+        assert right >= 0 and abs(left-right) < 1e-11
+
+    def cover(omitted, z):
+        if omitted is not None:
+            if omitted != 0:
+                yield (0,), 1-z
+            for i in (1, 2):
+                yield tuple((omitted+j) % 7 for j in range(i, 7, 2)), z*p
+            return
+        a = 2*min(z, 1-z)
+        yield (0,), max(0, 1-2*z)+a*(1-p)/2
+        for code in ((0, 2, 4), (0, 3, 5), (1, 6)):
+            yield code, a*p/2
+        # In these small examples tensor translates of a triple suffice.
+        if z > 0.5:
+            for j in range(7):
+                yield tuple((j+i) % 7 for i in (0, 2, 4)), (2*z-1)*p/3
+
+    # C_lambda = 2 works through j = 3 with triples. Check the full
+    # distribution including empty codes and the possible addition of zero.
+    a = 1-u
+    D = (t-1)/u*(1/a+3/(a*(2-1/u)))
+    R = t/3.2588
+    for missing in [(None, None, None), (None, None, 1), (None, 0, 6), (4, 5, 6)]:
+        free = missing.count(None)
+        eta = 1/(2*D*max(1, R**free*u**(3-free)))
+        rows = [x for x in words if all(v != m for v, m in zip(x, missing))]
+        weights = Counter()
+        total = 0
+        for i, (z, w) in product(range(3), grid):
+            lists = [list(cover(m, z)) for m in missing]
+            lists[i] = [((x,), v) for x, v in h.items() if x != missing[i]]
+            for term in product(*lists):
+                mass = eta*w*prod(v for _, v in term)
+                assert mass >= 0
+                if not mass:
+                    continue
+                for code, _ in term:
+                    assert all(not near((x,), (y,)) for x, y in combinations(code, 2))
+                total += mass
+                for x in product(*(code for code, _ in term)):
+                    assert not near(x, zero)
+                    weights[x] += mass
+        assert total <= 1
+        if zero in rows:
+            weights[zero] = 1
+        assert set(weights) <= set(rows)
+        for x in rows:
+            assert abs(weights[x] - ((1-eta)*(x == zero)+eta*F[x])) < 1e-12
+    print("Fourier identity checked at 343 frequencies and mixtures on four boxes.")
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--exchanges', action='store_true',
@@ -274,4 +362,6 @@ if __name__ == '__main__':
     check_masks(seed)
     check_ball(seed)
     check_spectrum(seed)
+    box_threshold()
+    check_boxes()
     census(*component(seed), exchanges=opts.exchanges)
