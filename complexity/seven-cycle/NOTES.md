@@ -15,7 +15,8 @@ open. The following arguments have different scopes.
   weighted code on each translate of a three-frequency product.
 * [The exact rate of a two-point relaxation](boxes.md) explains why
   even all code inequalities on boxes with up to 74.9% of the
-  coordinates free still permit the Lovász rate.
+  coordinates free still permit the Lovász rate. This persists for
+  [joint tests on unions and on arbitrary sets](unions.md).
 
 The bound below concerns a particular family of constructions.
 No priority claim or independent review is implied.

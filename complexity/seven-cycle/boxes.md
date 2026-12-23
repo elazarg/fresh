@@ -229,7 +229,9 @@ translate $C-y$ and restrict it to every box. Our proof only
 produces the correct one-point marginals on overlaps. For example,
 it supplies no common probabilities for two particular words to
 occur together on all boxes containing them. This is a concrete
-place to look for a stronger upper bound.
+place to look for a stronger upper bound. There is a further
+[limitation for jointly tested unions](unions.md), even when the
+number of boxes per test grows exponentially.
 
 The [checker](check.py) verifies the numerical comparisons using
 integers, checks the one-letter covers, and tests the Fourier

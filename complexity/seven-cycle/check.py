@@ -275,6 +275,40 @@ def box_threshold():
     print("Box relaxation cutoff 749/1000 verified by rational comparisons.")
 
 
+def union_threshold():
+    """Certify the joint-domain tests. All arguments are rational."""
+    p = Fraction(331767, 7*10**5)  # from box_threshold
+    R, u = 7*p/Fraction(32588, 10**4), 2*p
+    assert Fraction(42, 100)*(Fraction(1, 2)+p)+Fraction(58, 100)*R < 1
+    assert Fraction(100001, 100000)**1000 * R**749 * u**251 < 1
+
+    def upper_power(x, n, m):
+        # Smallest multiple of 10^-9 at least x^(n/m) for 0 < x <= 1.
+        lo, hi = 0, 10**9
+        target = x**n * hi**m
+        while hi-lo > 1:
+            mid = (lo+hi)//2
+            if mid**m >= target:
+                hi = mid
+            else:
+                lo = mid
+        assert lo**m < target <= hi**m
+        return Fraction(hi, 10**9)
+
+    # For r = A/B and d = A/(A-B), raise the norm test to power A.
+    B0 = Fraction(308, 100)
+    intervals = [(790, 940, 12, 1), (940, 984, 9, 1),
+                 (984, 995, 33, 4), (995, 1000, 65, 8)]
+    for left, right, A, B in intervals:
+        for endpoint in (left, right):
+            z = Fraction(endpoint, 1000)
+            X = upper_power(1-z+p*z, A, A-B)
+            Y = upper_power(p*z, A, A-B)
+            assert B0**B*(X+Y)**(A-B) < 1
+            assert B0**B*(X+6*Y)**(A-B) < 3**A
+    print("Joint box count and sparse-domain bounds certified at all endpoints.")
+
+
 def check_boxes():
     """Compare (3) with its Fourier formula and construct actual local mixtures."""
     c = cos(pi/7)
@@ -363,5 +397,6 @@ if __name__ == '__main__':
     check_ball(seed)
     check_spectrum(seed)
     box_threshold()
+    union_threshold()
     check_boxes()
     census(*component(seed), exchanges=opts.exchanges)
