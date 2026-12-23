@@ -62,6 +62,7 @@ does; links between subjects are normal.
 | `comparison-profiles/` | What comparison costs remember: additive measures of comparison tasks, a reply to `complexity-generators/` (paper) |
 | `princeton-algorithm-sample/` | Eight textbook algorithms drawn before analysis: what sets their memory and work (paper) |
 | `independent-set-search/` | One round of feedback erases a quadratic search cost |
+| [`seven-cycle/`](complexity/seven-cycle/NOTES.md) | Conditional lower bound for the seven-cycle, a restricted recursive optimum, local exchanges and Fourier constraints on arbitrary codes |
 | `auction-relaxation-gaps/` | Identical assignment cost spectra can hide different relaxation times |
 
 ### `observation/`: what measurements reveal about hidden processes

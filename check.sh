@@ -172,6 +172,7 @@ py 60  complexity/independent-set-search/check_feedback.py
 py 60  complexity/independent-set-search/check_delay.py
 py 120 complexity/independent-set-search/check_stages.py
 py 60  complexity/independent-set-search/check_loads.py
+py 120 complexity/seven-cycle/check.py
 py 60  complexity/queueing-scheduling/deadlines/check.py
 py 60  complexity/princeton-algorithm-sample/check.py
 py 60  complexity/queueing-scheduling/packing/check.py
