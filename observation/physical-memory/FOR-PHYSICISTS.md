@@ -1,0 +1,121 @@
+# Summary for a physicist
+
+Computer scientists describe what concurrent programs may observe on shared memory by
+"memory models": lists of allowed outcomes of small read/write programs. The models are weak
+because signals between processors take time. These notes turn the question around: given a
+spacetime and a family of observers, which outcomes are possible, and what does a possible or
+impossible outcome say about the spacetime?
+
+The notes were written quickly with AI assistants. Finite claims are checked by a script
+beside each note. The proofs are written out but nobody has refereed them, and priority
+has only been checked by web search. Sizes of programs are upper bounds unless stated.
+
+## The setup
+
+| Term in the notes | Meaning |
+|---|---|
+| thread | an observer on a timelike world line, performing operations in a fixed order |
+| location, register | a world line that carries a value |
+| write | a signal sent at maximal speed to the location; it **lands** at the first event of the location it reaches |
+| read | returns the value of the latest landing that can signal the reading event |
+| outcome, execution | the values returned by the reads; no times are recorded and no clock is read |
+| memory model of a world | the set of outcomes that some placement and schedule produce |
+| rigid apparatus | parts whose mutual signal delays do not change with time |
+
+The only physics used is the relation "can signal" and first arrival. Operations are
+instantaneous and exact.
+
+## Results
+
+1. **Named memory models are worlds.** Zero distances give sequential consistency. One
+   shared place gives exactly the model of x86 processors (TSO). One space dimension is exactly
+   "two clocks" (the null coordinates). Arbitrary spaces give a model with two closure
+   rules, and every outcome of that model already occurs in $\mathbb R^k$ with the sup norm.
+   Round light cones in all dimensions together give strictly less.
+   [LADDER.md](LADDER.md), [FORWARD.md](FORWARD.md), [DIMENSION.md](DIMENSION.md).
+
+2. **Dimension and topology show in finite outcomes.** An outcome of nine writes is
+   impossible in 1+1 dimensions. One of 55 operations is impossible in 2+1 and possible in
+   3+1. One of 98 operations is possible on a round sphere and impossible in the plane. The
+   number of events whose sets of observers-in-the-future can be arbitrary is $d+2$ in flat
+   space of dimension $d\ge2$, and $d+1$ if past and future are both required.
+   [DIMENSION.md](DIMENSION.md), [GEOMETRY.md](GEOMETRY.md).
+
+3. **Steady motion is invisible, and so is the one-way speed.** Outcomes are unchanged by
+   clock offsets and by boosts with a change of scale, for any signal with a maximal speed.
+   [MOTION.md](MOTION.md).
+
+4. **Rotation is visible in eight operations.** With two threads and two locations at rest
+   relative to each other, one outcome occurs exactly when a closed round is faster in one
+   sense than in the other. Its margin is the Sagnac difference: 11.5 µs for four
+   geostationary satellites. Eight operations are the least, by a reduction and an
+   enumeration through seven. [MOTION.md](MOTION.md).
+
+5. **The sign of curvature of the optical geometry is visible.** One program of 171
+   operations on seven bits has an outcome that is possible, for parts at rest, exactly when
+   the space of signal delays has a plane of negative curvature. So it is possible for
+   rigidly accelerated observers, for observers hovering outside a static mass, in the
+   static patch of de Sitter space and for observers moving with an open universe. It is
+   impossible for inertial observers, in anti-de Sitter space and in a flat or closed
+   universe. [ACCELERATION.md](ACCELERATION.md), [OPTICAL.md](OPTICAL.md).
+
+6. **What finite experiments cannot show.** Any open piece of flat spacetime produces every
+   outcome of the whole, so finite experiments see no scale and no extent, and do not fix
+   the conformal class (two or more space dimensions). Every smooth, strongly causal
+   spacetime produces at least the outcomes of flat spacetime of its dimension. One countable experiment does detect unbounded extent.
+   [MOTION.md](MOTION.md), [DIAMOND.md](DIAMOND.md).
+
+7. **The inverse problem.** With fixed positive delays and at least two threads and three
+   locations, or three and two, the outcomes of all programs determine the delays up to
+   scale and clock offsets. [INVERSE.md](INVERSE.md).
+
+8. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+   deterministic. It does allow a shared object (the Mermin–Peres square) that classical
+   parts cannot implement without waiting for signals. This part is the least developed.
+   [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
+
+## What is classical and what may be new
+
+Classical, and used as such:
+
+- that the causal order carries the geometry: Robb, Alexandrov, Zeeman, and for curved
+  spacetimes Hawking, King, McCarthy and Malament;
+- finite orders that embed in Minkowski space: Meyer's Minkowski dimension of causal sets,
+  sphere orders (Brightwell and Winkler; Felsner, Fishburn and Trotter);
+- the Sagnac effect, the Shapiro delay, optical geometry (Gibbons and Werner; Gibbons and
+  Warnick), Toponogov's comparison theorem;
+- in computing: Lamport's clocks, vector clocks (Mattern; Charron-Bost's lower bound), and
+  the relativistic form of linearizability by Gilbert and Golab.
+
+Possibly new: treating the set of possible outcomes of a fixed finite program as an
+invariant of a spacetime with a family of observers; the exact matches with named memory
+models; the specific programs in items 2, 4 and 5 with their proofs; the sup-norm
+statement; item 6.
+
+## What we would ask
+
+1. Is the set of finite outcome patterns a known invariant, for instance in causal set
+   theory, under another name?
+2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
+   with their curvature. Is there a single statement for stationary spacetimes, where both
+   are present?
+3. Is the reading of item 5 for an expanding universe sound, given horizons and finite
+   conformal time?
+4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
+5. Does item 8 say anything beyond no-signalling?
+
+Likely readers: causal set theory, mathematical relativity, time and frequency metrology,
+quantum foundations (causal inequalities), and relativistic distributed computing.
+
+## Checking
+
+Each note names its script. From the repository root, with the Python environment of
+`requirements.txt`:
+
+```
+.venv/bin/python -B observation/physical-memory/optical_check.py
+.venv/bin/python -B observation/physical-memory/acceleration_check.py --show
+.venv/bin/python -B observation/physical-memory/rotation_check.py
+```
+
+`./check.sh` runs all of them.

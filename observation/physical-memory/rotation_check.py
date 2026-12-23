@@ -28,7 +28,7 @@ import z3
 
 from dimension_check import SHAPES
 from forward_check import broadcast, moving
-from ladder_check import Rel, executions, programs, solve, test
+from ladder_check import Rel, executions, programs, simulate, solve, test
 
 
 # ---- the two tests
@@ -135,6 +135,25 @@ def round_trip_gain(out, back):
     return (out[0, 'x'] + back[1, 'x'] + out[1, 'y'] + back[0, 'y']) - (out[0, 'y'] + back[1, 'y'] + out[1, 'x'] + back[0, 'x'])
 
 
+def loop_margin(out, back, mirror):
+    """Supremum of the minimum local gap for a feasible directed metric loop."""
+    x, y = ('y', 'x') if mirror else ('x', 'y')
+    axb, bya = out[0, x]+back[1, x], out[1, y]+back[0, y]
+    ayb, bxa = out[0, y]+back[1, y], out[1, x]+back[0, x]
+    return min(bxa-bya, ayb-axb) / 3, axb, bya
+
+
+def replay_loop(out, back, mirror):
+    bound, axb, bya = loop_margin(out, back, mirror)
+    assert bound > 0
+    ev, rf, mo = loop(mirror)
+    for h in (bound/2, 999*bound/1000, bound):
+        t = [bya+k*h for k in range(1, 5)] + [0, h, bya+4*h+axb, bya+5*h+axb]
+        m = [t[k]+(out[i, l] if op == 'W' else -back[i, l])
+             for k, (i, op, l) in enumerate(ev)]
+        assert (simulate(ev, t, m) == (rf, mo)) == (h < bound)
+
+
 def replay_ring(x, times, rate):
     """Run the physics on the moving labs: a read sees a write when its signal has arrived."""
     own = owners(x)
@@ -239,6 +258,7 @@ if __name__ == '__main__':
         assert abs(float(gain) - 8 * rate) < 0.02 * abs(8 * rate)      # 4 * area * rate, area 2
         fast = [bool(solve(*loop(mirror), 'aniso', given=back, given_omega=out)) for mirror in (False, True)]
         assert fast == [gain < 0, gain > 0]
+        replay_loop(out, back, gain > 0)
     out, back = turning_square(0.0)
     assert not solve(*loop(), 'aniso', given=back, given_omega=out)
     assert not solve(*loop(True), 'aniso', given=back, given_omega=out)
@@ -251,6 +271,10 @@ if __name__ == '__main__':
             real = solve(*loop(mirror), 'aniso', given=back, given_omega=out, check=False)
             gain = round_trip_gain(out, back) * (-1 if mirror else 1)
             assert not real or gain < 0
+            # All cross entries lie in [6,10], so every directed triangle holds.
+            assert real == (loop_margin(out, back, mirror)[0] > 0)
+            if real:
+                replay_loop(out, back, mirror)
             count += real
     assert 50 < count < 550
     print(f'random tables: the loop test happens only when its round is the faster one ({count} of 600 cases happen)')
