@@ -212,6 +212,14 @@ states, actions and finest groups. What changed is how directly
 a distinction can be measured. See [the split test](parts.md)
 and [the reading theorem](replacement.md#new-readings-without-new-states).
 
+## What can a computation learn before it learns the answer?
+
+[Directing a read](directing-reads.md) turns any finite decision
+problem into a choice of which bit to read first. A useful hint can
+be independent of the final answer. When three records supply the
+hint, the alignment of their clocks can determine its value. The
+note includes a standalone check and a comparison with the lamps.
+
 ## What if nobody names the switches?
 
 [The deadline experiment](deadlines.md) gives a second way to infer
