@@ -18,9 +18,10 @@ for a constant $c_0>0$ independent of $n$.
 
 Each tested union can use its own law. Requiring one law simultaneously
 for *all* domains would amount to a global distribution of codes.
-The theorem includes the case of arbitrary sets alone, so it also
-rules out an improvement from adding all valid inequalities supported
-on at most $3.08^n$ entries of a normalized autocorrelation.
+The theorem includes the case of arbitrary sets alone. Thus adding
+every linear inequality valid for code indicators on at most $3.08^n$
+words still permits the Lovász rate. Inequalities using further
+identities specific to autocorrelations are outside this claim.
 
 ## The cost of covering a sparse set
 
