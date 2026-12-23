@@ -313,6 +313,7 @@ The impossibility statements rest on the proofs.
    operations, and Theorems 1 and 2 hold in every world.
 2. Which triples of bodies in free motion on a line have the same outcomes. Proposition 5
    reduces this to two maps of the form $ax+b$ and the strict inequalities they satisfy.
+   [TRIPLES.md](TRIPLES.md) treats an inertial part between two accelerating ones.
 3. Whether three operations for a pair that misses can be two.
 4. Whether one fixed program detects that two round trips do not commute. A pattern fixes
    the order of the events on every line, and the two signs give different orders.

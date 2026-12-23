@@ -118,7 +118,23 @@ instantaneous and exact.
     watched for a finite time show their delays in units of that time, not only their
     ratios. [HORIZONS.md](HORIZONS.md).
 
-12. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
+12. **Three or more parts see what they would see without horizons, for as long as they
+    are watched.** Any family of world lines with horizons has the arrival times of a
+    family without, restricted to one interval of each proper time. So no outcome shows
+    a horizon, which is the known fact that an event horizon cannot be found in finite
+    time. Parts at rest, each watched during its own interval, are characterized as in
+    item 11. Comoving parts in an exponential expansion without beginning have exactly
+    the outcomes of parts at rest in flat space. Three parts show more than their pairs:
+    an inertial part between two that accelerate away for all time gives three points at
+    rest on a line when the two are mirror images, and allows an outcome of eight
+    operations that no parts at rest allow when it hears one of them first and also
+    loses it first.
+    In any spacetime a signal passed once round three parts arrives no later than one
+    passed twice round the other way. Three bodies circulating in a closed
+    one-dimensional universe attain the factor two; on a rotating circle in flat
+    spacetime we find at most 1.804. [TRIPLES.md](TRIPLES.md).
+
+13. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
    deterministic. It does allow a shared object (the Mermin–Peres square) that classical
    parts cannot implement without waiting for signals. This part is the least developed.
    [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
@@ -150,7 +166,9 @@ invariant of a spacetime with a family of observers; the exact matches with name
 models; the specific programs in items 2, 4 and 5 with their proofs; the sup-norm
 statement; item 6; the statements of item 8; the program of item 9; item 10 apart from
 its last sentence on finite orders, which uses classical order theory; in item 11 the
-number of legs as the only thing a pair shows. The horizons themselves are classical.
+number of legs as the only thing a pair shows; in item 12 the statement about arrival
+times, the three-part examples and the factor two. The horizons themselves are
+classical, and so is the fact that they cannot be found in finite time.
 
 ## What we would ask
 
@@ -158,8 +176,11 @@ number of legs as the only thing a pair shows. The horizons themselves are class
    theory, under another name? For parts at rest item 8 identifies it: Gromov's curvature
    sets, made free of scale and closed. For moving parts item 10 identifies it when every
    signal arrives: for free parts it is the set of finite causal sets that embed in the
-   spacetime. With horizons it is the same set of patterns (item 11); for three or more
-   parts we have no description of it.
+   spacetime. With horizons it is the same set of patterns (item 11), and it is
+   contained in the set of a family without horizons (item 12). Is every finite causal
+   set that lies on three world lines of some spacetime contained in Minkowski space of
+   some dimension, on three world lines? In order theory: is every finite order covered
+   by three chains a sphere order?
 2. Items 4 and 5 pair the Sagnac effect with the twist of the delays and the Shapiro delay
    with their curvature. Is there a single statement for stationary spacetimes, where both
    are present?
@@ -168,7 +189,7 @@ number of legs as the only thing a pair shows. The horizons themselves are class
    finite time, and a test fits if every chain of its bounds is shorter than that time.
    Is counting the legs of a bounced signal a known invariant of a pair of observers?
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
-5. Does item 12 say anything beyond no-signalling?
+5. Does item 13 say anything beyond no-signalling?
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
    it, known as a test of relative motion?
 
@@ -189,6 +210,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/network_check.py --show
 .venv/bin/python -B observation/physical-memory/pattern_check.py --show
 .venv/bin/python -B observation/physical-memory/horizon_check.py --show
+.venv/bin/python -B observation/physical-memory/triple_check.py --show
 ```
 
 `./check.sh` runs all of them.

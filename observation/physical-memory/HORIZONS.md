@@ -315,8 +315,10 @@ readings of its clock, with exact linear arithmetic.
 ## Not settled
 
 1. Two lines that are at the same place at some time, in a world with horizons.
-2. Three or more lines. There is no normal form, and we do not know whether some outcome
-   of three lines with horizons is impossible for all lines of a spacetime without them.
+2. Three or more lines. Settled in [TRIPLES.md](TRIPLES.md): every world is a world
+   without horizons watched during an interval of each clock, so no outcome of lines
+   with horizons is impossible for as many lines without. Three lines need not be as
+   good as at rest, and no normal form is known for them.
 3. Whether "has not arrived" can be tested by the two threads alone.
 4. Lines that begin inside the future of another line's events, such as parts made
    during the experiment.
