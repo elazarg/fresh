@@ -21,7 +21,7 @@
 <li><b>Dimension</b> Light cones, vector clocks, lines and planes</li>
 <li><b>Motion</b> Why steady motion is invisible and rotation is not</li>
 <li><b>Curvature</b> Comparing distances, rockets, stars</li>
-<li><b>Limits</b> What no program can see, and what is new here</li>
+<li><b>Limits</b> What finite tests miss and how many flashes reveal motion</li>
 </ol>
 <p class="small">Use the arrow keys or the buttons below. Most figures react to dragging or to a slider.</p>
 </div>
@@ -335,6 +335,56 @@ run : Places → Times → Program → Result
 <footer><span class="known">Known</span> The theorem. <span class="new">Added here</span> What finite programs miss, and the infinite one. <span class="sur">How surprising?</span> The finite half follows at once from rescaling. The infinite half needed a longer argument.</footer>
 </section>
 
+<section id="echoes" data-part="Limits">
+<div class="text">
+<h2>One flash, two routes home</h2>
+<p>A sends a flash in two directions. One copy goes to B and back, then to C and back. The other takes the same trips in the opposite order. Each relay forwards the flash immediately.</p>
+<p><b>At rest we add delays.</b> The two sums are equal, even if the outward and return legs take different times.</p>
+<p><b>In motion we compose functions.</b> B always takes one unit. C moves back and forth, so the duration of the trip to C depends on when it starts.</p>
+<p><b>Programs see only the order.</b> A gap between returns leaves room for an event after one and before the other. Reads and writes can test for that gap.</p>
+</div>
+<div>
+<div class="controls">
+<fieldset class="period"><legend>How long does one oscillation of C take?</legend>
+<label><input type="radio" name="echo-period" value="2" checked> Two units</label>
+<label><input type="radio" name="echo-period" value="1"> One unit</label>
+</fieldset>
+</div>
+<figure id="f-echoes"></figure>
+<p id="echo-result" aria-live="polite"></p>
+<p class="small">The flash leaves at 0.50. A trip to C starting at time <i>s</i> takes 1 + 0.1 sin(2π<i>s</i> / period). Only the illustration uses a clock.</p>
+</div>
+<footer><span class="known">Known</span> Echo timing measures motion. <span class="new">Here</span> A 20-operation construction tests for unequal returns from the two orders of two round trips. See <code>NETWORKS.md</code>, Theorem 5.</footer>
+</section>
+
+<section id="flashes" data-part="Limits">
+<div class="text">
+<h2>How many flashes show motion?</h2>
+<p>Can constant delays explain the observations? Allow each direction its own delay. Count independent launches, each with finitely many routes.</p>
+<table class="grid left flash-rows">
+<tr><th>Evidence needed</th><th>What the echoes do</th></tr>
+<tr><th>One flash</th><td>Swapping the trips changes the return time, as with period two.</td></tr>
+<tr><th>Two flashes</th><td>The trips commute, but different routes switch places between launches. Try period one here.</td></tr>
+<tr><th>No finite test</th><td>C seems farther than B by less than every fraction tested. For each program size, some constant delays fit all tests up to that size.</td></tr>
+<tr><th>None possible</th><td>One table fits all finite tests. Two observers that fly apart can look like two points at rest.</td></tr>
+</table>
+<p class="small">In row three a single launch with longer and longer routes rules out every fixed finite table. In row four the same table keeps working.</p>
+</div>
+<div>
+<h3>Period one &nbsp;·&nbsp; Which echo comes first?</h3>
+<p>A trip to B takes one full cycle of C. Waiting for B’s echo always puts C back at the same phase.</p>
+<figure id="f-flashes"></figure>
+<div class="controls phase-controls">
+<label>Sending time <output id="phase-time" for="phase"></output><input type="range" id="phase" min="0" max="1" step=".01" value=".25"></label>
+<button type="button" id="phase-first">Send at ¼</button>
+<button type="button" id="phase-second">Send at ¾</button>
+</div>
+<p id="phase-result" aria-live="polite"></p>
+<p>At ¼, B wins. At ¾, C wins. Either order alone fits constant delays. Together they rule them out.</p>
+</div>
+<footer><span class="new">Scope</span> Finitely many observers with increasing, bijective arrival maps. The flash count and the operation count differ. Eight reads and writes suffice for this reversal. See <code>CLOSURE.md</code>.</footer>
+</section>
+
 <section id="summary" data-part="Limits">
 <div class="text wide">
 <h2>What was known and what this work adds</h2>
@@ -342,7 +392,7 @@ run : Places → Times → Program → Result
 <tr><th></th><th>Known before</th><th>Added here</th></tr>
 <tr><th>Memory models</th><td>TSO, release-acquire, litmus tests; the loose analogy with relativity</td><td>exact matches between models and placements</td></tr>
 <tr><th>Dimension</th><td>light cones, two clocks on a line, planar maps</td><td>nine writes for a line, 55 operations for a plane</td></tr>
-<tr><th>Motion</th><td>Lorentz transformation, Sagnac effect</td><td>an eight-operation program for rotation</td></tr>
+<tr><th>Motion</th><td>Lorentz transformation, Sagnac effect</td><td>eight operations for rotation and a classification of motion by echo order</td></tr>
 <tr><th>Curvature</th><td>distance inequalities, curved delay maps</td><td>one fixed program for each sign</td></tr>
 <tr><th>Limits</th><td>the full order determines spacetime</td><td>finite programs cannot see extent; delays are recoverable up to scale and clock settings</td></tr>
 </table>
@@ -364,6 +414,8 @@ run : Places → Times → Program → Result
 <dt>World</dt><dd>A space, together with rules about where cells may be and what may move.</dd>
 <dt>Possible</dt><dd>Some choice of places and times makes the program return these values.</dd>
 <dt>Event</dt><dd>One place at one moment. Issuing a write, its arrival at the cell, and a read are events.</dd>
+<dt>Flash</dt><dd>One sending event. Copies of the signal can return by many different routes.</dd>
+<dt>Commuting echoes</dt><dd>Making two round trips in either order always gives the same final return time.</dd>
 <dt>Light cone</dt><dd>Everything an event can affect, or be affected by, at or below maximal speed.</dd>
 <dt>Causal order</dt><dd>“Can have heard of”. Physics’ happens-before, for all signals that could have been sent.</dd>
 <dt>Lorentz transformation</dt><dd>The relabelling of places and times that turns steady motion into rest and keeps every light cone a light cone.</dd>

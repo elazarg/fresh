@@ -92,6 +92,8 @@ def world_of(echo, n):
 
 def conditions(echo, n):
     others = range(1, n)
+    if not all(at_least(echo[x], IDENTITY) for x in others):
+        return False  # With two lines there is no triangle to imply this.
     for x, y in permutations(others, 2):
         if not (at_least(echo[x, y], echo[x]) and at_least(echo[x, y], echo[y])
                 and at_least(echo[y].after(echo[x]), echo[x, y])):
@@ -101,6 +103,9 @@ def conditions(echo, n):
 
 
 def one_clock(rng):
+    for shift in (-1, 0, 1):
+        pair = {1: Map([(0, shift)])}
+        assert conditions(pair, 2) == is_world(world_of(pair, 2), 2) == (shift >= 0)
     worlds = relations = made = changed = agree = 0
     for trial in range(40):
         n = 3 if trial % 4 else 4

@@ -69,10 +69,10 @@ sums to zero round every closed walk, and by Zaslavsky's theorem
 ## Timing
 
 Fix an execution on an apparatus at rest: which write every read saw and in which order
-the writes landed. Call its **margin** the largest $h$ for which some schedule keeps at
+the writes landed. Call its **margin** the supremum of $h$ for which some schedule keeps at
 least $h$ between consecutive operations of every thread.
 
-**Proposition 1.** The margin is the least value of
+**Proposition 1.** For a feasible execution the margin is the least value of
 
 $$
 \frac{-(\text{sum of the bounds round the cycle})}{\text{number of program-order steps on the cycle}}
@@ -81,8 +81,13 @@ $$
 over the cycles of bounds that contain such a step, taken for the best choice of
 [forwarding](LADDER.md). Cycles without a step must be negative.
 
-*Proof.* Asking for gaps of $h$ adds $h$ to every program-order bound. By Theorem 1 the
-result has a schedule exactly when every cycle stays negative. $\square$
+*Proof.* Ask for gaps strictly greater than $h$ on the edges
+between **consecutive** operations. Add $h$ to those bounds. By
+Theorem 1 the system is feasible exactly while every cycle stays
+negative. Taking the supremum gives the same value for weak minimum
+gaps. With no cycle containing a program-order edge the margin is
+unbounded. A zero-weight cycle at the limiting $h$ may prevent
+attainment. $\square$
 
 This is the minimum cycle ratio problem of Dantzig, Blattner and Rao, and Lawler. With
 every bound counted as a step it is Karp's cycle mean. The cycles that attain the least
@@ -184,8 +189,9 @@ parts at rest $\alpha_{pq}(s)=s+d(p\to q)$.
 **Clocks.** Relabelling every clock by an increasing bijection $\varphi_p$ replaces
 $\alpha_{pq}$ by $\varphi_q\,\alpha_{pq}\,\varphi_p^{-1}$ and changes no outcome. This is
 switching again, with labels in the group of increasing bijections of the line in place of
-the real numbers. The parts are as good as at rest when some choice of clocks turns all
-arrival maps into translations. [OPTICAL.md](OPTICAL.md) lists families of observers for
+the real numbers. A choice of clocks turning all arrival maps into translations is
+sufficient for stationary outcomes. [CLOSURE](CLOSURE.md) gives the
+weaker necessary and sufficient conditions for the outcomes alone. [OPTICAL.md](OPTICAL.md) lists families of observers for
 which this happens. One of them, in the present terms: bodies in free motion that all left
 one event of flat spacetime. With the logarithm of proper time as clock, the arrival map
 between two of them is the translation by the hyperbolic distance between their

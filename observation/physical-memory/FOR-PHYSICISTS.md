@@ -1,10 +1,21 @@
 # Summary for a physicist
 
+[Research guide](README.md) · [Comparing whole worlds](CLOSURE.md) · [Illustrated introduction](explainer/index.html)
+
 Computer scientists describe what concurrent programs may observe on shared memory by
-"memory models": lists of allowed outcomes of small read/write programs. The models are weak
-because signals between processors take time. These notes turn the question around: given a
-spacetime and a family of observers, which outcomes are possible, and what does a possible or
-impossible outcome say about the spacetime?
+memory models. A model specifies the possible outcomes of read/write
+programs. Here we isolate one source of weak behaviour, the time needed
+for a signal to propagate. Given a spacetime and a family of observers,
+which outcomes can occur? Conversely, what do those outcomes determine?
+
+**The common observable is the order of arrivals relative to events.**
+When the parts can be placed freely on the allowed world lines, two
+worlds agree on all finite register tests precisely when each can
+approximate every finite array of the other's arrival functions after
+changes of clock. Bits written once and read at most twice suffice.
+The [comparison theorem](CLOSURE.md#comparing-worlds) includes
+horizons. It distinguishes exact choices of clocks from what finite
+tests can recover.
 
 The notes were written quickly with AI assistants. Finite claims are checked by a script
 beside each note. The proofs are written out but nobody has refereed them, and priority
@@ -17,8 +28,9 @@ has only been checked by web search. Sizes of programs are upper bounds unless s
 | thread | an observer on a timelike world line, performing operations in a fixed order |
 | location, register | a world line that carries a value |
 | write | a signal sent at maximal speed to the location; it **lands** at the first event of the location it reaches |
-| read | returns the value of the latest landing that can signal the reading event |
-| outcome, execution | the values returned by the reads; no times are recorded and no clock is read |
+| read | returns the latest visible landing, except that an earlier own write still ahead of the view takes priority over visible versions |
+| outcome | the values returned by the reads, without timestamps |
+| execution | also specifies which write each read returns and the order of landings at each register |
 | memory model of a world | the set of outcomes that some placement and schedule produce |
 | rigid apparatus | parts whose mutual signal delays do not change with time |
 
@@ -34,13 +46,14 @@ processor: which outcomes are possible?
 
 - **A pattern.** Take finitely many events on the world lines. For events $e$ and $f$ on
   different lines, $e$ *reaches* $f$ if a signal from $e$ arrives on the line of $f$
-  before $f$, and $e$ *misses* $f$ if it arrives after $f$. A pattern is a finite list of
+  before $f$, and $e$ *misses* $f$ if it arrives after $f$ or never arrives.
+  Equality is left unspecified. A pattern is a finite list of
   events, in a given order along each line, with some pairs required to reach and some
   to miss.
 - **Programs and patterns say the same.** An outcome of a program is possible exactly
   when one of finitely many patterns occurs. Every pattern has a program with an outcome
   that is possible exactly when the pattern occurs (Theorems 1 and 2 of
-  [PATTERNS.md](PATTERNS.md)).
+  [PATTERNS](PATTERNS.md), extended in [HORIZONS](HORIZONS.md)).
 - **So the memory model of a world is a set of finite orders:** the finite arrangements
   of events along its world lines, with "has arrived" and "has not arrived" between
   them. For bodies free to move in flat spacetime it is the set of finite causal sets
@@ -66,13 +79,13 @@ Three kinds of result below need the programs even to be stated.
 ## Results
 
 1. **Named memory models are worlds.** Zero distances give sequential consistency. One
-   shared place gives exactly the model of x86 processors (TSO). One space dimension is exactly
+   shared place with moving threads gives TSO in the ordinary read/write fragment. One space dimension is exactly
    "two clocks" (the null coordinates). Arbitrary spaces give a model with two closure
    rules, and every outcome of that model already occurs in $\mathbb R^k$ with the sup norm.
    Round light cones in all dimensions together give strictly less.
    [LADDER.md](LADDER.md), [FORWARD.md](FORWARD.md), [DIMENSION.md](DIMENSION.md).
 
-2. **Dimension and topology show in finite outcomes.** An outcome of nine writes is
+2. **Dimension and topology show in finite outcomes.** A specified final state after nine writes is
    impossible in 1+1 dimensions. One of 55 operations is impossible in 2+1 and possible in
    3+1. One of 98 operations is possible on a round sphere and impossible in the plane. The
    number of events whose sets of observers-in-the-future can be arbitrary is $d+2$ in flat
@@ -83,17 +96,20 @@ Three kinds of result below need the programs even to be stated.
    clock offsets and by boosts with a change of scale, for any signal with a maximal speed.
    [MOTION.md](MOTION.md).
 
-4. **Rotation is visible in eight operations.** With two threads and two locations at rest
-   relative to each other, one outcome occurs exactly when a closed round is faster in one
-   sense than in the other. Its margin is the Sagnac difference: 11.5 µs for four
-   geostationary satellites. Eight operations are the least, by a reduction and an
-   enumeration through seven. [MOTION.md](MOTION.md).
+4. **Rotation can be visible in eight operations.** The two threads must
+   prefer opposite routes via the two registers. On a symmetric rotating
+   square the supremum of the minimum local gap is one sixth of the
+   Sagnac difference, about 1.92 µs for an ideal 11.5 µs difference.
+   Eight operations are minimal to witness directional delays, by a
+   reduction and enumeration through seven. A [15-operation test](COMPLETE.md#what-follows)
+   detects every failure of symmetry up to clock offsets.
+   [MOTION.md](MOTION.md#the-loop-test).
 
 5. **The sign of curvature of the optical geometry is visible.** One program of 171
-   operations has an outcome that is possible, for parts at rest, exactly when the space of
+   operations has an outcome that is possible, for parts at rest in a complete Riemannian optical geometry, exactly when the space of
    signal delays has a plane of negative curvature. A second program of 164 operations does
    the same for positive curvature when that space is simply connected. Together they
-   single out Euclidean space. The first is possible for rigidly accelerated observers, in
+   single out Euclidean geometry within that complete simply connected class. The first is possible for rigidly accelerated observers, in
    the static patch of de Sitter space and in an open universe; the second in anti-de
    Sitter space and in a closed universe; both for observers hovering outside a static
    mass; neither for inertial observers or in a flat universe.
@@ -106,8 +122,9 @@ Three kinds of result below need the programs even to be stated.
    [MOTION.md](MOTION.md), [DIAMOND.md](DIAMOND.md).
 
 7. **The inverse problem.** With fixed positive delays and at least two threads and three
-   locations, or three and two, the outcomes of all programs determine the delays up to
-   scale and clock offsets. [INVERSE.md](INVERSE.md).
+   locations, or three and two, the full executions of all programs determine the delays up to
+   scale and clock offsets. With at least three threads, read values that
+   identify the source writes suffice. [INVERSE.md](INVERSE.md).
 
 8. **For parts at rest the outcomes are a complete record of shape, and of nothing else.**
    Two spaces of signal delays allow the same outcomes exactly when they contain the same
@@ -135,17 +152,17 @@ Three kinds of result below need the programs even to be stated.
     or after it. Two families of world lines allow the same outcomes exactly when the same
     such patterns occur on them. With horizons the same holds, with "has not arrived" in
     place of "arrives after" (item 11). Each pattern
-    has one program. Two world lines that ever separate give the outcomes of two parts at
-    rest, so a pass or a meeting of two parts is invisible. For parts free to move, the
+    has one program. With bijective arrival maps any two world lines
+    that ever separate give the outcomes of two stationary points.
+    A pass or a meeting of two parts is then invisible. For parts free to move, the
     patterns are the finite partial orders that embed in the spacetime, the finite causal
     sets it contains. One program of 15 operations is possible for bodies moving in a
     plane and for no motion on a line; at rest it tests the same condition as the
     15-operation program of item 8. [PATTERNS.md](PATTERNS.md).
 
 11. **A pair of parts shows how often a signal can bounce between them, and cannot show a
-    horizon.** Let two parts never be at the same place, in any spacetime. Count the legs
-    of a signal bounced between them, starting from either. The outcomes depend on that
-    number alone. Without limit they are those of two parts at rest; a smaller number
+    horizon.** Let two parts never be at the same place, in any spacetime. Find the maximum number of legs from each starting
+    side and add the two maxima. The outcomes depend on that sum alone. Without limit they are those of two parts at rest; a smaller number
     gives strictly fewer. So an inertial part and one that accelerates uniformly for all
     time allow a message and its reply and never a third message, and one program of 12
     operations is impossible for them. A part that hovers outside a black hole and one
@@ -153,11 +170,14 @@ Three kinds of result below need the programs even to be stated.
     are parts at rest watched for the conformal lifetime $T$; with the usual parameters
     light covers 62.8 billion light years of present distance in all of time, and two
     parts at present distance $d$ allow $\lceil 62.8/d\rceil-1$ legs. Parts at rest
-    watched for a finite time show their delays in units of that time, not only their
-    ratios. [HORIZONS.md](HORIZONS.md).
+    watched for a finite time show which paths of bounds fit in that time.
+    The resulting bounds need not fix a numerical distance. A
+    [pair that meets and separates](HORIZONS.md#a-pair-that-meets)
+    allows every finite outcome of an unrestricted stationary pair.
+    [HORIZONS.md](HORIZONS.md).
 
 12. **Three or more parts see what they would see without horizons, for as long as they
-    are watched.** Any family of world lines with horizons has the arrival times of a
+    are watched.** Any finite family of world lines with horizons has the arrival times of a
     family without, restricted to one interval of each proper time. So no outcome shows
     a horizon, which is the known fact that an event horizon cannot be found in finite
     time. Parts at rest, each watched during its own interval, are characterized as in
@@ -174,23 +194,39 @@ Three kinds of result below need the programs even to be stated.
 
 13. **Three observers show the order of radar echoes at one of them, and with it their
     relative speeds.** A flash of one observer has four echoes: from each of the two
-    others, and round the loop both ways. The four return times as functions of the
-    proper time of the flash, up to a reparametrization of that time, are a complete
-    description of three world lines for our purpose, and they are arbitrary apart from
-    two inequalities. For two observers there is one echo and only the number of
-    possible repetitions survives (item 11). Three observers in free flight on a line
+    others, and round the loop both ways. With bijective arrival maps the four return
+    functions on a single clock specify the signal rules up to clock changes.
+    They are arbitrary increasing bijections subject to two inequalities.
+    With two observers and bijective arrivals the only distinction
+    is whether the echo is the identity. For horizons see item 11.
+    Three observers in free flight on a line
     from one event show the ratio of their rapidities (Milne's kinematic equivalence
     makes them as good as at rest). After passes at different events, and watched after
     the last one, they show both Bondi factors exactly. Two observers at rest are a
     light clock: one program of 24 operations is possible exactly when a third recedes
-    faster than a third of the speed of light. In general no finite list of numbers is
+    faster than a third of the speed of light. In general no finite list of integer counts is
     complete: the motion of one observer can encode any binary sequence, and programs
-    read every finite piece of it. [ECHOES.md](ECHOES.md).
+    detect which finite words occur. [Two flashes](ECHOES.md#two-flashes-see-more-than-one)
+    can distinguish motions that agree on every order of returns from
+    individual flashes. [ECHOES.md](ECHOES.md).
 
-14. **Quantum.** Entanglement cannot change an object whose single-user behaviour is
-   deterministic. It does allow a shared object (the Mermin–Peres square) that classical
-   parts cannot implement without waiting for signals. This part is the least developed.
-   [LADDER.md](LADDER.md), [LIMITS.md](LIMITS.md).
+14. **Quantum.** When calls are independently optional and mutually
+    unable to signal, no-signalling forces a unique solo answer wherever
+    one exists. Relational outputs can behave differently, as in the
+    Mermin–Peres square. [LADDER](LADDER.md#entanglement) and [LIMITS](LIMITS.md).
+
+15. **When can motion be detected?** For finitely many observers with
+    bijective arrival maps, [one flash](CLOSURE.md#how-many-flashes-show-motion)
+    rules out constant directed delays exactly when two echoes fail
+    to commute. If the echoes commute but two routes reverse order
+    between launches, two flashes are necessary and sufficient.
+    Each flash uses finitely many routes. In every other case each
+    finite test budget has a stationary explanation. One finite
+    apparatus for all sizes requires the additional Archimedean
+    condition. A [periodic motion](CLOSURE.md#one-moving-line-that-needs-an-infinitesimal)
+    shows the difference. If successive delay scales are allowed to
+    break ties, [the minimum number of scales](CLOSURE.md#how-many-delay-scales)
+    can be arbitrarily large even for observers on a single line.
 
 ## What is classical and what may be new
 
@@ -271,6 +307,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/horizon_check.py --show
 .venv/bin/python -B observation/physical-memory/triple_check.py --show
 .venv/bin/python -B observation/physical-memory/echo_check.py --show
+.venv/bin/python -B observation/physical-memory/closure_check.py --show
 ```
 
 `./check.sh` runs all of them.

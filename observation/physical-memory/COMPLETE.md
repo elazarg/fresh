@@ -3,14 +3,15 @@
 **Exactly the finite sets of points of the space, up to scale and limits.** Put threads and
 bits at rest anywhere in a space where signals take shortest paths. Which outcomes of which
 programs are possible depends only on the finite configurations of points that the space
-contains, after rescaling and passing to limits. Conversely every such configuration is
-detected by a program. So the rotation and curvature tests of the earlier notes are
+contains, after rescaling and passing to limits. Conversely every configuration outside the closed set
+can be separated from it by finitely many strict comparisons. So the rotation and curvature tests of the earlier notes are
 instances of one construction, and nothing else about the space can be seen.
 
 Three things come out on the way.
 
 - **Exact comparison.** For threads $A,B,C$ and coprime $p,q$ one fixed program of $4p+6q$
-  operations returns all ones exactly when $q\,d(A,C)>p\,d(A,B)$, in every space.
+  operations compares two round trips in any space. For symmetric
+  delays it returns all ones exactly when $q\,d(A,C)>p\,d(A,B)$.
 - **Small exact tests.** One program of 15 operations on three threads runs exactly when the
   delays are not symmetric after any setting of the clocks. One of 24 operations runs
   exactly when three points exist with none between the other two. One of 180 operations
@@ -22,7 +23,8 @@ Three things come out on the way.
 
 A **space of delays** is a set $X$ with a delay $d(x\to y)\ge0$ for every ordered pair, zero
 from a point to itself, with $d(x\to z)\le d(x\to y)+d(y\to z)$. It is **symmetric** if
-$d(x\to y)=d(y\to x)$, which makes it a metric space.
+$d(x\to y)=d(y\to x)$, which makes it a pseudometric. Identify points at
+zero mutual delay to get a metric without changing any outcomes.
 
 Threads and bits are **parts**. Each sits at a point of $X$ and stays there; several may
 share a point. The rules are those of [the ladder](LADDER.md). A write issued at time $t$ by
@@ -182,7 +184,7 @@ one message across, the link trips, and one link back; the two phases use differ
 threads and the order is plain. $\square$
 
 With $p=q=1$ this is ten operations on four bits. All reads return 1 exactly when
-$d(0,2)>d(0,1)$:
+$r(0,2)>r(0,1)$, or $d(0,2)>d(0,1)$ in the symmetric case.
 
 ```
 thread 0:  a := 1;  b := 1;  read c;  d := 0;  read d
@@ -257,7 +259,14 @@ slacks, which are positive whenever the loop is faster. If no three points have 
 loops, the antisymmetric part of the delays is a difference of offsets. So this program is
 impossible in $X$ exactly when $X$ is a metric space seen through offset clocks. The
 [eight-operation test](MOTION.md) uses two threads and two bits and needs two comparisons
-of legs to hold at once. Whether it also runs in every other space is not settled here.
+of legs to hold at once. It can miss an asymmetric space. On three
+points give each clockwise edge delay 1 and each reverse edge delay 2.
+The directed triangle inequalities hold and the loop times differ.
+The eight-operation test needs four distinct sites. If either register
+is at either thread, its route is direct in both directions and cannot
+be strictly worse in one direction. Coincident threads or coincident
+registers also preclude opposite strict preferences. This settles the
+question for general directed tables.
 
 **Dimension.** Take threads $A,B,C,D$ and six more that rank them by distance as
 

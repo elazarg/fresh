@@ -75,4 +75,19 @@ svg .shade{fill:var(--shade);stroke:none}
 svg .on-dark{fill:#fff;font-weight:650}
 svg .drag{cursor:grab}
 svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.period{border:0;padding:0;margin:0}
+.period legend{padding:0;margin-bottom:6px;font-weight:600}
+.period label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);margin-right:16px;padding:5px 0;cursor:pointer}
+.period input{margin:0;accent-color:var(--cell)}
+svg .echo-b,svg .echo-c{fill:none;stroke-width:3}
+svg .echo-b{stroke:var(--rd)}svg .echo-c{stroke:var(--sig)}
+svg .phase-line{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 4}
+.flash-rows{font-size:16px}.flash-rows th:first-child{width:32%}
+#flashes h3{margin-top:.3em}
+.phase-controls{margin-top:10px;gap:8px 12px}
+.phase-controls label{grid-template-columns:1fr auto}
+.phase-controls input{grid-column:1/-1}
+@media(max-width:520px){.phase-controls label,.phase-controls input{width:100%}.phase-controls button{flex:1}}
+#phase-time,#phase-result,#echo-result{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+#phase-result,#echo-result{margin-top:12px}
 @media(max-width:860px){main{padding:18px 16px 110px}section{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}h2{font-size:25px}.cols{grid-template-columns:1fr;gap:4px}.map li{display:block}.map b{display:block}.models{table-layout:auto}.grid{font-size:14px}.grid th,.grid td{padding:6px 5px}#parts{display:none}.prog{padding:10px 12px;gap:0 16px}.prog code{font-size:14px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}

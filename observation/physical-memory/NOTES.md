@@ -1,5 +1,7 @@
 # Can a memory test tell when a force first arrived?
 
+[Guide to all the notes](README.md) · [What finite tests determine](CLOSURE.md)
+
 Three stationary labs can distinguish two models of a force with five
 operations and no clocks. With one common displacement threshold and a
 step input, **every finite test agrees** between the two models. A second

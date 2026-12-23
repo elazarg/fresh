@@ -1,18 +1,17 @@
 # What can three parts show, in a few words?
 
-**The order in which echoes return to one of them.** Let part $A$ send a flash. It has
+**Compare echoes of several flashes on one clock.** Let part $A$ send a flash. It has
 four echoes: back from $B$, back from $C$, and round the loop $A\to B\to C\to A$ or the
 other way. The four return times, as functions of the moment of the flash, are the whole
 world, and resetting $A$'s clock is the only freedom left. Every outcome of a program on
 the three parts says in which order finitely many flashes of $A$ and their echoes come.
 
-- **Two parts** have one echo. One function, up to resetting the clock, has nothing to
-  tell but how often it can be applied. That is the number of legs of
-  [HORIZONS.md](HORIZONS.md).
+- **Two parts** have one echo when every signal arrives. Finite programs
+  see only whether it is the identity. With horizons, see the leg counts
+  and [the meeting case](HORIZONS.md#a-pair-that-meets).
 - **Three parts** have four echoes on one clock, and resetting the clock can simplify
-  only one of them. So no number and no list of numbers describes three moving parts:
-  one part can spell any sequence of zeros and ones by its motion, and programs read
-  every finite piece of it.
+  only one of them in general. One part can spell any sequence of zeros and ones by
+  its motion, and programs detect which finite words occur.
 - **For simple motions the list is short, and it is exact.**
   - At rest: the four times, up to a common factor.
   - Flying apart from one event: one number, the ratio of the two rapidities.
@@ -28,12 +27,23 @@ Proposition 5 of [PATTERNS.md](PATTERNS.md) already put all arrival maps on one 
 This note names them as echoes, says exactly which maps can occur, and works out what
 they show for these motions.
 
+**Distinguish exact reconstruction from observational equivalence.**
+The maps up to clock changes describe the arrival rules. For finite
+outcomes the invariant is [mutual approximation](CLOSURE.md#comparing-worlds).
+Even the full order of the returns to each individual flash can miss
+a [comparison between two flashes](#two-flashes-see-more-than-one).
+For the separate question of ruling out constant delays, see
+[How many flashes show motion?](CLOSURE.md#how-many-flashes-show-motion).
+
 ## Setting
 
 A world is as in PATTERNS.md: lines with clocks, and for every two lines the increasing
 bijection $\alpha_{pq}$ that gives the arrival time of a signal. A relay is never faster
 than a direct signal: $\alpha_{qr}\alpha_{pq}\ge\alpha_{pr}$. Patterns and their programs
-are those of PATTERNS.md, so every signal arrives. Horizons are added at the end.
+are those of PATTERNS.md, so the echo representation assumes full
+arrival maps. Examples watched after a pass use a restricted interval
+as in [HORIZONS](HORIZONS.md). In those examples expressions involving
+inverses use the affine formulas on a sufficiently late tail.
 
 Take three lines $A$, $B$, $C$. For a flash of $A$ at the moment $s$ of its clock let
 
@@ -86,7 +96,8 @@ two parts that answer and pass on.
 
 For $n$ lines there are $(n-1)^2$ echoes: the answer $E_X$ of every other line, and the
 loop $E_{XY}$ through every two others in order. They are the echoes of a world exactly
-when $\max(E_X,E_Y)\le E_{XY}\le E_Y\circ E_X$ for all $X\ne Y$ and
+when $E_X\ge\mathrm{id}$ for all $X$,
+$\max(E_X,E_Y)\le E_{XY}\le E_Y\circ E_X$ for all $X\ne Y$ and
 $E_{XZ}\le E_{YZ}\circ E_Y^{-1}\circ E_{XY}$ for all different $X,Y,Z$.
 
 **Proposition 2 (on a line).** Let three lines be on a line of space, in a fixed order,
@@ -135,8 +146,12 @@ signal speed, and for every finite word $w$ there is a pattern $\Pi_w$, such tha
 $\Pi_w$ occurs exactly when $w$ occurs in $\sigma$ as consecutive entries. The parts
 need not be named, and they are watched for all time.
 
-So the outcomes determine the set of finite words of $\sigma$. There are more such sets
-than can be told apart by finitely many counts.
+So the outcomes determine the set of finite words of $\sigma$. No
+finite list of integer counts suffices in general. For example, put
+successive ones at gaps with distinct positive numbers of intervening
+zeros. The words $10^n1$ can record any infinite subset of the
+positive integers. This cardinality argument says nothing about the
+number of arbitrary real parameters.
 
 ## Examples
 
@@ -147,7 +162,7 @@ than can be told apart by finitely many counts.
 | flying apart from one event | $P=K_Bs$, $Q=K_Cs$ | $\log K_C/\log K_B$ |
 | a pair at rest, a third flying away | $P=s+1$, $Q=Ks$ | $K$ |
 | flying apart after different passes | $P=K_Bs$, $Q=1+K_C(s-1)$ | $K_B$ and $K_C$ |
-| a pair at rest, a third moving at will | $P=s+1$, $Q$ anything increasing above $s$ | $Q$, up to changes of the clock that keep $P$ |
+| a pair at rest, a third moving on the opposite side | $P=s+1$, $Q$ an increasing bijection above $s$ | finite patterns of the pair of maps, up to [mutual approximation](CLOSURE.md) |
 
 - **Faster than a third of the signal speed.** Thread 0 is on $A$, thread 1 on $B$,
   thread 2 on $C$. Every read returns 1.
@@ -325,6 +340,82 @@ events. $\square$
 The checks with parts not named let the solver put the three chains on any lines. They
 use one order of events for each pattern.
 
+## Two flashes see more than one
+
+**The order of returns from a single flash can miss motion.**
+There are two triples moving on a
+line such that at **every** sending moment, all finite relay routes
+back to the sender have the same order of return, including ties,
+in the two worlds. Even allowing the choice of sender gives agreement
+up to its clock. A finite read/write program distinguishes the triples
+when it compares returns from two different flashes.
+
+Use the same null coordinates as in [the periodic example](CLOSURE.md#one-moving-line-that-needs-an-infinitesimal).
+Take $A$ at $v=u$, $B$ at $v=u+1$, and $C$ on the other side of
+$A$ at $u=Q(v)$. Use $P(s)=s+1$ and $Q=P^2 F$. Let $f$ interpolate
+linearly between $(0,0),(1/2,3/4),(1,1)$. In world $k$, for $k=2,3$, set
+
+$$
+F(s)=
+\begin{cases}
+f^k(s) & 0\le s\le1,\\
+1+f(s-1) & 1\le s\le2,\\
+s & \text{elsewhere}.
+\end{cases}
+$$
+
+Powers denote iteration. These are increasing homeomorphisms and
+the trajectories are timelike. The round trips of $A$ are $P,Q$.
+
+**One flash.** Set the other clocks by flashes of $A$. The arrival
+from $A$ is the identity, from $B$ to either other line it is $P$,
+and from $C$ it is $Q$. Thus any path uses a word in $P,Q$ with
+no inverses. $P$ advances one integer cell, $Q$ two. At most one
+$Q$ in the word can change the fractional part, because that change
+is confined to input cells 0 and 1. For starting fraction $r$ the
+final fraction is $r,f(r)$ or $f^k(r)$. The choice of case depends
+only on the starting cell and the word. The order of these three
+values, including ties, is identical for $k=2,3$. This proves the
+agreement for all routes and all sender clocks just specified.
+
+**Two flashes.** Compose right to left. Ask for $x<y$ with
+
+$$
+P^3x<QPx<P^3y,\qquad QPy<PQx,\qquad y<Px.
+$$
+
+The first and last comparisons give $P^3x<QPx<P^4x$. They force
+$Px$ into a cell where $F$ moves it forward. To have $QPy<PQx$,
+also $F(x)>x$ is necessary since $QPy\ge y+3$. Hence $0<x<1$.
+Since $QPy<PQx<4$, we have $y<1$. The inequalities reduce to
+$f(x)<y$ and $f(y)<f^k(x)$. They fail for $k=2$.
+For $k=3$ take $x=1/4$ and $y$ halfway between $f(x)$ and $f^2(x)$.
+
+**Free placement.** The three roles are forced even though the
+program names no line. If $P$ is the identity then $QPy<PQx$
+contradicts $x<y$. If $Q$ is the identity or equals $P$, the first
+inequality fails. With distinct roles we require the second echo
+at $Px$ to lie strictly between one and two applications of the
+first echo there. At $B$ the short echo takes 1, the long at least
+3. At $C$ the short takes at least 2 and the long less than 4.
+Both cases fail, as do all reversed assignments. Only $A$ with
+$P$ via $B$ remains.
+
+For each comparison between two returns insert a separating event
+on $A$ and witness each path by strict reaches or strict misses as
+in Proposition 5 of [PATTERNS](PATTERNS.md#statements). The last
+comparison needs just two misses. Use the chain orders from the
+displayed witness. This gives 28 events, 14 reaches and 16 misses,
+hence **76 operations** by the one-thread-per-chain construction
+in PATTERNS. [closure_check.py](closure_check.py) builds and replays
+the program, checks every assignment of its roles in both worlds,
+and prints it with `--show`. The argument for all words is independent
+of the finite checks.
+
+Knowing the numerical return maps on one clock, up to simultaneous
+conjugacy, still suffices by Theorem 1. Comparing times from different
+flashes supplies information that the order within each flash forgets.
+
 ## Not settled
 
 1. Three parts in free flight on a line watched for all time, through their passes.
@@ -335,10 +426,8 @@ use one order of events for each pattern.
 3. Which sets of four echoes occur for three parts in flat spacetime of a given
    dimension. On a line with $A$ in the middle they are the sets with $G=QP$ and
    $H=PQ$.
-4. Whether the orders in which the echoes of a single flash return, for every moment
-   of the flash and every route, determine the outcomes. At rest they do.
-5. A shorter program for the speed test, and programs for other thresholds whose events
+4. A shorter program for the speed test, and programs for other thresholds whose events
    have one order at all speeds.
-6. With horizons, Theorem 1 of [TRIPLES.md](TRIPLES.md) gives the echoes on the whole
+5. With horizons, Theorem 1 of [TRIPLES.md](TRIPLES.md) gives the echoes on the whole
    line and an interval for each part. What the intervals add was worked out only for
    two parts and for parts at rest.

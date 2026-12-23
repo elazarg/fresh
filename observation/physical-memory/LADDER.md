@@ -47,7 +47,10 @@ one clock offset per thread and one per location changes no verdict.
 
 With a **fixed** distance per thread the model is stricter than TSO. Each constraint is a
 difference of event times, so an execution is realizable exactly when every cycle of
-`po ∪ rf ∪ mo ∪ fr` has negative weight, where a write-then-read step of thread $i$ weighs
+`po ∪ rfe ∪ mo ∪ fr` has negative weight, assuming coherence at
+each location. Only external reads-from edges enter, since local
+forwarding can precede a landing ([proof](FORWARD.md#eliminate-forwarding-choices)).
+A write-then-read step of thread $i$ weighs
 $-2d_i$ and a read-then-write step $+2d_i$. The four-thread test `relay-SB` in the table is
 allowed by TSO and needs $d_0>d_2$.
 
@@ -155,12 +158,11 @@ ordered pair of labs.
   $D(i,j)=\omega(i,L_i)+\rho(j,L_i)$ earlier, and a register written with increasing values
   carries the same information as a stream of fresh bits. So the theorem applies and the
   outcomes determine $D$ up to scale and thread offsets.
-* *Expected, not checked.* With every location and every choice of writer, the signed-walk
-  argument should give all sums $D_L(i,j)=\omega(i,L)+\rho(j,L)$, $i\ne j$. With three or
-  more threads these give the round trips,
-  $\rho(i,L)+\omega(i,L)=D_L(i,j)+D_L(k,i)-D_L(k,j)$, and then the whole table up to scale,
-  one offset per thread and one per location. With two threads the round trips need tests
-  in which both write the same location.
+* [INVERSE](INVERSE.md) proves the shared-register theorem for
+  positive round trips, at least two threads and two locations, and
+  at least three of one kind. It uses full executions. With three or
+  more threads, tagged read values suffice. Some zero-delay tables
+  are indistinguishable even under the stronger observation.
 * *Checked.* Those changes of the table preserve every verdict (300 executions).
 
 ## Entanglement
@@ -171,28 +173,35 @@ ordered pair of labs.
   legal answer, and operations may be absent. If the operations finish before any signal
   passes between them, no-signalling forces each to give its solo answer, because its
   marginal cannot depend on whether the others ran. So entanglement, or any no-signalling
-  resource, implements nothing that "answer as if alone" does not. Reads and writes are of
-  this kind. The latency bound for sequential consistency (read time plus write time at
-  least the signal delay) is a consequence of no-signalling alone. Checked by linear
-  programming over all no-signalling behaviours for 300 random two-party specifications.
+  resource, cannot improve on the solo answers in this setting. For
+  ordinary registers [LIMITS](LIMITS.md#optional-calls-with-known-deadlines)
+  gives the latency bound for **linearizability** with optional calls
+  and specified deadlines. The checker also tests 300 random two-party
+  specifications by linear programming over no-signalling behaviours.
 * **An effect on relational objects.** Take the Mermin–Peres square as an object with two
   operations, `row(r)` and `col(c)`: three signs each with prescribed product, agreeing on
   the shared cell. Either order of the two operations is a legal sequential history. Two
   shared Bell pairs answer all nine input pairs correctly with no communication; the best
   classical strategy answers eight. So this object is linearizable with instantaneous
   operations only with entanglement.
-* **Load buffering as a causal inequality.** Give each thread of `LB` a private bit to
-  write. The weak outcome is each thread reading the other's bit: winning "guess your
-  neighbour's input" with certainty. Any process with a definite causal order wins with
-  probability at most 1/2. Relative to program order, the one relaxation that geometry
-  cannot produce is the one that violates a causal inequality.
+* **Load buffering and a causal inequality.** With independent uniform
+  private inputs, requiring each party to output the other's input
+  with certainty would win the two-party guessing game. The earlier
+  party can guess correctly with probability at most $1/2$ under a
+  definite order independent of the inputs. A memory model allowing
+  a particular outcome gives no guarantee of success on random
+  inputs. A single possible execution therefore establishes no
+  violation of the probabilistic bound.
 
 ## On real cores
 
 `relay_sb.c`, on a six-core x86-64 virtual machine under other load; one session,
 indicative only. The prediction before the runs was that the relayed outcome is orders of
-magnitude rarer than SB or absent, although TSO allows both. Threads are pinned, start each round together with a random offset of up to 200 spin
-steps (one step is 2.2 ns), and every round uses untouched cache lines.
+magnitude rarer than SB or absent, although TSO allows both. The
+benchmark requests CPU affinity and adds up to 200 spin steps of
+jitter. The gap labels use the original estimate of 2.2 ns per
+step. The rounds column reports requested counts. The benchmark
+rounds down to batches of 8,192 and reuses the arrays between batches.
 
 | Test | Rounds | Weak outcome |
 |---|---|---|
@@ -202,18 +211,19 @@ steps (one step is 2.2 ns), and every round uses untouched cache lines.
 | relay-SB, one hop | 30,000,000 | 275 |
 | relay-SB, two hops | 30,000,000 | 7 |
 
-The time a write stays in flight has a soft deadline between 110 and 220 ns. The relayed
-outcome needs the write to outlast two cache-line transfers. Per round it is several
-thousand times rarer than SB, and a second hop makes it about forty times rarer again. A
-repeat of the first row gave 58,721, so rates vary by a factor of a few with machine load.
-The program needs six processors.
+A repeat of the first row gave 58,721. The relayed outcome was
+rarer per trial, and a second hop reduced the observed rate again.
+These counts combine relay completion with early reads. They do
+not identify a propagation deadline or an isolated delay distribution.
+See [the missing denominators](LIMITS.md#what-the-relay-benchmark-measures).
 
-## Refutable statements left open
+## Original questions and current status
 
-Status: 1 to 3 are settled in [FORWARD.md](FORWARD.md) and [INVERSE.md](INVERSE.md) (1 holds
-with motion, 2 holds and eight is sharp, 3 holds for positive delays). 4 and 5 are refined in
-[LIMITS.md](LIMITS.md). What tests say about the shape of space is in
-[DIMENSION.md](DIMENSION.md).
+[FORWARD](FORWARD.md) settles 1 with motion and proves the sharp
+threshold in 2. For 3 see the hypotheses and observation requirements
+of [INVERSE](INVERSE.md). The positive $2\times2$ case remains open.
+[LIMITS](LIMITS.md) explains the extra assumptions needed for 4 and 5.
+See [DIMENSION](DIMENSION.md) for the shape of space.
 
 1. The three exhaustive identities hold at every size. Soundness of each has an argument
    above; completeness is only observed.

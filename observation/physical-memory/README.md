@@ -1,0 +1,142 @@
+# What does weak memory measure?
+
+Two observers each write a bit and then read the other's bit. Both
+read zero. A single sequential register history cannot explain that
+outcome. An ordinary spacetime history can, since each write may still
+be in flight. Now turn the question around. **Given all the outcomes
+that could occur, what can one reconstruct about the world?**
+
+The basic observation is a comparison between **an arrival and an
+event**. With enough fresh bits every strict finite pattern of those
+comparisons can be tested, even if the experimenter cannot prescribe
+where the bits are stored. This gives the same language to the forward
+question about allowed executions and the inverse question about
+reconstructing physics.
+
+Start with the [illustrated introduction](explainer/index.html) or the
+[summary for physicists](FOR-PHYSICISTS.md). For the main mathematical
+argument read [patterns](PATTERNS.md#statements), the
+[helper for a missing signal](HORIZONS.md#statements), then
+[what changes of clocks and limits preserve](CLOSURE.md).
+
+## The experiment
+
+| Specified | Chosen to realize the outcome | Observed |
+|---|---|---|
+| A finite sequence of operations per thread, with no cross-thread timing | A permitted trajectory for each thread and register, and strictly ordered issue times on each thread | Usually just the returned values |
+
+A write lands at the first event it can reach on the register.
+A read takes the last landing that can reach it, with one extra rule.
+If the thread's latest earlier write to that register is ahead of the
+read's view, the thread reads its own write. A horizon can leave a write
+permanently in flight. The [original force experiment](NOTES.md) instead
+gives each detector its own threshold and each switch a single writer.
+
+Three changes of question matter throughout the notes.
+
+* **Outcome or execution.** A full execution records which write each
+  read got and the landing order. The nine-write obstruction uses final
+  values. With read values alone a write-only program reports nothing.
+* **Fixed apparatus or free placement.** Reusing the same named
+  thread-to-register table across tests can recover ratios. If the
+  parts can be placed anew, the observable is a collection of finite
+  configurations. Sharing a line is allowed unless stated otherwise.
+* **Stationary, moving, or watched for a while.** A stationary table
+  uses translations of time. A moving observer uses increasing arrival
+  functions. A finite interval can cut off a signal. Curvature tests
+  fix the observers relative to one another, while several dimension
+  obstructions allow the observers and storage to move independently.
+
+## One comparison, in three forms
+
+Write $X\preceq Y$ if every finite read outcome possible in $X$
+is possible in $Y$. Equality means both directions. This is about
+possibility, so counts of occurrences on hardware answer another question.
+
+| Description of a world | Exact test for $X\preceq Y$ |
+|---|---|
+| Stationary, any directed delays satisfying the triangle inequality | Every finite delay table of $X$ can be approximated in $Y$ up to scale and clock offsets. [COMPLETE](COMPLETE.md#statements) |
+| Moving, including horizons | Every finite strict pattern on lines of $X$ occurs on lines of $Y$. [PATTERNS](PATTERNS.md#statements) and [HORIZONS](HORIZONS.md#statements) |
+| Same moving worlds, in coordinates | Every finite array of arrival maps of $X$ is a limit of arrays from $Y$ after changing the clocks. [CLOSURE](CLOSURE.md#comparing-worlds) |
+
+Two operations can require a signal to arrive before an event. Three
+can require that it has yet to arrive. **Bits written once and read
+at most twice suffice to distinguish any two worlds that finite
+register programs distinguish.** This does not bound the number of
+bits needed, or the cost of deciding a particular program.
+
+Why does approximation enter? A successful finite test has a schedule
+with strictly positive gaps in all its comparisons. A small change
+in the arrivals preserves those gaps. Conversely, a test can bracket
+the arrivals on a finite mesh as closely as desired. The mesh can
+change from test to test. That is why matching every outcome can
+fall short of recovering the actual maps by any one change of clocks.
+
+When all arrivals are bijective, synchronize the other clocks using
+flashes from one observer. The remaining measurements are orders of
+echoes on that observer's clock. Four consequences are worth keeping
+separate.
+
+1. [How many flashes show motion?](CLOSURE.md#how-many-flashes-show-motion)
+   For finitely many observers, if any finite outcome rules out constant
+   directed delays, one or two flashes suffice. One suffices precisely
+   when swapping two echoes changes the return time. Otherwise two
+   routes must reverse order between launches. Each launch uses
+   finitely many routes. [Try both cases](explainer/index.html#echoes).
+2. [Telling two motions apart](ECHOES.md#two-flashes-see-more-than-one)
+   can require more information. In each of two triples, one flash
+   proves motion. Every single-flash order agrees between the triples.
+   A 76-operation program compares two launches to distinguish them.
+3. [One table for all sizes](CLOSURE.md#one-moving-line-that-needs-an-infinitesimal)
+   requires one more condition. An oscillating observer can behave like
+   a stationary one farther away by a positive amount smaller than every
+   tested fraction of a reference distance. Each finite test budget
+   has an exact stationary explanation. No stationary space of any
+   size gives the same answers at all program sizes.
+4. [How many delay scales?](CLOSURE.md#how-many-delay-scales)
+   One table works if delays can have successive coordinates that
+   break ties. The minimum number is the number of Archimedean classes
+   of the echo group. This can be arbitrarily large even for motion
+   on a spatial line, where two null coordinates describe all causality.
+
+## Guide to the results
+
+| Question | Read | Main restriction or evidence |
+|---|---|---|
+| Could an instantaneous force look delayed? | [NOTES](NOTES.md) | Specific detector laws. One threshold loses a scale, another can distinguish the models |
+| Which assumptions give SC, TSO or release-acquire? | [LADDER](LADDER.md) then [FORWARD](FORWARD.md) | Read/write fragment. The equivalences with TSO and single-writer RA allow motion |
+| What does a fixed table reveal? | [INVERSE](INVERSE.md) | Positive round trips and at least $2\times3$ or $3\times2$. Read tags alone suffice with three threads |
+| How much timing slack is there? | [NETWORKS](NETWORKS.md) | Cycle ratios for a specified execution. Ambiguous sources can give mean-payoff games |
+| What separates a line, a plane and a network? | [DIMENSION](DIMENSION.md) and [GEOMETRY](GEOMETRY.md) | Nine operations with final values, 55 for a planar obstruction, 98 for sphere versus plane, 242 for a cube versus all Euclidean dimensions |
+| Can the apparatus detect rotation? | [MOTION](MOTION.md#the-loop-test) and [COMPLETE](COMPLETE.md#what-follows) | Eight operations can witness directed delays. A 15-operation test detects any failure of symmetry up to offsets |
+| Can it detect curvature? | [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md) | Stationary optical distances. For complete simply connected Riemannian spaces the 171 and 164 operation tests together single out Euclidean space |
+| Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
+| What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md) and [ECHOES](ECHOES.md) | Watch intervals matter. Exact speed recovery for specific motions after the last pass |
+| Which conclusions depend on physics outside the model? | [LIMITS](LIMITS.md) | No-signalling with specified input slots and deadlines. Relay frequencies need conditioning |
+
+## Evidence and open ends
+
+Proofs in the notes are research drafts. Named separations give upper
+bounds unless a lower bound is supplied. The minima of eight for
+directed versus symmetric delays and nine for leaving the line use
+a reduction and finite exhaustive search. A numerical replay gives a
+witness, while impossibility in all geometries needs an argument.
+The [Lean example](NETWORKS.md#the-correspondence) covers a graph
+lemma. The whole development has no formal verification.
+
+The outstanding questions include the positive $2\times2$ fixed
+table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
+on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
+and how much of free flight is recoverable through the passes in
+[ECHOES](ECHOES.md#not-settled). The older notes keep the experiments
+that led to later theorems. Follow the linked results for current scope.
+
+Each note names its checker. From the repository root the central
+example and the two-flash program can be reproduced with
+
+    .venv/bin/python -B observation/physical-memory/closure_check.py --show
+
+The `physical-memory` group in [check.sh](../../check.sh) runs the
+standard finite checks. Its slow mode expands the line and forward
+enumerations and runs the ladder search. The optional rotation search
+and the hardware benchmark are separate.

@@ -61,6 +61,8 @@ function draggable(fig, get, set) {      // get(): [[x, y], ...] in svg units
 const val = id => +$('#' + id).value;
 const on = (ids, f) => { ids.forEach(i => $('#' + i).addEventListener('input', f)); f(); };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// One round trip to the oscillating observer C, timed at A.
+const echoDuration = (s, period) => 1 + .1 * Math.sin(2 * Math.PI * s / period);
 
 const init = {
   start() {
@@ -399,6 +401,68 @@ const init = {
     });
     const cap = document.createElement('figcaption'); cap.textContent = 'Dashed: the flat rectangle. The solid sides are the shortest paths in the curved space. They look bowed because this is a flat map of it, as with flight routes on a map of the Earth, so trust the numbers for the lengths.'; $('#f-rect').append(cap);
     $('#rc-prog').innerHTML = Object.entries(PROGRAM164).map(([t, o]) => `<b>Thread ${t} (${o.length} operations)</b>${o.join('; ')}`).join('') + '<b>Names</b>p and r cells carry the exchanges, l cells the long links. The number before the dot is the block.';
+  },
+
+  echoes() {
+    const f = new Fig('#f-echoes', 520, 248, 'One flash takes two round trips in opposite orders');
+    function draw() {
+      const period = +$('#echoes input:checked').value;
+      const start = .5, X = t => 32 + 210 * (t - start);
+      const trip = (site, t) => t + (site === 'B' ? 1 : echoDuration(t, period));
+      f.clear();
+      const routes = [['B', 'C'], ['C', 'B']].map(([first, second], i) => {
+        const mid = trip(first, start), end = trip(second, mid), y = 56 + 110 * i;
+        f.text(16, y - 31, first + ' then ' + second, 'm', 'start');
+        f.line(X(start), y, 498, y, 'ax');
+        for (const [site, a, b] of [[first, start, mid], [second, mid, end]]) {
+          const blue = site === 'B';
+          f.line(X(a), y, X(b), y, blue ? 'echo-b' : 'echo-c');
+          f.text((X(a) + X(b)) / 2, y - 10, 'via ' + site, blue ? 'r' : 'w');
+          f.dot(X(b), y, 6, blue ? 'r' : 'w');
+        }
+        f.dot(X(start), y, 4);
+        for (const t of [start, mid, end]) f.text(X(t), y + 25, fmt(t, 2), 'm');
+        return end;
+      });
+      f.text(260, 232, 'Time on A’s clock →', 's');
+      const gap = Math.abs(routes[0] - routes[1]);
+      $('#echo-result').textContent = gap < 1e-10
+        ? 'A tie at 2.50. One trip to B lasts a whole cycle of C, so the two orders always finish together.'
+        : 'B then C finishes ' + fmt(gap, 2) + ' earlier. No constant delays can explain this single flash.';
+    }
+    document.querySelectorAll('#echoes input').forEach(input => input.addEventListener('change', draw));
+    draw();
+  },
+
+  flashes() {
+    const f = new Fig('#f-flashes', 520, 231, 'Round-trip duration against the sending moment for B and C');
+    const X = s => 60 + 424 * s, Y = d => 104 - 680 * (d - 1);
+    const input = $('#phase');
+    function draw() {
+      const s = val('phase'), d = echoDuration(s, 1);
+      const tied = Math.abs(d - 1) < 1e-10;
+      f.clear();
+      for (const v of [.9, 1, 1.1]) {
+        f.line(X(0), Y(v), X(1), Y(v), 'ax');
+        f.text(46, Y(v) + 5, fmt(v), 'm', 'end');
+      }
+      f.text(X(1), 14, 'Round-trip duration', 's', 'end');
+      f.line(X(0), Y(1), X(1), Y(1), 'echo-b');
+      f.poly(Array.from({length: 201}, (_, i) => [X(i/200), Y(echoDuration(i/200, 1))]), 'echo-c');
+      f.text(X(1) + 12, Y(1) + 5, 'B', 'r');
+      f.text(X(.25), Y(1.1) - 12, 'C', 'w');
+      f.line(X(s), 29, X(s), 181, 'phase-line');
+      f.dot(X(s), Y(1), 6, 'r');
+      f.dot(X(s), Y(d), tied ? 3 : 6, 'w');
+      ['0', '¼', '½', '¾', '1'].forEach((label, i) => f.text(X(i/4), 201, label));
+      f.text(X(.5), 226, 'Sending time →', 's');
+      $('#phase-time').textContent = fmt(s, 2);
+      $('#phase-result').textContent = 'B returns at ' + fmt(s + 1, 3) + ', C at ' + fmt(s + d, 3)
+        + '. ' + (tied ? 'They tie.' : (d > 1 ? 'B' : 'C') + ' arrives first.');
+    }
+    $('#phase-first').onclick = () => { input.value = '.25'; draw(); };
+    $('#phase-second').onclick = () => { input.value = '.75'; draw(); };
+    on(['phase'], draw);
   },
 
   size() {

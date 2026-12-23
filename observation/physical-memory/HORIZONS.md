@@ -9,6 +9,10 @@ That condition has its own test, with three operations and a third thread.
   how many legs a signal can make when it is bounced between them, and nothing else. With
   no limit they have the outcomes of two points at rest. A smaller number gives strictly
   fewer outcomes.
+- **If two lines meet and ever separate**, they give exactly the
+  outcomes of an unrestricted stationary pair. If they coincide
+  throughout, they give those of a single point. See the
+  [meeting case](#a-pair-that-meets).
 - **A pair cannot show a horizon.** Every outcome of two such parts is an outcome of two
   points at rest. A horizon only takes outcomes away.
 - An inertial part and a part that accelerates uniformly for all time allow a message and
@@ -21,7 +25,7 @@ That condition has its own test, with three operations and a third thread.
   present distance in all of time. Two such parts at present distance $d$ allow
   $\lceil 62.8/d\rceil-1$ legs. Beyond 31.4 billion light years no message is ever
   answered.
-- Parts at rest that are watched for a finite time $T$ show more than their shape:
+- For stationary parts watched during a finite time $T$,
   programs see which sums of delays are below $T$.
 
 This settles item 1 of the open list in PATTERNS.md and item 4 of
@@ -273,6 +277,43 @@ interval. A system of strict lower bounds on differences has a solution exactly 
 bounds around every cycle add up to less than 0, which is Theorem 1 of COMPLETE.md. A
 cycle through the new unknown is a path of the pattern together with $-T$. $\square$
 
+## A pair that meets
+
+This completes the case excluded from Theorem 3. A meeting is a
+fixed point of $h=\alpha_{BA}\alpha_{AB}$ on $A$'s clock. If every
+point is fixed, the two maps are mutual inverses. Indeed the image of
+$\alpha_{AB}$ is a final segment inside the initial domain of
+$\alpha_{BA}$. Thus $\alpha_{BA}$ is defined everywhere. Its restriction
+to that image is already onto the whole clock of $A$, so the image
+is the whole clock of $B$. The lines give just one point.
+
+Otherwise the pair gives **all and only** the outcomes of two
+stationary points at a positive distance, even with horizons.
+For the upper bound extend the two lines by [TRIPLES, Theorem 1](TRIPLES.md#statements)
+and use [PATTERNS, Theorem 3](PATTERNS.md#statements). The extension
+proof uses the arrival axioms alone.
+
+For the reverse inclusion, $h\ge\mathrm{id}$, and $h$ is continuous
+into the clock with an infinite upper endpoint adjoined. The fixed
+set is relatively closed. Choose a component of its complement with
+an interior fixed endpoint $c$. Arbitrarily near $c$ on that side,
+$h$ is finite and strictly advances time. For any $m$ there exists
+an $x$ on that side with
+
+$$
+x<h(x)<\cdots<h^m(x)
+$$
+
+all finite and on the same side. This follows by continuity of the
+finitely many iterates at $c$ and strict increase wherever finite.
+Relabel $[x,h(x)]$ by $[0,1]$ and copy this labelling along the
+iterates, adding 1 each time. Label the corresponding events of $B$
+by their sending times on $A$ via $\alpha_{AB}$. On the first $m-1$
+cells the two maps are now the identity out and a shift of 1 back.
+These are the normalized stationary clocks. Any finite stationary
+pattern fits inside a sufficiently long such interval by translation.
+This suffices by Theorem 2. No lower bound on the gaps is assumed.
+
 ## What is new and what is not
 
 - The horizon of an accelerated part, the two parts that accelerate apart, and the finite
@@ -314,7 +355,7 @@ readings of its clock, with exact linear arithmetic.
 
 ## Not settled
 
-1. Two lines that are at the same place at some time, in a world with horizons.
+1. [Settled above](#a-pair-that-meets) for two lines that meet.
 2. Three or more lines. Settled in [TRIPLES.md](TRIPLES.md): every world is a world
    without horizons watched during an interval of each clock, so no outcome of lines
    with horizons is impossible for as many lines without. Three lines need not be as

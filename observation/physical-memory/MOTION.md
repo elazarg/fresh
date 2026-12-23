@@ -118,6 +118,8 @@ tried, and at rest neither does.
 
 So a rigid apparatus that produces this result once is turning, or more exactly has a round
 that is faster one way than the other, and the result says which way.
+The converse can fail. The [three-site example](COMPLETE.md#what-follows)
+has unequal loop times and no placement for these eight operations.
 
 The result is allowed by PSO and by the maximal-speed rules of FORWARD.md. TSO, SRA and
 release-acquire forbid it. It is not the eight-operation test of FORWARD.md, which no rigid

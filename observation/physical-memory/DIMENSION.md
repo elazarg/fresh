@@ -7,12 +7,14 @@ tests separating the sphere from the plane and networks from every Euclidean spa
 This continues [the ladder](LADDER.md) and [the note on motion](FORWARD.md). The world is
 the same: threads and locations move through a space more slowly than signals, a write lands
 at the first point of its location that its signal reaches, and a read returns the last
-landing whose signal has reached it. FORWARD.md characterizes the executions that happen in
+visible landing subject to local forwarding. FORWARD.md characterizes the executions that happen in
 *some* space. Here the question is what an execution says about the space it happened in.
 
-Each write has two events, its issue and its landing. A read sees a write exactly when the
-landing can signal the read. Everything below uses only these events and the "can signal"
-relation, so it holds for any motion of threads and locations.
+Each write has two events, its issue and its landing. A landing is
+in view exactly when it can signal the read. A pending own write can
+still be returned by forwarding. The write-only tests here observe
+landing order or final values. The visibility tests use separate
+readers, so no forwarding arises in them.
 
 Two families of tests give two different numbers.
 
@@ -31,8 +33,10 @@ three-dimensional space.
 
 ## Clocks
 
-A world has $k$ **clocks** if there are $k$ real functions of events such that one event can
-signal another exactly when no clock is smaller at the receiver.
+For the realization argument use $k$ continuous **clocks**, strictly
+increasing on timelike paths, such that one event can signal another
+exactly when no clock is smaller at the receiver. Lower bounds based
+on incomparable pairs need only the order representation.
 
 - A line has two: $t-x$ and $t+x$.
 - A normed space whose unit ball is a polytope with $k$ facets has $k$: one $t-n\cdot x$ per
@@ -160,7 +164,8 @@ network.
 
 Let $p_i=(t_i,x_i)$ be the landings and $f_i(X)=t_i+d(X,x_i)$ the first time $p_i$ is visible
 at place $X$. The reader for $\{i,k\}$ gives a place where $f_i$ and $f_k$ are below every
-other $f_m$. Move along a shortest path towards $x_k$. Then $f_k$ falls at rate one and no
+other $f_m$. Label the pair so that $f_i\le f_k$ there.
+Move along a shortest path towards $x_k$. Then $f_k$ falls at rate one and no
 $f_m$ falls faster, so $k$ stays ahead of the rest. Either $f_i=f_k$ is reached, or the path
 ends at $x_k$ with $p_i$ able to signal $p_k$. The second is excluded because another reader
 sees $k$ without $i$. So there is a place $X_{ik}$ where $i$ and $k$ tie ahead of all others.

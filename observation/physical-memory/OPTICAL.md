@@ -1,7 +1,8 @@
 # Which observers can pass the curvature tests?
 
-Two fixed programs read the sign of curvature. With parts at rest relative to one another,
-some placement makes every read return 1
+Two fixed programs detect the signs of sectional curvature. With
+parts at rest and a complete Riemannian space of delays, some
+placement makes every read return 1
 
 - in the program of [ACCELERATION.md](ACCELERATION.md) (171 operations) exactly when the
   space of delays has a tangent plane of negative curvature;
@@ -27,8 +28,11 @@ centre is negative everywhere outside the horizon, and the curvature across the 
 positive for $r>9m/4$.
 
 - **Both fail only for Euclidean space.** Among observers whose space of delays is complete
-  and simply connected, the answers "no, no" occur only for inertial observers in flat
-  spacetime and in a spatially flat universe ([POSITIVE.md](POSITIVE.md#two-programs-and-euclidean-space)).
+  and simply connected, the answers "no, no" characterize the Euclidean
+  **optical geometry** ([POSITIVE.md](POSITIVE.md#two-programs-and-euclidean-space)).
+  Many underlying spacetimes can have this optical geometry, for instance
+  any smooth positive conformal multiple of Minkowski space with the
+  same coordinate observers.
 - **Both pass outside a mass.** The three curvatures of the optical metric add up to
   $-3m^2/r^4$, so to first order in the mass they cancel: negative along the radius,
   positive across it. Uniform acceleration shows only the negative sign and a closed
@@ -72,8 +76,10 @@ effects sit in the two parts, and each has a test.
 | one-form with nonzero circulation | Sagnac difference between the two senses of a round | [loop test](MOTION.md#the-loop-test), 8 operations |
 | curvature of the metric on space | Shapiro delay of signals passing a mass | [negative](ACCELERATION.md) and [positive](POSITIVE.md) programs, 171 and 164 operations |
 
-The loop test needs no assumption on the metric part. The curvature programs are proved
-for a vanishing one-form.
+The eight-operation test needs two opposite route preferences.
+Nonzero circulation somewhere is detected by the [15-operation test](COMPLETE.md#what-follows)
+when it makes the arrival delays asymmetric up to offsets. The
+curvature programs are proved for a vanishing one-form.
 
 ## How small the effect is
 

@@ -1,7 +1,7 @@
 # What do three or more parts see when a signal may never arrive?
 
 **What they would see without horizons, for as long as they are watched.** Every world of
-[HORIZONS.md](HORIZONS.md), with any number of lines, is a world in which every signal
+[HORIZONS.md](HORIZONS.md) with finitely many lines is a world in which every signal
 arrives, watched during one interval of each clock. A signal that never arrives is one
 that arrives after the watching has ended. So no outcome shows a horizon. Unlike two
 parts, three parts with horizons need not be as good as at rest.
@@ -49,12 +49,14 @@ The first says that no signal sent during $J_p$ arrives before $J_q$ begins. The
 says that no moment of $J_q$ has received the signals of all of $J_p$. Then **$N$ watched
 during the intervals** is the world with the clocks $J_p$ in which a signal sent at $s$
 arrives at $\alpha_{pq}(s)$ if that moment is in $J_q$, and never otherwise. It is a world
-in the sense of HORIZONS.md.
+in the sense of HORIZONS.md. Here and below we take a finite family
+of lines. In particular the route alphabet in Proposition 5 is finite.
 
 ## Statements
 
-**Theorem 1 (a horizon is an end of watching).** Every world is a world in which every
-signal arrives, watched during an interval of every clock.
+**Theorem 1 (a horizon is an end of watching).** Every world with finitely
+many lines can be obtained by taking a world in which every signal
+arrives and restricting each clock to one open interval.
 
 In detail, for every world $M$ there are clocks for its lines with values in bounded
 intervals $J_p$ of numbers, and increasing bijections $\hat\alpha_{pq}$ of the real line
@@ -69,7 +71,10 @@ signal arrives before it is sent.
 
 The world without horizons is not unique. For two lines that are never at the same place
 it can be taken at rest (Theorem 3 of HORIZONS.md). For three it cannot in general
-(Theorem 4).
+(Theorem 4). The extension below assumes **finitely many lines**.
+It uses a finite sum of clocks and a minimum over simple routes.
+Every individual finite experiment uses only finitely many lines,
+even in a larger world.
 
 **Corollary 2 (no outcome shows a horizon).** Let an outcome be possible in a world $M$
 with $n$ lines.
@@ -405,10 +410,13 @@ impossibility statements rest on the proofs.
 2. Three lines on which an answer can be answered. Theorem 1 and the patterns are all we
    have. On a line, Proposition 5 of PATTERNS.md reduces the question to two return maps.
    [ECHOES.md](ECHOES.md) describes three lines by four echoes on one clock and shows
-   that no list of numbers can describe them in general.
+   that their possible outcomes can encode arbitrary finite-word
+   languages of individual binary sequences. [CLOSURE](CLOSURE.md)
+   gives the exact approximation criterion, also with horizons.
 3. The borderline cases of Theorem 4: $f_B=f_C$ or $l_B=l_C$ without mirror symmetry,
    where the steps of part 3 never end.
 4. Whether the program of a route is possible for every route, that is, whether the
    moments of part 4 of Proposition 5 always exist.
-5. From HORIZONS.md: two lines that are at the same place at some time, the test of "has
-   not arrived" by two threads alone, and lines that begin inside the future of another.
+5. The test of "has not arrived" by two threads alone, and lines
+   that begin inside the future of another. The [meeting case](HORIZONS.md#a-pair-that-meets)
+   for two lines is settled.
