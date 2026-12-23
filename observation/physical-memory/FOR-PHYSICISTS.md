@@ -25,6 +25,36 @@ has only been checked by web search. Sizes of programs are upper bounds unless s
 The only physics used is the relation "can signal" and first arrival. Operations are
 instantaneous and exact.
 
+## The same without programs
+
+**The results are about finitely many events on world lines and the relation "can signal"
+between them.** Programs are one way to write such a set of events down.
+
+- **A pattern.** Take finitely many events on the world lines. For events $e$ and $f$ on
+  different lines, $e$ *reaches* $f$ if a signal from $e$ arrives on the line of $f$
+  before $f$, and $e$ *misses* $f$ if it arrives after $f$. A pattern is a finite list of
+  events, in a given order along each line, with some pairs required to reach and some
+  to miss.
+- **Programs and patterns say the same.** An outcome of a program is possible exactly
+  when one of finitely many patterns occurs. Every pattern has a program with an outcome
+  that is possible exactly when the pattern occurs (Theorems 1 and 2 of
+  [PATTERNS.md](PATTERNS.md)).
+- **So the memory model of a world is a set of finite orders:** the finite arrangements
+  of events along its world lines, with "has arrived" and "has not arrived" between
+  them. For bodies free to move in flat spacetime it is the set of finite causal sets
+  that embed there (Theorem 4 of PATTERNS.md). The notes ask what this set says about
+  the world lines and the spacetime.
+- **In these words** a write is the emission of a signal, a read asks whether a signal
+  has arrived, and an outcome is the table of answers.
+- **What the programs add is the restriction on the observer.** There is no clock and no
+  measured frequency. The observers see only which signals have arrived, at finitely
+  many events, and a statement says only that some arrangement of events exists. With a
+  clock or a Doppler shift most questions in the notes are easy. The number of
+  operations is the size of the experiment: its emissions and its looks.
+
+Only item 1 below is about computers. It says which worlds the memory models of real
+processors are.
+
 ## Results
 
 1. **Named memory models are worlds.** Zero distances give sequential consistency. One
