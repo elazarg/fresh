@@ -282,7 +282,8 @@ corners of a convex quadrilateral. Each of the six pairs is the nearest two in s
 ranking. Take discs around those two threads for the two diagonals; each contains its
 diagonal's ends and not the other's. The difference of the two functions
 $|z-\text{centre}|^2-\text{radius}^2$ is affine, negative at the ends of one diagonal and
-positive at the ends of the other. The diagonals cross, a contradiction.
+positive at the ends of the other. The diagonals cross, a contradiction. A
+[program of 35 operations](COMPACT.md#dimension-with-35-operations) does the same.
 
 **Sign of curvature in general spaces.** A geodesic space has nonpositive curvature in the
 large exactly when all its quadruples satisfy the quadrilateral inequality (Berg and

@@ -4,10 +4,12 @@
 #include <array>
 #include <bit>
 #include <cassert>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <numeric>
+#include <random>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -103,6 +105,12 @@ struct Search {
     LP lp;
     long long layouts=0, tuples=0, cyclic=0, mobile=0, failed=0;
     bool trim=true;
+    // Plane mode (COMPACT.md): one delay per thread and cell, and every
+    // execution possible with some such delays must be placed in the plane.
+    bool plane=false;
+    int part=0, parts=1;
+    long long nontrivial=0;
+    mt19937_64 random{12345};
     // Independently check successful LP tables using the original edges, without
     // relying on the cycle enumeration. Scale by n+1 to fit a unit gap per edge.
     void certify() const {
@@ -117,6 +125,7 @@ struct Search {
         for(int j=0;j<lp.width;j++) {
             assert(lp.solution[j]>=0);
             distance[from[j]][to[j]]=lp.solution[j];
+            if(plane) distance[to[j]][from[j]]=lp.solution[j];
         }
         for(int k=0;k<size;k++) for(int i=0;i<size;i++) for(int j=0;j<size;j++)
             distance[i][j]=min(distance[i][j],distance[i][k]+distance[k][j]);
@@ -136,11 +145,58 @@ struct Search {
     }
     void paths(int idx,int v,Mask seen,array<int,N>& row) {
         if(v==to[idx]) { lp.add(row,0); return; }
-        for(int j=0;j<lp.width;j++) if(j!=idx && from[j]==v && !(seen&bit(to[j]))) {
+        for(int j=0;j<lp.width;j++) if(j!=idx && (from[j]==v || (plane && to[j]==v))) {
+            const int next=from[j]==v ? to[j]:from[j];
+            if(seen&bit(next)) continue;
             row[j]=-1;
-            paths(idx,to[j],seen|bit(to[j]),row);
+            paths(idx,next,seen|bit(next),row);
             row[j]=0;
         }
+    }
+    int sign(const Cycle& c,int k) const {
+        return ((writes&bit(c.ops[k]))!=0) == (k%2==0) ? 1:-1;
+    }
+    // Points in the plane that make every cycle sum negative, by random descent.
+    bool drawn() {
+        const int dims=2*(nt+nc), width=lp.width;
+        vector<array<double,N>> rows(cycles.size());
+        for(size_t c=0;c<cycles.size();c++) {
+            rows[c].fill(0);
+            for(int k=0;k<cycles[c].len;k++) rows[c][ch[cycles[c].ops[k]]]+=sign(cycles[c],k);
+        }
+        array<double,4*N> best,x,y;
+        auto worst=[&] {
+            double d[N],mean=0,top=-1e9;
+            for(int j=0;j<width;j++) {
+                d[j]=hypot(y[2*from[j]]-y[2*to[j]],y[2*from[j]+1]-y[2*to[j]+1]);
+                mean+=d[j]/width;
+            }
+            for(auto& r:rows) {
+                double sum=0;
+                for(int j=0;j<width;j++) sum+=r[j]*d[j];
+                top=max(top,sum);
+            }
+            return top/mean;
+        };
+        normal_distribution<double> gauss;
+        for(int restart=0;restart<40;restart++) {
+            double value=1e9, step=.5;
+            for(int i=0;i<60;i++) {
+                for(int a=0;a<dims;a++) y[a]=gauss(random);
+                const double z=worst();
+                if(z<-1e-5) return true;
+                if(z<value) { value=z; best=y; }
+            }
+            x=best;
+            for(int i=0;i<1500 && step>1e-7;i++) {
+                const bool one=random()%3; const int point=random()%(nt+nc);
+                for(int a=0;a<dims;a++) y[a]=x[a]+(one && a/2!=point ? 0:step*gauss(random));
+                const double z=worst();
+                if(z<-1e-5) return true;
+                if(z<value) { value=z; x=y; step*=1.3; } else step*=.97;
+            }
+        }
+        return false;
     }
     bool stationary() {
         bool uniform=true;
@@ -150,7 +206,7 @@ struct Search {
             int sum=0;
             for(int k=0;k<c.len;k++) {
                 int e=c.ops[k];
-                int inc=((writes&bit(e))!=0) == (k%2==0) ? 1:-1;
+                int inc=sign(c,k);
                 row[ch[e]]+=inc; sum+=inc;
             }
             if(sum>=0) uniform=false;
@@ -185,7 +241,7 @@ struct Search {
         cycles.clear();
         for(int a=0;a<n;a++) {
             int x=th[a],y=nt+loc[a];
-            if(!(writes&bit(a))) swap(x,y);
+            if(!plane && !(writes&bit(a))) swap(x,y);
             int j=0;
             while(j<lp.width && (from[j]!=x || to[j]!=y)) ++j;
             if(j==lp.width) { from[j]=x;to[j]=y;++lp.width; }
@@ -236,7 +292,22 @@ struct Search {
         if(!physically_possible()) return;
         ++mobile;
         prepare();
-        if(stationary()) { certify(); return; }
+        if(plane) {
+            // If every cycle sum is negative at equal delays, put all threads
+            // at one point and all cells at another.
+            bool equal=true;
+            for(auto& c:cycles) {
+                int sum=0;
+                for(int k=0;k<c.len;k++) sum+=sign(c,k);
+                equal=equal && sum<0;
+            }
+            if(equal) return;
+            ++nontrivial;
+            if(!stationary()) return;
+            certify();
+            if(drawn()) return;
+        }
+        else if(stationary()) { certify(); return; }
         ++failed;
         report();
     }
@@ -293,6 +364,7 @@ struct Search {
             if(!(g&~(po[a]|bit(a)))) return;
         }
         ++layouts;
+        if(plane && (layouts%parts!=part || nc<3 || nt-popcount(singles)<3)) return;
         for(int k=0;k<nc;k++) {
             models[k].clear();
             merge(k,group[k],-1,0,0,Cell{});
@@ -340,6 +412,15 @@ struct Search {
     }
 };
 int main(int argc,char** argv) {
+    if(argc==5 && string_view(argv[1])=="--plane") { // size, part, parts
+        Search s;
+        s.trim=false; s.plane=true;
+        s.n=atoi(argv[2]); s.part=atoi(argv[3]); s.parts=atoi(argv[4]);
+        assert(s.n>=4 && s.n<=N && 0<=s.part && s.part<s.parts);
+        s.run();
+        cerr<<"nontrivial "<<s.nontrivial<<'\n';
+        return 0;
+    }
     int hi=argc>1 ? atoi(argv[1]):N;
     assert(hi>=4 && hi<=N && argc<=3);
     assert(argc<3 || string_view(argv[2])=="--untrimmed");

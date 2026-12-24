@@ -12,6 +12,10 @@ can return all ones.
 
 Simple connectivity is needed. The program also runs on a circle, and so on a flat torus.
 
+A program of [35 operations](COMPACT.md#positive-curvature-with-35-operations) does the same with
+three threads and three registers that hold small numbers. The one below uses bits, and its proof
+needs no computed identity.
+
 The rules are those of [the ladder](LADDER.md) with all parts fixed and delays equal to
 distances. The negative results allow every bit to be stored anywhere.
 
@@ -159,8 +163,8 @@ the flat rectangle.
 
 Not settled:
 
-1. Neither size is claimed minimal. The 48 bits can probably be reduced by reusing bits as
-   ACCELERATION.md does.
+1. The shortest program. [COMPACT.md](COMPACT.md) has one of 35 operations and shows that
+   ten are too few.
 2. Whether some program runs exactly when a sectional curvature is positive, with no
    assumption on loops.
 3. The same question for parts at rest in a rotating frame.

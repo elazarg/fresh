@@ -28,6 +28,8 @@ first two members of [one family](#one-program-for-a-route-comparison).
 On a line the 11 compares two round trips in opposite orders and the
 14 adds one more round trip on one side of that comparison.
 
+The tests for the shape of space are longer. [COMPACT.md](COMPACT.md) shortens those.
+
 ## After two passes
 
 Use [the post-pass experiment](ECHOES.md#statements), with the

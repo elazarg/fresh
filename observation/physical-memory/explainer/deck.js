@@ -115,7 +115,7 @@ const init = {
     const R = [[265, 215], [212, 170], [160, 126], [108, 84], [58, 42]];
     R.forEach(([rx, ry], i) => { f.add('ellipse', {cx: 280, cy: 445 - ry, rx, ry, class: 'ax', style: `fill:var(--cell);fill-opacity:${.05 + i * .035};stroke:var(--soft)`}); });
     ['any network of delays', 'flat space, any dimension', 'plane', 'line', 'one point'].forEach((t, i) => f.text(280, 445 - 2 * R[i][1] + (i === 4 ? 47 : 30), t, i === 4 ? '' : ''));
-    [[ '242 operations', 0], ['55 operations', 1], ['nine writes', 2], ['store buffering', 3]].forEach(([t, i]) => {
+    [[ '217 operations', 0], ['35 operations', 1], ['nine writes', 2], ['store buffering', 3]].forEach(([t, i]) => {
       const y = 445 - 2 * R[i][1] + 50; f.text(280, y, t, 's'); });
     const c = document.createElement('figcaption');
     c.textContent = 'Each region is the set of results possible in that world. The small label in a ring is a test that is possible there and impossible in the next world inside. Three of them appear on later slides.';

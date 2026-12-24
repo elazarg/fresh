@@ -9,7 +9,8 @@ When there is such a plane, arbitrarily small placements near it work.
 
 A shorter **45-operation** program works in the hyperbolic plane and
 fails in every Euclidean dimension. This answers the question about
-[steady acceleration](MOTION.md). Neither size is claimed minimal.
+[steady acceleration](MOTION.md). [COMPACT.md](COMPACT.md#the-hyperbolic-plane-with-40-operations)
+shortens this one to 40. Neither size is claimed minimal.
 
 Use the [ladder's rules](LADDER.md) with all parts fixed, symmetric
 delays equal to distances, distinct landing times per register,

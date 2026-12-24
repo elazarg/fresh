@@ -191,6 +191,8 @@ seven lattice points on a flat torus, a tetrahedron with its centre in space.
 cannot happen in any planar world and happens in three-dimensional space with fixed
 positions. This test fits four clocks, and the plane with square unit ball has four clocks
 and still cannot produce it. Clocks and drawings of graphs are independent restrictions.
+A [shorter test of 35 operations](COMPACT.md#dimension-with-35-operations) uses the order of the
+subsets of four elements instead of a drawing.
 
 The sets of writes that one read can see therefore have VC dimension 2 on a line and exactly
 4 in the plane (a triangle whose centre writes later shows all 16 subsets). In space a

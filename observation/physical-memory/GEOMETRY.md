@@ -14,7 +14,8 @@ but cannot have both.
 | Can an untimed test separate the round sphere from the plane? | Yes, with 98 operations and binary values | Proof and a stationary spherical realization |
 | Can arbitrary placement of registers rescue Euclidean realizability? | No. A 242-operation test works on a cube network and fails in every Euclidean dimension | Reduction to [Meyer's Boolean lattice theorem](https://arxiv.org/abs/2610.02329) and explicit replay |
 
-The two larger sizes are upper bounds. All tests use the
+The two larger sizes are upper bounds. [COMPACT.md](COMPACT.md) lowers them to 35 for the sphere
+and to 217 for the network, or 34 and 206 if threads may move. All tests use the
 [ladder's model](LADDER.md) with first arrival, latest possible view,
 strict local order and motion below signal speed. Every impossibility
 allows moving threads and storage locations. The geometries in dispute
