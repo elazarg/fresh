@@ -135,7 +135,7 @@ Three kinds of result below need the programs even to be stated.
    outcome; a comparison $q\,d(A,C)>p\,d(A,B)$ is one fixed program of $4p+6q$ operations.
    One program of 15 operations on three observers is possible exactly when no setting of
    the clocks makes the delays symmetric. With parts at rest and symmetric delays, every outcome through ten operations fits
-   a [circle](RING.md) and every outcome through twelve fits the [plane](MINIMAL.md#the-lower-bound). Deciding whether an outcome is possible in the plane is
+   a [circle](RING.md) and every outcome through thirteen fits the [plane](MINIMAL.md#the-lower-bound). Deciding whether an outcome is possible in the plane is
    complete for the existential theory of the reals. [COMPLETE.md](COMPLETE.md).
 
 9. **Relative motion of the parts is visible with three parts and not with two.** For

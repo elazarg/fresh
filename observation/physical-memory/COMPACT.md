@@ -22,7 +22,7 @@ Two methods also have matching lower bounds within their scope.
 For stationary parts [MINIMAL](MINIMAL.md) subsequently reduced the first
 two bounds to 17 and 19. The 17 also work for the sphere and for a
 network against all Euclidean dimensions. It also extended
-the plane lower bound through twelve. [RING](RING.md) gives the exact
+the plane lower bound through thirteen. [RING](RING.md) gives the exact
 threshold of eleven for a circle with final values. For the
 subset tests we have [exact minima](#how-many-operations-does-the-subset-argument-need)
 even with extra relays. The two programs of size 35 use different
@@ -209,9 +209,9 @@ shows that none exists, and for each metric case it finds points in the plane.
 | 10 | 14,197,327 | 11,022,609 | 0 |
 
 The counts are for executions with at least three threads that do more than one operation and at
-least three registers. The later [search through twelve](MINIMAL.md#the-lower-bound)
-narrows the ranges at rest to 13–17 for positive curvature, 13–35 for a third dimension
-and 13–40 for the hyperbolic plane.
+least three registers. The later [search through thirteen](MINIMAL.md#the-lower-bound)
+narrows the ranges at rest to 14–17 for positive curvature, 14–35 for a third dimension
+and 14–40 for the hyperbolic plane.
 
 ## How many operations does the subset argument need?
 
@@ -402,7 +402,7 @@ far as we know, and no person has checked them.
 
 Open:
 
-1. The shortest unrestricted program for any row of the table. The gap between 13 and 35 for a third dimension is wide.
+1. The shortest unrestricted program for any row of the table. The gap between 14 and 35 for a third dimension is wide.
 2. Can a different set of comparisons beat 55 for negative curvature,
    or match it with larger timing gaps?
 3. Can the first-arrival condition shorten the higher-dimensional tests as it does for

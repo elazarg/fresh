@@ -3,7 +3,7 @@
 [COMPACT](COMPACT.md) brought the tests for curvature and for closed loops down to 35
 operations. **Seventeen are enough for positive curvature, and so for the round sphere, and
 nineteen for a closed loop.** The proof for seventeen takes four lines. From below,
-**thirteen are necessary**: every outcome with twelve operations or fewer that some metric space
+**fourteen are necessary**: every outcome with thirteen operations or fewer that some metric space
 allows is also possible in the plane.
 
 A different threshold is now exact. [RING](RING.md) proves that **eleven operations**
@@ -18,7 +18,7 @@ length suffices.
 | Some network from Euclidean space of every dimension | 217 | **17** |
 | A closed loop, or a space of nonpositive curvature without one | 35 | **19** |
 | The same if the landing orders are observed too | | **16** |
-| Smallest size not excluded, for every test that the plane fails | 11 | **13** |
+| Smallest size not excluded, for every test that the plane fails | 11 | **14** |
 
 The last row also applies to the tests that did not get shorter: 35 operations for 3-space from
 the plane and 40 for the hyperbolic plane from Euclidean space.
@@ -289,12 +289,11 @@ minor. We use the easy direction, for arbitrary metrics.
 
 ## The lower bound
 
-**Theorem 5.** Let everything be at rest with symmetric delays. Every execution with at most twelve
+**Theorem 5.** Let everything be at rest with symmetric delays. Every execution with at most thirteen
 operations that some metric space allows is possible in the Euclidean plane, landing orders included.
 
-So none of the tests in the table can have fewer than 13 operations. Leaving a line is easier and
-takes nine. The proof is a computer
-search. It is only feasible after some reductions.
+So none of the tests in the table can have fewer than 14 operations. Leaving a line is easier and
+takes nine. The proof is a computer search. It is only feasible after some reductions.
 
 ### What a smallest counterexample looks like
 
@@ -334,6 +333,7 @@ triangle inequalities. It is found in floating point, rounded to integers and ch
 | 10 | 5,091 | 1,283,116 | 0 |
 | 11 | 56,222 | 33,255,725 | 0 |
 | 12 | 589,866 | 871,116,175 | 0 |
+| 13 | 6,074,852 | 23,255,495,479 | 0 |
 
 The count leaves out executions in which two registers already contradict each other.
 
@@ -361,18 +361,20 @@ short identities from linear programming.
 loops are forced, verifies the three proofs in exact arithmetic and replays the programs on the
 sphere and on rings. It also checks the three inequalities for fifteen and the results in
 [RING](RING.md). It runs the searches up to ten operations. With `--full` it adds eleven
-operations and the test without the reductions. Size twelve takes under an hour of processor time
-with `minimal_search 12`, and the check does not repeat it. No person has read the proofs.
+operations and the test without the reductions. The check does not repeat sizes twelve and thirteen.
+They take under an hour and about ten hours of processor time with `minimal_search 12` and
+`minimal_search 13`. No person has read the proofs.
 
 ## Not settled
 
-* **The minimum.** With values alone it is between 13 and 17 for positive curvature and for the
-  sphere, and between 13 and 19 for a loop. With landing orders it is between 13 and 16 for a loop
-  or a sphere.
+* **The minimum.** With values alone it is between 14 and 17 for positive curvature and for the
+  sphere, and between 14 and 19 for a loop. With landing orders it is between 14 and 16 for a loop
+  or a sphere. The search grows about 27-fold with each operation.
 * **Fifteen operations** with landing orders may be enough. The [three inequalities](#fifteen-operations-with-landing-orders)
   have resisted numerical searches for a planar placement. No impossibility proof is known here.
 * **Sixteen with values alone.** Random searches with three or four threads and three registers find
-  17 within minutes. None has found 16. With four threads nearly 2,700 runs all stopped short of a
-  solution.
+  17 within minutes. None has found 16, in about 4,600 runs with three threads and 2,700 with four.
+  Deleting operations from 143 of the programs found gave none below 17, and none below 19 for a
+  loop. These are numerical tests and not proofs.
 * **A third dimension and negative curvature.** The programs above fail in every CAT(0) space, which
   includes 3-space and the hyperbolic plane. So they do not help there.
