@@ -20,8 +20,9 @@ length suffices.
 | The same if the landing orders are observed too | | **16** |
 | Smallest size not excluded, for every test that the plane fails | 11 | **14** |
 
-The last row also applies to the tests that did not get shorter: 35 operations for 3-space from
-the plane and 40 for the hyperbolic plane from Euclidean space.
+The last row also applies to tests that are not in the table: 35 operations for 3-space from
+the plane and [29 for the hyperbolic plane](ORDERS.md#hyperbolic-space-with-29-or-23-operations)
+from Euclidean space. [ORDERS](ORDERS.md) says which tests get shorter if the landing orders are seen.
 
 The rules are those of [the ladder](LADDER.md) with everything at rest. A write reaches its
 register after the distance between them, and a read sees the register as it was that long ago.

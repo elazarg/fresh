@@ -21,7 +21,8 @@ For example, WBA1 writes 1 to the bit BA. The three main threads
 reuse replies from the helper H. Without sharing, three threads and
 57 operations suffice. Both numbers are [minimal for the specified
 comparison method](#lower-bound-for-three-comparisons). The minimum
-over unrestricted programs is open.
+over unrestricted programs is open. If the landing orders are observed too, ten
+of the reads are not needed and [45 operations](ORDERS.md#negative-curvature-with-45-operations) remain.
 
 ## The comparisons
 

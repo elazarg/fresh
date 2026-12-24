@@ -15,7 +15,7 @@ Two methods also have matching lower bounds within their scope.
 | The round sphere from the plane | 98 | **35**, or 34 with moving threads | the same program |
 | 3-space from the plane, everything at rest | 180 | **35** | the same program |
 | 4-space from 3-space | 100 | **90**, or 85 with moving threads | proved, 3-space fails even with motion |
-| The hyperbolic plane from Euclidean space of any dimension | 45 | **40** | proved |
+| The hyperbolic plane from Euclidean space of any dimension | 45 | **40** | proved, since reduced to [29](ORDERS.md#hyperbolic-space-with-29-or-23-operations) |
 | A network from Euclidean space of any dimension | 242 | **206** with moving threads, 217 at rest | rests on Meyer's theorem |
 | Some negative curvature, or none | 171 | **55** | [minimum for three ratio comparisons](BEND.md#lower-bound-for-three-comparisons) |
 
@@ -167,6 +167,9 @@ the cube network. At rest exactly 25 reads can be saved by this method.
 
 ## The hyperbolic plane with 40 operations
 
+[ORDERS](ORDERS.md#hyperbolic-space-with-29-or-23-operations) has a later test with 29 operations, or 23
+if the landing orders are observed too.
+
 The registers are a centre $O$ and $X_{ij}$ for each ordered pair of threads, as in
 [ACCELERATION.md](ACCELERATION.md#how-the-bits-measure-a-triangle). `--show` prints the program.
 Let $a,b,c$ be the distances of $A,B,C$ from $O$. Three loops force
@@ -211,7 +214,7 @@ shows that none exists, and for each metric case it finds points in the plane.
 The counts are for executions with at least three threads that do more than one operation and at
 least three registers. The later [search through thirteen](MINIMAL.md#the-lower-bound)
 narrows the ranges at rest to 14–17 for positive curvature, 14–35 for a third dimension
-and 14–40 for the hyperbolic plane.
+and 14–29 for the hyperbolic plane.
 
 ## How many operations does the subset argument need?
 
