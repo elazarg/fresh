@@ -37,44 +37,37 @@ SPHERE = [(18, 70), (160, 25), (61, -34), (30, 72), (-20, -25), (139, -50)]
 
 SPHERICAL = [
     'Rz1 Wz2 Ry2 Rz3 Rx1',
-    'Rz3 Rx0 Rx3 Ry0',
+    'Rz2 Wz3 Rx3 Ry0',
     'Wy1 Wx1 Wx2 Wz1',
-    'Rz1 Wz3 Rx1 Wx3 Wy2',
+    'Rz1 Rx1 Wx3 Wy2',
 ]
 SPHERICAL_LOOPS = {
-    'Cz Dz < Cx Dx': 'C3 C4 D1 D3',
-    'Bx Cz Dx Dz < By Cy': 'B3 B4 C1 C4 D1 D4',
-    'Bx Cx Dx Dx < By Cy': 'B3 B4 C1 C2 D3 D4',
-    'Ay Bz Cz Dx Dy Dz Dz < Ax Bx Cx': 'A3 A5 C3 C4 D1 D2 B1 B2 D3 D5',
-    'Az Az Bz Cz Dx Dx < By Cy': 'A1 A2 B1 B2 D3 D4 B3 B4 C1 C4',
-    'Bz Cz Dz Dz < Bx Cx': 'B1 B2 C2 C4 D1 D2',
-    'Bz Cz Dx Dx Dz Dz < By Cy': 'B1 B2 D3 D4 B3 B4 C1 C4 D1 D2',
-    'Ay Cz Dy Dz < Ax Cx': 'A3 A5 C3 C4 D1 D5',
-    'Az Az Bz Cz < Bx Cx': 'A1 A2 B1 B2 C2 C4',
-    'Ay Dy < Ax Dx': 'A3 A5 D4 D5',
-    'Ay Bx Cx Dx Dy < Ax By Cy': 'A3 A5 B3 B4 C1 C2 D3 D5',
-    'Ay Bx Cz Dx Dx Dy Dz < Ax By Cy': 'A3 A5 C3 C4 D1 D4 B3 B4 C1 C2 D3 D5',
+    'Cz Dz < Cx Dx': 'C3 C4 D1 D2',
+    'Bx Cz Dx Dz < By Cy': 'B3 B4 C1 C4 D1 D3',
+    'Bx Cx Dx Dx < By Cy': 'B3 B4 C1 C2 D2 D3',
+    'Az Az Bz Cz < By Cy': 'A1 A2 B1 B4 C1 C4',
+    'Ay Cz Dy Dz < Ax Cx': 'A3 A5 C3 C4 D1 D4',
+    'Ay Bx Cz Dx Dx Dy Dz < Ax By Cy': 'A3 A5 C3 C4 D1 D3 B3 B4 C1 C2 D2 D4',
+    'Az Az Az Bz Bz Cz < Ax Cx': 'A1 A2 B1 B2 A4 A5 C3 C4',
+    'Ay Dy < Ax Dx': 'A3 A5 D3 D4',
     'Ay Bx < Ax By': 'A3 A5 B3 B4',
-    'Ay Az Az Cz Dy < Ax Cx Dz': 'A1 A2 D2 D5 A3 A5 C3 C4',
-    'Ay Bz Cz Dx Dx Dz Dz < Ax By Cx': 'A3 A5 C3 C4 D1 D2 B1 B2 D3 D4 B3 B4',
-    'Az Az Cz < Cx Dx Dz': 'A1 A2 D2 D3 C3 C4',
-    'Az Az Bx Cz Dx < By Cy Dz': 'A1 A2 D2 D4 B3 B4 C1 C4',
-    'Ay Az Az Bz Cz Dx Dy < Ax Bx Cx': 'A1 A2 B1 B2 D3 D5 A3 A5 C3 C4',
-    'Ay Az Az Bz Cz Dx Dy < Ax By Cy': 'A1 A2 B1 B2 D3 D5 A3 A5 B3 B4 C1 C4',
-    'Az Az Az Cz < Ax Cx': 'A1 A2 A4 A5 C3 C4',
+    'Ay Az Az Bz Cz < Ax By Cx': 'A1 A2 B1 B4 A3 A5 C3 C4',
 }
 SPHERICAL_PRODUCTS = [
-    (0, 'CDx', 1), (1, 'ADx', 3), (2, 3, 4), (2, 4, 4), (2, 'BDx', 3), (2, 'BzD', 3), (2, 'CxD', 4),
-    (2, 'Czy', 2), (2, 'yDz', 2), (5, 3, 4), (5, 'AzB', 4), (5, 'ADx', 6), (5, 'CDy', 2), (5, 'CzD', 7),
-    (6, 'BAy', 4), (6, 'CDx', 2), (7, 8, 1), (9, 10, 1), (9, 'BAy', 4), (9, 'ADx', 2), (11, 3, 3),
-    (10, 'AzB', 4), (10, 'CDy', 2), (10, 'CzD', 3), (12, 'CzD', 2), (3, 13, 7), (3, 'AyD', 7),
-    (14, 'CDx', 2), (15, 'BDx', 3), (15, 'BzD', 3), (15, 'CDy', 2), (15, 'CzD', 3), (16, 'ADx', 1),
-    (17, 'ADx', 5), (17, 'CDx', 1), (17, 'CDy', 2), (17, 'CzD', 5), (18, 'CDx', 3), (19, 'AyD', 4),
-    ('BAx', 'ADx', 2), ('AxB', 'ADx', 2), ('ADz', 'Bzy', 4), ('DAz', 'Czy', 4),
+    (0, 'AzB', 2), (0, 'CAy', 1), (0, 'AzC', 1), (0, 'ADx', 1), (0, 'Czy', 1), (1, 'CDx', 1),
+    (1, 'CzD', 1), (2, 3, 1), (2, 'CAz', 1), (2, 'AzC', 1), (2, 'ADz', 1), (2, 'yAz', 1), (2, 'BDx', 1),
+    (2, 'BxD', 1), (2, 'Czy', 1), (4, 5, 3), (4, 6, 4), (4, 'ABx', 1), (4, 'ABz', 1), (4, 'Azx', 2),
+    (4, 'yAz', 2), (4, 'Czx', 2), (4, 'xDz', 4), (4, 'Dyz', 1), (7, 'AzB', 1), (7, 'Azx', 2),
+    (7, 'yAz', 2), (7, 'CBx', 1), (7, 'BzC', 1), (7, 'BxD', 1), (7, 'BDy', 1), (7, 'Czy', 2),
+    (7, 'xDz', 2), (5, 'Bzy', 1), (8, 'CBx', 1), (8, 'BzC', 1), (9, 'xDy', 1), (6, 'Ayx', 1),
+    (6, 'Czx', 2), (6, 'xDz', 2), (6, 'Dyz', 1), (6, 'yDz', 1), ('BAy', 'xDy', 1), ('AzB', 'Axy', 1),
+    ('ADx', 'Bxz', 1), ('ADx', 'Bzy', 1), ('ADx', 'xDz', 1), ('DAx', 'Czy', 1), ('BxD', 'Bzy', 1),
+    ('BDy', 'DBy', 1), ('BDy', 'Bzy', 1), ('Czy', 'Dzy', 1),
 ]
-SPHERICAL_PTOLEMY = [('AyDz', 8)]  # Ay.Dz + yD.zA - AD.yz
-# Longitude and latitude in degrees: A, B, C, D, x, y, z. B and C sit together.
-SPHERICAL_POINTS = [(-16, 89), (90, 21), (90, 21), (60, -71), (164, -89), (318, -20), (87, 9)]
+SPHERICAL_QUADRILATERALS = [('ABxD', 1), ('AzDy', 1)]
+SPHERICAL_PTOLEMY = [('ABxy', 2), ('AyDz', 2)]  # abcd: ab.cd + bc.da - ac.bd
+# Longitude and latitude in degrees: A, B, C, D, x, y, z.
+SPHERICAL_POINTS = [(36, -89), (-111, -11), (-81, -48), (8, 62), (-144, 89), (69, 11), (-68, -28)]
 
 RING = [
     'Wx1 Wz5 Wy1 Ry2 Wx2 Rx3 Ry2',
@@ -367,16 +360,16 @@ def main():
     t = schedule(threads, orders[0], d, .05)
     assert replay(threads, t, d) and min(d.values()) > .05
     print('19 operations: loops forced by the values, proof, sphere and small patch: ok')
-    # Theorem 2: eighteen operations on the sphere.
+    # Theorem 2: seventeen operations on the sphere.
     threads = parse(SPHERICAL)
     orders = landing_orders(threads)
-    assert sum(map(len, threads)) == 18
+    assert sum(map(len, threads)) == 17
     check_loops(threads, SPHERICAL_LOOPS, orders)
-    assert identity(SPHERICAL_LOOPS, SPHERICAL_PRODUCTS, (), SPHERICAL_PTOLEMY)
+    assert identity(SPHERICAL_LOOPS, SPHERICAL_PRODUCTS, SPHERICAL_QUADRILATERALS, SPHERICAL_PTOLEMY)
     d = table(SPHERICAL_POINTS, sphere_distance)
     times_ = [t for t in (schedule(threads, o, d, .01) for o in orders) if t]
     assert min(d.values()) > .05 and times_ and all(replay(threads, t, d) for t in times_)
-    print(f'18 operations: identity for each of {len(orders)} landing orders and replay on the sphere: ok')
+    print(f'17 operations: identity for each of {len(orders)} landing orders and replay on the sphere: ok')
     # Theorem 3: twenty operations.
     threads = parse(RING)
     orders = landing_orders(threads)

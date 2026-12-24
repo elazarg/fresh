@@ -1,7 +1,7 @@
 # The shortest tests for the shape of space
 
 [COMPACT](COMPACT.md) brought the tests for curvature and for closed loops down to 35
-operations. **Nineteen are enough for positive curvature, eighteen to tell a round sphere from the
+operations. **Nineteen are enough for positive curvature, seventeen to tell a round sphere from the
 plane, and twenty for a closed loop.** The proof for nineteen takes four lines. From below,
 **thirteen are necessary**: every outcome with twelve operations or fewer that some metric space
 allows is also possible in the plane.
@@ -9,8 +9,8 @@ allows is also possible in the plane.
 | What the program tells apart, with all parts at rest | Before | Now |
 |---|---:|---:|
 | Some positive curvature, or none (complete, simply connected) | 35 | **19** |
-| The round sphere from the plane | 35 | **18** |
-| Some network from Euclidean space of every dimension | 217 | **18** |
+| The round sphere from the plane | 35 | **17** |
+| Some network from Euclidean space of every dimension | 217 | **17** |
 | A closed loop, or a space of nonpositive curvature without one | 35 | **20** |
 | The same if the landing orders are observed too | | **16** |
 | Smallest size not excluded, for every test that the plane fails | 11 | **13** |
@@ -95,37 +95,38 @@ $1\gg\eta\gg\kappa\eta$ and finds a schedule, and it finds none with $\kappa=0$.
 the theorem follows because a complete, simply connected manifold without positive curvature is
 CAT(0). $\square$
 
-## Eighteen operations for the round sphere
+## Seventeen operations for the round sphere
 
 ```
 A  Rz1 Wz2 Ry2 Rz3 Rx1
-B  Rz3 Rx0 Rx3 Ry0
+B  Rz2 Wz3 Rx3 Ry0
 C  Wy1 Wx1 Wx2 Wz1
-D  Rz1 Wz3 Rx1 Wx3 Wy2
+D  Rz1 Rx1 Wx3 Wy2
 ```
 
 **Theorem 2.** These values cannot be returned in any CAT(0) space. They can be returned on the
 round sphere and in some finite network.
 
-*Proof.* On the sphere $B$ and $C$ can share one place. [minimal_check.py](minimal_check.py) stores the
-coordinates and replays the schedule. The twelve thread-register distances of that figure are also
-the lengths of a network, so the network allows the values too.
+*Proof.* For the sphere, [minimal_check.py](minimal_check.py) stores the coordinates of the seven parts and
+replays the schedule. The twelve thread-register distances of that figure are also the lengths of a
+network, so the network allows the values too.
 
-For the other half take twenty loops, forced in all four landing orders that agree with the values.
-A loop requires that a slack is positive: the right side minus the left. A triangle inequality has a
-nonnegative slack. The only other fact needed is Ptolemy's inequality
-$AD\cdot yz\le Ay\cdot Dz+yD\cdot zA$. It holds in every CAT(0) space, because a closed
-quadrilateral there has a plane one with the same sides and diagonals at least as long. Then
+For the other half take ten loops, forced in all four landing orders that agree with the values. A
+loop requires that a slack is positive: the right side minus the left. A triangle inequality has a
+nonnegative slack. Two more facts are needed. One is Lemma 1. The other is Ptolemy's inequality
+$ac\cdot be\le ab\cdot ce+bc\cdot ea$. It holds in every CAT(0) space, because a closed quadrilateral
+there has a plane one with the same sides and diagonals at least as long. Then
 
 $$
-\text{(43 products of two such slacks)}+8\,(Ay\cdot Dz+yD\cdot zA-AD\cdot yz)=0
+\text{(52 products of two such slacks)}+\text{(2 instances of Lemma 1)}+2\,\text{(2 of Ptolemy)}=0
 $$
 
-identically in the distances, with integer coefficients from 1 to 7 on the products. Some products
+identically in the distances, with integer coefficients from 1 to 4 on the products. Some products
 have two loop slacks and are positive, a contradiction. $\square$
 
-This program does not replace the nineteen. The parts have to spread over much of the sphere. A
-numerical search found no placement in a cap of radius 0.8 and none on a ring.
+No single operation can be removed from this program, as far as a numerical test of all 23 smaller
+programs can tell. It does not replace the nineteen, because the parts have to spread over much of
+the sphere. A numerical search found no placement in a cap of radius 0.8 and none on a ring.
 
 ## Twenty operations for a closed loop
 
@@ -271,7 +272,7 @@ with `minimal_search 12`, and the check does not repeat it. No person has read t
 
 ## Not settled
 
-* **The minimum.** With values alone it is between 13 and 19 for positive curvature, 18 for the
+* **The minimum.** With values alone it is between 13 and 19 for positive curvature, 17 for the
   sphere and 20 for a loop. With landing orders it is between 13 and 16.
 * **Fifteen operations** with landing orders may be enough. The following execution runs on the
   sphere, and no placement in the plane was found in many thousands of attempts, but there is no
@@ -282,7 +283,7 @@ with `minimal_search 12`, and the check does not repeat it. No person has read t
   C  Rx1 Wx3 Ry1 Wz3
   D  Wz4 Wx2 Ry1 Wy2
   ```
-* **Does positive curvature need more than the sphere?** Eighteen operations detect the sphere, and
+* **Does positive curvature need more than the sphere?** Seventeen operations detect the sphere, and
   only the nineteen are known to work in small patches.
 * **A third dimension and negative curvature.** The programs above fail in every CAT(0) space, which
   includes 3-space and the hyperbolic plane. So they do not help there.
