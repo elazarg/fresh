@@ -127,6 +127,23 @@ spacetime of four dimensions.
 Our data say only which patterns are *possible* ([PATTERNS](PATTERNS.md)). That is less,
 and scale is lost: a smaller copy of an apparatus has the same outcomes ([MOTION](MOTION.md)).
 
+**[Bachmat, Discrete spacetime and its applications](https://arxiv.org/abs/gr-qc/0702140)
+(2007).** Sample many events of a spacetime at random and keep only their causal order. The
+longest chain measures proper time. Comparing longest chains in two parts of the sample gives
+the dimension. In simulations with one dimension of space the fluctuations shift with the sign
+of the curvature of spacetime, which is stated as a hypothesis. The same orders describe
+requests on a rotating disk and airplane passengers who block each other. For
+[passengers of no thickness](https://arxiv.org/abs/2306.08307) the blocking relation is exactly
+the causal order with one dimension of space.
+
+So by [PATTERNS, Theorem 4](PATTERNS.md) the orders that free parts on a line can show are the
+blocking orders of such queues. The questions differ. Bachmat asks what a large random sample
+shows almost surely, and uses the number of events as volume. We ask which small patterns are
+possible at all, and the parts choose their events. The curvature in our tests at rest is that
+of space.
+
+Not found there: finite programs, observers with registers, or minimal sizes.
+
 ## Memory models
 
 **[Almeida](https://arxiv.org/abs/2411.16355) (2024)** and **[Landers and
