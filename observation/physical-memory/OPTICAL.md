@@ -35,6 +35,8 @@ positive for $r>9m/4$.
 - **Both fail only for Euclidean space.** Among observers whose space of delays is complete
   and simply connected, the answers "no, no" characterize the Euclidean
   **optical geometry** ([POSITIVE.md](POSITIVE.md#two-programs-and-euclidean-space)).
+  With the 17-operation test simple connectivity can be dropped, except that a circle fails both too
+  ([SPACES](SPACES.md#every-complete-space)).
   Many underlying spacetimes can have this optical geometry, for instance
   any smooth positive conformal multiple of Minkowski space with the
   same coordinate observers.

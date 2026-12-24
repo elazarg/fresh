@@ -199,9 +199,12 @@ the left. Any sufficiently small increase of all its distances works.
 The checker also replays a branch of length $1/4$ exactly.
 
 This proves the network table. A shortest cycle is isometric and unless
-the whole network is that circle it has an incident extra edge. Go a
-short distance down that edge. The shortest paths back to all the named
-points go through the junction. Trees fail by the CAT(0) proofs in
+the whole network is that circle it has an incident extra edge. Put $y$ at the
+junction and then a short distance down that edge. The shortest paths back to the
+three threads go through the junction, with one exception: the new edge
+may start a path to the opposite point that is as long as half the cycle.
+Then three equal paths join two points, and [SPACES](SPACES.md#every-complete-space)
+has another placement for that graph. Trees fail by the CAT(0) proofs in
 MINIMAL.
 
 **Flat cylinders and tori.** Take the circle around a cylinder and
@@ -232,6 +235,8 @@ only finitely many lifts of each point. This proves the assertion and
 includes flat tori of all shapes. Together with the small-patch theorem
 in MINIMAL it implies that **every closed Riemannian manifold of dimension
 at least two passes the 17**, whether it has positive curvature or not.
+[SPACES](SPACES.md#every-complete-space) extends this to complete manifolds. The 17
+fail only on those that are simply connected without positive curvature, and on a circle.
 
 ## Checks
 

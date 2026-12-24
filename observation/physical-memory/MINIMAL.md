@@ -136,7 +136,9 @@ lists the terms and multiplies them out. $\square$
 The 17 cannot run on a bare circle. Even a very thin flat cylinder suffices, as does
 every flat torus of dimension at least two. In fact [RING](RING.md) shows that **every
 closed Riemannian manifold of dimension at least two** passes the 17. This is why
-simple connectivity matters in Theorem 1. For the 19, numerical searches have found
+simple connectivity matters in Theorem 1. Among complete manifolds of dimension two or more the 17
+fail exactly on the simply connected ones without positive curvature
+([SPACES](SPACES.md#every-complete-space)), and the 19 run on every one that is not simply connected. For the 19, numerical searches have found
 no small-patch placement on a sphere.
 
 **If the landing orders are observed,** sixteen operations are enough. The values number the

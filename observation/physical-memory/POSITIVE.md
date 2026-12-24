@@ -126,7 +126,8 @@ A complete manifold on which the first fails has no negative sectional curvature
 complete, simply connected manifold on which the second fails has no positive one. A
 complete, simply connected flat manifold is Euclidean space. So among complete, simply
 connected manifolds the pair of answers "fails, fails" means Euclidean space and nothing
-else.
+else. With the later program of 17 operations simple connectivity is not needed: among **all**
+complete manifolds the pair means Euclidean space or a circle ([SPACES](SPACES.md#every-complete-space)).
 
 Both impossibility proofs go beyond manifolds. The inequality behind the first holds in all
 spaces of nonnegative curvature in the sense of Alexandrov (it is the inequality of Lang,

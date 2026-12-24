@@ -26,6 +26,84 @@ edges of a connected network.
 
 [RING](RING.md) has this for the 11, 17 and 19. The nine writes and the 55 are added here.
 
+## Every complete space
+
+The table lists examples. For two of the programs the answer is known for every space without edges
+or missing points. The spaces may be closed or infinite, and may have any curvature.
+
+**Theorem.** Let $M$ be a connected, complete Riemannian manifold without boundary.
+
+1. If some loop in $M$ cannot be shrunk to a point, the 19 are possible.
+2. Let $M$ have dimension two or more. The 17 are **impossible exactly when** $M$ is simply connected
+   and has no positive sectional curvature.
+
+A closed manifold of dimension two or more is never of the kind in part 2. So it always allows
+the 17, as [RING](RING.md#the-17-need-only-one-point-off-the-circle) shows directly.
+[BEND](BEND.md) proves that the 55 are possible exactly when some sectional curvature is negative.
+Together:
+
+**Corollary.** The 17 and the 55 are both impossible in Euclidean space of every dimension and on a
+circle, and in no other complete space.
+
+| Space | 17 | 55 |
+|---|---|---|
+| Euclidean | no | no |
+| Hyperbolic | no | yes |
+| Sphere | yes | no |
+| Flat torus | yes | no |
+| Closed surface with two or more holes | yes | yes |
+
+Earlier versions of this statement assumed that $M$ is simply connected. With three more programs one can
+name a single space. Among complete spaces, **Euclidean 3-space is the only one** where the 17 and
+the 55 are impossible, the 11 are possible (no line and no circle), the
+[35 for a third dimension](COMPACT.md) are possible, and the 90 for a fourth are impossible.
+
+*Proof.* Let $\ell(p)$ be the length of the shortest loop through $p$ that cannot be shrunk. It is
+positive, and $|\ell(p)-\ell(q)|\le2\,d(p,q)$.
+
+**A place where the loop is almost shortest.** For every $\varepsilon>0$ there is a $p$ with
+$\ell(q)\ge(1-\varepsilon)\ell(p)$ for all $q$ within $3\ell(p)$. Otherwise we could step from any
+point to a better one again and again. The loops shrink geometrically, so the steps have a finite
+total length and converge. At the limit $\ell$ would be zero.
+
+**It is almost a circle.** Take the shortest loop $c$ through such a $p$ and scale its length to 8. Let
+two points on $c$ divide it into arcs $a\le b$. A path of length $s$ between them forms a loop
+with each arc. Not both can be shrunk, since $c$ cannot. So $s+b\ge8-8\varepsilon$, that is
+$s\ge a-8\varepsilon$. As $\varepsilon\to0$, all distances on $c$ tend to those on a circle. The 19
+run on a circle with room to spare. This proves 1.
+
+**Part 2.** If $M$ is simply connected without positive curvature, it is CAT(0) and the 17 fail. If it
+has positive curvature somewhere, they run in a small patch
+([MINIMAL](MINIMAL.md#seventeen-operations-for-positive-curvature)). In the remaining case there is no
+positive curvature, but there is a loop that cannot be shrunk. Take the loops $c$ for
+$\varepsilon\to0$. Use the places $A,B,C,x,y,z=0,2,5,0,6,4$ from RING, with $p$ at 1. On a circle all
+loop sums hold weakly. In the tight ones $y$ occurs only on the right. So it is enough to move $y$ a
+little farther from $A$, $B$ and $C$ at once.
+
+A path from $y$ to $A$ or $C$ that is not a deformation of the short arc has length at least about 6.
+From $y$ to $B$ both arcs have length 4, and any path that is a deformation of neither has length at
+least $4-8\varepsilon$.
+
+* *Such third paths to $B$ have lengths tending to 4, for some sequence $\varepsilon\to0$.* Then three
+  paths join $y$ and $B$, and any two form a loop that cannot be shrunk, of length tending to 8.
+  By the argument above the distances on all three tend to those in a graph with **three edges of length 4
+  between two points**. The 17 run there with room to spare. Measure along each edge from the first
+  point. Put $A$ and $x$ at $\frac32$ on one edge, $y$ at $\frac72$ on another, and $B,z,C$ at
+  $\frac12,\frac52,\frac72$ on the third.
+* *Otherwise* they are all longer than $4+3h$ for some $h>0$ that we may take as small as we like. Move
+  $y$ by $h$ at a right angle to $c$. Lift to the universal cover. The straight path to a lifted $A$,
+  $B$ or $C$ that deforms to an arc of $c$ starts at nearly a right angle to the move. For the arc
+  through the corner at $p$ this is so because its length is within $8\varepsilon$ of the distance,
+  which leaves a thin triangle. Without positive curvature, a distance $d$ then grows at least to
+  about $\sqrt{d^2+h^2}$. Every other path stays longer than $4+2h$. So all three distances grow by a
+  fixed amount and by at most $h$, and for small $\varepsilon$ all loop sums are strict. $\square$
+
+A cusp shows why "almost shortest" is needed. In a hyperbolic cusp the loops get shorter
+for ever, and there is no shortest one. The program runs there too.
+
+The three equal paths are not an oddity of the proof. In the graph with three equal edges one cannot
+start from a shortest cycle and move $y$ off it. The new edge leads to the opposite point just as fast.
+
 ## Nine writes on a tree
 
 ```
@@ -113,6 +191,6 @@ passes.
 
     .venv/bin/python -B observation/physical-memory/spaces_check.py
 
-It derives the five loops for all landing orders, goes through the 27 ways to hang three registers
+It replays the 17 on three equal edges in exact arithmetic, and in a hyperbolic cusp. It derives the five loops for all landing orders, goes through the 27 ways to hang three registers
 on a tripod, and replays the nine writes on a circle and the 55 operations on twigs down to
 length $10^{-6}$ in exact arithmetic. No person has read the proofs.
