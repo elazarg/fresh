@@ -16,14 +16,17 @@ Checked here:
   * a pair at rest and a third part watched for all time: one pattern of 20 events, a
     program of 58 operations, occurs exactly when the third part recedes faster than a
     third of the signal speed; other thresholds from both sides; the two wrong
-    placements that the short pattern leaves open never satisfy its last condition.
+    placements that the short pattern leaves open never satisfy its last condition;
+  * four parts in free flight: the echoes after the last pass, the flashes that compare
+    the shifts of two commutators, and a pattern with no line named that occurs only
+    where some placement of its chains satisfies its conditions.
 
 Run:  .venv/bin/python -B observation/physical-memory/pass_check.py [--show]
 """
 import random
 import sys
 from fractions import Fraction as F
-from itertools import product
+from itertools import permutations, product
 
 from echo_check import Affine, Build, echo, free_flight, word_of, word_pattern
 from horizon_check import Part, landing, occurs
@@ -102,16 +105,16 @@ def slower(world, line, u, via, to):
     return landing(world, via, to, landing(world, line, via, u)) > landing(world, line, to, u)
 
 
-def is_between(world, line, u):
-    j, k = [x for x in range(3) if x != line]
+def is_between(world, line, u, others=None):
+    j, k = others or [x for x in range(3) if x != line]
     return slower(world, line, u, j, k) and slower(world, line, u, k, j)
 
 
-def between_others(build, f):
+def between_others(build, f, others=None):
     """Four events that show: at f the two other lines are on opposite sides.  For each
     of them, f has reached an event c of the other that the relay through it has not:
     f has not reached b, and b has not reached c."""
-    j, k = [x for x in range(3) if x != f[0]]
+    j, k = others or [x for x in range(3) if x != f[0]]
     for via, to in ((j, k), (k, j)):
         arrives, direct = build.arrival(f, via), build.arrival(f, to)
         assert landing(build.world, via, to, arrives) > direct, (f, via, to)
@@ -346,12 +349,154 @@ def pair_for_all_time(show_it):
         show('faster than a third of the signal speed, for all time: thread 0 on the part that flashes, 1 on its partner at rest, 2 on the third part', program)
 
 
+# ---- four parts in free flight
+
+def fleet(others, lo=None):
+    """Line 0 is at rest and its clock is the coordinate.  Every other part passes it at
+    the clock c with echo factor k, to the right or to the left."""
+    return [Part(straight(1, 0), lo)] + [Part(Line([(F(c), F(c))], F(k) if right else 1 / F(k)), lo)
+                                         for k, c, right in others]
+
+
+def seen_from(world, base):
+    """For every other line, its echo factor for the base and the clock of the base at their pass."""
+    def straight_line(part):
+        (u, v), = part.line.knots
+        return part.line.first, u, v
+    mb, ub, vb = straight_line(world[base])
+    seen = {}
+    for j, part in enumerate(world):
+        if j != base:
+            m, u, v = straight_line(part)
+            seen[j] = (max(m / mb, mb / m), (v - vb + mb * ub - m * u) / (mb - m))
+    return seen
+
+
+def commutator_shift(seen, j, l):
+    """The echo from j after the echo from l, less the two in the other order."""
+    return (seen[j][0] - 1) * (1 - seen[l][0]) * (seen[l][1] - seen[j][1])
+
+
+def ratio_word(a, b):
+    """Shifts by a times the commutator of the echoes from 1 and 2, less b times that of 1 and 3.
+    The first letter is applied last.  A letter is a line and whether its echo is taken forwards."""
+    return [(1, True), (2, True), (1, False), (2, False)] * a + [(3, True), (1, True), (3, False), (1, False)] * b
+
+
+def named_system(word):
+    """Flashes z_0 ... z_r of line 0, each on a chain of its own, with z_{i-1} after the
+    i-th letter applied to z_i, and z_0 before z_r."""
+    r = len(word)
+    chains, lines, relations = [[('z', i)] for i in range(r + 1)], [0] * (r + 1), []
+    for i, (line, forward) in enumerate(word, start=1):
+        aux = ('f', i)
+        chains.append([aux])
+        lines.append(line)
+        if forward:
+            relations += [('S', ('z', i), aux), ('S', aux, ('z', i - 1))]
+        else:
+            relations += [('N', ('z', i - 1), aux), ('N', aux, ('z', i))]
+    relations.append(('S', ('z', 0), ('z', r)))
+    return chains, relations, lines
+
+
+def fleet_pattern(world, a, b):
+    """With no line named: line 0 has passed the three others, the passes of 1, 2 and 3
+    came in that order, and the word of a and b applied to a flash falls below it."""
+    seen = seen_from(world, 0)
+    build = Build(world)
+    early, late = min(c for _, c in seen.values()) - 2, max(c for _, c in seen.values()) + 2
+    f1, f3 = build.event(0, early), build.event(0, late)
+    for other in (2, 3):                                # 0 between 1 and other, then 1 between, then 0 again
+        g = next((1, F(n, 16)) for n in range(-400, 400)
+                 if is_between(world, 1, F(n, 16), [0, other]) and build.reaches(f1, (1, F(n, 16))) and build.reaches((1, F(n, 16)), f3))
+        build.event(*g)
+        between_others(build, f1, [1, other])
+        between_others(build, g, [0, other])
+        between_others(build, f3, [1, other])
+        build.relate('S', f1, g)
+        build.relate('S', g, f3)
+    for n, (j, l) in enumerate(((1, 2), (1, 3), (2, 3))):
+        build.between(build.event(0, late + 2 + 3 * n), [l, 0, j], [j, 0, l])    # j was passed before l
+    maps = {j: Affine(k, c * (1 - k)) for j, (k, c) in seen.items()}
+    word = ratio_word(a, b)
+    room = F(1)
+    while True:
+        room /= 2
+        z = [F(80)]
+        for line, forward in reversed(word):
+            z.append((maps[line] if forward else maps[line].inverse())(z[-1]) + room)
+        if z[-1] < z[0] and len(set(z)) == len(z):
+            break
+    z.reverse()
+    flashes = [build.event(0, u) for u in z]
+    for i, (line, forward) in enumerate(word, start=1):
+        if forward:
+            build.along('S', flashes[i], [line], flashes[i - 1])
+        else:
+            build.along('N', flashes[i - 1], [line], flashes[i])
+    build.relate('S', flashes[0], flashes[-1])
+    return build.pattern()
+
+
+def some_placement(world, a, b):
+    """Is there a placement of the four chains for which the conditions of the pattern hold?"""
+    slope = [part.line.first for part in world]
+    for x, y1, y2, y3 in permutations(range(4)):
+        if all(min(slope[y1], slope[y]) < slope[x] < max(slope[y1], slope[y]) for y in (y2, y3)):
+            seen = seen_from(world, x)
+            if all(commutator_shift(seen, j, l) < 0 for j, l in ((y1, y2), (y1, y3), (y2, y3))) and \
+                    a * commutator_shift(seen, y1, y2) - b * commutator_shift(seen, y1, y3) < 0:
+                return True
+    return False
+
+
+def four_parts():
+    def world_of(c3, lo=None):
+        return fleet([(2, 0, False), (3, 1, True), (F(3, 2), c3, True)], lo)
+    moments = [F(3, 2), 2, 3, F(7, 2), F(9, 2), 5, 6]
+    echoes = named = 0
+    for c3 in moments:
+        world = world_of(c3)
+        for base in range(4):
+            seen = seen_from(world, base)
+            last = max(c for _, c in seen.values())
+            for j, (k, c) in seen.items():
+                for n in (1, 5, 30):
+                    assert echo(world, (base, last + n), [j]) == c + k * (last + n - c)
+                    echoes += 1
+        seen = seen_from(world, 0)
+        for a, b in ((1, 1), (1, 2), (2, 1)):
+            shift = a * commutator_shift(seen, 1, 2) - b * commutator_shift(seen, 1, 3)
+            assert shift == -2 * F(a) + F(b) * c3 / 2
+            chains, relations, lines = named_system(ratio_word(a, b))
+            assert occurs(chains, relations, world_of(c3, lo=c3), lines=lines) == (shift < 0), (c3, a, b)
+            named += 1
+    free = found = none = 0
+    for a, b, source in ((1, 1, F(3, 2)), (1, 2, F(3, 2))):
+        pattern = fleet_pattern(world_of(source), a, b)
+        assert occurs(*pattern, world_of(source))
+        for c3 in moments:
+            got, may = occurs(*pattern, world_of(c3)), some_placement(world_of(c3), a, b)
+            assert may or not got, (a, b, c3)
+            free += 1
+            found += got
+            none += not may
+    events = sum(map(len, pattern[0]))
+    print(f'four parts in free flight: the echoes of every part after its last pass are as stated ({echoes} '
+          f'flashes); the flashes for a times one commutator less b times another have a solution exactly '
+          f'when that shift is negative ({named} cases, lines named, watched after the last pass); with no line '
+          f'named and for all time, a pattern of up to {events} events occurs only where some placement of its '
+          f'chains satisfies its conditions ({free} cases, {found} occur, in {none} no placement does)')
+
+
 def main():
     show_it = '--show' in sys.argv
     rng = random.Random(31)
     the_middle(rng)
     free_flight_for_all_time()
     pair_for_all_time(show_it)
+    four_parts()
     print('all checks passed')
 
 

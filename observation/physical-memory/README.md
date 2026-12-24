@@ -127,9 +127,9 @@ lemma. The whole development has no formal verification.
 The outstanding questions include the positive $2\times2$ fixed
 table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
 on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
-and free flight of more than three bodies in [PASSES](PASSES.md#not-settled).
-Three bodies in free flight on a line are recovered through their passes
-in [PASSES](PASSES.md#statements). The older notes keep the experiments
+and free flight in space, where no body is between two others, in
+[PASSES](PASSES.md#not-settled). Bodies in free flight on a line are
+recovered through their passes in [PASSES](PASSES.md#statements). The older notes keep the experiments
 that led to later theorems. Follow the linked results for current scope.
 
 Each note names its checker. From the repository root the central

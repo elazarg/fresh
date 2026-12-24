@@ -12,7 +12,8 @@ and that is enough to recover free flight through the passes.
   line have the same outcomes exactly when a shift, a boost, a change of scale and a
   reflection of space carry one to the other. The one exception is a triple that passes
   through a single event. It looks like three parts at rest
-  ([ECHOES, Theorem 3](ECHOES.md#statements)).
+  ([ECHOES, Theorem 3](ECHOES.md#statements)). The same holds for any number of parts
+  with different velocities, no three of them through one event.
 - **The speed test survives the pass.** ECHOES has a program of 24 operations that is
   possible exactly when a part recedes from a pair at rest faster than a third of the
   signal speed, if the three are watched after the pass. Watched for all time it is
@@ -93,6 +94,15 @@ space, on three different lines.
    for parts at rest, and that of the two rapidities for parts through one event.
 
 In all of this the parts are not named.
+
+**Theorem 4 (more parts).** Let $n\ge3$ parts be in free flight on a line of space,
+with $n$ different velocities and no three of them at one event. Two such families
+have the same outcomes exactly when a shift, a boost, a change of scale and a
+reflection of space carry one to the other.
+
+For three parts the two echo factors are all there is. For more parts the outcomes
+also determine when the passes happen: on the clock of one part, the times between
+its passes up to a common factor.
 
 **Backwards.** Running a triple of the kind $A,B,C,A$ backwards exchanges $K_B$ and
 $K_C$. So it has the outcomes of its reverse only if the two outer parts leave the
@@ -240,6 +250,53 @@ keep the relation "has arrived", so they keep the outcomes.
 the other kinds a reflection of space carries the reverse to the triple itself, or
 keeps the ratio. $\square$
 
+**Theorem 4.** The four maps keep the outcomes. For the converse take a part $X$
+whose velocity is neither the least nor the greatest. For another part $Y$ let $c_Y$
+be the moment of the clock of $X$ at which they pass, and $K_Y$ its echo factor. The
+echo of a flash at $s>c_Y$ is $E_Y(s)=c_Y+K_Y(s-c_Y)$. The moments $c_Y$ are
+different, because no three parts are at one event.
+
+- *What fixes the family.* Put $X$ at rest. Then $Y$ moves at the speed given by $K_Y$
+  through the place of $X$ at the moment $c_Y$, to the left or to the right. So the
+  family is fixed, up to the four maps, by the numbers $K_Y$, by the moments $c_Y$ up
+  to a common shift and factor, and by which pairs of the others leave $X$ on
+  different sides.
+- *Two echoes.* For a flash after both passes,
+  $E_YE_Z(s)-E_ZE_Y(s)=\tau_{YZ}=(K_Y-1)(1-K_Z)(c_Z-c_Y)$. It is negative exactly when
+  $Y$ passed first.
+- *Flashes.* The map $E_YE_ZE_Y^{-1}E_Z^{-1}$ is the shift by $\tau_{YZ}$. As in
+  ECHOES, for a polynomial $q$ there is a word in $E_Y$, $E_Z$ and their inverses that
+  shifts by $\tau_{YZ}\,q(K_Y,K_Z)$, and for whole $a,b$ and a third part $W$ there is
+  a word that shifts by $a\tau_{YZ}-b\tau_{YW}$. The system of flashes of a word has a
+  solution exactly when its shift is negative, if all flashes are after the passes.
+
+Take one chain for every part. A pattern $\Pi_N$ says the following.
+
+1. For every other part $Y$ choose $Z$ whose velocity is on the other side of that of
+   $X$. The pattern of the word $XYX$ occurs on the chains of $X$, $Y$, $Z$. An event
+   $e$ of $X$ comes after all of these.
+2. After $e$ there are flashes of $X$ with these properties. For every two others, the
+   two echoes compare as they do in the family. For two others that leave on different
+   sides, $X$ is between them at a flash. Every system of flashes for $a-bx$, $bx-a$,
+   $a-by$, $by-a$ and for $a\tau_{YZ}-b\tau_{YW}$, with whole $a,b\le N$, whose shift
+   is negative in the family, has a solution.
+
+$\Pi_N$ occurs in the family for some order of its events. Let a second family have
+the same outcomes. Then $\Pi_N$ occurs there, with the chains on some lines. Chains
+of different parts are on different lines, by Lemma 1 and because the two echoes of a
+flash differ. Exchanging the families shows that both have $n$ parts. By Proposition 2
+and Theorem 3, part 1, the line of the chain of $X$ has the middle velocity in each of
+the triples of item 1, and $e$ is after all its passes. So after $e$ its echoes are of
+the form above, and item 2 says that the second family passes the same tests up to
+$N$.
+
+Infinitely many $N$ give the same lines to the chains. With these lines all tests
+agree. The tests for $a-bx$ and $bx-a$ fix every $K$. The signs of the $\tau$ fix the
+order of the passes, and the tests for $a\tau_{YZ}-b\tau_{YW}$ then fix the ratios of
+the times between them. Two parts that leave $X$ on one side both leave on the other
+side than some third part, since the velocity of $X$ is not extreme. So the sides
+agree as well, and the second family is the first up to the four maps. $\square$
+
 ## What is new and what is not
 
 - The orders that points in steady motion on a line take one after another are the
@@ -251,8 +308,9 @@ keeps the ratio. $\square$
   middle one of three parts that never meet.
 - New here, as far as a brief search shows: that five events and reads and writes show
   who is between; that three parts show their passes and two do not; that free flight
-  on a line is recovered for all time, with the triples through one event as the only
-  exception; and the program of 58 operations.
+  on a line is recovered for all time, for three parts with the triples through one
+  event as the only exception and for more parts in general position; and the program
+  of 58 operations.
 - By [CLOSURE, Theorem 1](CLOSURE.md#comparing-worlds), having the same outcomes means
   that each world approximates the arrival maps of the other after changes of clocks.
   For free flight, Theorem 3 says when that happens.
@@ -281,15 +339,21 @@ keeps the ratio. $\square$
   sides: 64 cases. The two other placements fail at 944 flashes.
 - **Backwards.** One pattern occurs for echo factors 2 and $3/2$ and not for $3/2$
   and 2.
+- **Theorem 4.** In 7 families of four parts the echoes of every part after its last
+  pass are as stated: 252 flashes. The flashes for $a\tau_{12}-b\tau_{13}$ have a
+  solution exactly when it is negative: 21 cases with the lines named, watched after
+  the last pass. With no line named and for all time, a pattern of 76 events occurs
+  only where some placement of its chains satisfies its conditions: 14 cases, and in
+  3 of them no placement does.
 
-The checks of parts 2 and 3 use one order of events for each pattern.
+The checks of Theorem 3, parts 2 and 3, and of Theorem 4 use one order of events for
+each pattern.
 
 ## Not settled
 
-1. More than three parts in free flight on a line. Theorem 3 recovers every three of
-   them that do not pass through one event. We expect the relative sizes of the
-   triangles to follow from comparing the shifts of two commutators, and did not write
-   it out.
+1. More than three parts in free flight when some are at rest relative to one another
+   or three pass through one event. Theorem 3 covers three parts in every case, and
+   Theorem 4 any number in general position.
 2. A program shorter than 58 operations for the speed test.
 3. Parts that are not in free flight. The sequence of middles is one thing that the
    outcomes determine. CLOSURE says in general when two worlds have the same outcomes,

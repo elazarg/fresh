@@ -143,7 +143,10 @@ Three kinds of result below need the programs even to be stated.
    to the two others need not commute. One program of 20 operations has an outcome that
    no parts at rest allow, for any delays, and that three bodies in free motion on a line
    allow when they did not all pass at one event; after the passes it also tells which
-   pass came first. The timing accuracy that any of these experiments needs is a least
+   pass came first. For stationary directed distances the [minimum
+   after the passes](SHORT.md) is 8 operations if the later passer
+   recedes faster relative to the middle observer and 11 otherwise.
+   The timing accuracy that any of these experiments needs is a least
    ratio over the cycles of its constraints. [NETWORKS.md](NETWORKS.md).
 
 10. **For moving parts the outcomes are a complete record of the finite causal patterns
@@ -164,8 +167,9 @@ Three kinds of result below need the programs even to be stated.
     horizon.** Let two parts never be at the same place, in any spacetime. Find the maximum number of legs from each starting
     side and add the two maxima. The outcomes depend on that sum alone. Without limit they are those of two parts at rest; a smaller number
     gives strictly fewer. So an inertial part and one that accelerates uniformly for all
-    time allow a message and its reply and never a third message, and one program of 12
-    operations is impossible for them. A part that hovers outside a black hole and one
+    time allow a message and its reply and never a third message.
+    [Seven operations](SHORT.md#seven-operations-for-the-horizon-comparison)
+    detect this limit against an unrestricted pair. A part that hovers outside a black hole and one
     that falls in have the outcomes of parts at rest. Parts that move with the expansion
     are parts at rest watched for the conformal lifetime $T$; with the usual parameters
     light covers 62.8 billion light years of present distance in all of time, and two
@@ -203,7 +207,8 @@ Three kinds of result below need the programs even to be stated.
     from one event show the ratio of their rapidities (Milne's kinematic equivalence
     makes them as good as at rest). After passes at different events, and watched after
     the last one, they show both Bondi factors exactly. Two observers at rest are a
-    light clock: one program of 24 operations is possible exactly when a third recedes
+    light clock. A [14-operation program](SHORT.md#fourteen-operations-for-the-speed-threshold)
+    is possible exactly when a third recedes
     faster than a third of the speed of light. In general no finite list of integer counts is
     complete: the motion of one observer can encode any binary sequence, and programs
     detect which finite words occur. [Two flashes](ECHOES.md#two-flashes-see-more-than-one)
@@ -214,7 +219,8 @@ Three kinds of result below need the programs even to be stated.
     observers show their passes in order, while two alone cannot tell whether they
     ever met. With this in front, three inertial world lines in 1+1 dimensions are
     recovered for all time, up to Poincaré maps, scale and reflection. The exception
-    is three lines through one event. A program of 58 operations is possible exactly
+    is three lines through one event. The same holds for any number of lines with
+    different velocities, no three through one event. A program of 58 operations is possible exactly
     when a third observer moves faster than a third of the speed of light relative to
     two at rest, whenever they are watched. [PASSES.md](PASSES.md).
 
