@@ -224,6 +224,14 @@ Three kinds of result below need the programs even to be stated.
     when a third observer moves faster than a third of the speed of light relative to
     two at rest, whenever they are watched. [PASSES.md](PASSES.md).
 
+    In space, observers from one event are static in $\log\tau$ with their rapidities
+    as delays (Milne), so the programs fix the rapidities up to a common factor.
+    Velocity space is curved, so $d+2$ observers in $d$ dimensions leave finitely many
+    factors, and four in a plane at most two (Wald's embedding curvature of a
+    quadruple). Three leave every factor. If two observers leave a third at right
+    angles with equal speeds, one program of 24 operations is possible exactly above
+    0.72486 of the speed of light. [FRAGMENTS.md](FRAGMENTS.md).
+
 14. **Quantum.** When calls are independently optional and mutually
     unable to signal, no-signalling forces a unique solo answer wherever
     one exists. Relational outputs can behave differently, as in the
@@ -308,7 +316,8 @@ spacetime. It sees conformal curvature and not the sign of the curvature of spac
    literature of Milne, Whitrow or Walker? Is it known that three inertial world lines
    on a line are fixed up to similarity by the causal order among their events, unless
    they meet at one event? In space no observer is between two others. What takes the
-   place of the passes there?
+   place of the passes there? For observers from one event the curvature of velocity
+   space does. Is that reading of Wald's theorem known?
 
 Likely readers: causal set theory, mathematical relativity, time and frequency metrology,
 quantum foundations (causal inequalities), and relativistic distributed computing.
@@ -330,6 +339,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/triple_check.py --show
 .venv/bin/python -B observation/physical-memory/echo_check.py --show
 .venv/bin/python -B observation/physical-memory/pass_check.py --show
+.venv/bin/python -B observation/physical-memory/fragment_check.py --show
 .venv/bin/python -B observation/physical-memory/closure_check.py --show
 ```
 

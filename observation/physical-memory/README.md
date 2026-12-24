@@ -112,6 +112,7 @@ separate.
 | Can it detect curvature? | [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md) | Stationary optical distances. For complete simply connected Riemannian spaces the 171 and 164 operation tests together single out Euclidean space |
 | Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
 | What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md), [ECHOES](ECHOES.md) and [PASSES](PASSES.md) | Watch intervals matter. Five events show who is between whom, so three bodies show their passes in order. Free flight on a line is recovered for all time, except through one event |
+| What do bodies show that fly apart from one event? | [FRAGMENTS](FRAGMENTS.md) | They are at rest in the hyperbolic space of velocities. Three show no speed. With $d+2$ in $d$ dimensions finitely many speeds fit, and 24 operations test a threshold |
 | How short can the programs be? | [SHORT](SHORT.md) | After distinct passes, 8 or 11 operations are necessary and sufficient to rule out stationary directed distances. Seven distinguish the accelerated pair from an unrestricted pair. Fourteen test a speed threshold |
 | What was known before? | [PRIOR](PRIOR.md) | A search, claim by claim. Not finding a statement does not make it new |
 | Which conclusions depend on physics outside the model? | [LIMITS](LIMITS.md) | No-signalling with specified input slots and deadlines. Relay frequencies need conditioning |
@@ -131,7 +132,8 @@ table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
 on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
 and free flight in space, where no body is between two others, in
 [PASSES](PASSES.md#not-settled). Bodies in free flight on a line are
-recovered through their passes in [PASSES](PASSES.md#statements). The older notes keep the experiments
+recovered through their passes in [PASSES](PASSES.md#statements), and
+bodies that leave one event in space in [FRAGMENTS](FRAGMENTS.md). The older notes keep the experiments
 that led to later theorems. Follow the linked results for current scope.
 
 Each note names its checker. From the repository root the central

@@ -70,6 +70,18 @@ A program sees only whether a signal has arrived.
 
 Not found: the sign of the curvature of space, or rotation, from one finite program.
 
+**Wald (1936), as reported by [Kirk](https://msp.org/pjm/1964/14-1/p17.xhtml) (1964) and
+in [Surface triangulation: the metric approach](https://arxiv.org/abs/cs/0401023),
+Corollary 3.15.** Four points
+of a metric space that are not on a line fit in planes of at most two different
+constant curvatures. [FRAGMENTS](FRAGMENTS.md) reads this for bodies that fly apart from
+one event: the programs fix their rapidities up to a factor, and the curvature of
+velocity space leaves at most two factors for four bodies in a plane. That velocities
+form a hyperbolic space, and that such bodies are static in the logarithm of their
+clocks, is Varićak's and Milne's. We did not read Wald's paper.
+
+Not found: speeds of bodies from one event read off from which outcomes are possible.
+
 ## Dimension
 
 **[Lewis and van der Schaaf](https://arxiv.org/abs/2601.14029) (2026).** A short modal

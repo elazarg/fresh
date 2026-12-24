@@ -374,6 +374,7 @@ py 420 observation/physical-memory/horizon_check.py
 py 420 observation/physical-memory/triple_check.py
 py 600 observation/physical-memory/echo_check.py
 py 240 observation/physical-memory/pass_check.py
+py 240 observation/physical-memory/fragment_check.py
 py 60  observation/physical-memory/closure_check.py
 py 60  observation/physical-memory/view_check.py
 if [ "$SLOW" = 1 ]; then

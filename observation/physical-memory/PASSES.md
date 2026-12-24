@@ -368,5 +368,8 @@ each pattern.
 3. Parts that are not in free flight. The sequence of middles is one thing that the
    outcomes determine. CLOSURE says in general when two worlds have the same outcomes,
    and gives no list of what they determine.
-4. Free flight in space, where the parts never meet and no part is between.
+4. Free flight in space, where the parts never meet and no part is between. Bodies
+   that leave one event are settled in [FRAGMENTS](FRAGMENTS.md): in space they are no
+   exception, and $d+2$ of them in $d$ dimensions generally show their speeds up to
+   finitely many choices.
 5. Horizons: a part that is watched for a while, or that a signal never reaches.
