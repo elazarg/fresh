@@ -9,15 +9,15 @@ is not free.
 
 - **Three fragments show no speed.** Their rapidities times any factor are again the
   rapidities of three fragments. On a line of space no number of fragments shows one.
-- **A fourth can show it.** Two fragments leave a third at right angles with equal
-  speeds. One program of 24 operations is possible exactly when that speed is above
-  0.72486 of the signal speed. One of 26 operations is possible exactly when it is
-  below.
-- **Only finitely many speeds fit.** With $d+2$ fragments in $d$ dimensions of space
-  the factor is a zero of a finite sum of exponentials. Four fragments in a plane
-  allow at most two factors. Two do happen: there are explosions of four fragments in
-  a plane where one has every rapidity twice that of the other. No program tells them
-  apart.
+- **Unless something is known about them.** Let it be known that two fragments leave
+  a third at right angles with equal speeds. Then one program of 24 operations is
+  possible exactly when that speed is above 0.72486 of the signal speed, and one of
+  26 operations exactly when it is below.
+- **Enough fragments need no such knowledge.** With $d+2$ fragments in $d$ dimensions
+  of space the factor is a zero of a finite sum of exponentials, so finitely many
+  speeds fit. Four fragments in a plane allow at most two factors. Two do happen:
+  there are explosions of four fragments in a plane where one has every rapidity
+  twice that of the other. No program tells them apart.
 - The geometry is old. What is new here is what it says about programs.
 
 This answers, for bodies that leave one event, the question of
@@ -107,6 +107,10 @@ well, flying together and then apart. Theorem 2 holds for them unchanged.
   possible exactly when $2D>3r$. For slow fragments velocities add as vectors and
   $D$ is close to $\sqrt2\,r$. For fast ones $D$ comes close to $2r$. So the program
   tests the relativistic rule for composing velocities, with no clock.
+- **What it does not test.** The program compares two rapidities and knows nothing
+  of the angle. Slow fragments that leave the third at more than $97.2^\circ$ pass it
+  too, since $2\sin(\theta/2)>3/2$ there. By Theorem 3 no program on three fragments
+  can do better.
 - **Three look the same at every speed.** Three fragments with equal rapidities
   between them have the same outcomes whether they crawl or move near the signal
   speed. So do three parts at rest at the corners of an equilateral triangle.
@@ -114,6 +118,14 @@ well, flying together and then apart. Theorem 2 holds for them unchanged.
   $\rho_{AC}=\rho_{AB}+\rho_{BC}$. Every factor keeps this, and the outcomes show the
   ratios of the rapidities only. This is the exception of
   [PASSES, Theorem 3](PASSES.md#statements).
+- **The same geometry elsewhere.** Theorems 2 and 3 use only that the parts are at
+  rest in a hyperbolic space of delays, on clocks that run for ever. The parts of a
+  rigidly accelerated apparatus are too
+  ([ACCELERATION](ACCELERATION.md#steady-acceleration-realizes-the-short-program)).
+  So $d+2$ of them generally allow finitely many factors. For two parts side by
+  side at a distance $L$, with acceleration $g$, the delay is
+  $2\,\mathrm{arsinh}(gL/2)$ in units with signal speed 1. The table does not say
+  which way is up.
 - **Twins.** In the plane of velocities take $R$ and $R'$ at distance $1/2$ on either
   side of an axis, and $P$, $Q$ on the axis at distances $1$ and $0.0378$ from the
   foot, on the same side. The six relative speeds are 0.463, 0.463, 0.745, 0.762,
