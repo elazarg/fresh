@@ -377,6 +377,7 @@ py 240 observation/physical-memory/pass_check.py
 py 240 observation/physical-memory/fragment_check.py
 py 60  observation/physical-memory/closure_check.py
 py 60  observation/physical-memory/view_check.py
+py 90  observation/physical-memory/holography_check.py
 py 120 observation/physical-memory/compact_check.py
 if [ "$SLOW" = 1 ]; then
   py 300 observation/physical-memory/short_check.py --full
