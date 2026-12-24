@@ -111,7 +111,7 @@ separate.
 | Can the apparatus detect rotation? | [MOTION](MOTION.md#the-loop-test) and [COMPLETE](COMPLETE.md#what-follows) | Eight operations can witness directed delays. A 15-operation test detects any failure of symmetry up to offsets |
 | Can it detect curvature? | [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md) | Stationary optical distances. For complete simply connected Riemannian spaces the 171 and 164 operation tests together single out Euclidean space |
 | Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
-| What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md) and [ECHOES](ECHOES.md) | Watch intervals matter. Exact speed recovery for specific motions after the last pass |
+| What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md), [ECHOES](ECHOES.md) and [PASSES](PASSES.md) | Watch intervals matter. Five events show who is between whom, so three bodies show their passes in order. Free flight on a line is recovered for all time, except through one event |
 | Which conclusions depend on physics outside the model? | [LIMITS](LIMITS.md) | No-signalling with specified input slots and deadlines. Relay frequencies need conditioning |
 
 ## Evidence and open ends
@@ -127,8 +127,9 @@ lemma. The whole development has no formal verification.
 The outstanding questions include the positive $2\times2$ fixed
 table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
 on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
-and how much of free flight is recoverable through the passes in
-[ECHOES](ECHOES.md#not-settled). The older notes keep the experiments
+and free flight of more than three bodies in [PASSES](PASSES.md#not-settled).
+Three bodies in free flight on a line are recovered through their passes
+in [PASSES](PASSES.md#statements). The older notes keep the experiments
 that led to later theorems. Follow the linked results for current scope.
 
 Each note names its checker. From the repository root the central

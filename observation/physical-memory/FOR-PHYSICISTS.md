@@ -210,6 +210,14 @@ Three kinds of result below need the programs even to be stated.
     can distinguish motions that agree on every order of returns from
     individual flashes. [ECHOES.md](ECHOES.md).
 
+    Five events show that an observer on a line is between two others, so three
+    observers show their passes in order, while two alone cannot tell whether they
+    ever met. With this in front, three inertial world lines in 1+1 dimensions are
+    recovered for all time, up to Poincaré maps, scale and reflection. The exception
+    is three lines through one event. A program of 58 operations is possible exactly
+    when a third observer moves faster than a third of the speed of light relative to
+    two at rest, whenever they are watched. [PASSES.md](PASSES.md).
+
 14. **Quantum.** When calls are independently optional and mutually
     unable to signal, no-signalling forces a unique solo answer wherever
     one exists. Relational outputs can behave differently, as in the
@@ -285,8 +293,10 @@ Whitrow's, and the echo factor is the square of Bondi's $k$.
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
    it, known as a test of relative motion?
 7. Item 13: are the two inequalities on radar echoes of three observers in the
-   literature of Milne, Whitrow or Walker? The speed test holds only if the observers
-   are watched after the third has passed. Is there a version that survives a pass?
+   literature of Milne, Whitrow or Walker? Is it known that three inertial world lines
+   on a line are fixed up to similarity by the causal order among their events, unless
+   they meet at one event? In space no observer is between two others. What takes the
+   place of the passes there?
 
 Likely readers: causal set theory, mathematical relativity, time and frequency metrology,
 quantum foundations (causal inequalities), and relativistic distributed computing.
@@ -307,6 +317,7 @@ Each note names its script. From the repository root, with the Python environmen
 .venv/bin/python -B observation/physical-memory/horizon_check.py --show
 .venv/bin/python -B observation/physical-memory/triple_check.py --show
 .venv/bin/python -B observation/physical-memory/echo_check.py --show
+.venv/bin/python -B observation/physical-memory/pass_check.py --show
 .venv/bin/python -B observation/physical-memory/closure_check.py --show
 ```
 

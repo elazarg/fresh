@@ -20,8 +20,11 @@ the three parts says in which order finitely many flashes of $A$ and their echoe
   - A pair at rest is a clock, and a third part flying away is timed by it: one program
     of 24 operations is possible exactly when it recedes faster than a third of the
     signal speed.
-- **Watching through a pass spoils this.** If the parts are also watched before the third
-  part has passed, the same 24 operations are possible at every speed we tried.
+- **Watching through a pass spoils these programs, not the results.** If the parts are
+  also watched before the third part has passed, the same 24 operations are possible at
+  every speed we tried. [PASSES](PASSES.md) puts a pattern in front that says who is
+  between whom. With it the speeds are recovered for all time, and 58 operations test
+  the third of the signal speed.
 
 Proposition 5 of [PATTERNS.md](PATTERNS.md) already put all arrival maps on one clock.
 This note names them as echoes, says exactly which maps can occur, and works out what
@@ -418,9 +421,8 @@ flashes supplies information that the order within each flash forgets.
 
 ## Not settled
 
-1. Three parts in free flight on a line watched for all time, through their passes.
-   The pattern of part 4 then occurs at every speed tried. We do not know what the
-   outcomes determine.
+1. Settled in [PASSES](PASSES.md): three parts in free flight on a line, watched for
+   all time, show both speeds, unless they pass through one event.
 2. Free flight in space, where the parts never meet. The echoes are not of the form
    $p+K(s-p)$.
 3. Which sets of four echoes occur for three parts in flat spacetime of a given

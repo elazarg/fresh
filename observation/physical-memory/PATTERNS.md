@@ -325,7 +325,9 @@ The impossibility statements rest on the proofs.
    reduces this to two maps of the form $ax+b$ and the strict inequalities they satisfy.
    [TRIPLES.md](TRIPLES.md) treats an inertial part between two accelerating ones.
    [ECHOES.md](ECHOES.md) settles the bodies watched after their last pass: the outcomes
-   determine both relative speeds. Watched through the passes it stays open.
+   determine both relative speeds. [PASSES.md](PASSES.md) settles them for all time:
+   the outcomes are the same exactly when a shift, a boost, a change of scale and a
+   reflection carry one triple to the other, except for triples through one event.
 3. Whether three operations for a pair that misses can be two.
 4. Whether one fixed program detects that two round trips do not commute. A pattern fixes
    the order of the events on every line, and the two signs give different orders.
