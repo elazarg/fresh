@@ -1,22 +1,22 @@
 # The shortest tests for the shape of space
 
 [COMPACT](COMPACT.md) brought the tests for curvature and for closed loops down to 35
-operations. **Nineteen are enough for positive curvature, seventeen to tell a round sphere from the
-plane, and twenty for a closed loop.** The proof for nineteen takes four lines. From below,
+operations. **Seventeen are enough for positive curvature, and so for the round sphere, and
+nineteen for a closed loop.** The proof for seventeen takes four lines. From below,
 **thirteen are necessary**: every outcome with twelve operations or fewer that some metric space
 allows is also possible in the plane.
 
 A different threshold is now exact. [RING](RING.md) proves that **eleven operations**
 with final values are necessary and sufficient to distinguish a circle from a circle
-with a branch. The 17 and 19 below both require more than a bare circle, but a branch
-of any positive length suffices.
+with a branch. The 17 below require more than a bare circle, but a branch of any positive
+length suffices.
 
 | What the program tells apart, with all parts at rest | Before | Now |
 |---|---:|---:|
-| Some positive curvature, or none (complete, simply connected) | 35 | **19** |
+| Some positive curvature, or none (complete, simply connected) | 35 | **17** |
 | The round sphere from the plane | 35 | **17** |
 | Some network from Euclidean space of every dimension | 217 | **17** |
-| A closed loop, or a space of nonpositive curvature without one | 35 | **20** |
+| A closed loop, or a space of nonpositive curvature without one | 35 | **19** |
 | The same if the landing orders are observed too | | **16** |
 | Smallest size not excluded, for every test that the plane fails | 11 | **13** |
 
@@ -27,14 +27,14 @@ The rules are those of [the ladder](LADDER.md) with everything at rest. A write 
 register after the distance between them, and a read sees the register as it was that long ago.
 Only the returned values are observed unless specified otherwise. A thread sees its own pending writes.
 
-## Nineteen operations for positive curvature
+## Seventeen operations for positive curvature
 
 Three threads $A,B,C$ and three registers $x,y,z$. `Wx3` writes 3 to $x$ and `Rx3` reads 3.
 
 ```
-A  Wy1 Wx1 Rx2 Wx3 Ry2 Wy3 Rz0
+A  Wy1 Wx1 Rx2 Wx3 Ry2 Rz0
 B  Wz2 Rx1 Wx2 Rx3 Rz3 Ry0
-C  Wz1 Rx0 Wy2 Rx1 Rz2 Wz3
+C  Wz1 Wy2 Rx1 Rz2 Wz3
 ```
 
 **Theorem 1.** These values cannot be returned in any CAT(0) space. They can be returned in every
@@ -49,10 +49,10 @@ Write $Ax$ for the distance from $A$ to $x$, and `A1` for the first operation of
 
 | Loop | It requires |
 |---|---|
-| `A1 A2 C4 C6 B5 B6` | $Ax+xC+Cz+zB<Ay+By$ |
+| `A1 A2 C3 C5 B5 B6` | $Ax+xC+Cz+zB<Ay+By$ |
 | `A1 A2 B2 B3 A3 A4 B4 B6` | $3(Ax+xB)<Ay+By$ |
-| `A5 A7 C1 C3` | $Ay+Cy<Az+Cz$ |
-| `A5 A7 C5 C6 B5 B6` | $Ay+Bz+2Cz<Az+By$ |
+| `A5 A6 C1 C2` | $Ay+Cy<Az+Cz$ |
+| `A5 A6 C4 C5 B5 B6` | $Ay+Bz+2Cz<Az+By$ |
 
 **Lemma 1 (known).** Any four points $a,b,c,e$ of a CAT(0) space satisfy
 $ac^2+be^2\le ae^2+bc^2+2\,ab\cdot ce$. In Euclidean space this is
@@ -100,48 +100,21 @@ $1\gg\eta\gg\kappa\eta$ and finds a schedule, and it finds none with $\kappa=0$.
 the theorem follows because a complete, simply connected manifold without positive curvature is
 CAT(0). $\square$
 
-## Seventeen operations for the round sphere
+The same figure on a larger scale gives the round sphere and, through its table of distances, a
+finite network that no Euclidean space of any dimension can imitate.
+
+**No operation is wasted.** Remove any one of the 17, and the values no longer force all four
+loops. This remains so if the landing orders are observed. A different program could still be shorter.
+
+## Nineteen operations for a closed loop
 
 ```
-A  Rz1 Wz2 Ry2 Rz3 Rx1
-B  Rz2 Wz3 Rx3 Ry0
-C  Wy1 Wx1 Wx2 Wz1
-D  Rz1 Rx1 Wx3 Wy2
+A  Wx1 Wz4 Wy1 Ry2 Wx2 Rx3 Ry2
+B  Rz1 Wz2 Ry2 Rx0 Rz3 Rz4
+C  Wy2 Wy3 Wz1 Rx1 Wx3 Wz3
 ```
 
-**Theorem 2.** These values cannot be returned in any CAT(0) space. They can be returned on the
-round sphere and in some finite network.
-
-*Proof.* For the sphere, [minimal_check.py](minimal_check.py) stores the coordinates of the seven parts and
-replays the schedule. The twelve thread-register distances of that figure are also the lengths of a
-network, so the network allows the values too.
-
-For the other half take ten loops, forced in all four landing orders that agree with the values. A
-loop requires that a slack is positive: the right side minus the left. A triangle inequality has a
-nonnegative slack. Two more facts are needed. One is Lemma 1. The other is Ptolemy's inequality
-$ac\cdot be\le ab\cdot ce+bc\cdot ea$. It holds in every CAT(0) space, because a closed quadrilateral
-there has a plane one with the same sides and diagonals at least as long. Then
-
-$$
-\text{(52 products of two such slacks)}+\text{(2 instances of Lemma 1)}+2\,\text{(2 of Ptolemy)}=0
-$$
-
-identically in the distances, with integer coefficients from 1 to 4 on the products. Some products
-have two loop slacks and are positive, a contradiction. $\square$
-
-No single operation can be removed from this program, as far as a numerical test of all 23 smaller
-programs can tell. A numerical search found no placement in a cap of radius 0.8. Whether
-arbitrarily small caps work remains open. [RING](RING.md) excludes a bare circle exactly.
-
-## Twenty operations for a closed loop
-
-```
-A  Wx1 Wz5 Wy1 Ry2 Wx2 Rx3 Ry2
-B  Rz1 Wz3 Ry2 Rx0 Rz4 Rz5
-C  Wy2 Wy3 Wz1 Rx1 Wz2 Wx3 Wz4
-```
-
-**Theorem 3.** These values cannot be returned in any CAT(0) space. They can be returned in every
+**Theorem 2.** These values cannot be returned in any CAT(0) space. They can be returned in every
 space with a closed loop that contains a shortest path between any two of its points. So a finite
 network whose parts may sit along its edges allows them if and only if it contains a cycle.
 
@@ -149,20 +122,21 @@ network whose parts may sit along its edges allows them if and only if it contai
 corners 7, 1, 4. The stored schedule returns the values. A network with a cycle has such a loop,
 namely a shortest cycle, and a network without one is a tree, which is CAT(0).
 
-For the other half take eight loops and Lemma 1. As in Theorem 2,
+For the other half take nine loops. A loop requires that a slack is positive: the right side minus
+the left. Every triangle inequality has a nonnegative slack, and so does Lemma 1. Then
 
 $$
-\text{(13 products of two such slacks)}+\text{(4 instances of Lemma 1)}=0
+\text{(18 products of two such slacks)}+\text{(4 instances of Lemma 1)}=0
 $$
 
 identically in the 15 distances, **with every coefficient equal to 1**. Some products have two
 loop slacks as their factors and are positive, a contradiction. [minimal_check.py](minimal_check.py)
 lists the terms and multiplies them out. $\square$
 
-The 19 cannot run on a bare circle. Even a very thin flat cylinder suffices, as does
+The 17 cannot run on a bare circle. Even a very thin flat cylinder suffices, as does
 every flat torus of dimension at least two. In fact [RING](RING.md) shows that **every
-closed Riemannian manifold of dimension at least two** passes the 19. This is why
-simple connectivity matters in Theorem 1. For the 20, numerical searches have found
+closed Riemannian manifold of dimension at least two** passes the 17. This is why
+simple connectivity matters in Theorem 1. For the 19, numerical searches have found
 no small-patch placement on a sphere.
 
 **If the landing orders are observed,** sixteen operations are enough. The values number the
@@ -174,8 +148,8 @@ B  Wx2 Wx5 Wy1 Rz1 Wz3
 C  Wz2 Wx1 Rx2 Wx3 Ry1 Wy2
 ```
 
-**Theorem 4.** This execution is impossible in every CAT(0) space and possible on every closed loop
-as in Theorem 3. The proof is an identity of the same kind with 29 products, 4 instances of Lemma 1
+**Theorem 3.** This execution is impossible in every CAT(0) space and possible on every closed loop
+as in Theorem 2. The proof is an identity of the same kind with 29 products, 4 instances of Lemma 1
 and coefficients 1, 2 and 3.
 
 ## Fifteen operations with landing orders
@@ -212,7 +186,7 @@ Ten is the fewest equally spaced vertices that suffice, even allowing coincidenc
 The checker excludes sizes three through nine by integer arithmetic. One or two
 points fit on all these grids as a metric up to scaling. Moreover the smaller
 of the three slacks, divided by circumference, has maximum $1/5$ over **all**
-circle placements. To check the upper bound use the [cut argument](RING.md#the-17-and-the-19-need-only-one-point-off-the-circle).
+circle placements. To check the upper bound use the [cut argument](RING.md#the-17-need-only-one-point-off-the-circle).
 Subtract $1/5$ from each slack on the unit circle. In each order one of
 $u,v,w,u+v,3u+v+w,2u+v+2w$ is nonpositive, where $u,v,w$ are the adjusted slacks.
 
@@ -286,11 +260,11 @@ nonnegative components and can be scaled to $(t,1-t)$. For fixed parameters
 one only needs a quadratic check where the right side is nonnegative.
 
 The remaining question is whether the plane can satisfy these three inequalities.
-The ring placement alone does not improve the bound of 16 in Theorem 4.
+The ring placement alone does not improve the bound of 16 in Theorem 3.
 
 ## The least apparatus
 
-**Theorem 5.** Let a finite set of threads and registers at rest return values that no placement in
+**Theorem 4.** Let a finite set of threads and registers at rest return values that no placement in
 the plane allows, though some distances with the triangle inequality do. Then at least three
 threads have two or more operations, at least three registers are used, and at least eight
 different thread-register pairs occur. Three threads and three registers are enough.
@@ -305,7 +279,7 @@ operation can sit next to its register, where it can act at any time.
 With two threads or two registers there is no $K_4$ minor. A graph with one contains a subdivided
 $K_4$. Every edge joins a thread and a register, so at most four of the six edges of $K_4$ can stay
 undivided. The other two become at least two edges each, which makes $4+2\cdot2=8$. The programs with
-19, 20 and 16 operations use three threads and three registers. $\square$
+17, 19 and 16 operations use three threads and three registers. $\square$
 
 [Belk and Connelly](https://link.springer.com/article/10.1007/s00454-006-1284-5) proved that the
 graphs whose Euclidean realizations always fit in the plane are exactly those without a $K_4$
@@ -313,7 +287,7 @@ minor. We use the easy direction, for arbitrary metrics.
 
 ## The lower bound
 
-**Theorem 6.** Let everything be at rest with symmetric delays. Every execution with at most twelve
+**Theorem 5.** Let everything be at rest with symmetric delays. Every execution with at most twelve
 operations that some metric space allows is possible in the Euclidean plane, landing orders included.
 
 So none of the tests in the table can have fewer than 13 operations. Leaving a line is easier and
@@ -341,7 +315,7 @@ smaller execution would already be a counterexample.
   Such a write matters in two ways only. Some thread writes right before it, and later reads it,
   which takes a round trip. Or a read of the version before it comes before another thread's read
   of it.
-* **Shape.** The graph of Theorem 5 has a $K_4$ minor.
+* **Shape.** The graph of Theorem 4 has a $K_4$ minor.
 
 ### The search
 
@@ -382,7 +356,7 @@ short identities from linear programming.
 ## Checks
 
 [minimal_check.py](minimal_check.py) derives the landing orders from the values, checks that the
-loops are forced, verifies the four proofs in exact arithmetic and replays the programs on the
+loops are forced, verifies the three proofs in exact arithmetic and replays the programs on the
 sphere and on rings. It also checks the three inequalities for fifteen and the results in
 [RING](RING.md). It runs the searches up to ten operations. With `--full` it adds eleven
 operations and the test without the reductions. Size twelve takes under an hour of processor time
@@ -390,11 +364,13 @@ with `minimal_search 12`, and the check does not repeat it. No person has read t
 
 ## Not settled
 
-* **The minimum.** With values alone it is between 13 and 19 for positive curvature, 17 for the
-  sphere and 20 for a loop. With landing orders it is between 13 and 16.
+* **The minimum.** With values alone it is between 13 and 17 for positive curvature and for the
+  sphere, and between 13 and 19 for a loop. With landing orders it is between 13 and 16 for a loop
+  or a sphere.
 * **Fifteen operations** with landing orders may be enough. The [three inequalities](#fifteen-operations-with-landing-orders)
   have resisted numerical searches for a planar placement. No impossibility proof is known here.
-* **Does positive curvature need more than the sphere?** Seventeen operations detect the sphere, and
-  only the nineteen are known to work in small patches.
+* **Sixteen with values alone.** Random searches with three or four threads and three registers find
+  17 within minutes. None has found 16. With four threads nearly 2,700 runs all stopped short of a
+  solution.
 * **A third dimension and negative curvature.** The programs above fail in every CAT(0) space, which
   includes 3-space and the hyperbolic plane. So they do not help there.

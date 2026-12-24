@@ -108,7 +108,7 @@ Three kinds of result below need the programs even to be stated.
 
 5. **The sign of curvature of the optical geometry is visible.** One [program of 55](BEND.md)
    operations has an outcome that is possible, for parts at rest in a complete Riemannian optical geometry, exactly when the space of
-   signal delays has a plane of negative curvature. A second program of [19 operations](MINIMAL.md#nineteen-operations-for-positive-curvature) does
+   signal delays has a plane of negative curvature. A second program of [17 operations](MINIMAL.md#seventeen-operations-for-positive-curvature) does
    the same for positive curvature when that space is simply connected. Together they
    single out Euclidean geometry within that complete simply connected class. The first is possible for rigidly accelerated observers, in
    the static patch of de Sitter space and in an open universe; the second in anti-de

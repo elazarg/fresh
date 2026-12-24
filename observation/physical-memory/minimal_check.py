@@ -24,75 +24,43 @@ from ladder_check import simulate
 # ---------------------------------------------------------------- the tests
 
 CURVATURE = [
-    'Wy1 Wx1 Rx2 Wx3 Ry2 Wy3 Rz0',
+    'Wy1 Wx1 Rx2 Wx3 Ry2 Rz0',
     'Wz2 Rx1 Wx2 Rx3 Rz3 Ry0',
-    'Wz1 Rx0 Wy2 Rx1 Rz2 Wz3',
+    'Wz1 Wy2 Rx1 Rz2 Wz3',
 ]
 CURVATURE_LOOPS = {
-    'Ax Cx Cz Bz < Ay By': 'A1 A2 C4 C6 B5 B6',
+    'Ax Cx Cz Bz < Ay By': 'A1 A2 C3 C5 B5 B6',
     'Ax Ax Ax Bx Bx Bx < Ay By': 'A1 A2 B2 B3 A3 A4 B4 B6',
-    'Ay Cy < Az Cz': 'A5 A7 C1 C3',
-    'Ay Bz Cz Cz < Az By': 'A5 A7 C5 C6 B5 B6',
+    'Ay Cy < Az Cz': 'A5 A6 C1 C2',
+    'Ay Bz Cz Cz < Az By': 'A5 A6 C4 C5 B5 B6',
 }
 # Longitude and latitude in degrees on the round sphere: A, B, C, x, y, z.
 SPHERE = [(18, 70), (160, 25), (61, -34), (30, 72), (-20, -25), (139, -50)]
 
-SPHERICAL = [
-    'Rz1 Wz2 Ry2 Rz3 Rx1',
-    'Rz2 Wz3 Rx3 Ry0',
-    'Wy1 Wx1 Wx2 Wz1',
-    'Rz1 Rx1 Wx3 Wy2',
-]
-SPHERICAL_LOOPS = {
-    'Cz Dz < Cx Dx': 'C3 C4 D1 D2',
-    'Bx Cz Dx Dz < By Cy': 'B3 B4 C1 C4 D1 D3',
-    'Bx Cx Dx Dx < By Cy': 'B3 B4 C1 C2 D2 D3',
-    'Az Az Bz Cz < By Cy': 'A1 A2 B1 B4 C1 C4',
-    'Ay Cz Dy Dz < Ax Cx': 'A3 A5 C3 C4 D1 D4',
-    'Ay Bx Cz Dx Dx Dy Dz < Ax By Cy': 'A3 A5 C3 C4 D1 D3 B3 B4 C1 C2 D2 D4',
-    'Az Az Az Bz Bz Cz < Ax Cx': 'A1 A2 B1 B2 A4 A5 C3 C4',
-    'Ay Dy < Ax Dx': 'A3 A5 D3 D4',
-    'Ay Bx < Ax By': 'A3 A5 B3 B4',
-    'Ay Az Az Bz Cz < Ax By Cx': 'A1 A2 B1 B4 A3 A5 C3 C4',
-}
-SPHERICAL_PRODUCTS = [
-    (0, 'AzB', 2), (0, 'CAy', 1), (0, 'AzC', 1), (0, 'ADx', 1), (0, 'Czy', 1), (1, 'CDx', 1),
-    (1, 'CzD', 1), (2, 3, 1), (2, 'CAz', 1), (2, 'AzC', 1), (2, 'ADz', 1), (2, 'yAz', 1), (2, 'BDx', 1),
-    (2, 'BxD', 1), (2, 'Czy', 1), (4, 5, 3), (4, 6, 4), (4, 'ABx', 1), (4, 'ABz', 1), (4, 'Azx', 2),
-    (4, 'yAz', 2), (4, 'Czx', 2), (4, 'xDz', 4), (4, 'Dyz', 1), (7, 'AzB', 1), (7, 'Azx', 2),
-    (7, 'yAz', 2), (7, 'CBx', 1), (7, 'BzC', 1), (7, 'BxD', 1), (7, 'BDy', 1), (7, 'Czy', 2),
-    (7, 'xDz', 2), (5, 'Bzy', 1), (8, 'CBx', 1), (8, 'BzC', 1), (9, 'xDy', 1), (6, 'Ayx', 1),
-    (6, 'Czx', 2), (6, 'xDz', 2), (6, 'Dyz', 1), (6, 'yDz', 1), ('BAy', 'xDy', 1), ('AzB', 'Axy', 1),
-    ('ADx', 'Bxz', 1), ('ADx', 'Bzy', 1), ('ADx', 'xDz', 1), ('DAx', 'Czy', 1), ('BxD', 'Bzy', 1),
-    ('BDy', 'DBy', 1), ('BDy', 'Bzy', 1), ('Czy', 'Dzy', 1),
-]
-SPHERICAL_QUADRILATERALS = [('ABxD', 1), ('AzDy', 1)]
-SPHERICAL_PTOLEMY = [('ABxy', 2), ('AyDz', 2)]  # abcd: ab.cd + bc.da - ac.bd
-# Longitude and latitude in degrees: A, B, C, D, x, y, z.
-SPHERICAL_POINTS = [(36, -89), (-111, -11), (-81, -48), (8, 62), (-144, 89), (69, 11), (-68, -28)]
-
 RING = [
-    'Wx1 Wz5 Wy1 Ry2 Wx2 Rx3 Ry2',
-    'Rz1 Wz3 Ry2 Rx0 Rz4 Rz5',
-    'Wy2 Wy3 Wz1 Rx1 Wz2 Wx3 Wz4',
+    'Wx1 Wz4 Wy1 Ry2 Wx2 Rx3 Ry2',
+    'Rz1 Wz2 Ry2 Rx0 Rz3 Rz4',
+    'Wy2 Wy3 Wz1 Rx1 Wx3 Wz3',
 ]
 RING_LOOPS = {
-    'Ay By Cx Cz < Az Bx': 'A2 A3 B3 B4 C4 C5',
-    'Ax Ax Ay Bz Cx Cz Cz < Az Bx Cy': 'A2 A3 A4 A5 A6 A7 C2 C3 B1 B4 C4 C5',
-    'Ax Bz Cx Cx Cz Cz < Az Bx Cy Cy': 'A2 A3 C1 C3 B1 B4 C4 C6 A6 A7 C2 C5',
-    'Ax Bz Bz Cx Cz < Az Cy Cy': 'A2 A3 C1 C6 A6 A7 C2 C3 B1 B2',
-    'Ax By Bz Bz Cx Cx Cz < Az Bx Cy': 'A2 A3 B3 B4 C4 C6 A6 A7 C2 C3 B1 B2',
-    'Ax Bz Cx Cx Cz < Ay Bx Cy': 'A6 A7 C2 C3 B1 B4 C4 C6',
-    'Ax Ax Ay Bz Bz Cz < Az Cy': 'A2 A3 A4 A5 A6 A7 C2 C3 B1 B2',
+    'Ay By < Ax Bx': 'A1 A3 B3 B4',
+    'Ax Ay Ay Cz < Az Cx': 'A2 A3 A4 A5 C5 C6',
+    'Ay By Cx Cz < Az Bx': 'A2 A3 B3 B4 C4 C6',
+    'Ax Cx < Ay Cy': 'A6 A7 C2 C5',
+    'Bz Cx Cz < Bx Cy Cy': 'A1 A3 C1 C5 A6 A7 C2 C3 B1 B4',
+    'Ax Bz Bz Cx Cz < Az Cy Cy': 'A2 A3 C1 C5 A6 A7 C2 C3 B1 B2',
+    'Ax By Bz Bz Cx Cx Cz < Az Bx Cy': 'A2 A3 B3 B4 C4 C5 A6 A7 C2 C3 B1 B2',
     'Ax Ay Bz Cz < Bx Cy': 'A1 A3 A4 A5 A6 A7 C2 C3 B1 B4',
+    'Ax Bz Cx Cx Cz < Ay Bx Cy': 'A6 A7 C2 C3 B1 B4 C4 C5',
 }
 # Products (i, j, c) of two slacks and quadrilaterals (abcd, c). A number is a loop above: its right
 # side minus its left side. 'AyB' is Ay + yB - AB. A quadrilateral is Lemma 1 for a, b, c, d.
 RING_PRODUCTS = [
-    (0, 1, 1), (0, 'AyB', 1), (0, 'ABz', 1), (0, 'Bxz', 1), (2, 'xCz', 1), (3, 'Bzx', 1), (4, 'xAz', 1),
-    (5, 6, 1), (5, 'AyB', 1), (5, 'ABz', 1), (5, 'Axz', 1), (7, 'AxC', 1), (7, 'ACz', 1),
+    (0, 1, 1), (0, 'Axz', 1), (2, 3, 1), (2, 'AxC', 1), (2, 'CAy', 1), (2, 'yBz', 1), (2, 'Czy', 1),
+    (4, 'xCz', 1), (5, 'Bzx', 1), (6, 3, 1), (6, 7, 1), (6, 'xAz', 1), (1, 3, 1), (3, 'AyB', 1),
+    (3, 'ABz', 1), (3, 'AxC', 1), (3, 'ACz', 1), (8, 'Axz', 1),
 ]
-RING_QUADRILATERALS = [('AyBx', 1), ('AxzB', 1), ('ByxC', 1), ('BxCz', 1)]
+RING_QUADRILATERALS = [('AxCy', 1), ('AyzC', 1), ('ByxC', 1), ('BzCy', 1)]
 EIGHT_RING = [0, 3, 5, 7, 1, 4]  # corners of a ring with eight unit edges
 
 ORDERED = [  # the values number the landings
@@ -364,6 +332,27 @@ def loop_costs(threads, orders):
             for left, right in cycles([])}
 
 
+def nothing_wasted(threads, orders, loops):
+    """Without any one operation the landing orders no longer force all the loops. A read of a
+    deleted write reads the version before it."""
+    def forced(threads, orders):
+        costs = loop_costs(threads, orders)
+        return all(tuple(tuple(sorted(side.split())) for side in text.split('<')) in costs for text in loops)
+
+    assert forced(threads, orders)
+    for i, row in enumerate(threads):
+        for k, (kind, reg, value) in enumerate(row):
+            rest, left = [list(r) for r in threads], dict(orders)
+            del rest[i][k]
+            if kind == 'W':
+                before = (0, *orders[reg])[orders[reg].index(value)]
+                rest = [[(a, r, before if (a, r, v) == ('R', reg, value) else v) for a, r, v in t] for t in rest]
+                left[reg] = tuple(v for v in orders[reg] if v != value)
+            if forced(rest, left):
+                return False
+    return True
+
+
 def off_ring(program, points, reg, count):
     """Move one register slightly farther from every thread. All tight loops gain."""
     threads = parse(program)
@@ -463,27 +452,20 @@ def quadrilateral(a, b, c, e):
     return out
 
 
-def ptolemy(a, b, c, e):
-    """ac.be <= ab.ce + bc.ea, as right minus left, for the four sides ab, bc, ce, ea."""
-    return Counter({pair(pair(a, b), pair(c, e)): 1, pair(pair(b, c), pair(e, a)): 1,
-                    pair(pair(a, c), pair(b, e)): -1})
-
-
-def identity(loops, products, quadrilaterals, ptolemaic=()):
-    """Positive combination of products of slacks and known inequalities. It must vanish identically."""
+def identity(loops, products, quadrilaterals):
+    """Positive combination of products of slacks and quadrilaterals. It must vanish identically."""
     total = Counter()
     for i, j, c in products:
         assert c > 0
         total.update(times(linear(loops, i), linear(loops, j), c))
-    known = [(quadrilateral(*q), c) for q, c in quadrilaterals] + [(ptolemy(*q), c) for q, c in ptolemaic]
-    for form, c in known:
+    for q, c in quadrilaterals:
         assert c > 0
-        for e, k in form.items():
+        for e, k in quadrilateral(*q).items():
             total[e] += c*k
     assert any(isinstance(i, int) and isinstance(j, int) for i, j, _ in products)
     return not any(total.values())
 
-# ---------------------------------------------------------------- the 19-operation proof
+# ---------------------------------------------------------------- the proof for seventeen operations
 
 def short_proof():
     """3[q(2a+q) + p(2b+p)] - 2(a+b+p)(p+2q) = (p-q)(4b+p-2a-3q)."""
@@ -544,41 +526,29 @@ def search(jobs, workers=3):
 
 def main():
     full = '--full' in sys.argv[1:]
-    # Theorem 1: nineteen operations.
+    # Theorem 1: seventeen operations.
     threads = parse(CURVATURE)
     orders = landing_orders(threads)
-    assert sum(map(len, threads)) == 19 and len(orders) == 1
+    assert sum(map(len, threads)) == 17 and len(orders) == 1
     check_loops(threads, CURVATURE_LOOPS, orders)
-    assert short_proof() and small_patch()
+    assert short_proof() and small_patch() and nothing_wasted(threads, orders[0], CURVATURE_LOOPS)
     assert ring_bound(CURVATURE_LOOPS, [(0,), (2,), (3,), (0, 2), (1, 2), (1, 2, 3)]) == 1920
-    off_ring(CURVATURE, [0, 2, 5, 0, 6, 4], 'y', (151, 3))
+    off_ring(CURVATURE, [0, 2, 5, 0, 6, 4], 'y', (75, 3))
     d = table(SPHERE, sphere_distance)
     t = schedule(threads, orders[0], d, .05)
     assert replay(threads, t, d) and min(d.values()) > .05
-    print('19 operations: loops, proof, sphere, small patch and a branch but no bare ring: ok')
-    # Theorem 2: seventeen operations on the sphere.
-    threads = parse(SPHERICAL)
-    orders = landing_orders(threads)
-    assert sum(map(len, threads)) == 17
-    check_loops(threads, SPHERICAL_LOOPS, orders)
-    assert identity(SPHERICAL_LOOPS, SPHERICAL_PRODUCTS, SPHERICAL_QUADRILATERALS, SPHERICAL_PTOLEMY)
-    assert ring_bound(SPHERICAL_LOOPS, [(4,), (5,), (6,), (5, 6)]) == 23040
-    off_ring(SPHERICAL, [0, 7, 7, 4, 4, 3, 7], 'x', (42, 4))
-    d = table(SPHERICAL_POINTS, sphere_distance)
-    times_ = [t for t in (schedule(threads, o, d, .01) for o in orders) if t]
-    assert min(d.values()) > .05 and times_ and all(replay(threads, t, d) for t in times_)
-    print(f'17 operations: identity for all {len(orders)} orders, sphere and a branch but no bare ring: ok')
-    # Theorem 3: twenty operations.
+    print('17 operations: loops, proof, sphere, small patch and a branch but no bare ring: ok')
+    # Theorem 2: nineteen operations.
     threads = parse(RING)
     orders = landing_orders(threads)
-    assert sum(map(len, threads)) == 20 and len(orders) == 2
+    assert sum(map(len, threads)) == 19 and len(orders) == 1
     check_loops(threads, RING_LOOPS, orders)
     assert identity(RING_LOOPS, RING_PRODUCTS, RING_QUADRILATERALS)
     d = table(EIGHT_RING, ring_distance(8))
     times_ = [t for t in (schedule(threads, o, d, F(1, 20)) for o in orders) if t]
     assert min(d.values()) >= 1 and times_ and all(replay(threads, t, d) for t in times_)
-    print('20 operations: identity with coefficients 1 and replay on a ring of eight: ok')
-    # Theorem 4: sixteen operations with the landing orders.
+    print('19 operations: identity with coefficients 1 and replay on a ring of eight: ok')
+    # Theorem 3: sixteen operations with the landing orders.
     threads = parse(ORDERED)
     given = numbered(threads)
     assert sum(map(len, threads)) == 16 and given in landing_orders(threads)
@@ -604,7 +574,7 @@ def main():
     print('15 operations with landing orders: 45 costs reduce to three, least regular ring has ten vertices')
     branch_test()
     print('11 operations with final values or 14 with reads: four forced inequalities and tripod replay')
-    # Theorem 6: the lower bound.
+    # Theorem 5: the lower bound.
     jobs = [(n,) for n in range(8, 11)] + [(n, '--line') for n in range(4, 10)]
     jobs += [(n, '--ring') for n in range(4, 12 if full else 11)]
     if full:

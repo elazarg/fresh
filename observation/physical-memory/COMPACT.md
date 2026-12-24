@@ -20,8 +20,8 @@ Two methods also have matching lower bounds within their scope.
 | Some negative curvature, or none | 171 | **55** | [minimum for three ratio comparisons](BEND.md#lower-bound-for-three-comparisons) |
 
 For stationary parts [MINIMAL](MINIMAL.md) subsequently reduced the first
-two bounds to 19 and 20, and found a 17-operation test for the sphere
-and for a network against all Euclidean dimensions. It also extended
+two bounds to 17 and 19. The 17 also work for the sphere and for a
+network against all Euclidean dimensions. It also extended
 the plane lower bound through twelve. [RING](RING.md) gives the exact
 threshold of eleven for a circle with final values. For the
 subset tests we have [exact minima](#how-many-operations-does-the-subset-argument-need)
@@ -51,7 +51,7 @@ only a conflict between loops can tell these spaces apart.
 
 ## Positive curvature with 35 operations
 
-[MINIMAL](MINIMAL.md) has a later test with 19 operations and a shorter proof, and 17 for the round sphere.
+[MINIMAL](MINIMAL.md) has a later test with 17 operations and a shorter proof.
 
 Three threads $A,B,C$ and three registers $x,y,z$. `Wx3` writes 3 to $x$ and `Rx3` reads 3.
 
@@ -210,7 +210,7 @@ shows that none exists, and for each metric case it finds points in the plane.
 
 The counts are for executions with at least three threads that do more than one operation and at
 least three registers. The later [search through twelve](MINIMAL.md#the-lower-bound)
-narrows the ranges at rest to 13–19 for positive curvature, 13–35 for a third dimension
+narrows the ranges at rest to 13–17 for positive curvature, 13–35 for a third dimension
 and 13–40 for the hyperbolic plane.
 
 ## How many operations does the subset argument need?

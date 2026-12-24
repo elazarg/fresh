@@ -10,10 +10,10 @@ between 12 and 14.
 
 This separates two questions about a network. Can a signal leave a path
 in a third direction? Can it go all the way around? The 11 tests the
-first property and the 20 in MINIMAL tests the second. The 17 and 19
+first property and the 19 in MINIMAL test the second. The 17 there
 test their conjunction.
 
-| Connected finite network, parts allowed along edges | 11 below | 17 and 19 in MINIMAL | 20 in MINIMAL |
+| Connected finite network, parts allowed along edges | 11 below | 17 in MINIMAL | 19 in MINIMAL |
 |---|---|---|---|
 | Interval or point | no | no | no |
 | Tree with a branch | yes | no | no |
@@ -163,9 +163,10 @@ alone. Indeed, an eleven-operation read counterexample would also be a
 the reductions. Distinct write tags suffice since they can always be
 merged again after replay.
 
-## The 17 and the 19 need only one point off the circle
+## The 17 need only one point off the circle
 
-**Bare circle.** Both outcomes in [MINIMAL](MINIMAL.md) are impossible.
+**Bare circle.** The outcome of the [17 operations](MINIMAL.md#seventeen-operations-for-positive-curvature)
+is impossible.
 Here is a finite certificate covering arbitrary real positions. Fix one
 part at zero on a unit circle. In a half-turn, the other $n-1$ parts
 each occur once, either in person or as their antipode. Choose which and
@@ -179,27 +180,21 @@ of their shorter arc. A loop slack is therefore the same weighted sum
 of its values on these zero-one distances.
 
 Number the loops in the order listed in [minimal_check.py](minimal_check.py),
-starting at **zero**. In each case one of the following sums is nonpositive
+starting at **zero**. There are 1,920 cases. In each, one of
+the sums 0, 2, 3, 0+2, 1+2 and 1+2+3 of loop slacks, written by index, is nonpositive
 on every cut of the case, hence on the circle.
-
-| Program | Cases | Sums of loop slacks to try, written by index |
-|---|---:|---|
-| 17 | 23,040 | 4, 5, 6, 5+6 |
-| 19 | 1,920 | 0, 2, 3, 0+2, 1+2, 1+2+3 |
 
 This contradicts strict positivity. The check uses only integers.
 
 **One point off.** Use a circumference of eight and the numerical landing
 orders. Start at these positions.
 
-| Program | A | B | C | D | x | y | z | Move off at |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 17 | 0 | 7 | 7 | 4 | 4 | 3 | 7 | x |
-| 19 | 0 | 2 | 5 | | 0 | 6 | 4 | y |
+| A | B | C | x | y | z |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 2 | 5 | 0 | 6 | 4 |
 
-All loop slacks are nonnegative. Of 42 distinct sums for the 17 only
-four are tight, and of 151 for the 19 only three. In every tight
-inequality the register to be moved occurs on the right and never on
+All loop slacks are nonnegative. Of 75 distinct sums only three are
+tight. In each of them $y$ occurs on the right and never on
 the left. Any sufficiently small increase of all its distances works.
 The checker also replays a branch of length $1/4$ exactly.
 
@@ -213,9 +208,9 @@ MINIMAL.
 move the specified register perpendicularly by $h$. Each affected
 distance $d$ becomes $\sqrt{d^2+h^2}$. Thus even an arbitrarily thin
 cylindrical band works. In particular the negative answer for a bare
-circle does not make either test immune to topology.
+circle does not make the test immune to topology.
 
-More generally both tests work in every closed Riemannian manifold of
+More generally it works in every closed Riemannian manifold of
 dimension at least two and nonpositive sectional curvature. Take a
 shortest noncontractible loop. Such a loop exists by compactness
 (a length-minimizing sequence has a uniformly convergent subsequence
@@ -236,7 +231,7 @@ intervene for sufficiently small moves, since a bounded ball contains
 only finitely many lifts of each point. This proves the assertion and
 includes flat tori of all shapes. Together with the small-patch theorem
 in MINIMAL it implies that **every closed Riemannian manifold of dimension
-at least two passes the 19**, whether it has positive curvature or not.
+at least two passes the 17**, whether it has positive curvature or not.
 
 ## Checks
 

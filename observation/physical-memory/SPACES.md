@@ -8,8 +8,8 @@ specified outcome.
 |---|---|---|---|---|---|---|
 | [Nine writes](DIMENSION.md) | no | no | yes | yes | yes | yes |
 | [11 operations](RING.md#eleven-operations) | no | yes | no | yes | yes | yes |
-| [20 operations](MINIMAL.md#twenty-operations-for-a-closed-loop) | no | no | yes | no | yes | no |
-| [19 operations](MINIMAL.md#nineteen-operations-for-positive-curvature) | no | no | no | no | yes | no |
+| [19 operations](MINIMAL.md#nineteen-operations-for-a-closed-loop) | no | no | yes | no | yes | no |
+| [17 operations](MINIMAL.md#seventeen-operations-for-positive-curvature) | no | no | no | no | yes | no |
 | [55 operations](BEND.md) | no | yes | no | no | no | yes |
 
 No two columns agree. The nine writes and the 11 operations observe final values too. The
@@ -20,11 +20,11 @@ edges of a connected network.
 
 | Question | Programs that run exactly then |
 |---|---|
-| Is there a cycle? | nine writes, 20 |
+| Is there a cycle? | nine writes, 19 |
 | Is there a point with three directions? | 11, 55 |
-| Both? | 19, and the 17 of [MINIMAL](MINIMAL.md#seventeen-operations-for-the-round-sphere) |
+| Both? | 17 |
 
-[RING](RING.md) has this for the 11, 17, 19 and 20. The nine writes and the 55 are added here.
+[RING](RING.md) has this for the 11, 17 and 19. The nine writes and the 55 are added here.
 
 ## Nine writes on a tree
 
@@ -101,9 +101,9 @@ passes.
 
 * Small pieces of a sphere and of the hyperbolic plane come as close to flat ones as we like. So the
   nine writes and the 11 operations run there.
-* The 20 and 19 fail in every CAT(0) space, which covers lines, trees, flat and hyperbolic space.
-  The 19 fail on a circle by an [exact check](RING.md#the-17-and-the-19-need-only-one-point-off-the-circle).
-  A great circle of the sphere carries the 20.
+* The 19 and 17 fail in every CAT(0) space, which covers lines, trees, flat and hyperbolic space.
+  The 17 fail on a circle by an [exact check](RING.md#the-17-need-only-one-point-off-the-circle).
+  A great circle of the sphere carries the 19.
 * The 55 fail in every complete space of nonnegative curvature, which covers the sphere.
 
 "At rest" matters. The curvature tests fix the parts relative to one another, and
