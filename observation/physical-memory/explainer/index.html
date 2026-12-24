@@ -171,9 +171,19 @@ run : Places → Times → Program → Result
 <p>In the plane this is easy: put each cell far from its own thread, at the middle of the opposite side. Move the slider to watch.</p>
 <div class="controls"><label>Time <input type="range" id="nine-t" min="0" max="2" step=".01" value="0.9"></label></div>
 <p>On a line it is impossible, even if everything may move. Being overtaken needs a direction the news comes from, and three threads would each need a different one. A line has two: left and right.</p>
+<details>
+<summary>With read values alone, the minimum is 11</summary>
+<div class="prog three">
+<div><h4>Writer</h4><code>b := 1</code><code>a := 1</code><code>c := 1</code></div>
+<div><h4>Left</h4><code>a → 1</code><code>b → 0</code><code>b → 1</code><code>c → 0</code></div>
+<div><h4>Right</h4><code>c → 1</code><code>b → 0</code><code>b → 1</code><code>a → 0</code></div>
+</div>
+<p>The readers hear the updates in opposite orders, both with <b>b in the middle</b>. On a line that forces b’s landing to be in the middle on both clocks. But b was sent first. Its landing has to be first on at least one clock, since a signal travels at full speed.</p>
+<p class="small">In the plane put the writer at the origin, the readers with a and c at (−8, 0) and (8, 0), and b at (0, 6). Write at times 0, 1, 2 and read at 12, 14, 18, 20.</p>
+</details>
 </div>
 <figure id="f-nine"></figure>
-<footer><span class="new">Added here</span> The program, the proof, and a computer search showing that eight operations are never enough. <span class="sur">How surprising?</span> That a line is special is expected. The size had to be computed.</footer>
+<footer><span class="new">Added here</span> With final values the minimum is nine. Observing only reads costs two more operations. Both lower bounds use exhaustive searches in <code>GEOMETRY.md</code>.</footer>
 </section>
 
 <section id="five" data-part="Dimension">
@@ -296,7 +306,7 @@ run : Places → Times → Program → Result
 <div id="rc-tab"></div>
 <p>In flat space all four just fail, because left and right are equal. With positive curvature the sides come out a little too short for their diagonals, and all four hold. With negative curvature the sides are too long.</p>
 <div class="controls"><label>Curvature <input type="range" id="rc-k" min="-.1" max=".1" step=".005" value=".06"></label></div>
-<p>The four blocks one after another are <b>one fixed program of 164 operations</b>. A similar one with a triangle and its centre has 171 and detects negative curvature.</p>
+<p>The four blocks give <b>one fixed program of 164 operations</b>. A hexagon reduces that to 35 with several values per cell. For negative curvature, a nearly straight triangle needs only 55 operations on seven bits.</p>
 <details><summary>Show the 164 operations</summary><div id="rc-prog" class="listing"></div></details>
 </div>
 <figure id="f-rect"></figure>
@@ -308,7 +318,7 @@ run : Places → Times → Program → Result
 <h2>Who can get all ones?</h2>
 <p>In each program every read should return 1. This table says for which observers, at rest relative to each other, some placement and timing achieves that.</p>
 <table class="grid">
-<tr><th>Observers</th><th>Their map of delays</th><th>Negative-curvature program <small>171 operations</small></th><th>Positive-curvature program <small>164 operations</small></th></tr>
+<tr><th>Observers</th><th>Their map of delays</th><th>Negative-curvature program <small>55 operations</small></th><th>Positive-curvature program <small>164 operations</small></th></tr>
 <tr><th>Floating freely, far from everything</th><td>flat</td><td>no</td><td>no</td></tr>
 <tr><th>In an accelerating rocket</th><td>hyperbolic</td><td class="y">yes</td><td>no</td></tr>
 <tr><th>Hovering near a star</th><td>curved both ways</td><td class="y">yes</td><td class="y">yes</td></tr>
@@ -403,7 +413,7 @@ run : Places → Times → Program → Result
 <table class="grid left">
 <tr><th></th><th>Known before</th><th>Added here</th></tr>
 <tr><th>Memory models</th><td>TSO, release-acquire, litmus tests; the loose analogy with relativity</td><td>exact matches between models and placements</td></tr>
-<tr><th>Dimension</th><td>light cones, two clocks on a line, planar maps</td><td>nine writes for a line, 35 operations for a plane</td></tr>
+<tr><th>Dimension</th><td>light cones, two clocks on a line, planar maps</td><td>nine writes or 11 operations with reads for a line, 35 operations for a plane</td></tr>
 <tr><th>Motion</th><td>Lorentz transformation, Sagnac effect</td><td>eight operations for rotation and a classification of motion by echo order</td></tr>
 <tr><th>Curvature</th><td>distance inequalities, curved delay maps</td><td>one fixed program for each sign</td></tr>
 <tr><th>Limits</th><td>the full order determines spacetime</td><td>finite programs cannot see extent; delays are recoverable up to scale and clock settings</td></tr>

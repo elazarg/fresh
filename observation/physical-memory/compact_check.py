@@ -13,7 +13,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import acos, acosh, comb, cosh, dist, pi, sin, sinh, sqrt
+from math import acos, acosh, comb, cosh, dist, isqrt, pi, sin, sinh, sqrt
 from pathlib import Path
 
 from ladder_check import simulate
@@ -83,18 +83,6 @@ OPEN_LOOPS = [
     'A7 B8 B9 B10 C4 C5 B2 B3 C1 B6 B7',
     'A7 C7 C8 A10 C11 C12 C13 A11 A12 A13 C9 C10 A8 A9 C2 C3',
 ]
-CHAINS = '''
-12-123 13-134-1234 15-145-1345-13456 16-146-1346 24-124 25-235-2356-23456 36-346 45-345
-46-246-2346 56-456 125-1256 136-1236-12346 156-1356 245-2345 356-3456 1235-12356 2456-12456
-'''.split()
-TIMES = '''
-1:0 2:0 3:0 4:0 5:0 6:0 12:81 123:87 13:59 134:74 1234:172 14:29 15:161 145:175 1345:196
-13456:228 16:122 146:133 1346:151 23:45 24:68 124:114 25:114 235:204 2356:216 23456:274
-26:46 34:25 35:58 36:96 346:110 45:65 345:86 46:83 246:103 2346:138 56:126 456:141 125:196
-1256:199 126:138 135:171 136:136 1236:145 12346:246 156:190 1356:199 234:93 236:109 245:196
-2345:239 256:161 356:152 3456:175 1235:243 12356:255 1245:226 1246:167 1456:197 2456:229
-12456:246 12345:300
-'''.split()
 # Directions on the sphere and points in space: 11 threads, then the 4 singleton and 6 pair registers.
 SPHERE = [
     [52, 34, 78], [58, -58, -58], [-58, 58, -58], [-58, -58, 58], [89, 33, -33], [-33, -33,
@@ -308,6 +296,8 @@ def lattice(n, chains):
         ops = []
         for k, s in enumerate(chain):
             skip = chain[k-1] if k else None
+            assert not skip or skip in set(combinations(s, len(s)-1))
+            assert s not in event
             ops += [('R', c, 1) for c in combinations(s, len(s)-1) if c != skip]
             if len(s) < n-1:
                 ops.append(('W', s, 1))
@@ -363,11 +353,6 @@ def angle(u, v):
     return acos(max(-1, min(1, c)))
 
 
-def simplex(n):
-    r = sqrt((n-1)/n)
-    return [tuple(((i == j) - 1/n)/r for j in range(n)) for i in range(n)]
-
-
 def four_subsets():
     merged = [((1, 2), (1, 2, 3)), ((2, 3), (2, 3, 4)), ((3, 4), (1, 3, 4)), ((1, 4), (1, 2, 4))]
     def centre(s, scale):
@@ -380,16 +365,88 @@ def four_subsets():
     return size, rest
 
 
-def five_subsets():
-    v, scale = simplex(5), (1, .3812, .4742, 3)
+def fixed_chains(n):
+    # Pair each eligible subset not containing n with its extension by n.
+    joined = [(s, s+(n,)) for k in range(2, n-1) for s in combinations(range(1, n), k)]
+    assert len(joined) == sum(comb(n-1, k) for k in range(2, n-1))
+    return singles(n, joined)
+
+
+def savings(n):
+    # Column elimination over the field with two elements. Check the
+    # upper bound on simultaneous joins at each pair of consecutive levels.
+    rank = 0
+    for k in range(2, n-1):
+        rows = list(combinations(range(n), k))
+        pivots = {}
+        for col in combinations(range(n), k+1):
+            mask = sum(1 << rows.index(s) for s in combinations(col, k))
+            while mask:
+                j = mask.bit_length()-1
+                if j not in pivots:
+                    pivots[j] = mask
+                    break
+                mask ^= pivots[j]
+        assert len(pivots) == comb(n-1, k)
+        rank += len(pivots)
+    base = 2**n-2 + n*(2**(n-1)-2)
+    moving_bound = base - (2**n-2-n-comb(n, n//2))
+    return moving_bound, base-rank
+
+
+def check_chains(n, chains, place, when, stationary):
+    """All order and trajectory comparisons are integer squared-distance tests."""
+    full = set(range(1, n+1))
+    sets = [(i,) for i in range(1, n+1)] + [s for chain in chains for s in chain]
+    assert len(set(sets)) == len(sets) == 2**n-2
+    joins = sum(len(c)-1 for c in chains)
+    if stationary:
+        assert joins == sum(comb(n-1, k) for k in range(2, n-1))
+        assert all(len({place(s) for s in c}) == 1 for c in chains)
+    else:
+        assert len(chains) == comb(n, n//2)
+
+    def squared(s, t):
+        return sum((x-y)**2 for x, y in zip(place(s), place(t)))
+    for t in sets:
+        if len(t) > 1:
+            for s in combinations(t, len(t)-1):
+                # All incoming reads fit within the last 0.1 time units.
+                gap = 10*(when(t)-when(s))-1
+                assert gap > 0 and gap**2 > 100*squared(s, t)
+        if len(t) == n-1:
+            s = tuple(full-set(t))
+            assert (when(t)-when(s))**2 < squared(s, t)
+
+    # Replay with distances rounded down to 1/1000. The strict comparisons
+    # above apply directly to the actual distances without any rounding.
+    def distance(x, y):
+        return F(isqrt(10**6*sum((a-b)**2 for a, b in zip(x, y))), 1000)
+    return moving(n, chains, place, when, distance, F(1, 100))
+
+
+def five_fixed():
+    vectors = [(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)]
+    # Entries (scale, fourth coordinate, time), by size outside {5}.
+    rows = [(30905, 88305, -98586), (402, -19881, 21916),
+            (666, -22537, 24740), (0, -97786, 100000),
+            (0, 87974, -85759), (460, -16679, 18899),
+            (402, -19881, 22186), (666, -22537, 25009)]
+    def row(s):
+        return rows[len(s)-1+4*(5 in s)]
     def place(s):
-        return tuple(scale[len(s)-1]*sum(v[i-1][a] for i in s) for a in range(5))
-    chain = [place(tuple(range(1, k+1))) for k in range(1, 5)]
-    at = [0]
-    for a, b in zip(chain, chain[1:]):
-        at.append(at[-1] + dist(a, b) + .02)
-    assert at[-1] < dist(place((5,)), chain[-1]) - .01
-    return moving(5, singles(5), place, lambda s: at[len(s)-1], dist, .001)
+        a, h, _ = row(s)
+        return tuple(a*sum(vectors[i-1][j] for i in s if i != 5) for j in range(3))+(h,)
+    return check_chains(5, fixed_chains(5), place, lambda s: row(s)[2], True)
+
+
+def five_subsets():
+    # Integer coordinates in the four-dimensional plane of coordinate sum zero.
+    scale, at = (10000, 3812, 4742, 30000), (0, 36000, 56000, 177000)
+    def place(s):
+        return tuple(scale[len(s)-1]*(5*(i in s)-len(s)) for i in range(1, 6))
+    chains = [c for c in bracket_chains(5) if c]
+    return check_chains(5, chains, place, lambda s: at[len(s)-1], False)
 
 
 def rest_schedule(threads, position, d, gap):
@@ -421,10 +478,11 @@ def inclusion():
             return points[p] if isinstance(p, int) else points[11+registers.index(p)]
         scale = 1 if d is angle else 100
         fixed = rest_schedule(threads, position, d, .001*scale)
-        assert fixed == 35
+        assert (size, fixed) == savings(4) == (34, 35)
     print(f'{size} operations with moving threads, {fixed} at rest: possible on the round sphere and in 3-space, '
           'impossible in the plane even with motion')
-    print(f'{five_subsets()} operations: possible at rest in 4-space, impossible in 3-space even with motion')
+    assert (five_subsets(), five_fixed()) == savings(5) == (85, 90)
+    print('85 operations with moving threads, 90 at rest in 4-space, impossible in 3-space even with motion')
 
     # The identities behind the obstruction, on integer points.
     rng = random.Random(3)
@@ -442,21 +500,16 @@ def inclusion():
     chains = [c for c in bracket_chains(6) if c]
     assert len(chains) == comb(6, 3)
     move = moving(6, chains, lambda s: s, lambda s: 110*len(s), cube, 1)
-    joined = [tuple(tuple(map(int, s)) for s in c.split('-')) for c in CHAINS]
-    threads, event = lattice(6, singles(6, joined))
-    when = {tuple(map(int, s)): 100*int(t) for s, t in (e.split(':') for e in TIMES)}
-    home = {s: i for s, (i, _) in event.items()}
-    size = len(threads)
-    d = [[0 if i == j else 10**9 for j in range(size)] for i in range(size)]
-    for s in event:
-        for c in combinations(s, len(s)-1):
-            if c and home[c] != home[s]:
-                i, j = home[c], home[s]
-                d[i][j] = d[j][i] = min(d[i][j], when[s]-when[c]-20)
-    for k, i, j in product(range(size), repeat=3):
-        d[i][j] = min(d[i][j], d[i][k]+d[k][j])
-    assert replay(threads, visit(threads, event, when.get, 1), lambda i, k, x: d[i][home[x]])
-    print(f'{move} operations with moving threads, {sum(map(len, threads))} at rest: possible in a network, '
+    # At rest, drop coordinate 6 and shift events containing 6 by ten units.
+    def base(s):
+        return tuple(i for i in s if i != 6)
+    def time(s):
+        return 101*len(base(s)) + 10*(6 in s)
+    joined = fixed_chains(6)
+    assert all(len({base(s) for s in c}) == 1 for c in joined)
+    fixed = moving(6, joined, base, time, cube, F(1,10))
+    assert (move, fixed) == savings(6) == (206, 217)
+    print(f'{move} operations with moving threads, {fixed} at rest: possible in a network, '
           'impossible in every Euclidean space even with motion')
 
 

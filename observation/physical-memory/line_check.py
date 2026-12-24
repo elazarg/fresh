@@ -1,11 +1,14 @@
-"""Construct and replay two clocks on every connected candidate of size at most eight."""
+"""Two clocks through eight operations, and the read-value bound through ten."""
 from collections import Counter
 from itertools import chain
+from pathlib import Path
+import subprocess
 import sys
+import tempfile
 
 from dimension_check import clocks, replay_line
 from forward_check import issue_graph, moving
-from ladder_check import Rel, tc, test
+from ladder_check import Rel, simulate, tc, test
 from seven_check import cases
 
 
@@ -87,6 +90,42 @@ def certify(x, coords):
     assert replay_line(x, [[2*v for v in row] for row in coords])
 
 
+def read_values(full):
+    eleven = Rel(*test([['Wb1', 'Wa1', 'Wc1'], ['Ra1', 'Rb0', 'Rb1', 'Rc0'],
+                        ['Rc1', 'Rb0', 'Rb1', 'Ra0']]))
+    assert moving(eleven) and two_clocks(eleven) is None and not clocks(eleven, 2)
+    # Writer (0,0), a and c with their readers at (+/-8,0), b at (0,6).
+    distances = [(8, 6, 8), (0, 10, 16), (16, 10, 0)]
+    t = [0, 1, 2] + [12, 14, 18, 20]*2
+    m = [s + (1 if k == 'W' else -1)*distances[i]['abc'.index(x)]
+         for s, (i, k, x) in zip(t, eleven.ev, strict=True)]
+    assert simulate(eleven.ev, t, m) == (eleven.rf, eleven.mo)
+    print('Eleven operations on three bits, stationary plane versus moving line')
+    if not full:
+        return
+
+    source = Path(__file__).with_name('short_search.cpp')
+    with tempfile.TemporaryDirectory() as folder:
+        exe = Path(folder)/'search'
+        subprocess.run(['g++', '-O3', '-std=c++20', str(source), '-o', str(exe)], check=True)
+        for n, mobile, failures in [(9, 1341866, 32), (10, 5420767, 4)]:
+            r = subprocess.run([str(exe), '--line', str(n)], check=True, capture_output=True, text=True)
+            print(r.stderr.strip())
+            assert r.stderr.split()[-4:] == ['mobile', str(mobile), 'fail', str(failures)]
+            assert len(r.stdout.splitlines()) == failures
+            for line in r.stdout.splitlines():
+                x = Rel(*test([row.split() for row in line.split('|')]))
+                assert x.n == n and moving(x) and two_clocks(x) is None and not clocks(x, 2)
+                if n == 9:
+                    assert not x.rf and len(x.mo) == 3
+                else:
+                    assert len(x.mo['c']) == 2
+                    y = Rel(x.ev, x.rf, {**x.mo, 'c': x.mo['c'][::-1]})
+                    assert y.coherent() and moving(y)
+                    certify(y, two_clocks(y))
+    print('No separating read values through ten operations')
+
+
 def main(limit):
     for n in range(4, limit+1):
         counts = Counter()
@@ -107,6 +146,7 @@ def main(limit):
     assert moving(nine) and two_clocks(nine) is None
     assert not clocks(nine, 2) and clocks(nine, 3)
     print('Nine writes need exactly three clocks')
+    read_values(limit == 8)
 
 
 if __name__ == '__main__':

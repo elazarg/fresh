@@ -4,10 +4,15 @@ Two fixed programs detect the signs of sectional curvature. With
 parts at rest and a complete Riemannian space of delays, some
 placement makes every read return 1
 
-- in the program of [ACCELERATION.md](ACCELERATION.md) (171 operations) exactly when the
+- in the program of [BEND](BEND.md) (55 operations) or the older
+  [ACCELERATION](ACCELERATION.md) test (171 operations) exactly when the
   space of delays has a tangent plane of negative curvature;
 - in the program of [POSITIVE.md](POSITIVE.md) (164 operations) exactly when it has a plane
   of positive curvature, if the space is simply connected.
+
+The [19-operation test](MINIMAL.md) gives the same positive-curvature
+criterion with different read values. It fails on a bare circle but works
+on [every flat torus of dimension at least two](RING.md).
 
 This note says what the space of delays is for observers in a spacetime, and lists the
 outcomes for the usual cases.

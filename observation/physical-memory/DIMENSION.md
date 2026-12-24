@@ -84,7 +84,8 @@ speed is on the boundary of the cone, and rule 4 lists the pairs that cannot sig
   state, whatever the motion. A fixed arrangement in the plane does: threads at the corners
   of a triangle and each location at the midpoint of the side opposite its owner.
   [Exhaustive replay through eight operations](GEOMETRY.md#why-the-line-first-fails-at-nine-operations)
-  now shows that nine is minimal.
+  now shows that nine is minimal with final values. With only read
+  values the [minimum is eleven](GEOMETRY.md#eleven-operations-with-read-values-alone).
 
 The clocks are a vector timestamp. On a line two numbers per event decide every "could have
 seen" question, for any number of threads.
@@ -222,7 +223,7 @@ also rules out arbitrary third-party placement.
 
 ## Follow-up on the four questions
 
-1. Nine operations are necessary and sufficient to require three clocks.
+1. Requiring three clocks takes nine operations with final values and eleven with read values alone.
 2. Even if locations move separately, some network executions have no Euclidean realization.
 3. Six writes cannot show all 64 subsets in space. The original search reached 60 of the
    62 nonempty proper subsets. The [affine argument](GEOMETRY.md#an-affine-obstruction)

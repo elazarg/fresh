@@ -1,4 +1,4 @@
-// Enumerate obstructions to stationary directed delays. See SHORT.md.
+// Enumerate obstructions to stationary delays or two clocks. See SHORT.md and GEOMETRY.md.
 // Run from short_check.py --full. Output uses landing rank as the value.
 #include <algorithm>
 #include <array>
@@ -107,7 +107,7 @@ struct Search {
     bool trim=true;
     // Plane mode (COMPACT.md): one delay per thread and cell, and every
     // execution possible with some such delays must be placed in the plane.
-    bool plane=false;
+    bool plane=false, line=false;
     int part=0, parts=1;
     long long nontrivial=0;
     mt19937_64 random{12345};
@@ -282,15 +282,86 @@ struct Search {
         }
         cout << '\n';
     }
+    // Two null coordinates, as in line_check.py. In each coordinate store
+    // reflexive reachability. An issue and its own landing may coincide.
+    using Graph=array<Mask,2*N>;
+    struct Demand { int src,dst; bool strict; };
+    Demand demands[2*N];
+    int count=0;
+    void check_line(const Graph& a,const Graph& b) const {
+        // Coordinates are minus the size of the reachable set. Check all
+        // the original observations, including the full landing order.
+        auto compare=[&](int u,int v) {
+            int p=popcount(a[u])-popcount(a[v]), q=popcount(b[u])-popcount(b[v]);
+            return min(p,q);
+        };
+        for(int i=0;i<n;i++) {
+            if(!(tails&bit(i))) assert(compare(i,i+1)>0);
+            const auto& c=*chosen[loc[i]];
+            if(writes&bit(i)) {
+                assert(compare(i,n+i)==0);
+                for(int j:Bits{c.writes})
+                    if(c.rank[i]<c.rank[j]) assert(compare(n+i,n+j)>0);
+            } else {
+                int seen=-1;
+                for(int w:Bits{c.writes}) {
+                    if((th[w]==th[i] && w<i) || compare(n+w,i)>=0)
+                        if(seen<0 || c.rank[w]>c.rank[seen]) seen=w;
+                }
+                assert(seen==c.rf[i]);
+            }
+        }
+    }
+    bool extend(const Graph& left,const Graph& right,int idx) {
+        if(idx==count) { check_line(left,right); return true; }
+        auto [u,v,strict]=demands[idx];
+        if((left[u]|right[u])&bit(v)) return extend(left,right,idx+1);
+        auto add=[&](const Graph& g,const Graph& other) {
+            if(strict) {
+                if(g[v]&bit(u)) return false;
+            } else {
+                for(int k:Bits{g[v]&~(bit(u)|bit(v))}) if(g[k]&bit(u)) return false;
+            }
+            Graph next=g;
+            for(int k=0;k<2*n;k++) if(g[k]&bit(u)) next[k]|=g[v];
+            return extend(next,other,idx+1);
+        };
+        // The two coordinates can be exchanged.
+        return add(left,right) || (idx>0 && add(right,left));
+    }
+    bool two_clocks() {
+        Graph reach{};
+        count=0;
+        for(int i=0;i<n;i++) {
+            reach[i]=po[i]|bit(i);
+            if(writes&bit(i)) {
+                reach[i]|=bit(n+i);
+                reach[n+i]=bit(n+i)|(edges[i]&~writes)|((edges[i]&writes)<<n);
+            }
+            // A read misses the next write, or the next issue cannot
+            // signal the preceding landing. At most one demand per op.
+            for(int j:Bits{edges[i]&writes})
+                demands[count++]=(writes&bit(i)) ? Demand{n+i,j,true}:Demand{i,n+j,true};
+        }
+        for(int i:Bits{writes}) demands[count++]={n+i,i,false};
+        close(reach,2*n);
+        return extend(reach,reach,0);
+    }
     void candidate() {
         ++tuples;
         Adj a{};
         for(int i=0;i<n;i++) a[i]=po[i]|edges[i];
         close(a,n);
         for(int i=0;i<n;i++) if(!(a[i]&bit(i))) return;
+        if(line && a[0]!=bit(n)-1) return;
+        if(line) for(int i=1;i<n;i++) if(!(a[i]&1)) return;
         ++cyclic;
         if(!physically_possible()) return;
         ++mobile;
+        if(line) {
+            if(!two_clocks()) { ++failed; report(); }
+            return;
+        }
         prepare();
         if(plane) {
             // If every cycle sum is negative at equal delays, put all threads
@@ -324,6 +395,7 @@ struct Search {
     // Between writes, tied reads are sorted by index. Sort singleton writes too.
     void merge(int k,Mask todo,int prev,Mask reads,int rank,Cell state) {
         if(!todo) {
+            if(line && n==N && !(group[k]&~state.writes)) return;
             if(reads&tails) return;
             if(prev<0 || ((tails&bit(prev))&&!state.edges[prev])) return;
             models[k].push_back(state);
@@ -412,6 +484,14 @@ struct Search {
     }
 };
 int main(int argc,char** argv) {
+    if(argc==3 && string_view(argv[1])=="--line") {
+        Search s;
+        s.line=true;
+        s.n=atoi(argv[2]);
+        assert(s.n>=4 && s.n<=N);
+        s.run();
+        return 0;
+    }
     if(argc==5 && string_view(argv[1])=="--plane") { // size, part, parts
         Search s;
         s.trim=false; s.plane=true;

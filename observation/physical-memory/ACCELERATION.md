@@ -1,7 +1,9 @@
 # Can register reads detect negative curvature?
 
-**Yes, with stationary parts.** There is one program of 171 ordinary
-reads and writes on seven initially zero bits, run by three threads.
+**Yes, with stationary parts.** [BEND](BEND.md) gives a program of
+55 ordinary reads and writes on seven initially zero bits, run by
+four threads, or 57 operations with three threads. The 171-operation
+version below has larger timing gaps at small scales.
 On a connected, complete smooth Riemannian manifold without boundary,
 there is a placement and a schedule in which every read returns 1
 **if and only if some tangent two-plane has negative sectional curvature**.

@@ -14,12 +14,14 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import acos, cos, radians, sin
+from math import acos, cos, isqrt, radians, sin
 from pathlib import Path
+
+import z3
 
 from ladder_check import simulate
 
-# ---------------------------------------------------------------- the four tests
+# ---------------------------------------------------------------- the tests
 
 CURVATURE = [
     'Wy1 Wx1 Rx2 Wx3 Ry2 Wy3 Rz0',
@@ -117,6 +119,31 @@ ORDERED_PRODUCTS = [
 ORDERED_QUADRILATERALS = [('ABCx', 1), ('AByx', 1), ('AxyC', 1), ('BxCy', 1)]
 ORDERED_RING = [0, 4, 7, 10, 6, 2]  # corners of a ring with twelve unit edges
 
+BRANCH = [
+    'Rx1 Wx4 Ry0 Wy2',
+    'Wy3 Rx0 Wx2',
+    'Wy1 Wx1',
+    'Ry1 Wx3',
+]
+BRANCH_LOOPS = {
+    'Dx Dy < Ax Ay': 'A2 A3 D1 D2',
+    'Ax Ay < Bx By': 'A1 A4 B1 B2',
+    'Ay Bx < Ax By': 'A2 A4 B1 B3',
+    'Ax Cx < Ay Cy': 'A1 A3 C1 C2',
+}
+
+FIFTEEN = [
+    'Wx4 Wy1 Rz1 Wz2',
+    'Wy3 Wx1 Wz1',
+    'Rx1 Wx3 Ry1 Wz3',
+    'Wz4 Wx2 Ry1 Wy2',
+]
+FIFTEEN_LOOPS = {
+    'Ay Cy Cz Dx < Ax Dz': 'A1 A2 C3 C4 D1 D2',
+    'Ay Bx Cx Cx Dy Dy < Ax By': 'A1 A2 D3 D4 B1 B2 C1 C2',
+    'Ay Az Az Bz Dx Dy Dy < Ax By Dz': 'A1 A2 D3 D4 B1 B3 A3 A4 D1 D2',
+}
+
 # ---------------------------------------------------------------- programs, landing orders, loops
 
 def parse(rows):
@@ -124,13 +151,22 @@ def parse(rows):
 
 
 def operations(threads):
-    return {f'{"ABCDE"[i]}{k + 1}': (i, k, *op) for i, ops in enumerate(threads) for k, op in enumerate(ops)}
+    return {f'{chr(65+i)}{k + 1}': (i, k, *op) for i, ops in enumerate(threads) for k, op in enumerate(ops)}
+
+
+def registers(threads):
+    return sorted({r for row in threads for _, r, _ in row})
+
+
+def numbered(threads):
+    return {r: tuple(sorted(v for row in threads for k, s, v in row if k == 'W' and s == r))
+            for r in registers(threads)}
 
 
 def landing_orders(threads):
     """Every order of the writes to each register that agrees with the returned values."""
     result = []
-    for reg in 'xyz':
+    for reg in registers(threads):
         writes = [v for ops in threads for kind, r, v in ops if kind == 'W' and r == reg]
         assert len(set(writes)) == len(writes)
         good = []
@@ -141,7 +177,7 @@ def landing_orders(threads):
                 rank[a[2]] < rank[b[2]] or (b[0] == 'R' and rank[a[2]] == rank[b[2]])
                 for ops in threads for a, b in combinations([op for op in ops if op[1] == reg], 2)) else []
         result.append(good)
-    return [dict(zip('xyz', orders)) for orders in product(*result)]
+    return [dict(zip(registers(threads), orders)) for orders in product(*result)]
 
 
 def register_edges(threads, orders):
@@ -162,7 +198,7 @@ def loop_sum(threads, loop):
     ops, total = operations(threads), Counter()
     for n, a in enumerate(loop):
         i, _, kind, reg, _ = ops[a]
-        total['ABCDE'[i] + reg] += (1 if kind == 'W' else -1)*(1 if n % 2 else -1)
+        total[chr(65+i) + reg] += (1 if kind == 'W' else -1)*(1 if n % 2 else -1)
     return +total, -total
 
 
@@ -182,7 +218,7 @@ def check_loops(threads, loops, all_orders):
 def schedule(threads, orders, d, gap, zero=0):
     """Least issue times for the table d['Ax'], or None. Any ordered group will do."""
     ops = operations(threads)
-    shift = {a: d['ABCDE'[i] + r] if kind == 'W' else minus(d['ABCDE'[i] + r]) for a, (i, _, kind, r, _) in ops.items()}
+    shift = {a: d[chr(65+i) + r] if kind == 'W' else minus(d[chr(65+i) + r]) for a, (i, _, kind, r, _) in ops.items()}
     waits = [(a, b, gap) for a in ops for b in ops if ops[a][0] == ops[b][0] and ops[a][1] + 1 == ops[b][1]]
     waits += [(a, b, plus(plus(shift[a], minus(shift[b])), gap)) for a, b in register_edges(threads, orders)]
     t = dict.fromkeys(ops, zero)
@@ -209,7 +245,7 @@ def replay(threads, t, d, orders=None):
     ops = operations(threads)
     names = list(ops)
     ev = [(ops[a][0], ops[a][2], ops[a][3]) for a in names]
-    land = [t[a] + (1 if kind == 'W' else -1)*d['ABCDE'[i] + r] for a, (i, kind, r) in zip(names, ev)]
+    land = [t[a] + (1 if kind == 'W' else -1)*d[chr(65+i) + r] for a, (i, kind, r) in zip(names, ev)]
     result = simulate(ev, [t[a] for a in names], land)
     assert result is not None
     seen, order = result
@@ -252,6 +288,164 @@ def linear(loops, s):
     return form
 
 
+def slacks(loops, d):
+    return [sum(d[e]*k for e, k in linear(loops, i).items()) for i in range(len(loops))]
+
+
+def planar_pairs():
+    """Integer lower and upper bounds on each slack, in thousandths."""
+    examples = ['11 01 00 10 00 10 01', '00 00 00 20 20 10 00', '02 20 11 01 20 02 21']
+    for omitted, text in enumerate(examples):
+        points = [tuple(map(int, p)) for p in text.split()]
+        d = table(points, lambda p, q: isqrt(10**6 * sum((x-y)**2 for x, y in zip(p, q))))
+        for i, s in enumerate(slacks(FIFTEEN_LOOPS, d)):
+            error = sum(abs(k) for k in linear(FIFTEEN_LOOPS, i).values())
+            assert (-s if i == omitted else s) > error
+
+
+def ring_bound(loops, sums, bound=0):
+    """For each order of points and antipodes, one sum of slacks is at most
+    (number of terms) * bound on the unit circle. A gap contributes its length times
+    the cut it induces. Its antipodal gap gives the complementary cut."""
+    parts = sorted(set(''.join(e for i in range(len(loops)) for e in linear(loops, i))))
+    n = len(parts)
+    good = []
+    for mask in range(1 << n):
+        side = {a: mask >> i & 1 for i, a in enumerate(parts)}
+        d = {a+b: side[a] ^ side[b] for a, b in combinations(parts, 2)}
+        v = slacks(loops, d)
+        # The gaps in half the circle have total length 1/2.
+        good.append(sum(1 << i for i, terms in enumerate(sums)
+                        if sum(v[j] for j in terms) <= 2*len(terms)*bound))
+    count = 0
+    for order in permutations(range(1, n)):
+        if order[0] > order[-1]:  # reflection
+            continue
+        for mask in range(0, 1 << n, 2):  # fix the first part at zero
+            common = good[mask]
+            for i in order:
+                mask ^= 1 << i
+                common &= good[mask]
+            assert common
+            count += 1
+    return count
+
+
+def grid_excluded(loops, size):
+    """No placement, even with coincidences, at vertices of the regular size-gon."""
+    solver = z3.SolverFor('QF_LIA')
+    p = {a: z3.Int(a) for a in 'ABCDxyz'}
+    for x in p.values():
+        solver.add(x >= 0, x < size)
+    solver.add(p['y'] == 0, 2*p['z'] <= size)
+    d = {}
+    for a, b in combinations(p, 2):
+        delta = z3.Abs(p[a] - p[b])
+        d[a + b] = z3.If(2*delta <= size, delta, size - delta)
+    solver.add(*(s > 0 for s in slacks(loops, d)))
+    return solver.check() == z3.unsat
+
+
+def loop_costs(threads, orders):
+    """Distinct sums on simple alternating cycles. The first entry is the least entry to a thread."""
+    ops = operations(threads)
+    po = [(a, b) for a, (i, k, *_) in ops.items() for b, (j, l, *_) in ops.items() if i == j and k < l]
+    reg = register_edges(threads, orders)
+
+    def cycles(path):
+        if path and (path[-1], path[0]) in reg:
+            yield loop_sum(threads, path)
+        for a, b in po:
+            if a in path or b in path or (path and (a < path[0] or (path[-1], a) not in reg)):
+                continue
+            yield from cycles(path + [a, b])
+
+    return {(tuple(sorted(left.elements())), tuple(sorted(right.elements())))
+            for left, right in cycles([])}
+
+
+def off_ring(program, points, reg, count):
+    """Move one register slightly farther from every thread. All tight loops gain."""
+    threads = parse(program)
+    orders = numbered(threads)
+    assert orders in landing_orders(threads)
+    costs = loop_costs(threads, orders)
+    d = table(points, ring_distance(8))
+    tight = 0
+    for left, right in costs:
+        gap = sum(d[e] for e in right) - sum(d[e] for e in left)
+        assert gap >= 0
+        if not gap:
+            tight += 1
+            assert not any(e[1] == reg for e in left) and any(e[1] == reg for e in right)
+    assert (len(costs), tight) == count
+    # A concrete branch of length 1/4. The zero-length endpoint has a weak schedule.
+    assert schedule(threads, orders, d, 0) is not None
+    d = {e: v + F(e[1] == reg, 4) for e, v in d.items()}
+    assert replay(threads, schedule(threads, orders, d, F(1, 40)), d, orders)
+
+
+def sufficient(threads, orders, loops):
+    """Exclude a nonnegative alternating loop given the selected strict inequalities."""
+    costs = loop_costs(threads, orders)
+    parts = 'ABCDE'[:len(threads)] + ''.join(registers(threads))
+    d = {a+b: z3.Real(a+b) for a, b in combinations(parts, 2)}
+    solver = z3.SolverFor('QF_LRA')
+    for a, b in combinations(parts, 2):
+        solver.add(d[a+b] >= 0)
+        for m in set(parts) - {a, b}:
+            solver.add(d[a+b] <= d[pair(a, m)] + d[pair(m, b)])
+    solver.add(*(s > 0 for s in slacks(loops, d)))
+    solver.add(z3.Or([sum(d[e] for e in l) >= sum(d[e] for e in r) for l, r in costs]))
+    return len(costs), solver.check() == z3.unsat
+
+
+def branch_test():
+    """The same four inequalities follow from the two final values or three extra reads."""
+    for extra in (False, True):
+        tails = [' Ry3', ' Rx4', '', ' Rx4'] if extra else ['']*4
+        threads = parse([row + tail for row, tail in zip(BRANCH, tails)])
+        orders = [o for o in landing_orders(threads)
+                  if extra or (o['x'][-1] == 4 and o['y'][-1] == 3)]
+        assert len(orders) == (18 if extra else 12)
+        check_loops(threads, BRANCH_LOOPS, orders)
+        given = numbered(threads)
+        assert given in orders
+        if not extra:
+            assert sufficient(threads, given, BRANCH_LOOPS) == (12, True)
+        # Tripod with x, y and A one unit from the centre. B two units past x.
+        d = dict(Ax=2, Ay=2, Bx=2, By=4, Cx=0, Cy=2, Dx=0, Dy=2)
+        assert replay(threads, schedule(threads, given, d, F(1, 10)), d, given)
+
+
+def ring_replay(threads, order):
+    """Exact fallback for a miss of the placement search on the circle."""
+    solver = z3.SolverFor('QF_LRA')
+    labels = [chr(65+i) for i in range(len(threads))]
+    p = {a: z3.Real(a) for a in labels + registers(threads)}
+    for x in p.values():
+        solver.add(x >= 0, x < 2)
+    solver.add(p['A'] == 0, p['B'] <= 1)
+    d = {}
+    for a, b in product(labels, registers(threads)):
+        delta = z3.Abs(p[a] - p[b])
+        d[a+b] = z3.If(delta <= 1, delta, 2 - delta)
+    gap = z3.Real('gap')
+    solver.add(gap > 0)
+    size = sum(map(len, threads))
+    for left, right in loop_costs(threads, order):
+        solver.add(sum(d[e] for e in left) + size*gap <= sum(d[e] for e in right))
+    result = solver.check()
+    assert result != z3.unknown
+    if result == z3.unsat:
+        return False
+    model = solver.model()
+    d = {e: model.eval(v).as_fraction() for e, v in d.items()}
+    t = schedule(threads, order, d, model.eval(gap).as_fraction())
+    assert t is not None and replay(threads, t, d, order)
+    return True
+
+
 def times(f, g, c=1):
     out = Counter()
     for a, x in f.items():
@@ -286,7 +480,7 @@ def identity(loops, products, quadrilaterals, ptolemaic=()):
         assert c > 0
         for e, k in form.items():
             total[e] += c*k
-    assert any(isinstance(i, int) for i, *_ in products)
+    assert any(isinstance(i, int) and isinstance(j, int) for i, j, _ in products)
     return not any(total.values())
 
 # ---------------------------------------------------------------- the 19-operation proof
@@ -356,20 +550,24 @@ def main():
     assert sum(map(len, threads)) == 19 and len(orders) == 1
     check_loops(threads, CURVATURE_LOOPS, orders)
     assert short_proof() and small_patch()
+    assert ring_bound(CURVATURE_LOOPS, [(0,), (2,), (3,), (0, 2), (1, 2), (1, 2, 3)]) == 1920
+    off_ring(CURVATURE, [0, 2, 5, 0, 6, 4], 'y', (151, 3))
     d = table(SPHERE, sphere_distance)
     t = schedule(threads, orders[0], d, .05)
     assert replay(threads, t, d) and min(d.values()) > .05
-    print('19 operations: loops forced by the values, proof, sphere and small patch: ok')
+    print('19 operations: loops, proof, sphere, small patch and a branch but no bare ring: ok')
     # Theorem 2: seventeen operations on the sphere.
     threads = parse(SPHERICAL)
     orders = landing_orders(threads)
     assert sum(map(len, threads)) == 17
     check_loops(threads, SPHERICAL_LOOPS, orders)
     assert identity(SPHERICAL_LOOPS, SPHERICAL_PRODUCTS, SPHERICAL_QUADRILATERALS, SPHERICAL_PTOLEMY)
+    assert ring_bound(SPHERICAL_LOOPS, [(4,), (5,), (6,), (5, 6)]) == 23040
+    off_ring(SPHERICAL, [0, 7, 7, 4, 4, 3, 7], 'x', (42, 4))
     d = table(SPHERICAL_POINTS, sphere_distance)
     times_ = [t for t in (schedule(threads, o, d, .01) for o in orders) if t]
     assert min(d.values()) > .05 and times_ and all(replay(threads, t, d) for t in times_)
-    print(f'17 operations: identity for each of {len(orders)} landing orders and replay on the sphere: ok')
+    print(f'17 operations: identity for all {len(orders)} orders, sphere and a branch but no bare ring: ok')
     # Theorem 3: twenty operations.
     threads = parse(RING)
     orders = landing_orders(threads)
@@ -382,21 +580,49 @@ def main():
     print('20 operations: identity with coefficients 1 and replay on a ring of eight: ok')
     # Theorem 4: sixteen operations with the landing orders.
     threads = parse(ORDERED)
-    given = {r: tuple(range(1, 1 + sum(op[:2] == ('W', r) for ops in threads for op in ops))) for r in 'xyz'}
+    given = numbered(threads)
     assert sum(map(len, threads)) == 16 and given in landing_orders(threads)
     check_loops(threads, ORDERED_LOOPS, [given])
     assert identity(ORDERED_LOOPS, ORDERED_PRODUCTS, ORDERED_QUADRILATERALS)
     d = table(ORDERED_RING, ring_distance(12))
     assert min(d.values()) >= 1 and replay(threads, schedule(threads, given, d, F(1, 20)), d, given)
     print('16 operations with landing orders: identity and replay on a ring of twelve: ok')
+    # Fifteen operations with the landing orders.
+    threads = parse(FIFTEEN)
+    given = {'x': (1, 2, 3, 4), 'y': (1, 2, 3), 'z': (1, 2, 3, 4)}
+    assert sum(map(len, threads)) == 15 and given in landing_orders(threads)
+    check_loops(threads, FIFTEEN_LOOPS, [given])
+    assert sufficient(threads, given, FIFTEEN_LOOPS) == (45, True)
+    planar_pairs()
+    for n, points in [(10, [1, 5, 4, 9, 6, 0, 4]), (12, [1, 6, 5, 10, 7, 0, 4])]:
+        d = table(points, ring_distance(n))
+        assert slacks(FIFTEEN_LOOPS, d) == [2, 2, 2]
+        assert replay(threads, schedule(threads, given, d, F(1, 10)), d, given)
+    sums = [(0,), (1,), (2,), (0, 1), (0, 0, 0, 1, 2), (0, 0, 1, 2, 2)]
+    assert ring_bound(FIFTEEN_LOOPS, sums, F(1, 5)) == 23040
+    assert all(grid_excluded(FIFTEEN_LOOPS, n) for n in range(3, 10))
+    print('15 operations with landing orders: 45 costs reduce to three, least regular ring has ten vertices')
+    branch_test()
+    print('11 operations with final values or 14 with reads: four forced inequalities and tripod replay')
     # Theorem 6: the lower bound.
     jobs = [(n,) for n in range(8, 11)] + [(n, '--line') for n in range(4, 10)]
+    jobs += [(n, '--ring') for n in range(4, 12 if full else 11)]
     if full:
         jobs += [(11, p, 6) for p in range(6)] + [(9, p, 3, '--line', '--unpruned') for p in range(3)]
     results = search(jobs)
-    line, unpruned = [], []
+    line, unpruned, ring = [], [], []
     for args, layouts, cases, failed in results:
-        if '--line' not in args:
+        if '--ring' in args:
+            missed = 0
+            for case in failed:
+                threads = parse(case.split('|'))
+                orders = landing_orders(threads)
+                assert numbered(threads) in orders
+                if not ring_replay(threads, numbered(threads)):
+                    assert args[0] == 11 and any(ring_replay(threads, o) for o in orders)
+                    missed += 1
+            ring.append((args[0], cases, missed))
+        elif '--line' not in args:
             assert not failed
         elif '--unpruned' in args:
             unpruned += failed
@@ -405,13 +631,16 @@ def main():
             line += failed
     totals = {}
     for args, layouts, cases, _ in results:
-        if '--line' not in args:
+        if '--line' not in args and '--ring' not in args:
             a, b = totals.get(args[0], (0, 0))
             totals[args[0]] = a + layouts, b + cases
     print('every execution that a metric space allows fits the plane:',
           ', '.join(f'n={n} ({a} layouts, {b} cases)' for n, (a, b) in totals.items()))
     print(f'the same search finds the first obstructions of the line at nine operations: {len(line)}')
+    print('circle (size, cases, impossible with specified orders):', ring)
     if full:
+        assert ring[-1][2] > 0
+        print('all eleven-operation read outcomes replay on the circle')
         assert sorted(unpruned) == sorted(line)
         print('and the same ones without the reductions: ok')
 

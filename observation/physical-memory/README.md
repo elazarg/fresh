@@ -107,14 +107,15 @@ separate.
 | Which assumptions give SC, TSO or release-acquire? | [LADDER](LADDER.md) then [FORWARD](FORWARD.md) | Read/write fragment. The equivalences with TSO and single-writer RA allow motion |
 | What does a fixed table reveal? | [INVERSE](INVERSE.md) | Positive round trips and at least $2\times3$ or $3\times2$. Read tags alone suffice with three threads |
 | How much timing slack is there? | [NETWORKS](NETWORKS.md) | Cycle ratios for a specified execution. Ambiguous sources can give mean-payoff games |
-| What separates a line, a plane and a network? | [DIMENSION](DIMENSION.md), [GEOMETRY](GEOMETRY.md) and [COMPACT](COMPACT.md) | Nine operations with final values for a line. One program of 35 separates 3-space and the round sphere from the plane, 217 a network from all Euclidean dimensions |
+| What separates a line, a plane and a network? | [DIMENSION](DIMENSION.md), [GEOMETRY](GEOMETRY.md) and [COMPACT](COMPACT.md) | Leaving a line takes nine operations with final values and eleven with reads alone. The subset tests at rest take 35 for a plane, 90 for 3-space and 217 for all Euclidean dimensions |
 | Can the apparatus detect rotation? | [MOTION](MOTION.md#the-loop-test) and [COMPLETE](COMPLETE.md#what-follows) | Eight operations can witness directed delays. A 15-operation test detects any failure of symmetry up to offsets |
-| Can it detect curvature? | [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md), [COMPACT](COMPACT.md) | Stationary optical distances. For complete simply connected Riemannian spaces a test of 171 operations for negative curvature and one of 35 for positive curvature together single out Euclidean space |
+| Can it detect curvature? | [BEND](BEND.md), [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md), [COMPACT](COMPACT.md) | Stationary optical distances. For complete simply connected Riemannian spaces a test of 55 operations for negative curvature and one of [19 for positive curvature](MINIMAL.md) together single out Euclidean space |
 | Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
 | What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md), [ECHOES](ECHOES.md) and [PASSES](PASSES.md) | Watch intervals matter. Five events show who is between whom, so three bodies show their passes in order. Free flight on a line is recovered for all time, except through one event |
 | What do bodies show that fly apart from one event? | [FRAGMENTS](FRAGMENTS.md) | They are at rest in the hyperbolic space of velocities. Three show no speed. With $d+2$ in $d$ dimensions finitely many speeds fit. If a right angle is known, 24 operations test a speed threshold |
+| How many operations rule out a circle? | [RING](RING.md) | Exactly 11 with final values, 12–14 with reads alone. Among geodesic spaces the 11 excludes exactly intervals and circles. A circle with even a short branch passes the 17 and 19 |
 | What are the shortest tests of curvature and of loops? | [MINIMAL](MINIMAL.md) | With everything at rest, 19 operations show positive curvature, 17 the round sphere and 20 a closed loop. Up to 12 operations show nothing beyond the plane |
-| How short can the programs be? | [SHORT](SHORT.md) and [COMPACT](COMPACT.md) | At rest, ten operations or fewer show nothing beyond the plane. After distinct passes, 8 or 11 operations are necessary and sufficient to rule out stationary directed distances. Seven distinguish the accelerated pair from an unrestricted pair. Fourteen test a speed threshold |
+| How short can the programs be? | [SHORT](SHORT.md), [COMPACT](COMPACT.md) and [BEND](BEND.md) | The larger dimension and curvature bounds have specified scopes. After distinct passes, 8 or 11 operations are necessary and sufficient to rule out stationary directed distances. Seven distinguish the accelerated pair from an unrestricted pair. Fourteen test a speed threshold |
 | Could a material with a hidden interior be recognized? | [HOLOGRAPHY](HOLOGRAPHY.md) | Orders of echoes and flashes that no interior allows. Needs a ring, or a round sample and the null energy condition |
 | What was known before? | [PRIOR](PRIOR.md) | A search, claim by claim. Not finding a statement does not make it new |
 | Which conclusions depend on physics outside the model? | [LIMITS](LIMITS.md) | No-signalling with specified input slots and deadlines. Relay frequencies need conditioning |
@@ -123,7 +124,7 @@ separate.
 
 Proofs in the notes are research drafts. Named separations give upper
 bounds unless a lower bound is supplied. The minima of eight for
-directed versus symmetric delays and nine for leaving the line use
+directed versus symmetric delays and nine or eleven for leaving the line use
 a reduction and finite exhaustive search. A numerical replay gives a
 witness, while impossibility in all geometries needs an argument.
 The [Lean example](NETWORKS.md#the-correspondence) covers a graph

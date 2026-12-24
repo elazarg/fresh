@@ -6,6 +6,11 @@ plane, and twenty for a closed loop.** The proof for nineteen takes four lines. 
 **thirteen are necessary**: every outcome with twelve operations or fewer that some metric space
 allows is also possible in the plane.
 
+A different threshold is now exact. [RING](RING.md) proves that **eleven operations**
+with final values are necessary and sufficient to distinguish a circle from a circle
+with a branch. The 17 and 19 below both require more than a bare circle, but a branch
+of any positive length suffices.
+
 | What the program tells apart, with all parts at rest | Before | Now |
 |---|---:|---:|
 | Some positive curvature, or none (complete, simply connected) | 35 | **19** |
@@ -20,7 +25,7 @@ the plane and 40 for the hyperbolic plane from Euclidean space.
 
 The rules are those of [the ladder](LADDER.md) with everything at rest. A write reaches its
 register after the distance between them, and a read sees the register as it was that long ago.
-Only the returned values are observed. A thread sees its own pending writes.
+Only the returned values are observed unless specified otherwise. A thread sees its own pending writes.
 
 ## Nineteen operations for positive curvature
 
@@ -125,8 +130,8 @@ identically in the distances, with integer coefficients from 1 to 4 on the produ
 have two loop slacks and are positive, a contradiction. $\square$
 
 No single operation can be removed from this program, as far as a numerical test of all 23 smaller
-programs can tell. It does not replace the nineteen, because the parts have to spread over much of
-the sphere. A numerical search found no placement in a cap of radius 0.8 and none on a ring.
+programs can tell. A numerical search found no placement in a cap of radius 0.8. Whether
+arbitrarily small caps work remains open. [RING](RING.md) excludes a bare circle exactly.
 
 ## Twenty operations for a closed loop
 
@@ -154,9 +159,11 @@ identically in the 15 distances, **with every coefficient equal to 1**. Some pro
 loop slacks as their factors and are positive, a contradiction. [minimal_check.py](minimal_check.py)
 lists the terms and multiplies them out. $\square$
 
-The nineteen operations above are not known to work on a loop. They sense curvature, the
-twenty sense going around. Positive curvature is not detected by the twenty if the parts stay
-close together, as far as numerical search can tell.
+The 19 cannot run on a bare circle. Even a very thin flat cylinder suffices, as does
+every flat torus of dimension at least two. In fact [RING](RING.md) shows that **every
+closed Riemannian manifold of dimension at least two** passes the 19. This is why
+simple connectivity matters in Theorem 1. For the 20, numerical searches have found
+no small-patch placement on a sphere.
 
 **If the landing orders are observed,** sixteen operations are enough. The values number the
 landings on each register.
@@ -170,6 +177,116 @@ C  Wz2 Wx1 Rx2 Wx3 Ry1 Wy2
 **Theorem 4.** This execution is impossible in every CAT(0) space and possible on every closed loop
 as in Theorem 3. The proof is an identity of the same kind with 29 products, 4 instances of Lemma 1
 and coefficients 1, 2 and 3.
+
+## Fifteen operations with landing orders
+
+The following candidate has a particularly small geometric description. The values
+number the landings on each register.
+
+```
+A  Wx4 Wy1 Rz1 Wz2
+B  Wy3 Wx1 Wz1
+C  Rx1 Wx3 Ry1 Wz3
+D  Wz4 Wx2 Ry1 Wy2
+```
+
+**Proposition.** At any given metric placement the execution is possible exactly when
+all three inequalities hold.
+
+| Loop | Inequality |
+|---|---|
+| A1 A2 C3 C4 D1 D2 | $Ay+Cy+Cz+Dx<Ax+Dz$ |
+| A1 A2 D3 D4 B1 B2 C1 C2 | $Ay+Bx+2Cx+2Dy<Ax+By$ |
+| A1 A2 D3 D4 B1 B3 A3 A4 D1 D2 | $Ay+2Az+Bz+Dx+2Dy<Ax+By+Dz$ |
+
+Necessity follows from the displayed loops. For sufficiency the checker lists all
+45 distinct simple loop sums. Exact linear arithmetic rules out any nonnegative
+sum under these three conditions and the triangle inequalities.
+
+**A circle suffices.** Around a circle of circumference ten place $A,B,C,D,x,y,z$
+at $1,5,4,9,6,0,4$. All three slacks are two. For seven distinct positions use
+$1,6,5,10,7,0,4$ on a circle of circumference twelve. These also give placements
+on a great circle of the sphere after scaling.
+
+Ten is the fewest equally spaced vertices that suffice, even allowing coincidences.
+The checker excludes sizes three through nine by integer arithmetic. One or two
+points fit on all these grids as a metric up to scaling. Moreover the smaller
+of the three slacks, divided by circumference, has maximum $1/5$ over **all**
+circle placements. To check the upper bound use the [cut argument](RING.md#the-17-and-the-19-need-only-one-point-off-the-circle).
+Subtract $1/5$ from each slack on the unit circle. In each order one of
+$u,v,w,u+v,3u+v+w,2u+v+2w$ is nonpositive, where $u,v,w$ are the adjusted slacks.
+
+**Already impossible on a tree.** Project onto the segment $yx$, writing $t_P$
+for the coordinate of the projection measured from $y$, and $u=xy$. The second
+inequality and the triangle inequality give $Cx+Dy<u$, hence $t_D<t_C$.
+On a tree
+
+$$
+Dz-Dx\le yz-u+2(t_D-t_z)_+,\qquad
+Cy+Cz\ge yz+2(t_C-t_z)_+.
+$$
+
+The first bound uses the path from D via the two projections to $z$. For the
+second, if $t_C>t_z$, the path from C to $z$ goes through both projections.
+Since $Ax-Ay\le u$, the first loop is impossible.
+
+**Every pair fits in the plane.** In the following table a pair of digits
+gives Cartesian coordinates. Each row makes the indicated inequality false
+and both others true. Thus all three matter to the planar question.
+
+| Omit | A | B | C | D | x | y | z |
+|---|---|---|---|---|---|---|---|
+| First | 11 | 01 | 00 | 10 | 00 | 10 | 01 |
+| Second | 00 | 00 | 00 | 20 | 20 | 10 | 00 |
+| Third | 02 | 20 | 11 | 01 | 20 | 02 | 21 |
+
+**The plane is equivalent to every higher Euclidean dimension for this
+candidate.** Fix a plane containing $x,y,z$. Project C orthogonally onto
+it, decreasing or preserving all its distances. For A, hold $Ay,Az$
+fixed and maximize $Ax$. Rotate A around the line $yz$ into the plane
+on the side away from $x$. This can only help. Do the same for B around
+$xz$ to increase $By$, and for D around $xy$ to increase $Dz$. In each
+case the increased distance occurs only on the right. Coincident registers
+are impossible by the inequalities. Collinearity poses no problem.
+
+More generally, with three registers, if each thread has even **one**
+distance that occurs on only one side of the reduced system, the system
+cannot separate three-dimensional Euclidean space from the plane. Keep
+the other two distances and take the favourable planar extreme. If the
+two fixed registers coincide, rotate about their common point instead.
+
+**A four-parameter formulation.** Normalize $yz=1$. Choose $xy,xz,Az,Dy$,
+with the first two lengths completing the register triangle. Compute
+
+$$
+a=\max_{A\text{ at the chosen distance from }z}(Ax-Ay),\qquad
+g=\max_{D\text{ at the chosen distance from }y}(Dz-Dx).
+$$
+
+Both maxima help every inequality, and each is a search on one circle.
+Require $a+g>1$ and let $r$ be the distance from $x$ to the filled ellipse
+$Cy+Cz\le a+g$. Its interior is dense in it, so one can use the infimum
+$r$ in the remaining strict bounds. Put $U=2(r+Dy)-a$ and
+$V=2(Az+Dy)-a-g$. Feasibility is now exactly
+
+$$
+\big\|t(x-y)+(1-t)(z-y)\big\| > tU+(1-t)V
+\qquad (0\le t\le 1).
+$$
+
+Indeed the two remaining requirements are $By-Bx>U$ and $By-Bz>V$.
+For any B both differences are bounded above by the projections of
+$x-y,z-y$ on the unit direction from $y$ to B. Conversely both approach
+those projections together as B recedes along that ray. A vector in the
+closed unit disk giving both strict bounds suffices too. One can choose
+a unit vector by moving in a direction with both projections nonnegative.
+Separating the image of the disk from the open quadrant above $(U,V)$
+gives precisely the displayed test, since a separating normal must have
+nonnegative components and can be scaled to $(t,1-t)$. For fixed parameters
+one only needs a quadratic check where the right side is nonnegative.
+
+The remaining question is whether the plane can satisfy these three inequalities.
+The ring placement alone does not improve the bound of 16 in Theorem 4.
 
 ## The least apparatus
 
@@ -266,7 +383,8 @@ short identities from linear programming.
 
 [minimal_check.py](minimal_check.py) derives the landing orders from the values, checks that the
 loops are forced, verifies the four proofs in exact arithmetic and replays the programs on the
-sphere and on rings. It runs the search up to ten operations. With `--full` it adds eleven
+sphere and on rings. It also checks the three inequalities for fifteen and the results in
+[RING](RING.md). It runs the searches up to ten operations. With `--full` it adds eleven
 operations and the test without the reductions. Size twelve takes under an hour of processor time
 with `minimal_search 12`, and the check does not repeat it. No person has read the proofs.
 
@@ -274,15 +392,8 @@ with `minimal_search 12`, and the check does not repeat it. No person has read t
 
 * **The minimum.** With values alone it is between 13 and 19 for positive curvature, 17 for the
   sphere and 20 for a loop. With landing orders it is between 13 and 16.
-* **Fifteen operations** with landing orders may be enough. The following execution runs on the
-  sphere, and no placement in the plane was found in many thousands of attempts, but there is no
-  proof that none exists.
-  ```
-  A  Wx4 Wy1 Rz1 Wz2
-  B  Wy3 Wx1 Wz1
-  C  Rx1 Wx3 Ry1 Wz3
-  D  Wz4 Wx2 Ry1 Wy2
-  ```
+* **Fifteen operations** with landing orders may be enough. The [three inequalities](#fifteen-operations-with-landing-orders)
+  have resisted numerical searches for a planar placement. No impossibility proof is known here.
 * **Does positive curvature need more than the sphere?** Seventeen operations detect the sphere, and
   only the nineteen are known to work in small patches.
 * **A third dimension and negative curvature.** The programs above fail in every CAT(0) space, which

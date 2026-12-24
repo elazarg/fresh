@@ -9,13 +9,16 @@ but cannot have both.
 
 | Question | Result | Evidence |
 |---|---|---|
-| How small a test rules out a line? | Nine operations, even with motion | Reduction and exhaustive replay through eight, then the nine writes |
+| How small a test rules out a line? | Nine with final values, [eleven with read values alone](#eleven-operations-with-read-values-alone) | Exhaustive lower bounds, both allowing motion on the line |
 | Can six writes in Euclidean three-space have all 64 views? | No. The largest shattered set has five writes | Proof in every dimension |
 | Can an untimed test separate the round sphere from the plane? | Yes, with 98 operations and binary values | Proof and a stationary spherical realization |
 | Can arbitrary placement of registers rescue Euclidean realizability? | No. A 242-operation test works on a cube network and fails in every Euclidean dimension | Reduction to [Meyer's Boolean lattice theorem](https://arxiv.org/abs/2610.02329) and explicit replay |
 
 The two larger sizes are upper bounds. [COMPACT.md](COMPACT.md) lowers them to 35 for the sphere
-and to 217 for the network, or 34 and 206 if threads may move. All tests use the
+and to 217 for the network, or 34 and 206 if threads may move. If both sides
+must stay at rest, [MINIMAL](MINIMAL.md) gives 17 for both, and
+[RING](RING.md) settles the threshold for a circle with final values.
+All tests in this note use the
 [ladder's model](LADDER.md) with first arrival, latest possible view,
 strict local order and motion below signal speed. Every impossibility
 allows moving threads and storage locations. The geometries in dispute
@@ -327,6 +330,81 @@ A successful certificate for each case suffices for the lower bound.
 No cycle on fewer than four operations survives coherence. The search
 and the triangle therefore give the exact minimum in this model.
 
+## Eleven operations with read values alone
+
+**Theorem.** With only read values observed, eleven operations are
+necessary and sufficient for an outcome possible somewhere but
+impossible on a line with motion. Three bits suffice, and the positive
+example is stationary in the Euclidean plane. The lower bound allows
+arbitrarily many threads, cells and values. It allows motion on the
+line even when the positive example is stationary.
+
+| Writer | Left reader | Right reader |
+|---|---|---|
+| write b = 1 | read a = 1 | read c = 1 |
+| write a = 1 | read b = 0 | read b = 0 |
+| write c = 1 | read b = 1 | read b = 1 |
+| | read c = 0 | read a = 0 |
+
+Put the writer at the origin, the readers with $a,c$ at $(-8,0),(8,0)$
+and $b$ at $(0,6)$. Write at $0,1,2$ and let both readers read at
+$12,14,18,20$. The left reader hears of $a,b,c$ at $9,16,26$,
+the right reader at $25,16,10$.
+
+**Why a line fails.** Write $a,b,c$ also for their landing events.
+The left reader sees $a,b$ and misses $c$, so $c$ is strictly largest
+in one null coordinate. Similarly $a$ is strictly largest in the other.
+Call these coordinates $u,v$ respectively. The left reader also sees
+$a$ while missing $b$, so $u_a<u_b$. By symmetry $v_c<v_b$. Thus
+
+$$
+u_a<u_b<u_c,\qquad v_c<v_b<v_a .
+$$
+
+But $b$ was issued first. In at least one coordinate its landing
+equals its issue. Both later issues, and hence their landings, are
+strictly larger in that coordinate. So $b$ would have to be both
+in the middle and first. This last step uses first arrival. Plain
+causal comparisons between landings and reads would miss it.
+
+**Lower bound.** Suppose a shortest separating outcome has at most
+ten operations. Pick a realizing execution and tag every write
+uniquely. A replay with these read tags suffices, in any landing order.
+Every cell must be read somewhere. Otherwise its operations can be
+removed and restored in open gaps, choosing distinct landing times.
+Every thread-final write must be read as well, since an unread one
+can be restored at the end. A singleton reader can always sit at the
+cell between the desired landings.
+
+By the component argument above, some component of the full execution
+must fail the line check. It needs at least nine operations. If it
+has nine, it is a smallest full obstruction and the earlier reductions
+apply to it. If it has ten, it is the entire program. Only in the
+latter search do we require that all cells and all thread-final writes
+be read. The same enumeration permits multiple writers and forwarding.
+
+| Size | Strongly connected candidates | Pass moving criterion | Fail with order fixed | Fail on read values |
+|---:|---:|---:|---:|---:|
+| 9 | 2,859,152 | 1,341,866 | 32 | 0 |
+| 10 | 11,822,638 | 5,420,767 | 4 | 0 |
+
+All 32 nine-operation cases consist solely of writes to three cells.
+Even one further operation cannot supply a read of each cell.
+At ten the four cases are
+
+```
+Wa2 Wb1 Wb3 Wc1  |  Ra1 Rc1 Rb1  |  Wc2 Wb2 Wa1
+```
+
+and the variants exchanging the first two reads, changing the last
+read to Rb0, or both. Digits name the landing ranks in the original
+execution. Reverse just the order of the two landings on $c$.
+All four now have two-clock schedules preserving every read tag.
+
+The C++ search checks every success with integer coordinates. Python
+and Z3 independently check all 36 fixed-order failures. Python then
+replays each reordered case as an actual world on a line.
+
 ## Reproduce
 
     .venv/bin/python -B observation/physical-memory/view_check.py
@@ -338,4 +416,5 @@ realizations using integer or rational inequalities. It also checks the
 simplex construction in dimensions 2 through 8. The general upper bounds
 are analytic. The code relies on Meyer's non-embedding theorem and
 does not verify its proof. The line checker without the flag stops
-the lower-bound search at seven and still tests the nine-write witness.
+the lower-bound search at seven and tests both witnesses. Full mode also
+builds the C++20 search for sizes nine and ten in a temporary directory.

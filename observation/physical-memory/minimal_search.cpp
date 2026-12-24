@@ -1,10 +1,11 @@
 // Is every execution of n operations that some metric space allows also possible in the plane?
 // See MINIMAL.md, "The lower bound". Built and run by minimal_check.py.
 //
-//   minimal_search n [part parts] [--line] [--unpruned]
+//   minimal_search n [part parts] [--line | --ring] [--unpruned]
 //
 // The layouts of thread-register pairs are dealt out to the given number of parts. --line asks about
-// the line instead of the plane. --unpruned keeps every execution whose threads with a single
+// the line instead of the plane. --ring also tries placements around a circle.
+// --unpruned keeps every execution whose threads with a single
 // operation only write. A line starting with FAIL is an execution that no placement was found for.
 //
 // Every "possible" rests on an explicit placement, every "impossible in all metric spaces" on a
@@ -326,6 +327,7 @@ struct Register {
 
 struct Search {
     int n = 0, part = 0, parts = 1, dim = 2;
+    bool ring = false;
     bool prune = true;
     // the layout: operations 0..ops-1 belong to long threads
     int threads = 0, helpers = 0, registers = 0, ops = 0, channels = 0;
@@ -386,7 +388,7 @@ struct Search {
         const int m = r.size, longs = r.longs;
         auto writes_ = [&](int i) { return bool(writes & bit(i)); };
         if (prune && order[m - 1] >= longs) return;                                        // unread helper
-        if (prune && m == 2 && !writes_(order[0]) && writes_(order[1])) return;            // put the register far away
+        if (prune && !ring && m == 2 && !writes_(order[0]) && writes_(order[1])) return;   // put the register far away
         History h{};
         h.writes = writes;
         copy(order.begin(), order.end(), h.order);
@@ -576,7 +578,7 @@ struct Search {
             load(a, reg[a]->histories[x]);
             for (int y = 0; y < table->columns; y++) {
                 load(b, reg[b]->histories[y]);
-                if (prune && far_thread(a, b)) continue;
+                if (prune && !ring && far_thread(a, b)) continue;
                 loops();
                 if (dead) continue;
                 if (!rows.empty()) { maximal_rows(); if (!metric_possible()) continue; }
@@ -667,6 +669,28 @@ struct Search {
     // ------------------------------------------------------------ cases
     int chosen[8];
     vector<array<uint64_t, 4>> conflicts; // sets of steps at the varied register that no metric space allows
+    // A line placement fits on a short arc. When it fails, try integral
+    // coordinates on the circle. A miss is reported for exact checking.
+    bool fits_ring() const {
+        static Random rng;
+        for (int trial = 0; trial < 4000; trial++) {
+            int x[MaxOps], d[MaxChannels];
+            const int size = 1 << (3 + trial % 5);
+            for (int i = 0; i < threads + registers; i++) x[i] = rng.below(size);
+            for (int j = 0; j < channels; j++) {
+                int v = abs(x[from[j]] - x[threads + to[j]]);
+                d[j] = min(v, size - v);
+            }
+            bool ok = true;
+            for (const Row& r : rows) {
+                int cost = 0;
+                for (int j = 0; j < channels; j++) cost += d[j] * r[j];
+                if (cost >= 0) { ok = false; break; }
+            }
+            if (ok) return true;
+        }
+        return false;
+    }
     void complete_case() {
         slow++;
         for (int c = 0; c < registers; c++) load(c, reg[c]->histories[chosen[c]]);
@@ -678,8 +702,9 @@ struct Search {
         const bool impossible = known != possible_cache.end() && !known->second;
         if (!impossible && in_library()) return;
         if (impossible || !metric_possible()) { learn(); return; }
-        double margin = placer.margin(system, 60, 2e-3, 60);
-        if (margin < 1e-6) margin = placer.margin(system, 3000, 1e-6, 90);
+        double margin = placer.margin(system, ring ? 5 : 60, 2e-3, ring ? 40 : 60);
+        if (margin < 1e-6 && ring && fits_ring()) return;
+        if (margin < 1e-6 && !ring) margin = placer.margin(system, 3000, 1e-6, 90);
         if (margin < 1e-6) { report(margin); return; }
         placed++;
         if (margin > 3e-3 && library->points.size() < 6000) {
@@ -942,6 +967,8 @@ struct Search {
     void places(int i) {
         if (i == ops) {
             if (registers < 2) return; // no loop leaves its register
+            // A four-cycle of metric lengths fits its own circumference.
+            if (ring && threads == 2 && registers == 2) return;
             if (prune) {
                 Mask users[8] = {}, uses[MaxOps] = {};
                 for (int k = 0; k < ops; k++) { users[place[k]] |= bit(thread[k]); uses[thread[k]] |= bit(place[k]); }
@@ -994,6 +1021,7 @@ int main(int argc, char** argv) {
     vector<int> numbers;
     for (int i = 1; i < argc; i++) {
         if (string_view(argv[i]) == "--line") s.dim = 1;
+        else if (string_view(argv[i]) == "--ring") { s.dim = 1; s.ring = true; }
         else if (string_view(argv[i]) == "--unpruned") s.prune = false;
         else numbers.push_back(atoi(argv[i]));
     }

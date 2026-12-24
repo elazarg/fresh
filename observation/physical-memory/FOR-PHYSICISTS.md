@@ -86,7 +86,8 @@ Three kinds of result below need the programs even to be stated.
    [LADDER.md](LADDER.md), [FORWARD.md](FORWARD.md), [DIMENSION.md](DIMENSION.md).
 
 2. **Dimension and topology show in finite outcomes.** A specified final state after nine writes is
-   impossible in 1+1 dimensions. One of 35 operations is impossible in 2+1 and possible in
+   impossible in 1+1 dimensions. With read values alone the [minimum is eleven](GEOMETRY.md#eleven-operations-with-read-values-alone).
+   One of 35 operations is impossible in 2+1 and possible in
    3+1, and also possible on a round sphere. The
    number of events whose sets of observers-in-the-future can be arbitrary is $d+2$ in flat
    space of dimension $d\ge2$, and $d+1$ if past and future are both required.
@@ -105,9 +106,9 @@ Three kinds of result below need the programs even to be stated.
    detects every failure of symmetry up to clock offsets.
    [MOTION.md](MOTION.md#the-loop-test).
 
-5. **The sign of curvature of the optical geometry is visible.** One program of 171
+5. **The sign of curvature of the optical geometry is visible.** One [program of 55](BEND.md)
    operations has an outcome that is possible, for parts at rest in a complete Riemannian optical geometry, exactly when the space of
-   signal delays has a plane of negative curvature. A second program of [35 operations](COMPACT.md#positive-curvature-with-35-operations) does
+   signal delays has a plane of negative curvature. A second program of [19 operations](MINIMAL.md#nineteen-operations-for-positive-curvature) does
    the same for positive curvature when that space is simply connected. Together they
    single out Euclidean geometry within that complete simply connected class. The first is possible for rigidly accelerated observers, in
    the static patch of de Sitter space and in an open universe; the second in anti-de
@@ -132,8 +133,8 @@ Three kinds of result below need the programs even to be stated.
    integer coefficients between delays around closed loops is the possibility of an
    outcome; a comparison $q\,d(A,C)>p\,d(A,B)$ is one fixed program of $4p+6q$ operations.
    One program of 15 operations on three observers is possible exactly when no setting of
-   the clocks makes the delays symmetric. With parts at rest and symmetric delays, no outcome of ten operations or fewer needs
-   more than the [plane](COMPACT.md#nothing-below-eleven). Deciding whether an outcome is possible in the plane is
+   the clocks makes the delays symmetric. With parts at rest and symmetric delays, every outcome through ten operations fits
+   a [circle](RING.md) and every outcome through twelve fits the [plane](MINIMAL.md#the-lower-bound). Deciding whether an outcome is possible in the plane is
    complete for the existential theory of the reals. [COMPLETE.md](COMPLETE.md).
 
 9. **Relative motion of the parts is visible with three parts and not with two.** For
