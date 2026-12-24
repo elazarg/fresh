@@ -4,7 +4,8 @@
 reconstruction theorem and a zero-delay counterexample. [Forward results](FORWARD.md)
 prove the arbitrary-delay and moving claims and establish the seven-operation
 boundary by finite reduction. The single-writer RA row requires motion
-in general. The fixed broadcast comparison fails at twelve operations.
+in general. With each location at its writer, fixed positions fall short
+from nine operations on, or twelve with directed delays.
 [Limits of the observations](LIMITS.md) qualifies the quantum and hardware
 claims below. The tables here report the original finite comparisons.
 
@@ -27,7 +28,7 @@ checks, not general proofs.
 | One place for all locations; threads at any distance, moving slower than signals | x86-TSO, exactly | proof below |
 | Places anywhere, delays arbitrary | only "a read precedes the later writes of its thread" survives of program order | exhaustive, proof sketch |
 | Places anywhere, signals at the maximal speed (delays are distances in a metric space) | the two rules below on top of the previous line | exhaustive, three ways |
-| Each location sits at its only writer; threads in a metric space | release-acquire consistency (RA) when threads may move; fixed positions give less from twelve operations on | [proof](FORWARD.md); fixed positions agree with RA on 44,437 single-writer executions up to six operations |
+| Each location sits at its only writer; threads in a metric space | release-acquire consistency (RA) when threads may move; fixed positions give less from nine operations on, or from twelve if delays may depend on the direction | [proof](FORWARD.md); fixed positions agree with RA on 44,437 single-writer executions up to six operations |
 | No world at all | load buffering and its relatives | proof |
 
 ## One place is TSO
@@ -121,6 +122,7 @@ family.
   executions up to six operations. A signal then cannot be overtaken by a relay.
   [FORWARD.md](FORWARD.md) proves the equality at every size when threads may move, and
   gives a twelve-operation RA execution that no fixed positions produce.
+  With symmetric delays nine operations are enough and necessary.
 * With locations at third places, the world loses the RA axiom *a write that
   happens-before a read is seen by it*. All 1,093 executions that the metric rules allow and
   RA forbids break it, so the metric rules together with that axiom lie inside RA. Message

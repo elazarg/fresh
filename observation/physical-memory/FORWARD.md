@@ -10,7 +10,7 @@ their writers, local forwarding and the specified landing order.
 | Threads and locations may move below signal speed in an arbitrary geodesic metric space | The two maximal-speed rules are exact. A single reachability computation suffices |
 | Threads may move and each location travels with its only writer | Exactly release-acquire (RA) in the read/write fragment |
 | Fixed metric table, locations may be separate from writers | Agrees with the moving model through seven operations by finite reduction and enumeration. Eight separate them |
-| Fixed metric table, locations at their only writers | Contained in RA. Two rounds of independent reads separate them at twelve operations |
+| Fixed table, locations at their only writers | Contained in RA. They first differ at [nine operations](#nine-and-twelve-are-minimal) if delays are symmetric, and at twelve if they may depend on the direction |
 
 The embedding below constructs a space for a **single execution**.
 It can be a network with branching paths. No claim is made that a given
@@ -259,10 +259,45 @@ $$
 
 Add the two reader inequalities to cancel the unknown write times.
 The second round forces the reverse. Thus even fixed asymmetric delays
-cannot implement this execution. This is an upper bound on the size
-of a broadcast separation. The eight-operation example uses two
+cannot implement this execution. The eight-operation example uses two
 locations belonging to one writer at different places, so it does
-not settle this separate minimum.
+not bear on this question.
+
+### Nine and twelve are minimal
+
+With each location at its only writer there are three levels: fixed
+positions with symmetric delays, fixed positions with directed delays, and
+motion, which is RA. **They first separate at nine and at twelve
+operations.** The [nine](MOTION.md#three-labs-that-each-hold-their-own-value)
+are three labs that each see one neighbour and miss the other. Up to renaming this program
+and its mirror image are the only ones of that size.
+
+*Lower bounds.* Take a smallest RA execution that no fixed table produces.
+Local reads of a thread's own location and locations that no other thread reads give no
+constraint. An operation on no loop can be deleted, as in
+[SHORT](SHORT.md#what-needs-enumeration). So the first operation of
+a thread is a read of some write or a write that another thread misses,
+and its last is a read that misses a write or a write that is read. A thread with a single read can
+sit at that location. Of two consecutive reads of the same version one can go. At least two threads
+have more than one operation.
+
+[broadcast_search.cpp](broadcast_search.cpp) lists all executions with these properties.
+Landing orders are program orders here, so they add nothing. For each execution it looks for a
+table that obeys the triangle inequality, and for issue times, all in integers.
+
+| Operations | RA executions | No symmetric table found | No directed table found |
+|---:|---:|---:|---:|
+| 4 | 1 | 0 | 0 |
+| 5 | 3 | 0 | 0 |
+| 6 | 32 | 0 | 0 |
+| 7 | 135 | 0 | 0 |
+| 8 | 1,536 | 0 | 0 |
+| 9 | 11,114 | 2 | 0 |
+| 10 | 125,384 | | 0 |
+| 11 | 1,176,384 | | 0 |
+
+Every table that is found is a proof. The two failures at nine are the program above and its mirror
+image, which no symmetric table allows.
 
 ## Reproduction
 
@@ -275,5 +310,6 @@ The [first checker](forward_check.py) compares the issue graph, both
 maximal-speed formulations and the arbitrary-delay tests on 244,703
 ladder executions. It constructs the signal metric for 88,331 accepted
 cases and checks the single-writer characterization on 44,437 cases.
-It also replays the two examples on a line. The separate seven-operation
+It also replays the two examples on a line and runs the search for locations at
+their writers, up to ten operations or with `--full` eleven. The separate seven-operation
 search uses the reduction above.

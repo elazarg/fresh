@@ -74,7 +74,7 @@ does; links between subjects are normal.
 | `adic-observers/` | The same question for chains of random linear maps |
 | `markov-observers/` | Can a coin flip give equilibrium an arrow? |
 | `causal-diamond-observers/` | Individual causal-diamond volumes can miss curvature that joint counts recover |
-| [`physical-memory/`](observation/physical-memory/README.md) | Which read/write outcomes can a spacetime produce? [When motion looks stationary](observation/physical-memory/CLOSURE.md), [summary for physicists](observation/physical-memory/FOR-PHYSICISTS.md), [illustrated introduction](observation/physical-memory/explainer/index.html) |
+| [`physical-memory/`](observation/physical-memory/README.md) | Which read/write outcomes can a spacetime produce? [All known sizes and what is open](observation/physical-memory/TABLE.md), [When motion looks stationary](observation/physical-memory/CLOSURE.md), [summary for physicists](observation/physical-memory/FOR-PHYSICISTS.md), [illustrated introduction](observation/physical-memory/explainer/index.html) |
 | `masked-nonequilibrium/` | A prescribed sequence of sensors can reveal a hidden arrow of time |
 | `static-current-probes/` | Detecting stationary currents with calibrated static fields |
 | `tilt-current-audit/` | A command that audits whether steady-state occupancy checks can rule out hidden circulation |

@@ -425,7 +425,7 @@ def check_chains(n, chains, place, when, stationary):
     return moving(n, chains, place, when, distance, F(1, 100))
 
 
-def five_fixed():
+def five_places():
     vectors = [(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)]
     # Entries (scale, fourth coordinate, time), by size outside {5}.
     rows = [(30905, 88305, -98586), (402, -19881, 21916),
@@ -437,7 +437,11 @@ def five_fixed():
     def place(s):
         a, h, _ = row(s)
         return tuple(a*sum(vectors[i-1][j] for i in s if i != 5) for j in range(3))+(h,)
-    return check_chains(5, fixed_chains(5), place, lambda s: row(s)[2], True)
+    return place, lambda s: row(s)[2]
+
+
+def five_fixed():
+    return check_chains(5, fixed_chains(5), *five_places(), True)
 
 
 def five_subsets():
@@ -513,6 +517,52 @@ def inclusion():
           'impossible in every Euclidean space even with motion')
 
 
+def witnessed(threads, n, order):
+    """One writer for w and then all the single elements, and every (n-1)-set also misses w."""
+    out = [[('W', 'w', 1)] + [('W', (i,), 1) for i in order]]
+    for ops in threads[n:]:
+        out.append(ops + [('R', 'w', 0)]*(ops[-1][0] == 'R' and ops[-1][2] == 0))
+    assert sum(op == ('R', 'w', 0) for ops in out for op in ops) == n
+    return out
+
+
+def beyond_the_sphere():
+    """The inclusion orders with one more event that is unrelated to all others."""
+    _, rest = four_subsets()
+    threads, _ = lattice(4, rest)
+    registers = [(i,) for i in range(1, 5)] + [s for c in rest for s in c if len(s) == 2]
+    new = witnessed(threads, 4, (2, 1, 4, 3))
+    def position(p):                             # the writer at the centre and w far away
+        return ((0, 0, 0) if p == 0 else SPACE[p+3]) if isinstance(p, int) else \
+            (1000, 0, 0) if p == 'w' else SPACE[11+registers.index(p)]
+    assert rest_schedule(new, position, dist, .1) == 40
+
+    # Four dimensions: the 90 operations at rest, with the times and places of five_fixed.
+    place, when = five_places()
+    chains = fixed_chains(5)
+    threads, event = lattice(5, chains)
+    step = F(1, 100)
+    times = visit(threads, event, when, step)
+    who = owner(event)
+    def d(x, y):
+        return F(isqrt(10**6*sum((a-b)**2 for a, b in zip(x, y))), 1000)
+    centre, far = (0, 0, 0, 0), (10**7, 0, 0, 0)
+    start = {(i,): when((i,)) - d(centre, place((i,))) for i in range(1, 6)}
+    order = sorted(start, key=start.get)
+    for a, b in zip(order, order[1:]):           # equal starts are moved apart a little
+        start[b] = max(start[b], start[a] + F(1, 10**4))
+    new = witnessed(threads, 5, [i for (i,) in order])
+    late = [[start[order[0]]-1] + [start[s] for s in order]]
+    where = [lambda k: centre]
+    for i, ops in enumerate(threads[5:], 5):
+        late.append(times[i] + [times[i][-1]+step]*(len(new[i-4])-len(ops)))
+        where.append(lambda k, i=i, last=len(ops)-1: place(who(i, min(k, last))))
+    assert replay(new, late, lambda i, k, x: d(where[i](k), far if x == 'w' else place(x)))
+    assert sum(map(len, new)) == 96
+    print('40 operations at rest in 3-space, impossible on the round sphere, in the plane and in the hyperbolic plane; '
+          '96 for one dimension more')
+
+
 def bracket_chains(n):
     """Symmetric chains of subsets (de Bruijn, Tengbergen and Kruyswijk), sizes 2 to n-1 only."""
     chains = {}
@@ -554,6 +604,7 @@ if __name__ == '__main__':
     positive()
     negative()
     inclusion()
+    beyond_the_sphere()
     enumerate_small(10 if '--full' in sys.argv else 8)
     if '--show' in sys.argv:
         for title, rows in (('Positive curvature', CURVED), ('Hyperbolic plane', OPEN)):

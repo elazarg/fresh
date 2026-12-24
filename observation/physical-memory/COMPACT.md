@@ -14,6 +14,7 @@ Two methods also have matching lower bounds within their scope.
 | 3-space from the plane | 55 | **35**, or 34 with moving threads | proved, the plane fails even with motion |
 | The round sphere from the plane | 98 | **35**, or 34 with moving threads | the same program |
 | 3-space from the plane, everything at rest | 180 | **35** | the same program |
+| 3-space from the round sphere | 55 | **40**, or 39 with moving threads | [proved](#three-dimensions-and-not-a-sphere), the sphere fails even with motion |
 | 4-space from 3-space | 100 | **90**, or 85 with moving threads | proved, 3-space fails even with motion |
 | The hyperbolic plane from Euclidean space of any dimension | 45 | **40** | proved, since reduced to [29](ORDERS.md#hyperbolic-space-with-29-or-23-operations) |
 | A network from Euclidean space of any dimension | 242 | **206** with moving threads, 217 at rest | rests on Meyer's theorem |
@@ -157,6 +158,43 @@ The proof is about events, so threads and registers may move as they like. For $
 theorem is due to Sidney, Sidney and Urrutia (1988), whose smallest order that is not an order
 of discs is exactly this one. The higher cases may well be known too. For $d=3$, five elements give a
 program of 90 operations that runs at rest in 4-space, or 85 with motion.
+
+**Hyperbolic space is no better.** Parts at rest in the hyperbolic plane are parts that fly apart from
+one event in flat spacetime, each with its own clock. A signal connects two events in one picture exactly
+when it does in the other. So the theorem also holds in $d$-dimensional hyperbolic space, and the 35 are impossible in
+the hyperbolic plane.
+
+### Three dimensions and not a sphere
+
+The 35 run on the round sphere as well as in 3-space. Add one write and four reads, and they
+no longer run on the sphere. A single thread writes the four single elements, but first it writes
+to a new register $w$. The thread of each triple ends with one more read, of $w$.
+
+```
+Z  Ww1 Wx1 Wx2 Wx3 Wx4
+each triple  ...  Rx_l=0  Rw=0
+```
+
+**Theorem.** These 40 operations are impossible on the round sphere, even with moving threads and
+registers. They run at rest in 3-space, and so in small pieces of every space of three or more dimensions.
+More generally let $n=d+2$ elements give $N$ operations against $\mathbb R^d$. Then $N+1+n$ are
+impossible on the $d$-dimensional round sphere too. This is 96 for $d=3$.
+
+*Proof.* Let $o$ be the event where Z writes $w$, and let $w^*$ be an event on the line of $w$ just before this
+write lands. Since landings are first arrivals, $o$ cannot signal $w^*$. Every event of a subset
+comes after $o$. Every one can signal a triple, and no triple has seen $w$ land. So for $w^*$ close enough to the landing,
+no event of a subset comes after $w^*$. None comes before $w^*$ either, since then $o$ would. So **all of them are
+unrelated to one event**.
+
+On the sphere the events unrelated to a given event form a copy of flat spacetime of the same
+dimension, with the same possible signals. (This is the standard picture of flat spacetime inside the static universe whose space is
+a sphere. The given event is its point at infinity.) So the subsets would be events of the plane, against Theorem 2.
+
+In 3-space keep the stored placement of the 35. Put Z anywhere and $w$ so far away that its landing is
+seen only much later. $\square$
+
+The earlier way to separate 3-space from the sphere was the [test with five writers](DIMENSION.md#every-pair-seen-first),
+which has 55 operations. The proof there is that five countries cannot all touch.
 
 **All Euclidean spaces at once.** Six elements fail in every dimension
 ([Meyer 2026](https://arxiv.org/abs/2610.02329)), which was the basis of the 242-operation
@@ -390,6 +428,9 @@ spatial coordinates. It gives 90 operations at rest.
   programs both at rest and in motion in 3-space, on the sphere, in
   4-space and on cube networks. Both 4-space placements have integer
   certificates for all required hits and misses.
+- The 40 and the 96 are replayed at rest. The checker does not test that the sphere fails. A separate
+  numerical search on the sphere placed the 35 in five of eight starts. With the 40 its best slack stayed
+  just below zero in all eight.
 - The enumeration is a mode of `short_search.cpp`.
 
 **A caution about searches.** The programs were shortened by a computer that deleted operations
@@ -400,8 +441,9 @@ also stopped at 31 operations, without a proof, and that number should not be us
 ## Status
 
 The lemma follows at once from Reshetnyak's theorem. We did not find it stated, and it may be
-known. Theorem 2 is known for $d=2$. The programs, the two identities and Theorem 3 are new as
-far as we know, and no person has checked them.
+known. Theorem 2 is known for $d=2$. The pictures of flat spacetime
+inside a static sphere and of hyperbolic space inside flat spacetime are standard.
+The programs, the two identities and Theorem 3 are new as far as we know, and no person has checked them.
 
 Open:
 

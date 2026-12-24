@@ -143,6 +143,7 @@ Three kinds of result below need the programs even to be stated.
    At twelve, [one test](SPACES.md#twelve-operations-for-the-four-point-condition)
    rules out every tree and works on the circle.
    [Another](RING.md#twelve-operations-with-one-writer) rules out the circle and works on every branching tree.
+   [TABLE.md](TABLE.md) lists the least known size for every pair of the usual spaces, with what is proved minimal.
    [A third](RING.md#twelve-operations-with-reads-alone) rules out both.
    In the first test the [cutoff for one measured wait](SPACES.md#one-local-wait-measures-four-point-hyperbolicity)
    is twice the four-point hyperbolicity in travel-time units. In hyperbolic space of curvature radius $R$ it is

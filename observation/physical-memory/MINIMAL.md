@@ -24,12 +24,13 @@ reproduces every possible read outcome.
 | The round sphere from the plane | 35 | **17** |
 | Some network from Euclidean space of every dimension | 217 | **17** |
 | A closed loop, or a space of nonpositive curvature without one | 35 | **19** |
-| The same if the landing orders are observed too | | **16** |
+| The same if the last value on each register is observed too | | **16** |
 | Smallest size not excluded, for every test that the plane fails | 11 | **14** |
 
 The last row also applies to tests that are not in the table: 35 operations for 3-space from
 the plane and [29 for the hyperbolic plane](ORDERS.md#hyperbolic-space-with-29-or-23-operations)
-from Euclidean space. [ORDERS](ORDERS.md) says which tests get shorter if the landing orders are seen.
+from Euclidean space. [ORDERS](ORDERS.md) says which tests get shorter if the last values are seen,
+and [TABLE](TABLE.md) lists all sizes and open ranges.
 
 The rules are those of [the ladder](LADDER.md) with everything at rest. A write reaches its
 register after the distance between them, and a read sees the register as it was that long ago.
@@ -150,7 +151,7 @@ fail exactly on the simply connected ones without positive curvature
 no small-patch placement on a sphere.
 
 **If the landing orders are observed,** sixteen operations are enough. The values number the
-landings on each register.
+landings on each register. In fact the last values $x=5,y=3,z=4$ [are enough](ORDERS.md#the-last-values-are-enough).
 
 ```
 A  Wy3 Wz1 Rz2 Wz4 Wx4
@@ -165,7 +166,7 @@ and coefficients 1, 2 and 3.
 ## Fifteen operations with landing orders
 
 The following candidate has a particularly small geometric description. The values
-number the landings on each register.
+number the landings on each register. Here too the last values $x=4,y=3,z=4$ force everything that is used below.
 
 ```
 A  Wx4 Wy1 Rz1 Wz2
@@ -377,8 +378,9 @@ They take under an hour and about ten hours of processor time with `minimal_sear
 ## Not settled
 
 * **The minimum.** With values alone it is between 14 and 17 for positive curvature and for the
-  sphere, and between 14 and 19 for a loop. With landing orders it is between 14 and 16 for a loop
-  or a sphere. The search grows about 27-fold with each operation.
+  sphere, and between 14 and 19 for a loop. With last values or landing orders it is between 14 and 16
+  for a loop or a sphere. The search grows about 27-fold with each operation, so size 14 would take
+  some 270 hours of processor time. It would raise the lower bound of [every open pair](TABLE.md) at once.
 * **Fifteen operations** with landing orders may be enough. The [three inequalities](#fifteen-operations-with-landing-orders)
   have resisted numerical searches for a planar placement. No impossibility proof is known here.
 * **Sixteen with values alone.** Random searches with three or four threads and three registers find

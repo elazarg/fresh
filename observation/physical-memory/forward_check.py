@@ -1,6 +1,10 @@
 """Compare the graph on issue and landing events to the two physical models."""
 
+import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from ladder_check import (Rel, executions, free_feasible, maxspeed_feasible,
                           programs, simulate, solve, tc, test)
@@ -129,6 +133,34 @@ def compare(full):
           'executions, including', singles, 'single-writer cases and', embedded, 'embeddings')
 
 
+def at_writers(full):
+    """Release-acquire executions that no fixed table produces with every register at its only writer."""
+    symmetric = {4: (1, 0), 5: (3, 0), 6: (32, 0), 7: (135, 0), 8: (1536, 0), 9: (11114, 2)}
+    directed = {n: (count, 0) for n, (count, _) in symmetric.items()}
+    directed[10] = 125384, 0
+    if full:
+        directed[11] = 1176384, 0
+    with tempfile.TemporaryDirectory() as folder:
+        exe = str(Path(folder)/'search')
+        subprocess.run(['g++', '-O2', '-std=c++20', str(Path(__file__).with_name('broadcast_search.cpp')), '-o', exe],
+                       check=True)
+        def run(job):
+            n, extra = job
+            lines = subprocess.run([exe, str(n), *extra], check=True, capture_output=True, text=True).stdout.splitlines()
+            return n, tuple(map(int, lines[-1].split()[2:])), lines[:-1]
+        jobs = [(n, ()) for n in symmetric] + [(n, ('--directed',)) for n in directed]
+        with ThreadPoolExecutor(3) as pool:
+            results = list(pool.map(run, jobs))
+    for (n, extra), (_, counts, lines) in zip(jobs, results):
+        assert counts == (directed if extra else symmetric)[n], (n, extra, counts)
+        if lines:
+            assert (n, extra) == (9, ()) and lines == ['Wa1 Rb1 Rc0 | Wb1 Rc1 Ra0 | Wc1 Ra1 Rb0',
+                                                       'Wa1 Rc1 Rb0 | Wb1 Ra1 Rc0 | Wc1 Rb1 Ra0']
+    print('Registers at their only writers: symmetric tables first fail at 9 operations, directed ones not before',
+          max(directed)+1)
+
+
 if __name__ == '__main__':
     witnesses()
+    at_writers('--full' in sys.argv)
     compare('--full' in sys.argv)

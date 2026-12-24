@@ -166,8 +166,8 @@ times the slack of the tightest triangle inequality (800 random tables agree).
   test has no such escape.
 - Release-acquire and SRA allow both senses. So for single-writer worlds there are three
   levels: fixed positions with symmetric delays, fixed positions, and moving threads (which
-  is release-acquire, FORWARD.md). They first separate at no more than nine operations
-  (this test) and no more than twelve (FORWARD.md).
+  is release-acquire). They first separate at exactly nine operations (this test) and exactly
+  twelve, by the [search in FORWARD](FORWARD.md#nine-and-twelve-are-minimal).
 - Among single-writer programs with thread lengths (2,2,2), (3,2,2), (2,2,2,1), (2,2,1,1)
   and, for one location per thread, (3,3,2) and (4,2,2), no execution separates symmetric
   from asymmetric tables. Among the (3,3,3) programs with one write per thread exactly the

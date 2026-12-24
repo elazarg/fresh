@@ -55,6 +55,8 @@ and eleven for the union of trees and circles. With returned values alone the
 [lower bounds below](#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
 are stronger.
 
+All pairs of spaces, with the open ranges, are in [TABLE](TABLE.md).
+
 **Two fixed binary questions identify the four classes.** The two middle rows suffice.
 With final values the minimum total is $9+11=20$ operations. With read values
 alone it is $12+12=24$. Indeed with two fixed binary
@@ -81,7 +83,7 @@ at least two. The tree has a branch.
 
 **Three questions are minimal.** Two binary questions give at most four answers,
 even if the second depends on the first. These three cost 60 operations in total.
-With landing orders the same table costs 51, using 12, 16 and 23. Those totals
+With [last values](ORDERS.md#the-last-values-are-enough) the same table costs 51, using 12, 16 and 23. Those totals
 are upper bounds.
 
 **At least two questions must cost 14 or more** in any fixed list of three.

@@ -6,9 +6,10 @@ Exact arithmetic throughout. Threads are A, B, C. Wo3 writes 3 to register o, Ro
 The values number the writes of a register in their landing order; 0 is the initial value.
 """
 from fractions import Fraction as F
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, product
 from math import acosh, cosh, sinh
 
+import minimal_check as minimal
 from acceleration_check import replay as replay_bits, shared
 from compact_check import at_rest, forced, name, parse, quadratic
 from ladder_check import simulate
@@ -234,6 +235,79 @@ def speed(k, m):
     assert [w for _, w in sorted(lands['y'])] == [0, 1]
 
 
+# The 23 again with two more registers: p stands where o does, w where x does. The numbers are those of
+# HYPERBOLIC. Now the last value on each register replaces the landing orders.
+DOUBLED = ['Ro2 Wo3 Ro4 Wp6 Wx1 Wz2 Ww3 Wo8', 'Wo2 Wo4 Wx2 Wy1 Rp6 Wo7 Ro8 Wo9', 'Wy2 Wo1 Ro2 Ww4 Wp5 Wo10 Wz1']
+DOUBLED_LAST = {'o': 10, 'p': 6, 'w': 4, 'x': 2, 'y': 2, 'z': 2}
+
+
+def last_values(rows, last, loops, tables):
+    """The returned values and the last value on every register force each comparison in the loops,
+    and the outcome is possible on each of the tables."""
+    threads = minimal.parse(rows)
+    ops = minimal.operations(threads)
+    possible = {}
+    for order in minimal.landing_orders(threads):
+        if all(order[r][-1] == v for r, v in last.items()):
+            for r, writes in order.items():
+                possible.setdefault(r, set()).add(writes)
+    first = {r: min(orders) for r, orders in possible.items()}
+    known = set()
+    for r, orders in possible.items():           # comparisons at r depend on the order at r alone
+        edges = [{e for e in minimal.register_edges(threads, {**first, r: w}) if ops[e[0]][3] == r} for w in orders]
+        known |= set.intersection(*edges)
+    for loop in loops:
+        loop = loop.split()
+        for a, b in zip(loop, loop[1:]+loop[:1]):
+            assert (a, b) in known or a[0] == b[0] and int(a[1:]) < int(b[1:]), (a, b)
+    for d in tables:
+        for orders in product(*(sorted(possible[r]) for r in sorted(possible))):
+            orders = dict(zip(sorted(possible), orders))
+            t = minimal.schedule(threads, orders, d, F(1, 100))
+            if t is not None:
+                assert minimal.replay(threads, t, d, orders)
+                break
+        else:
+            raise AssertionError('not possible here')
+    return sum(map(len, threads))
+
+
+def final_values():
+    """Whatever the landing orders save, the last values save as well."""
+    ring = minimal.table(minimal.ORDERED_RING, minimal.ring_distance(12))
+    assert last_values(minimal.ORDERED, {'x': 5, 'y': 3, 'z': 4}, minimal.ORDERED_LOOPS.values(), [ring]) == 16
+
+    lines = [' '.join(shorten(HYPERBOLIC)[1][e] for e in line.split()) for line, _ in LOOPS]
+    r, sides = (3, 4, 6), {3: 7, 4: 10, 5: 9}    # three branches
+    branch = {}
+    for i, thread in enumerate('ABC'):
+        for x in 'op':
+            branch[thread+x] = F(r[i])
+        for x, home in {**HOME, 'w': 0}.items():
+            branch[thread+x] = F(0 if i == home else sides[SIDE[frozenset((i, home))]])
+    assert last_values(DOUBLED, DOUBLED_LAST, lines, [branch]) == 23
+
+    # The 45: every link gets a side bit of its own. The 0 lands first exactly if the last value is 1.
+    rows, _, _ = shared(F(1, 100), F(1, 10**6))
+    links = [(rows[k], rows[k+1]) for k in range(len(rows)) if rows[k][2][0] == 'W' and rows[k][2][1:-1] != 'O'
+             and rows[k][2][-1] == '0']
+    assert len(links) == 10 and all(a[2][1:-1] == b[2][1:-1] and b[2][-1] == '1' and a[0] != b[0] for a, b in links)
+    centre = sum(q[2][1:-1] == 'O' for q in rows)
+    assert centre + 2*len(links) == 45
+
+    # The speed family: V's m+1 twos and U's m zeros must alternate if a two is last.
+    for m in (1, 2, 3):
+        found = set()
+        for zeros in combinations(range(2*m+1), m):
+            order = [0 if k in zeros else 2 for k in range(2*m+1)]
+            # U returns a 2 before each of its zeros, later than its own previous zero.
+            gaps = [-1, *zeros]
+            if order[-1] == 2 and all(2 in order[a+1:b] for a, b in zip(gaps, gaps[1:])):
+                found.add(tuple(order))
+        assert found == {(2,)+(0, 2)*m}
+    print('the last values replace the landing orders in the tests of 9, 12, 16, 23 and 45 operations')
+
+
 def reader(rows):
     """One extra thread per register reads its writes in turn. Then the values alone force every loop."""
     threads = parse(rows)
@@ -268,6 +342,7 @@ def main():
         for excess in (F(1, 1000), F(1), F(50)):
             speed(m+excess, m)
     print('speed threshold of SHORT.md: 3m+8 operations, 3m+6 with landing orders')
+    final_values()
 
 
 if __name__ == '__main__':

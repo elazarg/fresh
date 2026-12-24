@@ -5,14 +5,18 @@ landed at each register. **Many tests get shorter, by up to a quarter in the cas
 never by more than half.** The saving comes from reads that exist only to reveal an order. Tests
 that never compare two landings gain nothing.
 
+**The last value on each register is enough.** In every case below it saves as much as the complete
+orders ([proof](#the-last-values-are-enough)). So the second column holds for both kinds of observation.
+[TABLE](TABLE.md) collects these sizes with all others.
+
 Everything is at rest unless stated otherwise. The rules are those of [the ladder](LADDER.md).
 
-| What the program shows | Values only | With landing orders | Status |
+| What the program shows | Values only | With last values or landing orders | Status |
 |---|---:|---:|---|
-| Not an interval (geodesic spaces) | 11 | 9 | [both minimal at rest](SPACES.md#nine-operations-for-a-triangle), final values suffice |
-| Cannot embed in a line (arbitrary metrics) | 11 | 10 | [both minimal](SPACES.md#ten-operations-for-leaving-the-line-even-with-isolated-sites), final $x$ suffices for 10 |
-| Not a tree | 12 | 9 | [both minimal](SPACES.md#twelve-operations-for-the-four-point-condition), final values suffice for 9 |
-| Not a circle | 12 | 11 | [both minimal](RING.md#why-eleven-is-minimal), final values suffice for 11 |
+| Not an interval (geodesic spaces) | 11 | 9 | [both minimal at rest](SPACES.md#nine-operations-for-a-triangle) |
+| Cannot embed in a line (arbitrary metrics) | 11 | 10 | [both minimal](SPACES.md#ten-operations-for-leaving-the-line-even-with-isolated-sites) |
+| Not a tree | 12 | 9 | [both minimal](SPACES.md#twelve-operations-for-the-four-point-condition) |
+| Not a circle | 12 | 11 | [both minimal](RING.md#why-eleven-is-minimal) |
 | Neither a tree nor a circle | 12 | 12 | [both minimal](RING.md#twelve-operations-with-reads-alone) |
 | Third body no faster, after two passes | 11 | 9 | [both minimal](SHORT.md#eleven-operations-at-any-two-speeds) |
 | The round sphere, not the plane | 17 | 16 | [upper bounds](MINIMAL.md), at least 14 |
@@ -21,7 +25,7 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | Some negative curvature | 55 | **45** | [least for the method of BEND](#negative-curvature-with-45-operations) |
 | Speed above one third of the signal speed | 14 | **12** | upper bounds |
 | One sense of a loop faster than the other | 15 | **12** | upper bounds |
-| Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle), final values suffice |
+| Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle) |
 
 In the circle row the 11 and the [12 with one writer](RING.md#twelve-operations-with-one-writer)
 ask the same question. Both succeed on every branching tree.
@@ -65,6 +69,39 @@ landing. $\square$
 **Speed.** The [family in SHORT](SHORT.md#one-program-for-a-route-comparison) costs $3m+8$. Its
 last two reads show that U's last 0 lands before V's last 2, and that V's 0 on $y$ lands before U's 1.
 With the orders given it costs $3m+6$, and the proof does not change.
+
+## The last values are enough
+
+Give each link a register of its own, at the same place. Then the last value there says which of
+its two writes landed first. This costs nothing as long as no write belongs to two links. It settles the
+loop test with 12 operations and the 45 for negative curvature. For a comparison as in
+[COMPLETE](COMPLETE.md#statements) the cost falls from $4p+6q$ to $4p+4q$.
+
+The shorter programs share their operations, so they need a look one by one.
+
+| Program | Last values | Why the order is known |
+|---|---|---|
+| [16 for the sphere or a closed loop](MINIMAL.md#nineteen-operations-for-a-closed-loop) | $x=5$, $y=3$, $z=4$ | Every link ends at the last write, except from 1 to 2 on $x$ and on $z$. There C and A read the 2 after writing the 1 |
+| [23 for the hyperbolic plane](#hyperbolic-space-with-29-or-23-operations) | below | Two registers are doubled |
+| [9 after two passes](SHORT.md#eleven-operations-at-any-two-speeds) and the speed tests with $3m+6$ | $x=2$, $y=1$ | U reads a 2 before each of its $m$ zeros, and a 2 is last. So V's $m+1$ twos and the zeros alternate |
+
+For the 23 let $p$ stand where $o$ does and $w$ where $x$ does. Keep the old numbers.
+
+```
+A  Ro2 Wo3 Ro4 Wp6 Wx1 Wz2 Ww3 Wo8
+B  Wo2 Wo4 Wx2 Wy1 Rp6 Wo7 Ro8 Wo9
+C  Wy2 Wo1 Ro2 Ww4 Wp5 Wo10 Wz1
+
+Final o = 10, p = 6, w = 4, x = y = z = 2
+```
+
+The [checker](orders_check.py) goes through every landing order that agrees with the returned and
+last values. All comparisons in the proofs hold in each of them. So the
+[six spaces](SPACES.md#six-spaces-with-three-yes-or-no-questions) can be told apart with 51 operations
+and last values.
+
+We know of no question where the complete orders save more than the last values. We have not proved that
+there is none. A write that belongs to two links could make the difference.
 
 ## Hyperbolic space with 29 or 23 operations
 
@@ -173,7 +210,8 @@ example. It derives the three loops from the values for the 29 and from the orde
 multiplies out the identities. It replays both programs on the branch and for the hyperbolic
 distances. It replays the 45, the 12 for a loop and the speed family with their landing orders, and
 lists the ratios for the lower bound. It also adds the reader threads to the 23 and to the 16 of
-MINIMAL and compares what is forced. No person has read the proofs.
+MINIMAL and compares what is forced. For the last values it lists every landing order that agrees with
+them. No person has read the proofs.
 
 ## Not settled
 
