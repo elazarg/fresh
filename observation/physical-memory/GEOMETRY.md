@@ -340,6 +340,11 @@ example is stationary in the Euclidean plane. The lower bound allows
 arbitrarily many threads, cells and values. It allows motion on the
 line even when the positive example is stationary.
 
+[SPACES](SPACES.md#eleven-operations-on-three-bits) proves that this same
+outcome works at rest in every metric space that cannot embed in a line,
+even with just four isolated sites. It also proves the separate lower
+bound with all parts at rest.
+
 | Writer | Left reader | Right reader |
 |---|---|---|
 | write b = 1 | read a = 1 | read c = 1 |

@@ -13,6 +13,11 @@ rules out exactly real trees and circles. Together with the 19 below and the
 29 in ORDERS these twelve operations
 [distinguish six spaces with three binary questions](SPACES.md).
 
+A [different twelve-operation test](SPACES.md#twelve-operations-for-the-four-point-condition)
+works on a circle and fails on every tree. With read values alone this is
+also minimal. Through eleven, **every geodesic space other than an interval**
+reproduces every possible read outcome.
+
 | What the program tells apart, with all parts at rest | Before | Now |
 |---|---:|---:|
 | Some positive curvature, or none (complete, simply connected) | 35 | **17** |
@@ -363,8 +368,9 @@ short identities from linear programming.
 [minimal_check.py](minimal_check.py) derives the landing orders from the values, checks that the
 loops are forced, verifies the three proofs in exact arithmetic and replays the programs on the
 sphere and on rings. It also checks the three inequalities for fifteen and the results in
-[RING](RING.md). It runs the searches up to ten operations. With `--full` it adds eleven
-operations and the test without the reductions. The check does not repeat sizes twelve and thirteen.
+[RING](RING.md) and [SPACES](SPACES.md#why-eleven-operations-cannot-separate-a-circle-from-all-trees).
+It runs the searches up to ten operations. With `--full` it adds eleven
+operations, including the line search with read values alone, and the test without the reductions. The check does not repeat sizes twelve and thirteen.
 They take under an hour and about ten hours of processor time with `minimal_search 12` and
 `minimal_search 13`. No person has read the proofs.
 

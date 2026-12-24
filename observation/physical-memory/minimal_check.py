@@ -2,7 +2,7 @@
 
 .venv/bin/python -B observation/physical-memory/minimal_check.py [--full]
 (about half a minute, mostly compiling; --full adds size eleven and the test of the reductions,
-about four minutes on three cores)
+about five minutes on three cores)
 
 A token Wx3 writes 3 to register x and Rx3 reads 3 there. The initial value is 0. Every write to a
 register has its own value. A1 is the first operation of thread A.
@@ -109,6 +109,28 @@ TRIANGLE_LOOPS = {
     'Bx By < Ax Ay': 'A2 A3 B1 B3',
     'Ay Bx < Ax By': 'A2 A4 B2 B3',
     'Ax Cx < Ay Cy': 'A1 A3 C1 C2',
+}
+
+OFF_LINE = [  # final x = 3
+    'Wx1 Wy1 Wx3 Wz1',
+    'Rx1 Rz1 Ry0',
+    'Ry1 Rx0 Wx2',
+]
+OFF_LINE_LOOPS = {
+    'Ay Cy < Ax Cx': 'A1 A2 C1 C2',
+    'Az Bz Cx Cy < Ax By': 'A3 A4 B2 B3 C1 C3',
+    'Bx Cy < By Cx': 'B1 B3 C1 C2',
+}
+BINARY_LINE = ['Rx1 Ry0 Ry1 Rz0', 'Rz1 Ry0 Ry1 Rx0', 'Wy1 Wx1 Wz1']
+
+FOUR_POINT = [
+    'Wx1 Wy1 Rx2 Rz0 Ry2',
+    'Wy2 Wx2 Rz1 Wy3',
+    'Wz1 Ry3 Rx0',
+]
+FOUR_POINT_LOOPS = {
+    'Ax By Bz Cy < Az Cx': 'A3 A4 B3 B4 C2 C3',
+    'Ay Bx Bz Cy < Az Cx': 'A1 A2 B1 B2 A3 A4 B3 B4 C2 C3',
 }
 
 TWELVE = [
@@ -408,8 +430,18 @@ def off_ring(program, points, reg, count):
     assert replay(threads, schedule(threads, orders, d, F(1, 40)), d, orders)
 
 
-def sufficient(threads, orders, loops):
-    """Exclude a nonnegative alternating loop given the selected strict inequalities."""
+def sufficient(threads, orders, loops, wait_after=None):
+    """Show all loop slacks exceed the budget. For a timed test the selected
+    loops must traverse the chosen gap, and a simple cycle can charge it at most once."""
+    budget = 0
+    if wait_after is not None:
+        ops = operations(threads)
+        i, k = ops[wait_after][:2]
+        for text in loops.values():
+            path = text.split()
+            assert any(ops[a][0] == i and ops[a][1] <= k < ops[b][1]
+                       for a, b in zip(path[::2], path[1::2])), text
+        budget = z3.Real('budget')
     costs = loop_costs(threads, orders)
     parts = 'ABCDE'[:len(threads)] + ''.join(registers(threads))
     d = {a+b: z3.Real(a+b) for a, b in combinations(parts, 2)}
@@ -418,8 +450,8 @@ def sufficient(threads, orders, loops):
         solver.add(d[a+b] >= 0)
         for m in set(parts) - {a, b}:
             solver.add(d[a+b] <= d[pair(a, m)] + d[pair(m, b)])
-    solver.add(*(s > 0 for s in slacks(loops, d)))
-    solver.add(z3.Or([sum(d[e] for e in l) >= sum(d[e] for e in r) for l, r in costs]))
+    solver.add(budget >= 0, *(s > budget for s in slacks(loops, d)))
+    solver.add(z3.Or([sum(d[e] for e in l) + budget >= sum(d[e] for e in r) for l, r in costs]))
     return len(costs), solver.check() == z3.unsat
 
 
@@ -449,7 +481,7 @@ def triangle_test():
         given = numbered(threads)
         assert len(orders) == 4 and given in orders
         check_loops(threads, TRIANGLE_LOOPS, orders)
-        assert sufficient(threads, given, TRIANGLE_LOOPS) == (6, True)
+        assert sufficient(threads, given, TRIANGLE_LOOPS, wait_after='A2') == (6, True)
         for xy, ax, ay in product(range(1, 6), repeat=3):  # B and C sit at x
             d = dict(Ax=ax, Ay=ay, Bx=0, By=xy, Cx=0, Cy=xy)
             strict = [ax+ay-xy, ax+xy-ay, ay+xy-ax]
@@ -491,6 +523,41 @@ def exact_distance(p, q):
     square = sum((x-y)**2 for x, y in zip(p, q))
     assert isqrt(square)**2 == square
     return isqrt(square)
+
+
+def four_point_test():
+    """SPACES.md. With just read values, test the tree four-point condition."""
+    threads = parse(FOUR_POINT)
+    assert Counter(k for row in threads for k, _, _ in row) == {'R': 6, 'W': 6}
+    given = numbered(threads)
+    assert landing_orders(threads) == [given]
+    check_loops(threads, FOUR_POINT_LOOPS, [given])
+    assert sufficient(threads, given, FOUR_POINT_LOOPS, wait_after='A3') == (11, True)
+
+    # The two slacks are bounded by the four-point gaps on A,B,C,x.
+    # Both bounds are attained simultaneously at y=C and z=B.
+    d = {a+b: z3.Real(a+b) for a, b in combinations('ABCxyz', 2)}
+    gaps = [d['AB'] + d['Cx'] - d[u] - d[v] for u, v in [('Ax', 'BC'), ('AC', 'Bx')]]
+    moved = {**d, 'Ay': d['AC'], 'By': d['BC'], 'Cy': 0, 'Az': d['AB'], 'Bz': 0, 'Cz': d['BC']}
+    via_z = d['AB'] + d['Bz'] - d['Az']
+    for i, (a, b) in enumerate(('BC', 'AC')):
+        loss = via_z + d[a+'y'] + d[b+'y'] - d[a+b]
+        assert z3.is_true(z3.simplify(slacks(FOUR_POINT_LOOPS, d)[i] + loss == gaps[i]))
+        assert z3.is_true(z3.simplify(slacks(FOUR_POINT_LOOPS, moved)[i] == gaps[i]))
+    # Replay on a circle at quarter turns. Each pair of opposite points contributes two.
+    d = table([0, 2, 1, 3, 1, 2], ring_distance(4))
+    assert slacks(FOUR_POINT_LOOPS, d) == [2, 2]
+    assert replay(threads, schedule(threads, given, d, F(1, 6)), d, given)
+
+    # The four-point cutoff is approached on a circle of circumference four.
+    # Use the construction in SPACES.md with m=r-2=0 and T halfway in the interval.
+    for h in (F(1), F(1999, 1000)):
+        gap = (2-h)/20
+        end = (h+2)/2
+        times = dict(A1=0, A2=gap, A3=2+4*gap, A4=2+h+5*gap, A5=end+2-gap,
+                     B1=2*gap, B2=3*gap, B3=end-gap, B4=end,
+                     C1=h-1+6*gap, C2=end+1+gap, C3=end+1+2*gap)
+        assert times['A4'] - times['A3'] > h and replay(threads, times, d, given)
 
 
 def twelve_test():
@@ -653,6 +720,102 @@ def small_patch():
 
 # ---------------------------------------------------------------- the lower bound
 
+def line_replay(threads, orders):
+    """Try the given landing orders with stationary positions on a line."""
+    parts = [chr(65+i) for i in range(len(threads))] + registers(threads)
+    solver = z3.SolverFor('QF_LRA')
+    p = {a: z3.Real(a) for a in parts}
+    solver.add(p['A'] == 0, p['B'] >= 0)
+    d = {a+b: z3.Abs(p[a]-p[b]) for a, b in product(parts[:len(threads)], registers(threads))}
+    issue, at = {}, {}
+    for name, (i, k, kind, r, _) in operations(threads).items():
+        issue[name] = z3.Real(name)
+        if k:
+            solver.add(issue[parts[i]+str(k)] < issue[name])
+        at[name] = issue[name] + (1 if kind == 'W' else -1)*d[parts[i]+r]
+    for order in orders:
+        edges = register_edges(threads, order)
+        result = solver.check(*(at[a] < at[b] for a, b in edges))
+        assert result != z3.unknown
+        if result == z3.sat:
+            model = solver.model()
+            def evaluate(expr):
+                return {k: model.eval(v, model_completion=True).as_fraction() for k, v in expr.items()}
+            assert replay(threads, evaluate(issue), evaluate(d), order)
+            return True
+    return False
+
+
+def shape_replay(threads, rectangle=False):
+    """Find a single placement for all strict triangles or all four-point rectangles.
+
+    The metric is a positive combination of cuts. For sorted triangle legs the
+    independent parameters are the shortest leg and the two successive increases.
+    Every loop must have nonnegative slack in each generator and positive total.
+    """
+    letters = [chr(65+i) for i in range(len(threads))]
+    names = letters + registers(threads)
+    if rectangle:
+        # The two edge lengths are arbitrary. Reflections let us fix A at corner 0.
+        generators = [[(i >> bit) & 1 for i in range(4)] for bit in range(2)]
+        placements = ((0, *q) for q in product(range(4), repeat=len(names)-1))
+    else:
+        # The cuts of the three legs, summed over each suffix of the sorted list.
+        generators = [[int(i == k) for i in range(3)] for k in range(3)]
+        placements = product(range(3), repeat=len(names))
+    edges = [a+b for a, b in product(letters, registers(threads))]
+    order = numbered(threads)
+    costs = loop_costs(threads, order)
+    for sites in placements:
+        if len(set(sites)) != len(generators[0]):
+            continue
+        p = dict(zip(names, sites))
+        cuts = [{e: abs(g[p[e[0]]] - g[p[e[1]]]) for e in edges} for g in generators]
+        if not rectangle:
+            cuts = [{e: sum(d[e] for d in cuts[i:]) for e in edges} for i in range(3)]
+        for left, right in costs:
+            slack = [sum(d[e] for e in right) - sum(d[e] for e in left) for d in cuts]
+            # For a triangle only the first parameter is guaranteed positive.
+            if min(slack) < 0 or (sum(slack) if rectangle else slack[0]) == 0:
+                break
+        else:
+            d = {e: sum(cut[e] for cut in cuts) for e in edges}
+            assert replay(threads, schedule(threads, order, d, F(1, 20)), d, order)
+            return True
+    return False
+
+
+def off_line_test():
+    """The two tests that also detect an isolated four-point rectangle."""
+    for rows in (OFF_LINE, BINARY_LINE):
+        threads = parse(rows)
+        orders = [o for o in landing_orders(threads) if rows == BINARY_LINE or o['x'][-1] == 3]
+        assert numbered(threads) in orders and not line_replay(threads, orders)
+        if rows == OFF_LINE:
+            assert len(orders) == 2 and sum(map(len, threads)) == 10
+            check_loops(threads, OFF_LINE_LOOPS, orders)
+            assert sufficient(threads, numbered(threads), OFF_LINE_LOOPS) == (5, True)
+        else:
+            assert len(orders) == 1 and sum(map(len, threads)) == 11
+        assert shape_replay(threads) and shape_replay(threads, rectangle=True)
+
+
+def read_obstructions(failed, n):
+    """Classify all candidates that fail even after changing the landing orders."""
+    counts = Counter()
+    for case in failed:
+        threads = parse(case.split('|'))
+        if line_replay(threads, landing_orders(threads)):
+            continue
+        assert n == 11 and shape_replay(threads), case
+        if len(registers(threads)) == 2:
+            counts['triangle'] += 1
+        else:
+            assert shape_replay(threads, rectangle=True), case
+            counts['off_line'] += 1
+    return counts
+
+
 def search(jobs, workers=3):
     source = Path(__file__).with_name('minimal_search.cpp')
     with tempfile.TemporaryDirectory() as folder:
@@ -724,6 +887,10 @@ def main():
     print('9 operations with final values or 11 with reads: possible exactly on a strict triangle')
     branch_test()
     print('11 operations with final values or 14 with reads: four forced inequalities and tripod replay')
+    off_line_test()
+    print('10 with final x or 11 binary operations with reads: strict triangles and four-point rectangles')
+    four_point_test()
+    print('12 operations with read values: two loops, timed four-point bound, ring replay')
     twelve_test()
     print('12 operations, reads alone: three inequalities, neither tree nor circle, plane and branch replays')
     twelve_writes()
@@ -731,12 +898,19 @@ def main():
     # Theorem 5: the lower bound.
     jobs = [(n,) for n in range(8, 11)] + [(n, '--line') for n in range(4, 10)]
     jobs += [(n, '--ring') for n in range(4, 12 if full else 11)]
+    jobs += [(n, '--line-reads') for n in (9, 10)]
     if full:
+        jobs += [(11, p, 3, '--line-reads') for p in range(3)]
         jobs += [(11, p, 6) for p in range(6)] + [(9, p, 3, '--line', '--unpruned') for p in range(3)]
     results = search(jobs)
     line, unpruned, ring = [], [], []
+    reads, obstructions = {}, Counter()
     for args, layouts, cases, failed in results:
-        if '--ring' in args:
+        if args[-1] == '--line-reads':
+            obstructions.update(read_obstructions(failed, args[0]))
+            a, b, c = reads.get(args[0], (0, 0, 0))
+            reads[args[0]] = a+layouts, b+cases, c+len(failed)
+        elif '--ring' in args:
             missed = 0
             for case in failed:
                 threads = parse(case.split('|'))
@@ -758,7 +932,7 @@ def main():
             line += failed
     totals = {}
     for args, layouts, cases, _ in results:
-        if '--line' not in args and '--ring' not in args:
+        if all(isinstance(arg, int) for arg in args):
             a, b = totals.get(args[0], (0, 0))
             totals[args[0]] = a + layouts, b + cases
     print('every execution that a metric space allows fits the plane:',
@@ -769,7 +943,10 @@ def main():
     assert all(writes_fail_on_trees(t) for t in small if t != parse(TRIANGLE))
     print('one is the triangle test, the others fail on every tree')
     print('circle (size, cases, impossible with specified orders):', ring)
+    print('read values only on a line (size: layouts, cases, exact checks):', reads)
     if full:
+        assert obstructions == {'triangle': 10, 'off_line': 6}, obstructions
+        print('11-operation read obstructions: 10 for strict triangles, 6 for all spaces outside a line')
         assert ring[-1][2] == 8
         print('all eleven-operation reads fit a circle, all specified executions fit a circle or a tree')
         assert sorted(unpruned) == sorted(line)

@@ -1,38 +1,71 @@
 # Three programs, six spaces
 
-**Seven returned values from twelve operations test two geometric properties at once.**
-In any geodesic space the [twelve-operation test](RING.md#twelve-operations-with-reads-alone)
-succeeds exactly when **both** the [nine writes](#nine-writes-on-a-tree) and the
-[eleven-operation test](RING.md#eleven-operations) can succeed. The two older tests use final values.
-The new one needs only the values returned during the run. With landing
-orders [twelve writes on just four sites](RING.md#twelve-writes-on-four-sites)
-give another way to ask the same question.
+**Through eleven operations, read values distinguish a point, an interval
+of positive length, and all other geodesic spaces as a single class.** A tripod, a circle and a Euclidean plane give exactly the same answers.
+At twelve, one outcome separates every tree from the circle, and another
+separates both from the plane.
 
-One can also ask whether **at least one** of the two older tests can succeed. That takes
-[nine operations](#nine-operations-for-a-triangle), which succeed exactly when some three points
-form a proper triangle. So every combination of the two properties has a test of its own.
+This holds with all parts at rest, symmetric metric delays, and freedom to
+place the parts anew for each outcome. The [classification](#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
+also covers isolated sites, where the first tests have two distinct meanings.
 
-| Test | Fails exactly on, among geodesic spaces | Least number of operations |
-|---|---|---:|
-| [Nine operations on two registers](#nine-operations-for-a-triangle) | Intervals | 9 |
-| [Nine writes](#nine-writes-on-a-tree) | Real trees, including intervals | 9 |
-| [Eleven operations](RING.md#eleven-operations) | Intervals and circles | 11 |
-| [Twelve operations](RING.md#twelve-operations-with-reads-alone) | Real trees and circles | 12 |
+Four operations already distinguish a point from every space with two distinct
+sites. Run `Wx1 Ry0` and `Wy1 Rx0` at different sites with $x$ and $y$ at
+their writers. Both reads can miss the distant write. At one point this would
+require each write to precede the other. From here on we group a point with
+the intervals when asking which tests have a uniform answer on that class.
 
-There is no fifth combination. An interval fits into every circle and every tree once it is
-shrunk, so a test that fails on one of them fails on intervals too.
+The [twelve-operation test for tree distances](#twelve-operations-for-the-four-point-condition) asks
+whether some four points have a unique largest sum of opposite distances.
+It gives exactly the same answer as the [nine writes](#nine-writes-on-a-tree),
+even when only isolated sites are available. Failure of this one outcome means that
+**every finite execution fits a tree**, preserving distances and times.
+Allow one measured pause between two reads and its
+[exact cutoff](#one-local-wait-measures-four-point-hyperbolicity) is twice
+the four-point hyperbolicity of the space. On a circle that pause can
+approach half a circuit of signal travel time.
 
-Both tests of size nine have a converse for **any metric space**. If the final values of the nine
-writes are impossible, every finite execution can be reproduced on some tree, with all distances and
-times preserved. For the nine on two registers the same holds with a line, apart from one kind of
-space with four points.
+## Four questions about geodesic spaces
 
-The last column allows even the full landing orders. Up to eight operations everything
-fits a [line at rest](MINIMAL.md#the-search), up to ten a
-[circle](RING.md#why-eleven-is-minimal), and up to eleven either a circle or a tree.
-These bounds apply to arbitrary programs. The conjunction concerns the **space**.
-The two older programs may use different placements, times and even different parts.
-With [only isolated sites](#why-geodesic-spaces-matter) the equivalence can fail.
+In a geodesic space every pair of points has a shortest path. Consider two questions.
+Can the space do something no tree can do? Can it do something no circle can do?
+There are short tests for both questions, their disjunction and their conjunction.
+
+| The specified outcome is possible on | Interval | Branching tree | Circle | Every other geodesic space | With final values | With read values alone |
+|---|---|---|---|---|---:|---:|
+| [Either](#nine-operations-for-a-triangle) | no | yes | yes | yes | 9 | 11 |
+| [Outside trees](#nine-writes-on-a-tree) | no | no | yes | yes | 9 | [12](#twelve-operations-for-the-four-point-condition) |
+| [Outside circles](RING.md#eleven-operations) | no | yes | no | yes | 11 | 12–14 |
+| [Both](RING.md#twelve-operations-with-reads-alone) | no | no | no | yes | 12 | 12 |
+
+All single numbers are minima. In the final-values column even giving the full
+landing orders cannot lower them. The [11-operation test](RING.md#eleven-operations)
+uses three extra reads to give the upper bound of 14. The shorter read outcome
+in the last row also rules out a circle, but fails on every tree.
+
+These are all the **nonconstant** possibilities for a single outcome whose answer
+is uniform within each column of spaces. A finite set on a line fits a short arc
+or a segment after rescaling, so a yes for intervals forces a yes everywhere. Also, any tree or circle can be included isometrically
+in a space of the last kind by attaching a circle or a branch. Thus a yes anywhere
+forces a yes in the last column. Other outcomes can distinguish spaces *within*
+a column, as the curvature tests do below. The logical combinations concern the
+space. The tests may use different placements, times and parts.
+
+With final values the bounds come from the searches through eight for a
+[line](MINIMAL.md#the-search), ten for a [circle](RING.md#why-eleven-is-minimal)
+and eleven for the union of trees and circles. With returned values alone the
+[lower bounds below](#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
+are stronger.
+
+**Two fixed binary questions identify the four classes.** The two middle rows suffice.
+With final values the minimum total is $9+11=20$ operations. With read values
+alone it is between $12+12=24$ and $12+14=26$. Indeed with two fixed binary
+questions each class must have its own answer pair, and each question must split
+the four classes two against two. Only the two middle rows do that.
+
+On arbitrary metric spaces the distinction between a proper triangle
+and leaving the line is real. The latter takes
+[ten with final values or eleven with reads](#ten-operations-for-leaving-the-line-even-with-isolated-sites).
 
 ## Six spaces with three yes-or-no questions
 
@@ -61,8 +94,15 @@ planar witness by shrinking it into a small patch, since the inequalities are
 strict. Thus shorter questions give identical answers on these three spaces.
 One more bit cannot distinguish them. In particular the sum for three fixed
 questions is at least $9+14+14=37$, since a question below nine is constant
-on all six spaces. For the exact rows displayed above the bound is
-$12+14+14=40$.
+on all six spaces.
+
+**For read values alone the total is at least 40.** A question of at most
+eleven operations is either impossible everywhere or possible on the
+circle, every branching tree, the plane, the sphere and the hyperbolic
+plane, by the [classification below](#why-eleven-operations-cannot-separate-a-circle-from-all-trees).
+Two remaining bits cannot separate those five spaces. Thus the three costs are at least 12, 14 and 14
+in increasing order. This bound also holds with landing orders if one
+requires the exact rows displayed above.
 
 The first row follows from the classification in RING. For the second, a great circle
 carries the 19 and every CAT(0) space forbids them. For the third, the 29 run on a
@@ -76,13 +116,14 @@ Let parts sit anywhere along the edges of a connected finite network.
 
 | Question | Programs that run exactly then |
 |---|---|
-| Is there a cycle? | nine writes, 19 |
+| Is there a cycle? | nine writes, [12 for four points](#twelve-operations-for-the-four-point-condition), 19 |
 | Is there a point with three directions? | 11, 29, 55 |
-| Both? | 12, 17 |
+| Both? | [12 for trees and circles](RING.md#twelve-operations-with-reads-alone), 17 |
 
-[RING](RING.md) proves the entries for 11, 12, 17 and 19. [ORDERS](ORDERS.md)
-gives the 29. The nine writes and the 55 are proved below. Outside networks the
-answers can diverge. For example, the plane passes the 12 and fails the 17.
+[RING](RING.md) proves the entries for 11, 17, 19 and the 12 for both properties.
+[ORDERS](ORDERS.md) gives the 29. The other entries are proved below.
+Outside networks the answers can diverge. For example, the plane passes
+both programs of size 12 and fails the 17.
 
 ## Every complete space
 
@@ -191,7 +232,7 @@ triangle $A,x,y$ is strict. Up to eight operations everything fits a line
 ([MINIMAL](MINIMAL.md#the-search)). $\square$
 
 **With reads alone** append `Ry3` to A and `Rx3` to B. These eleven operations force the same three
-loops. Eleven is minimal by [GEOMETRY](GEOMETRY.md#eleven-operations-with-read-values-alone).
+loops. Eleven is minimal by the [stationary search below](#why-eleven-operations-cannot-separate-a-circle-from-all-trees).
 The older program for this question in [COMPLETE](COMPLETE.md#what-follows) has 24.
 
 **What the failure means.** Let every three points of a metric space have one between the other two. By a
@@ -199,6 +240,8 @@ theorem of Menger the space is then a subset of a line, or it has exactly four p
 $PQ=RS$, $QR=SP$ and $PR=QS=PQ+QR$. These four fit on a circle. So **excluding this one outcome
 guarantees that every finite execution can be reproduced on a line**, preserving distances and
 times, if the space has more than four points. A geodesic space fails exactly when it is an interval.
+The [next test](#ten-operations-for-leaving-the-line-even-with-isolated-sites)
+covers the exceptional four points too.
 
 **The rectangle.** Fix $x$ and $y$ and give each place P the sum $Px+Py$ and the difference
 $Px-Py$. The sum is at least $xy$ and the difference lies between $-xy$ and $xy$. The nine ask that none
@@ -215,6 +258,94 @@ is the only one that tells a tree from a line, up to renaming.
 threads move. If the registers move too, a line allows it. This agrees with
 [GEOMETRY](GEOMETRY.md#eleven-operations-with-read-values-alone), where every nine-operation test that fails on a
 line with motion has only writes. The nine writes below are such a test.
+
+## Ten operations for leaving the line, even with isolated sites
+
+A proper triangle and a failure to fit a line differ on exactly one
+family. A **four-point rectangle** here means the four corners with the
+*shorter perimeter* distances, so each diagonal has length $a+b$ for
+positive side lengths $a,b$. It has no proper triangle but does not fit
+a line. Even a square of this kind counts.
+
+Here is the elementary argument for the exception. In a finite set with
+no proper triangle take a diameter $pq=L$ and give each point its distance
+from $p$ as coordinate. For coordinates $t,u$, if the distance is not
+$|t-u|$, degeneracy with each endpoint forces it to be both $t+u$ and
+$2L-t-u$. Thus the two points form another diameter, and the four form
+a rectangle. A fifth point would have to be at its coordinate difference
+from both new endpoints, since it cannot be at distance $L$ from one
+without coinciding with the other. The two differences sum to less than
+$L$ at every interior coordinate, a contradiction. This also covers an
+infinite set. If all finite subsets fit the line, fix the images of two
+distinct points. Distances to them determine every other image uniquely.
+
+**Theorem.** One outcome detects exactly the metric spaces that do not
+embed isometrically in a line. The minimum is **ten operations with
+final values** or **eleven with read values alone**.
+
+```
+A  Wx1 Wy1 Wx3 Wz1
+B  Rx1 Rz1 Ry0
+C  Ry1 Rx0 Wx2
+
+Final x = 3
+```
+
+Both locally possible landing orders force these three loops. In numerical
+landing order the three inequalities suffice, as the [checker](minimal_check.py)
+verifies against all five loop costs.
+
+| Loop | Inequality |
+|---|---|
+| A1 A2 C1 C2 | $Ay+Cy<Ax+Cx$ |
+| A3 A4 B2 B3 C1 C3 | $Az+Bz+Cx+Cy<Ax+By$ |
+| B1 B3 C1 C2 | $Bx+Cy<By+Cx$ |
+
+**On a line** write $d_P=Px-Py$ and $s_P=Px+Py$. The first and third
+inequalities give $d_A>-d_C\ge-xy$ and $d_B<d_C\le xy$. Also
+$s_B>s_C\ge xy$ by the middle inequality and $Ax\le Az+Bz+Bx$.
+Thus B is outside the segment and must be beyond $x$, while A lies on
+the other side of $x$ from B. Now $Az+Bz\ge AB=Ax+Bx$, and the
+middle inequality requires $xy\le s_C<By-Bx\le xy$.
+
+**On any proper triangle** use its vertices for $A,C,x$, put $B=z=A$
+and $y=C$. The three conditions become its strict triangle inequalities.
+**On any four-point rectangle** go around it in order $A,B,x,C$.
+Put $z=A,y=C$. The three slacks are $2AB,2Bx,2AB$.
+
+**Why nine cannot suffice.** Of the 17 cases in the line search the only
+one that can run on a tree is the two-register triangle test. It fails on
+the rectangle. Every other case consists solely of writes, so cannot be
+a different ordering of the same program. Even merging tags cannot
+join these possibilities. This proves minimality with final values,
+even with landing orders given.
+
+### Eleven operations on three bits
+
+The [earlier binary test](GEOMETRY.md#eleven-operations-with-read-values-alone)
+already answers this stronger question. The line fails even with movement.
+Here is why all other metrics work at rest.
+
+```
+A  Rx1 Ry0 Ry1 Rz0
+B  Rz1 Ry0 Ry1 Rx0
+C  Wy1 Wx1 Wz1
+```
+
+Put A at $x$, B at $z$ and let C write at times $0,r,s$. A must hear
+$x,y,z$ in that order and B must hear $z,y,x$. Strict gaps let each
+issue its four reads.
+
+* On a proper triangle put C at $z$ and write $a=xz,b=yz,c=xy$. Choose
+  $\max(0,2b-2a)<r<b+c-a<s<2b$. These intervals are nonempty by the
+  strict triangle inequalities. The arrival orders are
+  $a+r<b+c<a+s$ and $s<2b<2a+r$.
+* On a four-point rectangle go around in order $x,C,z,y$ with sides
+  $a,b,a,b$. Choose $0<r<s<2\min(a,b)$. The orders are
+  $a+r<a+2b<a+2b+s$ and $b+s<2a+b<2a+b+r$.
+
+The [search below](#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
+proves the lower bound at rest. $\square$
 
 ## Nine writes on a tree
 
@@ -319,6 +450,245 @@ on each side the point at the distance of the tripod centre from its
 endpoints. Embedding these three points and the corners in a tree shows
 that the three points coincide. $\square$
 
+## Twelve operations for the four-point condition
+
+Three threads, three registers, six writes and six reads. Only the returned
+values count. All registers start at zero.
+
+```
+A  Wx1 Wy1 Rx2 Rz0 Ry2
+B  Wy2 Wx2 Rz1 Wy3
+C  Wz1 Ry3 Rx0
+```
+
+**Theorem.** In any metric space this outcome is possible exactly when
+four points violate the tree four-point condition. Twelve is minimal
+for any realizable read outcome that rules out every tree.
+
+The reads force the writes on each register to land in numerical order.
+In particular A reads 2 after writing 1 on both $x$ and $y$. The two
+writes by B to $y$ land in program order. Two loops suffice.
+
+| Loop | Inequality |
+|---|---|
+| A3 A4 B3 B4 C2 C3 | $Ax+By+Bz+Cy<Az+Cx$ |
+| A1 A2 B1 B2 A3 A4 B3 B4 C2 C3 | $Ay+Bx+Bz+Cy<Az+Cx$ |
+
+The two loops are necessary. The [checker](minimal_check.py) verifies by
+exact linear arithmetic that they force all eleven distinct loop costs
+to be negative. Thus they suffice at the specified positions.
+
+**Move $y$ to C and $z$ to B.** This can only help both inequalities.
+The first gains the triangle slacks $By+Cy-BC$ and $AB+Bz-Az$.
+The second gains $Ay+Cy-AC$ and the same slack at $z$. This leaves
+
+$$
+Ax+BC < AB+Cx,\qquad AC+Bx < AB+Cx.
+$$
+
+These are precisely the three ways to pair A, B, C and $x$, with one
+unique maximum. Conversely any four points with a unique maximum can be
+named this way. The [argument for the nine writes](#nine-writes-on-a-tree)
+shows that this is exactly what rules out tree distances. For instance,
+on a circle of circumference four take $A,C,B,x$ at $0,1,2,3$. The three
+sums are $2,2,4$. $\square$
+
+**Why two loops suffice.** There is also a direct schedule. Define
+
+$$
+m=\max(Ax-Bx,Ay-By),\qquad r=m+Bx+Ax.
+$$
+
+The two loop conditions together are $m+Bx+By+Bz+Cy<Az+Cx$.
+Pick the issue time $T$ of B4 in the following open interval.
+
+$$
+\max(m,\ r-Az+Bz,\ r-Ay-By)<T<Ax+Cx-By-Cy.
+$$
+
+The middle lower bound is just the loop condition. The other two follow
+by substituting $Az\le Ax+Bx+Bz$ and $Az\le Ay+By+Bz$ respectively.
+
+Start A1 and A2 near zero, then put B1 and B2 just above $m$ so both
+writes of A land before their counterparts in B. Issue A3 and A4 just
+after B2's write can reach A, arbitrarily close to $r$. Make C1 land
+just after A4's view of $z$, near $r-Az$. Then B3 can see it just
+before $T$. Put A5 between the arrivals at A of B1 and B4, after A4.
+This is possible by the last lower bound. Finally put C2 and C3 between
+$T+By+Cy$ and $Ax+Cx$. They see B4 and miss A1. All choices near
+limiting times can be made in this order with sufficiently small gaps
+because the interval for $T$ is open. Only the order within a thread
+constrains issue times, so $m$ may be negative.
+
+**What this adds to the triangle test.** On arbitrary metric spaces the
+two nine-operation outcomes together remove the four-point exception
+in the [triangle theorem](#nine-operations-for-a-triangle). Both fail
+exactly when every finite set fits a line. Indeed the tree test puts
+that set on a tree. If its span branches in three directions, three of its
+points form a proper triangle. Otherwise its span is a segment.
+With read values alone the same two questions cost 11 and 12.
+
+The two twelve-operation tests have different jobs. This one accepts a
+circle and rejects every tree. The [other one](RING.md#twelve-operations-with-reads-alone)
+rejects both. It needs seven returned values.
+
+## One local wait measures four-point hyperbolicity
+
+Until now the question has been untimed. Add one constraint to the
+[six-read test](#twelve-operations-for-the-four-point-condition).
+Let A wait **more than $h$** between `Rx2` and `Rz0`, with $h\ge0$.
+All placements and other issue times remain free. Measure distances in
+units of signal travel time.
+
+**Theorem.** The outcome is possible exactly when $h<2\delta(X)$,
+where $\delta(X)$ is the four-point hyperbolicity of the space.
+Thus a single local clock measures a global geometric quantity.
+This is a cutoff for *possibility* over all placements and schedules.
+
+For four points let $M_1\ge M_2\ge M_3$ be the three sums pairing them.
+Use the [four-point convention](https://arxiv.org/pdf/1803.06324#page=3)
+$2\delta(X)=\sup(M_1-M_2)$, allowing infinity. This notion concerns
+distances relative to tree distances. For instance, a circle has
+positive four-point hyperbolicity.
+
+*Proof.* Both loops traverse A3 to A4. Their slacks must therefore
+exceed $h$. Conversely this suffices. In the direct schedule above,
+increase $r$ by $h$ in the two lower bounds for $T$, and separate
+A3 near $r$ from A4 just above $r+h$. The middle lower bound is now
+exactly the stronger loop condition. The two triangle inequalities
+still give the other bounds. The rest of the construction is unchanged.
+
+Moving $y$ to C and $z$ to B still helps. With the largest pairing
+named $AB+Cx$, the smaller slack is now exactly $M_1-M_2$. Taking
+the supremum proves the claim, including failure at equality. $\square$
+
+**On a circle the cutoff is half a circuit.** If the full signal travel
+time is $L$, then $M_1\le L$ and $M_2\ge M_1/2$. The latter follows
+because the other two sums together are at least twice either distance
+in the largest sum, by the triangle inequality. Quarter turns attain
+$L/2$ for the gap. On a tree even $h=0$ fails.
+
+**The triangle test has a parallel measurement.** Wait between A2 and
+A3, `Wx3` and `Ry0`, in the [nine-operation test](#nine-operations-for-a-triangle)
+or its eleven-operation version. The outcome is possible exactly when
+some triangle has perimeter minus twice its longest side greater than
+$h$. Indeed all three loops cross this gap. Putting B and C at $x$
+maximizes their slacks simultaneously, giving precisely the three
+triangle slacks. Their minimum is the stated quantity.
+
+The [checker](minimal_check.py) verifies both timed claims for arbitrary
+$h\ge0$ by linear arithmetic. In each test, if the displayed slacks
+exceed $h$, so do all the other loop slacks. A simple cycle in the
+constraint graph with consecutive thread edges can use the chosen
+edge at most once, so charging $h$ there leaves a strict schedule.
+The untimed minimality bounds do not assume access to a clock.
+
+## Why eleven operations cannot separate a circle from all trees
+
+**Theorem.** With read values alone every outcome possible in any metric
+space through ten operations fits a stationary line. At eleven, every
+possible outcome that fails on the line has one of exactly two meanings
+on arbitrary metric spaces.
+
+1. There is a proper triangle.
+2. The space does not embed isometrically in a line.
+
+Thus **every geodesic space other than an interval reproduces every
+possible read outcome through eleven**. Every line witness shrinks into
+a segment. Every other witness needs only the vertices of a proper
+triangle, which all these spaces contain. In particular, even asking
+*all* these questions adaptively cannot tell a single tripod from a
+circle. At twelve the [four-point test](#twelve-operations-for-the-four-point-condition)
+separates them. In fact **twelve is the first size for each pair** among
+a branching tree, a circle and any space in the last column of the
+[four-question table](#four-questions-about-geodesic-spaces). The four-point
+test separates the tree from either of the other two, and the
+[seven-read test](RING.md#twelve-operations-with-reads-alone) separates
+those two from each other.
+
+The two meanings agree in geodesic spaces. With isolated sites they
+disagree on exactly the four-point rectangles. The theorem classifies
+outcomes that **fail on a line**. An outcome that fits a line may still
+require more sites than a small finite metric provides.
+
+**Search.** The stationary claim requires a separate lower bound.
+Allowing motion on the line, as in
+[GEOMETRY](GEOMETRY.md#eleven-operations-with-read-values-alone), gives
+more placements. A replay with moving parts would leave the stationary
+question open.
+
+Take a shortest counterexample to the line and distinguish all writes.
+For each execution try to reproduce its landing orders on a line.
+When this fails, try all locally consistent landing orders with the same
+read tags by exact linear arithmetic. A single successful replay is
+enough. The [enumerator](minimal_search.cpp) has a separate mode
+`--line-reads`. In particular it keeps final reads that belong to no loop,
+since they can still force an order.
+
+Here are the reductions for this mode. In each deletion, the smaller
+outcome is possible in the original space and a replay on a line would
+extend to a replay of the original read values.
+
+* A one-operation reader can sit at its register. A register with no
+  writes or no reads can be dropped. If just one thread with several
+  operations uses a register, restore that register at the thread and
+  insert its accesses in order, interleaving any one-operation writers
+  at that register.
+* A thread's first operation can be dropped if it reads the initial
+  value, or if it writes before all other accesses to that register.
+  Issue it early on replay. In the write case replace reads of its tag
+  by reads of the initial value before deleting it. No original read
+  required the initial value there. An unread thread-final write can be
+  issued after everything else. This includes one-operation writers.
+* On consecutive accesses by one thread to one register, drop a read
+  repeating the same tag as the preceding read or write. For two writes
+  consecutive at the register too, with no intervening read, drop the
+  first. Restore the dropped operation next to its neighbour.
+* A forest of used thread-register pairs fits a line by attaching
+  endpoints one at a time. With two registers $x,y$ also skip the case
+  where $y$ occurs only twice. It must have a write and a read in
+  distinct threads A and B. Preserve every distance to $x$. To see the
+  write put A and B on the same side of $x$ and $y$ between them.
+  This minimizes $Ay+By$ at $|Ax-Bx|$. To miss it put $y$ far away.
+  Either way the original issue times work.
+
+Through eight even the landing orders fit a line. The remaining sizes use
+the same metric impossibility certificates and line placement checks
+as [MINIMAL](MINIMAL.md#the-search). Counts are for the reduced search.
+
+| Size | Layouts | Cases | Sent to exact check | Fail on a line with reads alone |
+|---:|---:|---:|---:|---:|
+| 9 | 9,032 | 476,197 | 2 | 0 |
+| 10 | 61,466 | 9,030,210 | 33 | 0 |
+| 11 | 435,697 | 179,973,721 | 851 | 16 |
+
+For the cases sent to exact checking, [minimal_check.py](minimal_check.py)
+solves directly for stationary positions and issue times. It simulates
+each successful schedule in rational arithmetic. For the 16 remaining
+cases it checks the following stronger statements.
+
+**Every proper triangle works in all 16 cases.** Write the side lengths
+as $a+b,b+c,c+a$ with $0<a\le b\le c$, renaming vertices as needed.
+The checker places each thread and register on one of these three
+vertices. Each loop slack is linear in $a,b-a,c-b$. It verifies that
+the first coefficient is positive and the others nonnegative, so the
+same placement works for any side lengths in this order.
+
+**Exactly six cases also work on every four-point rectangle.** For
+these the checker places the parts at corners and checks each slack
+has nonnegative coefficients in the two side lengths, at least one
+positive. The other ten cases use two registers. For any two fixed
+registers the distances to them from all four corners fit a line. For
+opposite corners put the other two between them. For adjacent corners
+extend the side in both directions by the other side length. Coincident
+registers are immediate. Thus a two-register outcome that fails on the
+line must fail here too.
+
+Together with the [four-point exception](#ten-operations-for-leaving-the-line-even-with-isolated-sites)
+this proves the classification. Merging tags takes a union of the
+possibilities for distinct tags. The two answers are nested, so the
+union introduces no third answer. $\square$
+
 ## Why geodesic spaces matter
 
 The conjunction at the start can fail when only isolated sites are
@@ -376,9 +746,12 @@ It checks the counts and distinct columns given the geometric results, derives t
 five loops for every compatible landing order, and checks the matching argument
 and the 27 ways to hang three registers on a tripod. It checks the isolated
 four-site example, including all 4,096 placements for the seven reads.
-It decides the
-triangle test on a line with moving parts. It replays the nine writes
+It checks the triangle test on a line with moving parts. It replays the nine writes
 on a circle, the 17 on three equal edges and in a hyperbolic cusp, and the 55
 on twigs down to length $10^{-6}$. The triangle test and the geometric certificates for the three rows
 are in [minimal_check.py](minimal_check.py) and [orders_check.py](orders_check.py).
+For the stationary line search run
+
+    .venv/bin/python -B observation/physical-memory/minimal_check.py --full
+
 No person has read the proofs.

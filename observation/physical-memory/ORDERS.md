@@ -9,7 +9,9 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 
 | What the program shows | Values only | With landing orders | Status |
 |---|---:|---:|---|
-| Not a line | 11 | 9 | [both minimal](GEOMETRY.md#eleven-operations-with-read-values-alone), final values suffice |
+| Not an interval (geodesic spaces) | 11 | 9 | [both minimal at rest](SPACES.md#nine-operations-for-a-triangle), final values suffice |
+| Cannot embed in a line (arbitrary metrics) | 11 | 10 | [both minimal](SPACES.md#ten-operations-for-leaving-the-line-even-with-isolated-sites), final $x$ suffices for 10 |
+| Not a tree | 12 | 9 | [both minimal](SPACES.md#twelve-operations-for-the-four-point-condition), final values suffice for 9 |
 | Not a circle | 12 | 11 | [both minimal](RING.md#why-eleven-is-minimal), final values suffice for 11 |
 | Neither a tree nor a circle | 12 | 12 | [both minimal](RING.md#twelve-operations-with-reads-alone) |
 | Third body no faster, after two passes | 11 | 9 | [both minimal](SHORT.md#eleven-operations-at-any-two-speeds) |
@@ -22,7 +24,9 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle), final values suffice |
 
 The circle row compares the shortest tests that rule out a circle. They differ
-on a branching tree, where the 11 succeed and the 12 fail.
+on a branching tree, where the 11 succeed and the 12 fail. To keep
+the positive answer on every branching tree as well takes [12 to 14
+operations](SPACES.md#four-questions-about-geodesic-spaces) with returned values alone.
 
 **No saving is known** in these cases.
 

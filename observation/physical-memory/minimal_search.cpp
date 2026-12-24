@@ -2,6 +2,10 @@
 // See MINIMAL.md, "The lower bound". Built and run by minimal_check.py.
 //
 //   minimal_search n [part parts] [--line | --ring] [--unpruned]
+//   minimal_search n [part parts] --line-reads
+//
+// --line-reads uses reductions for a shortest obstruction with read values alone.
+// Python checks the misses on the line with all landing orders and classifies the obstructions.
 //
 // The layouts of thread-register pairs are dealt out to the given number of parts. --line asks about
 // the line instead of the plane. --ring also tries placements around a circle.
@@ -328,6 +332,7 @@ struct Register {
 struct Search {
     int n = 0, part = 0, parts = 1, dim = 2;
     bool ring = false;
+    bool read_values = false;
     bool prune = true;
     // the layout: operations 0..ops-1 belong to long threads
     int threads = 0, helpers = 0, registers = 0, ops = 0, channels = 0;
@@ -371,6 +376,7 @@ struct Search {
     // no write follows it directly.
     void merge(Register& r, const vector<int>& who, const vector<int>& flags, Mask todo, array<int8_t, 8>& order, int k, Mask writes) {
         if (!todo) { finish(r, who, flags, order, writes); return; }
+        assert(k < int(order.size()));
         const int previous = k ? order[k - 1] : -1;
         const bool after_read = k && !(writes & bit(previous)), after_helper = previous >= r.longs;
         int last = -1;
@@ -379,7 +385,7 @@ struct Search {
             last = who[i];
             const bool helper = i >= r.longs;
             if (!helper && !(after_read && previous > i)) { order[k] = i; merge(r, who, flags, todo & ~bit(i), order, k + 1, writes); }
-            if (prune && (after_helper || (helper && !k))) continue;
+            if ((prune || read_values) && (after_helper || (helper && !k))) continue;
             order[k] = i;
             merge(r, who, flags, todo & ~bit(i), order, k + 1, writes | bit(i));
         }
@@ -387,6 +393,7 @@ struct Search {
     void finish(Register& r, const vector<int>& who, const vector<int>& flags, const array<int8_t, 8>& order, Mask writes) {
         const int m = r.size, longs = r.longs;
         auto writes_ = [&](int i) { return bool(writes & bit(i)); };
+        if (read_values && (!writes || writes == bit(m) - 1)) return;                      // unused register
         if (prune && order[m - 1] >= longs) return;                                        // unread helper
         if (prune && !ring && m == 2 && !writes_(order[0]) && writes_(order[1])) return;   // put the register far away
         History h{};
@@ -422,6 +429,8 @@ struct Search {
                 const bool passes = before && behind && !(before == behind && !(before & (before - 1)));
                 if (!round_trip && !passes) return;
             }
+        }
+        if (prune || read_values) {
             for (int i = 0; i < longs; i++) if (flags[i] & Next) { // the thread's next operation j is here too
                 const int j = i + 1;
                 if (writes_(i) && writes_(j) && position[j] == position[i] + 1) return;
@@ -430,10 +439,15 @@ struct Search {
         }
         for (int k = m - 1; k >= 0; k--) for (int j = k + 1; j < m; j++)
             if (h.after[order[k]] & bit(order[j])) h.after[order[k]] |= h.after[order[j]];
-        if (prune) for (int i = 0; i < longs; i++) {
+        if (prune || read_values) for (int i = 0; i < longs; i++) {
             if ((flags[i] & Head) && !(entered & bit(i))) return;
-            if ((flags[i] & Tail) && !h.after[i]) return;
+            if (prune && (flags[i] & Tail) && !h.after[i]) return;
         }
+        // An unread thread-final write can be issued after everything else. Keep
+        // thread-final reads: even one on no loop may be needed to show a landing order.
+        if (read_values) for (int i = 0; i < m; i++)
+            if ((i >= longs || (flags[i] & Tail)) && writes_(i) &&
+                (position[i] + 1 == m || writes_(order[position[i] + 1]))) return;
         auto step = [&](int j, int i) { return i != j && (h.after[j] & bit(i)); };
         for (int j = 0; j < longs; j++) for (int i = 0; i < longs; i++) if (step(j, i))
             h.visit.push_back(code(i, j, writes_(i), writes_(j)));
@@ -702,9 +716,9 @@ struct Search {
         const bool impossible = known != possible_cache.end() && !known->second;
         if (!impossible && in_library()) return;
         if (impossible || !metric_possible()) { learn(); return; }
-        double margin = placer.margin(system, ring ? 5 : 60, 2e-3, ring ? 40 : 60);
+        double margin = placer.margin(system, ring ? 5 : read_values ? 12 : 60, 2e-3, ring ? 40 : 60);
         if (margin < 1e-6 && ring && fits_ring()) return;
-        if (margin < 1e-6 && !ring) margin = placer.margin(system, 3000, 1e-6, 90);
+        if (margin < 1e-6 && !ring && !read_values) margin = placer.margin(system, 3000, 1e-6, 90);
         if (margin < 1e-6) { report(margin); return; }
         placed++;
         if (margin > 3e-3 && library->points.size() < 6000) {
@@ -920,6 +934,10 @@ struct Search {
         return true;
     }
     void layout() {
+        // With two registers, if one is used only twice we can keep all
+        // distances to the other on a line and satisfy the one comparison.
+        if (read_values && registers == 2)
+            for (int c = 0; c < 2; c++) if (count(place, place + ops, c) + helper_count[c] == 2) return;
         if (!canonical() || canonical_layouts++ % parts != part) return;
         layouts++;
         for (int c = 0, i = ops; c < registers; c++) for (int k = 0; k < helper_count[c]; k++, i++) {
@@ -969,11 +987,11 @@ struct Search {
             if (registers < 2) return; // no loop leaves its register
             // A four-cycle of metric lengths fits its own circumference.
             if (ring && threads == 2 && registers == 2) return;
-            if (prune) {
+            if (prune || read_values) {
                 Mask users[8] = {}, uses[MaxOps] = {};
                 for (int k = 0; k < ops; k++) { users[place[k]] |= bit(thread[k]); uses[thread[k]] |= bit(place[k]); }
                 for (int c = 0; c < registers; c++) if (__builtin_popcount(users[c]) < 2) return;
-                for (int t = 0; t < threads; t++) if (__builtin_popcount(uses[t]) < 2) return;
+                if (prune) for (int t = 0; t < threads; t++) if (__builtin_popcount(uses[t]) < 2) return;
                 if (!needs_shape()) return;
             }
             place_helpers(0, helpers);
@@ -1022,6 +1040,11 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; i++) {
         if (string_view(argv[i]) == "--line") s.dim = 1;
         else if (string_view(argv[i]) == "--ring") { s.dim = 1; s.ring = true; }
+        else if (string_view(argv[i]) == "--line-reads") {
+            s.dim = 1;
+            s.read_values = true;
+            s.prune = false;
+        }
         else if (string_view(argv[i]) == "--unpruned") s.prune = false;
         else numbers.push_back(atoi(argv[i]));
     }
@@ -1029,5 +1052,6 @@ int main(int argc, char** argv) {
     s.n = numbers[0];
     if (numbers.size() == 3) { s.part = numbers[1]; s.parts = numbers[2]; }
     assert(4 <= s.n && s.n < MaxOps && 0 <= s.part && s.part < s.parts);
+    if (s.read_values) assert(!s.ring && s.n <= 11);
     s.run();
 }
