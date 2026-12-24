@@ -19,7 +19,7 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | Some negative curvature | 55 | **45** | [least for the method of BEND](#negative-curvature-with-45-operations) |
 | Speed above one third of the signal speed | 14 | **12** | upper bounds |
 | One sense of a loop faster than the other | 15 | **12** | upper bounds |
-| Three points, none between the others | 24 | **18** | upper bounds |
+| Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle), final values suffice |
 
 The circle row compares the shortest tests that rule out a circle. They differ
 on a branching tree, where the 11 succeed and the 12 fail.
@@ -46,9 +46,10 @@ Every test here adds up steps around a closed walk through the threads
 
 The third operation of a link reads the second write, and so shows that it landed after the first.
 If the order is given, this read is idle. A walk with $M$ messages and $L$ links costs $2M+3L$ with
-values and $2M+2L$ with orders. This gives the 12 and the 18 in the table: three messages and three
-links, and three times one message and two links. The programs are those of COMPLETE without their
-final reads.
+values and $2M+2L$ with orders. This gives the 12 for a loop: three messages and three
+links. The program is that of COMPLETE without its final reads. Overlapping walks can do much better than
+this count. For three points it gives 24 and 18, and [SPACES](SPACES.md#nine-operations-for-a-triangle)
+needs 11 and 9.
 
 **The most one can save.** Let an execution with $N$ operations be specified with its landing
 orders, and let $W$ of them write to registers that are written at least twice. Then there are

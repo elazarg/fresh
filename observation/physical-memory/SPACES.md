@@ -8,15 +8,24 @@ The new one needs only the values returned during the run. With landing
 orders [twelve writes on just four sites](RING.md#twelve-writes-on-four-sites)
 give another way to ask the same question.
 
-The nine writes also give a converse for **any metric space**. If the
-specified final values are impossible, every finite execution can be
-reproduced on some tree, with all distances and times preserved.
+One can also ask whether **at least one** of the two older tests can succeed. That takes
+[nine operations](#nine-operations-for-a-triangle), which succeed exactly when some three points
+form a proper triangle. So every combination of the two properties has a test of its own.
 
-| Test | Fails exactly on | Least number of operations |
+| Test | Fails exactly on, among geodesic spaces | Least number of operations |
 |---|---|---:|
-| Nine writes | Real trees, including intervals | 9 |
-| Eleven operations | Intervals and circles | 11 |
-| Both properties in one outcome | Real trees and circles | 12 |
+| [Nine operations on two registers](#nine-operations-for-a-triangle) | Intervals | 9 |
+| [Nine writes](#nine-writes-on-a-tree) | Real trees, including intervals | 9 |
+| [Eleven operations](RING.md#eleven-operations) | Intervals and circles | 11 |
+| [Twelve operations](RING.md#twelve-operations-with-reads-alone) | Real trees and circles | 12 |
+
+There is no fifth combination. An interval fits into every circle and every tree once it is
+shrunk, so a test that fails on one of them fails on intervals too.
+
+Both tests of size nine have a converse for **any metric space**. If the final values of the nine
+writes are impossible, every finite execution can be reproduced on some tree, with all distances and
+times preserved. For the nine on two registers the same holds with a line, apart from one kind of
+space with four points.
 
 The last column allows even the full landing orders. Up to eight operations everything
 fits a [line at rest](MINIMAL.md#the-search), up to ten a
@@ -152,6 +161,59 @@ for ever, and there is no shortest one. The program runs there too.
 
 The three equal paths are not an oddity of the proof. In the graph with three equal edges one cannot
 start from a shortest cycle and move $y$ off it. The new edge leads to the opposite point just as fast.
+
+## Nine operations for a triangle
+
+```
+A  Rx1 Wx3 Ry0 Wy2
+B  Ry1 Wy3 Wx2
+C  Wy1 Wx1
+
+Final x = 3, y = 3
+```
+
+**Theorem.** In any metric space this outcome is possible exactly when some three points
+satisfy all three triangle inequalities strictly, that is, **none of them lies between the
+other two**. Nine is minimal, even if the landing orders are given.
+
+*Proof.* The values force three loops in each of the four landing orders they allow.
+
+| Loop | Inequality | With B and C at $x$ |
+|---|---|---|
+| A2 A3 B1 B3 | $Bx+By<Ax+Ay$ | $xy<Ax+Ay$ |
+| A2 A4 B2 B3 | $Ay+Bx<Ax+By$ | $Ay<Ax+xy$ |
+| A1 A3 C1 C2 | $Ax+Cx<Ay+Cy$ | $Ax<Ay+xy$ |
+
+Put B and C where $x$ is. Then these are the three strict triangle inequalities for $A,x,y$. The
+checker verifies that the three make all other loop sums negative, so there is a schedule. Conversely let
+the three inequalities hold for any placement. Since $Bx+By\ge xy$, $By-Bx\le xy$ and $Cy-Cx\le xy$, the
+triangle $A,x,y$ is strict. Up to eight operations everything fits a line
+([MINIMAL](MINIMAL.md#the-search)). $\square$
+
+**With reads alone** append `Ry3` to A and `Rx3` to B. These eleven operations force the same three
+loops. Eleven is minimal by [GEOMETRY](GEOMETRY.md#eleven-operations-with-read-values-alone).
+The older program for this question in [COMPLETE](COMPLETE.md#what-follows) has 24.
+
+**What the failure means.** Let every three points of a metric space have one between the other two. By a
+theorem of Menger the space is then a subset of a line, or it has exactly four points $P,Q,R,S$ with
+$PQ=RS$, $QR=SP$ and $PR=QS=PQ+QR$. These four fit on a circle. So **excluding this one outcome
+guarantees that every finite execution can be reproduced on a line**, preserving distances and
+times, if the space has more than four points. A geodesic space fails exactly when it is an interval.
+
+**The rectangle.** Fix $x$ and $y$ and give each place P the sum $Px+Py$ and the difference
+$Px-Py$. The sum is at least $xy$ and the difference lies between $-xy$ and $xy$. The nine ask that none
+of these three limits is attained. On a circle there is a fourth limit, the largest possible sum. The
+[eleven](RING.md#eleven-operations) ask that none of the four is attained. That is all that the
+extra thread is for.
+
+The search for a line had listed this program among its
+[17 first obstructions](MINIMAL.md#the-search). The other 16 have only writes, and
+[the checker](minimal_check.py) shows that they all fail on every tree. So among tests of size nine this
+is the only one that tells a tree from a line, up to renaming.
+
+"At rest" matters here. If the parts may move, a line allows this outcome too, since
+[every nine-operation test that fails on a line with motion](GEOMETRY.md#eleven-operations-with-read-values-alone)
+consists of writes only. The nine writes below fail on a line even with motion.
 
 ## Nine writes on a tree
 
@@ -315,6 +377,6 @@ and the 27 ways to hang three registers on a tripod. It checks the isolated
 four-site example, including all 4,096 placements for the seven reads.
 It replays the nine writes
 on a circle, the 17 on three equal edges and in a hyperbolic cusp, and the 55
-on twigs down to length $10^{-6}$. The geometric certificates for the three rows
+on twigs down to length $10^{-6}$. The triangle test and the geometric certificates for the three rows
 are in [minimal_check.py](minimal_check.py) and [orders_check.py](orders_check.py).
 No person has read the proofs.

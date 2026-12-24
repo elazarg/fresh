@@ -100,6 +100,17 @@ BRANCH_LOOPS = {
     'Ax Cx < Ay Cy': 'A1 A3 C1 C2',
 }
 
+TRIANGLE = [  # with the final values x = y = 3, or with the reads Ry3 in A and Rx3 in B
+    'Rx1 Wx3 Ry0 Wy2',
+    'Ry1 Wy3 Wx2',
+    'Wy1 Wx1',
+]
+TRIANGLE_LOOPS = {
+    'Bx By < Ax Ay': 'A2 A3 B1 B3',
+    'Ay Bx < Ax By': 'A2 A4 B2 B3',
+    'Ax Cx < Ay Cy': 'A1 A3 C1 C2',
+}
+
 TWELVE = [
     'Rx1 Ry0 Ry2 Rz1',
     'Rx1 Ry0 Rz1 Wy2',
@@ -430,6 +441,52 @@ def branch_test():
         assert replay(threads, schedule(threads, given, d, F(1, 10)), d, given)
 
 
+def triangle_test():
+    """SPACES.md. Nine operations run exactly if A, x, y can form a triangle with strict inequalities."""
+    for tails in ['', '', ''], [' Ry3', ' Rx3', '']:
+        threads = parse([row + tail for row, tail in zip(TRIANGLE, tails)])
+        orders = [o for o in landing_orders(threads) if any(tails) or o['x'][-1] == o['y'][-1] == 3]
+        given = numbered(threads)
+        assert len(orders) == 4 and given in orders
+        check_loops(threads, TRIANGLE_LOOPS, orders)
+        assert sufficient(threads, given, TRIANGLE_LOOPS) == (6, True)
+        for xy, ax, ay in product(range(1, 6), repeat=3):  # B and C sit at x
+            d = dict(Ax=ax, Ay=ay, Bx=0, By=xy, Cx=0, Cy=xy)
+            strict = [ax+ay-xy, ax+xy-ay, ay+xy-ax]
+            assert slacks(TRIANGLE_LOOPS, d) == strict
+            t = schedule(threads, given, d, F(1, 20))
+            assert (t is not None) == (min(strict) > 0)
+            assert t is None or replay(threads, t, d, given)
+    # Whatever the places, the three inequalities make A, x, y such a triangle.
+    d = {a+b: z3.Real(a+b) for a, b in combinations('ABCxy', 2)}
+    solver = z3.SolverFor('QF_LRA')
+    for a, b, c in combinations('ABCxy', 3):
+        u, v, w = d[a+b], d[a+c], d[b+c]
+        solver.add(u+v >= w, u+w >= v, v+w >= u)
+    solver.add(*(s > 0 for s in slacks(TRIANGLE_LOOPS, d)))
+    assert solver.check() == z3.sat
+    for u, v, w in permutations((d['Ax'], d['Ay'], d['xy'])):
+        assert solver.check(u + v <= w) == z3.unsat
+
+
+def writes_fail_on_trees(threads):
+    """Three threads that only write. A tree gives a tripod of threads. As in SPACES.md, a register on
+    the leg of a thread is nearer to it by twice its depth, and the rest cancels in every loop."""
+    assert len(threads) == 3 and all(k == 'W' for row in threads for k, _, _ in row)
+    costs = loop_costs(threads, numbered(threads))
+    names = registers(threads)
+    assert all(Counter(e[i] for e in left) == Counter(e[i] for e in right) for left, right in costs for i in (0, 1))
+    for legs in product('ABC', repeat=len(names)):
+        depth = {r: z3.Real(r) for r in names}
+        solver = z3.SolverFor('QF_LRA')
+        solver.add(*(s >= 0 for s in depth.values()))
+        saved = {t + r: depth[r] if t == leg else 0 for t in 'ABC' for r, leg in zip(names, legs)}
+        solver.add(*(sum(saved[e] for e in left) > sum(saved[e] for e in right) for left, right in costs))
+        if solver.check() != z3.unsat:
+            return False
+    return True
+
+
 def exact_distance(p, q):
     square = sum((x-y)**2 for x, y in zip(p, q))
     assert isqrt(square)**2 == square
@@ -663,6 +720,8 @@ def main():
     assert ring_bound(FIFTEEN_LOOPS, sums, F(1, 5)) == 23040
     assert all(grid_excluded(FIFTEEN_LOOPS, n) for n in range(3, 10))
     print('15 operations with landing orders: 45 costs reduce to three, least regular ring has ten vertices')
+    triangle_test()
+    print('9 operations with final values or 11 with reads: possible exactly on a strict triangle')
     branch_test()
     print('11 operations with final values or 14 with reads: four forced inequalities and tripod replay')
     twelve_test()
@@ -705,6 +764,10 @@ def main():
     print('every execution that a metric space allows fits the plane:',
           ', '.join(f'n={n} ({a} layouts, {b} cases)' for n, (a, b) in totals.items()))
     print(f'the same search finds the first obstructions of the line at nine operations: {len(line)}')
+    small = [parse(case.split('|')) for case in line]
+    assert parse(TRIANGLE) in small
+    assert all(writes_fail_on_trees(t) for t in small if t != parse(TRIANGLE))
+    print('one is the triangle test, the others fail on every tree')
     print('circle (size, cases, impossible with specified orders):', ring)
     if full:
         assert ring[-1][2] == 8

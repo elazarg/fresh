@@ -9,6 +9,7 @@ alone. Both are minimal.** The tests have different meanings.
 
 | Among geodesic spaces | The test fails exactly on |
 |---|---|
+| [Nine with final values](SPACES.md#nine-operations-for-a-triangle) | Intervals |
 | [Eleven with final values](#eleven-operations) | Intervals and circles |
 | [Twelve with read values alone](#twelve-operations-with-reads-alone) | Real trees and circles |
 | [Twelve writes with landing orders](#twelve-writes-on-four-sites) | Real trees and circles |
@@ -60,8 +61,9 @@ For sufficiency take the writes in numerical order on each register.
 [The checker](minimal_check.py) derives all twelve distinct loop sums and verifies
 by rational linear arithmetic that the four inequalities and triangle
 inequalities force all twelve costs to be negative. The strict difference constraints
-then have a schedule. To use only reads, append `Ry3` to A and `Rx4` to each
-of B and D. Each new read must see a version later than its own thread's
+then have a schedule. Without the bound $s_A<s_B$ thread D is not needed, and
+[nine operations](SPACES.md#nine-operations-for-a-triangle) ask only for a triangle.
+To use only reads, append `Ry3` to A and `Rx4` to each of B and D. Each new read must see a version later than its own thread's
 write. They force the same four loops and can all be issued late in the
 original witness. This 14-operation version still works on a tripod.
 The shorter test below uses a different outcome and fails on every tree.

@@ -13,8 +13,8 @@ Three things come out on the way.
   operations compares two round trips in any space. For symmetric
   delays it returns all ones exactly when $q\,d(A,C)>p\,d(A,B)$.
 - **Small exact tests.** One program of 15 operations on three threads runs exactly when the
-  delays are not symmetric after any setting of the clocks. One of 24 operations runs
-  exactly when three points exist with none between the other two. One of 180 operations
+  delays are not symmetric after any setting of the clocks. One of 24 operations, later
+  [11](SPACES.md#nine-operations-for-a-triangle), runs exactly when three points exist with none between the other two. One of 180 operations
   runs in Euclidean space and not in the plane.
 - **Hardness.** Deciding whether a given outcome is possible in the Euclidean plane is
   complete for the existential theory of the reals.
@@ -241,7 +241,9 @@ three points at distance $R$ from a centre, at equal angles, are $2R-\ln\tfrac43
 to a vanishing error.
 
 **A line.** Three strict triangle inequalities make one program of 24 operations on nine
-bits. It runs exactly when $X$ has three points none of which is between the other two. By
+bits. It runs exactly when $X$ has three points none of which is between the other two.
+[SPACES](SPACES.md#nine-operations-for-a-triangle) does this with nine operations and final values, or
+eleven with reads alone, and both are minimal. By
 a theorem of Menger the metric spaces without such points are the subsets of a line and one
 kind of four-point space.
 

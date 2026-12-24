@@ -136,7 +136,8 @@ Three kinds of result below need the programs even to be stated.
    One program of 15 operations on three observers is possible exactly when no setting of
    the clocks makes the delays symmetric. At rest with metric delays, every execution through ten
    operations fits a [circle](RING.md), through eleven a circle or a tree, and through thirteen
-   the [plane](MINIMAL.md#the-lower-bound). [Twelve operations](RING.md#twelve-operations-with-reads-alone)
+   the [plane](MINIMAL.md#the-lower-bound). [Nine](SPACES.md#nine-operations-for-a-triangle) have an
+   outcome possible exactly when three places form a proper triangle. [Twelve operations](RING.md#twelve-operations-with-reads-alone)
    give read values possible in every geodesic space except trees and circles.
    Deciding whether an outcome is possible in the plane is
    complete for the existential theory of the reals. [COMPLETE.md](COMPLETE.md).
