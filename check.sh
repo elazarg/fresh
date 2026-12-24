@@ -383,11 +383,13 @@ if [ "$SLOW" = 1 ]; then
   py 300 observation/physical-memory/short_check.py --full
   py 1800 observation/physical-memory/compact_check.py --full
   py 600 observation/physical-memory/line_check.py --full
+  py 900 observation/physical-memory/minimal_check.py --full
   py 600 observation/physical-memory/forward_check.py --full
   py 600 observation/physical-memory/ladder_check.py
 else
   py 60  observation/physical-memory/short_check.py
   py 120 observation/physical-memory/line_check.py
+  py 120 observation/physical-memory/minimal_check.py
   py 120 observation/physical-memory/forward_check.py
 fi
 py 60  observation/energy-exchange-tomography/check.py

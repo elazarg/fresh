@@ -43,6 +43,8 @@ only a conflict between loops can tell these spaces apart.
 
 ## Positive curvature with 35 operations
 
+[MINIMAL](MINIMAL.md) has a later test with 19 operations and a shorter proof, and 18 for the round sphere.
+
 Three threads $A,B,C$ and three registers $x,y,z$. `Wx3` writes 3 to $x$ and `Rx3` reads 3.
 
 ```
