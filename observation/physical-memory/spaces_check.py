@@ -13,7 +13,7 @@ from math import acosh, exp
 import z3
 
 from acceleration_check import replay as replay55, shared
-from minimal_check import (BRANCH, CURVATURE, ORDERED, RING, TWELVE, TWELVE_LOOPS, TWELVE_WRITES,
+from minimal_check import (TRIANGLE, BRANCH, CURVATURE, ORDERED, RING, TWELVE, TWELVE_LOOPS, TWELVE_WRITES,
                            check_loops, landing_orders, numbered, pair, parse, replay, ring_distance,
                            schedule, slacks, table)
 from orders_check import HYPERBOLIC, shorten
@@ -154,7 +154,50 @@ def seventeen():
     print('17 operations: replay on three equal edges and in a cusp')
 
 
+def triangle_with_motion():
+    """The triangle test on a line whose parts may move. In the null coordinates t+x and t-x a part
+    increases in both, and a signal keeps one and does not decrease the other."""
+    threads = parse(TRIANGLE)
+
+    def possible(orders, still):
+        solver = z3.Solver()
+        point = lambda name: (z3.Real('u' + name), z3.Real('v' + name))
+        before = lambda p, q: z3.And(p[0] < q[0], p[1] < q[1])
+        local, at_cell, sight = {}, {'x': [], 'y': []}, {}
+        for t, row in enumerate(threads):
+            for i, (kind, cell, value) in enumerate(row):
+                here, there = local[t, i], sight[t, i] = point(f'{t}{i}'), point(f'cell{t}{i}')
+                if i:
+                    solver.add(before(local[t, i-1], here))
+                p, q = (here, there) if kind == 'W' else (there, here)
+                solver.add(z3.Or(z3.And(p[0] == q[0], p[1] <= q[1]), z3.And(p[1] == q[1], p[0] <= q[0])))
+                at_cell[cell].append((kind, value, there))
+        for cell, events in at_cell.items():
+            landed = {value: p for kind, value, p in events if kind == 'W'}
+            order = orders[cell]
+            solver.add(*(before(landed[a], landed[b]) for a, b in zip(order, order[1:])))
+            for kind, value, p in events:
+                if kind == 'R':
+                    k = order.index(value) if value else -1
+                    solver.add(*(before(landed[a], p) for a in order[:k+1]), *(before(p, landed[a]) for a in order[k+1:]))
+                if still:
+                    q = events[0][2]
+                    solver.add(p[0] - p[1] == q[0] - q[1])
+        # The two reads of one cell must be ordered too.
+        for cell, events in at_cell.items():
+            reads = [p for kind, _, p in events if kind == 'R']
+            for p, q in zip(reads, reads[1:]):
+                solver.add(z3.Or(before(p, q), before(q, p), z3.And(p[0] == q[0], p[1] == q[1])))
+        return solver.check() == z3.sat
+
+    orders = [o for o in landing_orders(threads) if o['x'][-1] == o['y'][-1] == 3]
+    assert not any(possible(o, still=True) for o in orders)
+    assert any(possible(o, still=False) for o in orders)
+    print('triangle test on a line: impossible with registers at rest, possible if they move')
+
+
 if __name__ == '__main__':
+    triangle_with_motion()
     three_tests()
     matching()
     isolated()

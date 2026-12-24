@@ -211,9 +211,10 @@ The search for a line had listed this program among its
 [the checker](minimal_check.py) shows that they all fail on every tree. So among tests of size nine this
 is the only one that tells a tree from a line, up to renaming.
 
-"At rest" matters here. If the parts may move, a line allows this outcome too, since
-[every nine-operation test that fails on a line with motion](GEOMETRY.md#eleven-operations-with-read-values-alone)
-consists of writes only. The nine writes below fail on a line even with motion.
+"At rest" matters for the registers here. While they rest, the outcome is impossible on a line even if the
+threads move. If the registers move too, a line allows it. This agrees with
+[GEOMETRY](GEOMETRY.md#eleven-operations-with-read-values-alone), where every nine-operation test that fails on a
+line with motion has only writes. The nine writes below are such a test.
 
 ## Nine writes on a tree
 
@@ -375,7 +376,8 @@ It checks the counts and distinct columns given the geometric results, derives t
 five loops for every compatible landing order, and checks the matching argument
 and the 27 ways to hang three registers on a tripod. It checks the isolated
 four-site example, including all 4,096 placements for the seven reads.
-It replays the nine writes
+It decides the
+triangle test on a line with moving parts. It replays the nine writes
 on a circle, the 17 on three equal edges and in a hyperbolic cusp, and the 55
 on twigs down to length $10^{-6}$. The triangle test and the geometric certificates for the three rows
 are in [minimal_check.py](minimal_check.py) and [orders_check.py](orders_check.py).
