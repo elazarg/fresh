@@ -133,6 +133,18 @@ FOUR_POINT_LOOPS = {
     'Ay Bx Bz Cy < Az Cx': 'A1 A2 B1 B2 A3 A4 B3 B4 C2 C3',
 }
 
+THIRD = [  # one writer, two readers
+    'Rx2 Ry1 Rz0',
+    'Rz2 Ry1 Rx0',
+    'Wx1 Wz1 Wy1 Wy2 Wx2 Wz2',
+]
+THIRD_LOOPS = {
+    'Ax Cx < Ay Cy': 'A1 A2 C4 C5',
+    'Ay Cy < Az Cz': 'A2 A3 C2 C3',
+    'Bz Cz < By Cy': 'B1 B2 C4 C6',
+    'By Cy < Bx Cx': 'B2 B3 C1 C3',
+}
+
 TWELVE = [
     'Rx1 Ry0 Ry2 Rz1',
     'Rx1 Ry0 Rz1 Wy2',
@@ -560,6 +572,25 @@ def four_point_test():
         assert times['A4'] - times['A3'] > h and replay(threads, times, d, given)
 
 
+def third_test():
+    """RING.md. Read values alone, impossible exactly on intervals and circles."""
+    threads = parse(THIRD)
+    assert Counter(k for row in threads for k, _, _ in row) == {'R': 6, 'W': 6}
+    given = numbered(threads)
+    assert landing_orders(threads) == [given]
+    check_loops(threads, THIRD_LOOPS, [given])
+    assert sufficient(threads, given, THIRD_LOOPS) == (11, True)
+    assert not ring_replay(threads, given) and not line_replay(threads, [given])
+    # A tripod with C at the centre, x at A and z at B two units out, y one unit out.
+    # Then the plane, with the four places at integer distances.
+    plane = [(0, 12), (0, -12), (0, 0), (0, 12), (5, 0), (0, -12)]
+    places = [(0, 2), (1, 2), (0, 0), (0, 2), (2, 1), (1, 2)]
+    tripod = lambda p, q: F(abs(p[1]-q[1]) if p[0] == q[0] else p[1]+q[1])
+    for d in (table(places, tripod), table(plane, lambda p, q: F(exact_distance(p, q)))):
+        assert min(slacks(THIRD_LOOPS, d)) > 0
+        assert replay(threads, schedule(threads, given, d, F(1, 40)), d, given)
+
+
 def twelve_test():
     """RING.md. Prove the three strict inequalities and check both witnesses."""
     threads = parse(TWELVE)
@@ -891,6 +922,8 @@ def main():
     print('10 with final x or 11 binary operations with reads: strict triangles and four-point rectangles')
     four_point_test()
     print('12 operations with read values: two loops, timed four-point bound, ring replay')
+    third_test()
+    print('12 operations, one writer, reads alone: four inequalities, no circle, tripod and plane replays')
     twelve_test()
     print('12 operations, reads alone: three inequalities, neither tree nor circle, plane and branch replays')
     twelve_writes()

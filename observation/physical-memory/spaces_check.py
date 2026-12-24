@@ -1,4 +1,4 @@
-"""Three binary questions for six spaces, and related tests. See SPACES.md.
+"""Three binary questions for six spaces, the longest wait, and related tests. See SPACES.md.
 
 .venv/bin/python -B observation/physical-memory/spaces_check.py      (a few seconds)
 
@@ -8,12 +8,13 @@ Also replay nine on a circle, 55 on a branch and 17 on three equal edges and in 
 """
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import acosh, exp
+from math import acos, acosh, asin, asinh, cos, cosh, exp, hypot, log, pi, sin, sinh, sqrt
+from random import Random
 
 import z3
 
 from acceleration_check import replay as replay55, shared
-from minimal_check import (TRIANGLE, BRANCH, CURVATURE, ORDERED, RING, TWELVE, TWELVE_LOOPS, TWELVE_WRITES,
+from minimal_check import (FOUR_POINT, FOUR_POINT_LOOPS, TRIANGLE, BRANCH, CURVATURE, ORDERED, RING, TWELVE, TWELVE_LOOPS, TWELVE_WRITES,
                            check_loops, landing_orders, numbered, pair, parse, replay, ring_distance,
                            schedule, slacks, table)
 from orders_check import HYPERBOLIC, shorten
@@ -196,7 +197,72 @@ def triangle_with_motion():
     print('triangle test on a line: impossible with registers at rest, possible if they move')
 
 
+def longest_wait(k, size):
+    """w_k(D) in SPACES.md for curvature k = -1, 0, 1."""
+    if k == 0:
+        return (2-sqrt(2))*size
+    f, g = (sin, asin) if k > 0 else (sinh, asinh)
+    return 2*size - 4*g(f(size/2)/sqrt(2))
+
+
+def distance(k, p, q):
+    """In polar coordinates (r, angle)."""
+    (a, s), (b, t) = p, q
+    if k == 0:
+        return hypot(a*cos(s)-b*cos(t), a*sin(s)-b*sin(t))
+    if k > 0:
+        return acos(max(-1, min(1, cos(a)*cos(b) + sin(a)*sin(b)*cos(s-t))))
+    return acosh(max(1, cosh(a)*cosh(b) - sinh(a)*sinh(b)*cos(s-t)))
+
+
+def waits():
+    """The largest wait inside the twelve operations for the four-point condition."""
+    given = numbered(FOUR := parse(FOUR_POINT))
+    for k, sizes in ((-1, (.3, 2, 9)), (0, (.3, 2, 9)), (1, (.3, 2, 3))):
+        for size in sizes:
+            # The square A, C, B, x with diagonals AB and Cx. Put y at C and z at B.
+            a, c, b, x = ((size/2, n*pi/2) for n in range(4))
+            d = table([a, b, c, x, c, b], lambda p, q: distance(k, p, q))
+            cutoff = longest_wait(k, size)
+            assert abs(min(slacks(FOUR_POINT_LOOPS, d)) - cutoff) < 1e-6
+            # The direct schedule of SPACES.md, with a wait just below the cutoff.
+            h, gap = .99*cutoff, 1e-4*cutoff
+            m = max(d['Ax']-d['Bx'], d['Ay']-d['By'])
+            r = m + h + d['Bx'] + d['Ax']
+            low = max(m, r-d['Az']+d['Bz'], r-d['Ay']-d['By'])
+            end = (low + d['Ax']+d['Cx']-d['By']-d['Cy'])/2
+            t = dict(A1=0, A2=gap, B1=m+2*gap, B2=m+3*gap, A3=r-h+4*gap, A4=r+5*gap, B3=end-gap, B4=end,
+                     C1=r+6*gap-d['Az']-d['Cz'], A5=end+d['By']+d['Ay']-gap,
+                     C2=end+d['By']+d['Cy']+gap, C3=end+d['By']+d['Cy']+2*gap)
+            assert t['A4']-t['A3'] > h and replay(FOUR, t, d, given)
+    # No four points do better. A search from random starts comes close to the bound.
+    random = Random(1)
+    for k, size in ((-1, 2), (0, 2), (1, 2)):
+        def gap(points):
+            a, b, c, x = points
+            f = lambda p, q: distance(k, p, q)
+            if max(f(a, b), f(c, x)) > size:
+                return -1
+            return f(a, b) + f(c, x) - max(f(a, c)+f(b, x), f(b, c)+f(a, x))
+        best = 0
+        for _ in range(6):
+            points = [(random.random()*size/2, random.random()*2*pi) for _ in range(4)]
+            value = gap(points)
+            for step in range(6000):
+                scale = .5*.999**step
+                other = [(abs(r+scale*random.gauss(0, 1)), a+scale*random.gauss(0, 1)) for r, a in points]
+                if gap(other) > value:
+                    points, value = other, gap(other)
+            best = max(best, value)
+        assert .98*longest_wait(k, size) < best < longest_wait(k, size) + 1e-9
+    assert abs(longest_wait(-1, 60) - 2*log(2)) < 1e-9 and abs(longest_wait(1, pi) - pi) < 1e-9
+    for k in (-1, 1):
+        assert abs((longest_wait(k, .01) - longest_wait(0, .01))/.01**3 - k*sqrt(2)/48) < 1e-5
+    print('longest wait: squares reach the formulas for curvature -1, 0 and 1, and no sampled points exceed them')
+
+
 if __name__ == '__main__':
+    waits()
     triangle_with_motion()
     three_tests()
     matching()

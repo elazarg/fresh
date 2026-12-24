@@ -142,9 +142,12 @@ Three kinds of result below need the programs even to be stated.
    suffices through eleven operations.
    At twelve, [one test](SPACES.md#twelve-operations-for-the-four-point-condition)
    rules out every tree and works on the circle.
-   [Another](RING.md#twelve-operations-with-reads-alone) rules out both.
+   [Another](RING.md#twelve-operations-with-one-writer) rules out the circle and works on every branching tree.
+   [A third](RING.md#twelve-operations-with-reads-alone) rules out both.
    In the first test the [cutoff for one measured wait](SPACES.md#one-local-wait-measures-four-point-hyperbolicity)
-   is twice the four-point hyperbolicity in travel-time units.
+   is twice the four-point hyperbolicity in travel-time units. In hyperbolic space of curvature radius $R$ it is
+   $2R\ln2$, however large the apparatus. For an apparatus of known size the cutoff
+   [tests every upper bound $k\le0$ on the curvature](SPACES.md#the-longest-wait-and-curvature) of a complete space.
    Deciding whether an outcome is possible in the plane is
    complete for the existential theory of the reals. [COMPLETE.md](COMPLETE.md).
 

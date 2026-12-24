@@ -70,6 +70,12 @@ A program sees only whether a signal has arrived.
 
 Not found: the sign of the curvature of space, or rotation, from one finite program.
 
+**[Jonckheere, Lohsoonthorn and Ariaei](https://ee.usc.edu/~jonckhee/pdf/IM-228_jonckheere_revised.pdf)
+(2011) and [Quraishi](https://arxiv.org/abs/2607.24096) (2026).** For four points the largest of the three sums
+of opposite distances minus the second, divided by the size, tells flat, hyperbolic and spherical space apart.
+They use it to judge networks from known distances. The [longest wait](SPACES.md#the-longest-wait-and-curvature)
+in a program of twelve operations is this difference.
+
 **Wald (1936), as reported by [Kirk](https://msp.org/pjm/1964/14-1/p17.xhtml) (1964) and
 in [Surface triangulation: the metric approach](https://arxiv.org/abs/cs/0401023),
 Corollary 3.15.** Four points

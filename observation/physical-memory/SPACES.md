@@ -2,8 +2,8 @@
 
 **Through eleven operations, read values distinguish a point, an interval
 of positive length, and all other geodesic spaces as a single class.** A tripod, a circle and a Euclidean plane give exactly the same answers.
-At twelve, one outcome separates every tree from the circle, and another
-separates both from the plane.
+At twelve, one outcome separates every tree from the circle, one separates the circle
+from every branching tree, and one separates both from the plane.
 
 This holds with all parts at rest, symmetric metric delays, and freedom to
 place the parts anew for each outcome. The [classification](#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
@@ -35,13 +35,11 @@ There are short tests for both questions, their disjunction and their conjunctio
 |---|---|---|---|---|---:|---:|
 | [Either](#nine-operations-for-a-triangle) | no | yes | yes | yes | 9 | 11 |
 | [Outside trees](#nine-writes-on-a-tree) | no | no | yes | yes | 9 | [12](#twelve-operations-for-the-four-point-condition) |
-| [Outside circles](RING.md#eleven-operations) | no | yes | no | yes | 11 | 12–14 |
+| [Outside circles](RING.md#eleven-operations) | no | yes | no | yes | 11 | [12](RING.md#twelve-operations-with-one-writer) |
 | [Both](RING.md#twelve-operations-with-reads-alone) | no | no | no | yes | 12 | 12 |
 
-All single numbers are minima. In the final-values column even giving the full
-landing orders cannot lower them. The [11-operation test](RING.md#eleven-operations)
-uses three extra reads to give the upper bound of 14. The shorter read outcome
-in the last row also rules out a circle, but fails on every tree.
+All numbers are minima. In the final-values column even giving the full
+landing orders cannot lower them.
 
 These are all the **nonconstant** possibilities for a single outcome whose answer
 is uniform within each column of spaces. A finite set on a line fits a short arc
@@ -59,7 +57,7 @@ are stronger.
 
 **Two fixed binary questions identify the four classes.** The two middle rows suffice.
 With final values the minimum total is $9+11=20$ operations. With read values
-alone it is between $12+12=24$ and $12+14=26$. Indeed with two fixed binary
+alone it is $12+12=24$. Indeed with two fixed binary
 questions each class must have its own answer pair, and each question must split
 the four classes two against two. Only the two middle rows do that.
 
@@ -117,7 +115,7 @@ Let parts sit anywhere along the edges of a connected finite network.
 | Question | Programs that run exactly then |
 |---|---|
 | Is there a cycle? | nine writes, [12 for four points](#twelve-operations-for-the-four-point-condition), 19 |
-| Is there a point with three directions? | 11, 29, 55 |
+| Is there a point with three directions? | 11, [12 with one writer](RING.md#twelve-operations-with-one-writer), 29, 55 |
 | Both? | [12 for trees and circles](RING.md#twelve-operations-with-reads-alone), 17 |
 
 [RING](RING.md) proves the entries for 11, 17, 19 and the 12 for both properties.
@@ -582,6 +580,85 @@ exceed $h$, so do all the other loop slacks. A simple cycle in the
 constraint graph with consecutive thread edges can use the chosen
 edge at most once, so charging $h$ there leaves a strict schedule.
 The untimed minimality bounds do not assume access to a clock.
+
+## The longest wait and curvature
+
+How long can A wait if the apparatus has a bounded size? Let $w(D)$ be the cutoff from the last
+section when the two long distances, $AB$ and $Cx$, are at most $D$. In four familiar spaces a
+square with diagonals $D$ is best.
+
+| Space | $w(D)$ | As $D$ grows |
+|---|---|---|
+| Tree | $0$ | $0$ |
+| Hyperbolic, curvature $-1/R^2$ | $2D-4R\,\mathrm{arsinh}\big(\sinh(D/2R)/\sqrt2\big)$ | stays below $2R\ln2\approx1.39R$ |
+| Euclidean | $(2-\sqrt2)\,D\approx0.586\,D$ | no limit |
+| Sphere of radius $R$, $D\le\pi R$ | $2D-4R\arcsin\big(\sin(D/2R)/\sqrt2\big)$ | reaches $\pi R$ |
+| Circle of length $L$, $D\le L/2$ | $\max(0,\,2D-L/2)$ | reaches $L/2$ |
+| Any metric space | at most $D$ | |
+
+So in a hyperbolic space A never waits longer than $1.39\,R$, however large the apparatus. In a flat
+space a larger apparatus always allows a longer wait. On a small part of a circle there is no wait at
+all, as on a line.
+
+Write $w_k$ for the entry of constant curvature $k$. A pause tests **every** upper bound $k\le0$ on the curvature.
+
+**Theorem.** Let $M$ be a connected complete Riemannian manifold and $k\le0$. The wait stays within
+$w_k(D)$ for all $D$ **exactly when** $M$ is simply connected and all its sectional curvatures are at
+most $k$.
+
+For $k=0$ the [17 operations](MINIMAL.md#seventeen-operations-for-positive-curvature) answer this
+without a clock. This test has 12 but needs the pause and the number $D$, which has to come
+from elsewhere, for instance from two echoes. At small sizes the wait also gives a value. On a closed
+manifold of dimension two or more whose largest sectional curvature is $K$,
+
+$$
+w(D)=(2-\sqrt2)\,D+\tfrac{\sqrt2}{48}\,K\,D^3+o(D^3).
+$$
+
+*Proof.* Write $a=AB$, $b=Cx$, and $M_2\ge M_3$ for the sums $AC+Bx$ and $BC+Ax$, in some order. The wait is limited
+by $a+b-M_2$.
+
+**Any space.** By the triangle inequality $M_2+M_3\ge2a$ and $M_2+M_3\ge2b$. So $M_2\ge\max(a,b)$ and
+the limit is at most $\min(a,b)$.
+
+**Longer diagonals do no harm.** Glue a segment of length $t$ to the space at A and move A to its free end. Then
+$a$, $M_2$ and $M_3$ all grow by $t$, and the limit does not change. So we may take $a=b=D$.
+Gluing a segment at a point keeps a space CAT($k$).
+
+**Curvature at most $k$.** Let $\varphi(d)$ be $\sinh(d/2)$, $d$ or $\sin(d/2)$ for curvature $-1$, $0$ or
+$1$. Ptolemy's inequality holds in the form
+
+$$
+\varphi(a)\,\varphi(b)\le\varphi(AC)\,\varphi(Bx)+\varphi(BC)\,\varphi(Ax).
+$$
+
+On the sphere these are the chords. In the half-space model $\sinh(d/2)$ is the Euclidean distance divided by
+$2\sqrt{p_nq_n}$, and these factors cancel. In any CAT($k$) space four points have a comparison
+quadrilateral with the same sides and no shorter diagonals (Reshetnyak), so the inequality holds there too. (For $k>0$
+the perimeter must be less than $2\pi/\sqrt k$.) Also $\varphi(u)\varphi(v)\le\varphi(\frac{u+v}2)^2$.
+With $a=b=D$ this gives $\varphi(D)^2\le2\,\varphi(M_2/2)^2$, which is $D+D-M_2\le w_k(D)$. A
+square has equality. On the whole sphere, extend the two diagonals along great circles instead.
+
+**The circle.** If the four points lie on a half circle, they lie on a line and the limit is not positive.
+Otherwise their four arcs add up to $L=M_2+M_3$, so $M_2\ge L/2$.
+
+**The theorem.** A simply connected $M$ with curvature at most $k\le0$ is CAT($k$). For the converse
+note that $w_k(D)\le(2-\sqrt2)D$. Suppose first that some sectional curvature $K$ exceeds $k$. Take a small square in
+that direction, with its corners at distance $r=D/2$ from the centre. Its sides satisfy $s^2=2r^2-\frac13Kr^4+O(r^5)$, so it allows
+more than $w_k(D)$. Now suppose that $M$ is not simply connected. It has [loops that are almost circles](#every-complete-space),
+and quarter turns on them give a wait of almost $D$.
+
+**Small sizes.** The square where the curvature is $K$ gives the lower bound. For small $D$ all four points lie in a
+ball that is CAT($K$), which gives the upper bound. $\square$
+
+**What is known.** The value $\ln2$ for the hyperbolic plane is due to
+[Nica and Špakula](https://arxiv.org/abs/1408.0250) (2016).
+[Jonckheere, Lohsoonthorn and Ariaei](https://ee.usc.edu/~jonckhee/pdf/IM-228_jonckheere_revised.pdf) (2011) propose
+the ratio of this quantity to the size as a sign of curvature for networks, and give the bounds
+for constant curvature. [Quraishi](https://arxiv.org/abs/2607.24096) (2026) proves the formula for the hyperbolic
+plane. By [Buckley, Falk and Wraith](https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/ptolemaic-spaces-and-cat0/12F0F599B3DA140926CA37946905E84F)
+(2009) Ptolemy's inequality holds in a complete manifold exactly when it is CAT(0). The program that measures the
+quantity is new here. We have not found the theorem for $k<0$ or the last formula, but searched only briefly.
 
 ## Why eleven operations cannot separate a circle from all trees
 

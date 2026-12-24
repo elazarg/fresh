@@ -13,9 +13,9 @@ rules out exactly real trees and circles. Together with the 19 below and the
 29 in ORDERS these twelve operations
 [distinguish six spaces with three binary questions](SPACES.md).
 
-A [different twelve-operation test](SPACES.md#twelve-operations-for-the-four-point-condition)
-works on a circle and fails on every tree. With read values alone this is
-also minimal. Through eleven, **every geodesic space other than an interval**
+Two other tests of twelve operations use read values alone. [One](SPACES.md#twelve-operations-for-the-four-point-condition)
+works on a circle and fails on every tree. [The other](RING.md#twelve-operations-with-one-writer)
+works on every branching tree and fails on a circle. Both are minimal. Through eleven, **every geodesic space other than an interval**
 reproduces every possible read outcome.
 
 | What the program tells apart, with all parts at rest | Before | Now |

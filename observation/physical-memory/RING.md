@@ -5,12 +5,13 @@ and distances are symmetric, as in [MINIMAL](MINIMAL.md).
 
 **A circle and a circle with an arbitrarily short branch can be told
 apart in eleven operations with final values, or twelve with reads
-alone. Both are minimal.** The tests have different meanings.
+alone. Both are minimal.**
 
 | Among geodesic spaces | The test fails exactly on |
 |---|---|
 | [Nine with final values](SPACES.md#nine-operations-for-a-triangle) | Intervals |
 | [Eleven with final values](#eleven-operations) | Intervals and circles |
+| [Twelve with one writer, read values alone](#twelve-operations-with-one-writer) | Intervals and circles |
 | [Twelve with read values alone](#twelve-operations-with-reads-alone) | Real trees and circles |
 | [Twelve writes with landing orders](#twelve-writes-on-four-sites) | Real trees and circles |
 
@@ -66,7 +67,7 @@ then have a schedule. Without the bound $s_A<s_B$ thread D is not needed, and
 To use only reads, append `Ry3` to A and `Rx4` to each of B and D. Each new read must see a version later than its own thread's
 write. They force the same four loops and can all be issued late in the
 original witness. This 14-operation version still works on a tripod.
-The shorter test below uses a different outcome and fails on every tree.
+[Twelve operations with one writer](#twelve-operations-with-one-writer) do the same.
 
 **Why a circle fails.** Put $l=xy$ and let the circumference be $L$. Every
 point on the circle satisfies at least one of
@@ -136,6 +137,80 @@ interval property. The sides of a strict triangle would then form a
 simple closed curve. Hence all triangles are degenerate. Signed distance
 from a fixed point, with opposite signs for the two possible initial
 directions, embeds the space as an interval. $\square$
+
+## Twelve operations with one writer
+
+With read values alone twelve operations answer the same question as the eleven. One thread does all the
+writing and the other two only read.
+
+```
+A  Rx2 Ry1 Rz0
+B  Rz2 Ry1 Rx0
+C  Wx1 Wz1 Wy1 Wy2 Wx2 Wz2
+```
+
+Write $s_A(r)=Ar+rC$ for the length of the route from C to A through a register $r$. The outcome is possible at
+the specified positions **if and only if**
+
+$$
+s_A(x)<s_A(y)<s_A(z),\qquad s_B(z)<s_B(y)<s_B(x).
+$$
+
+So C sends one short burst to three places. A receives it by way of $x$ first, then $y$, then $z$, and B
+in the opposite order.
+
+| Loop | Inequality |
+|---|---|
+| A1 A2 C4 C5 | $s_A(x)<s_A(y)$ |
+| A2 A3 C2 C3 | $s_A(y)<s_A(z)$ |
+| B1 B2 C4 C6 | $s_B(z)<s_B(y)$ |
+| B2 B3 C1 C3 | $s_B(y)<s_B(x)$ |
+
+Conversely let C issue its six writes almost at once. A reads $y$ between the arrivals of its two
+versions by that route. By then version 2 of $x$ has arrived and version 1 of $z$ has not. The same holds for B.
+
+**Theorem.** A geodesic space fails this test exactly when it is an interval or a circle. Twelve is
+minimal, since [up to eleven operations](SPACES.md#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
+read values cannot tell a circle from any other space with a proper triangle.
+
+**A circle fails.** Always $s_A(r)\ge AC$, and the largest value of $s_A$ on the circle is taken at the
+point opposite C. So $y$ is neither C nor that point. The set where $s_A(r)\le s_A(y)$ is the shortest
+arc from A to C, lengthened by the same amount at both ends. It ends at $y$, and it contains the shortest arc from $y$ to C
+because $s_A(r)\le Ay+yr+rC$ there. The same is true for B. Two arcs that leave $y$ in the same direction are
+nested. But $x$ is inside the first and outside the second, and $z$ is the other way round. An
+interval fails since a finite part of it fits in a short arc.
+
+**Every other geodesic space passes.** Put $x$ at A and $z$ at B. We need four points with
+
+$$
+AC<Ay+yC<AB+BC,\qquad BC<By+yC<BA+AC.
+$$
+
+On a tripod take C at the centre, A and B on two arms and $y$ closer to C on the third. In general write
+$I(P,Q)$ for the set of points between P and Q, both included. Suppose that no such four points exist.
+
+*Leaving a corner.* Let $A\notin I(B,C)$ and $B\notin I(A,C)$. Then both upper bounds above exceed the
+lower ones. Follow a shortest segment from C to any other point. Both sums start at their lower
+bounds and change continuously. While both are below the upper bounds, one of them has to stay at its
+lower bound. So the segment starts inside $I(A,C)\cup I(B,C)$.
+
+*A strict triangle covers the space.* Let $A,B,C$ form a strict triangle, let $T$ be the
+union of its three sets $I$, and suppose $q\notin T$. Since $T$ is closed, its distance $m$ from $q$ is
+positive. Let $0<\delta<m$ and take $p\in T$ with $pq<m+\delta$.
+
+* Say $p\in I(A,B)$, at distance at least $\delta$ from A and from B. Take $A'$ and $B'$ at distance
+  $\delta$ from $p$ on shortest segments to A and B. Then $A'B'=2\delta$ and the last step applies to $A',B',p$.
+  Follow a shortest segment from $p$ to $q$ for a length $t<\delta$. Both sums are at most $\delta+2t<3\delta$, below the
+  upper bounds. So the point is in $I(A',p)$ or $I(B',p)$, not in both, and by continuity always in the same one. At $t=\delta$ it
+  arrives at $A'$ or $B'$. That point is in $T$ and nearer to $q$ than $m$, a contradiction.
+* So $p$ is always within $\delta$ of a corner. Letting $\delta\to0$, some corner, say C, has $Cq=m$.
+  A shortest segment from C to $q$ starts inside $T$. This again gives a point of $T$ nearer than $m$.
+
+Hence $T$ is the whole space, and its diameter is at most twice that of the triangle. So all triangles of less than half the diameter of the space
+are degenerate. By the [last part of the proof above](#which-geodesic-spaces-pass) the space
+is an interval or a circle. $\square$
+
+The program came out of a partial run of the circle search at size twelve. The proof does not depend on it.
 
 ## Twelve operations with reads alone
 

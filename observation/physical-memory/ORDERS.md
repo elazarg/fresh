@@ -23,10 +23,8 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | One sense of a loop faster than the other | 15 | **12** | upper bounds |
 | Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle), final values suffice |
 
-The circle row compares the shortest tests that rule out a circle. They differ
-on a branching tree, where the 11 succeed and the 12 fail. To keep
-the positive answer on every branching tree as well takes [12 to 14
-operations](SPACES.md#four-questions-about-geodesic-spaces) with returned values alone.
+In the circle row the 11 and the [12 with one writer](RING.md#twelve-operations-with-one-writer)
+ask the same question. Both succeed on every branching tree.
 
 **No saving is known** in these cases.
 
