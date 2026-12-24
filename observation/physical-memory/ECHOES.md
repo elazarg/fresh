@@ -19,7 +19,10 @@ the three parts says in which order finitely many flashes of $A$ and their echoe
     pass: both relative speeds.
   - A pair at rest is a clock, and a third part flying away is timed by it: one program
     of 24 operations is possible exactly when it recedes faster than a third of the
-    signal speed.
+    signal speed. A [14-operation version](SHORT.md#one-program-for-a-route-comparison)
+    adds one echo to the 11-operation test for the order of the passes.
+    Both use a three-valued cell and a bit. Each extra three operations give the
+    next threshold in $1/3,1/2,3/5,2/3,\ldots$.
 - **Watching through a pass spoils these programs, not the results.** If the parts are
   also watched before the third part has passed, the same 24 operations are possible at
   every speed we tried. [PASSES](PASSES.md) puts a pattern in front that says who is
@@ -429,8 +432,8 @@ flashes supplies information that the order within each flash forgets.
 3. Which sets of four echoes occur for three parts in flat spacetime of a given
    dimension. On a line with $A$ in the middle they are the sets with $G=QP$ and
    $H=PQ$.
-4. A shorter program for the speed test, and programs for other thresholds whose events
-   have one order at all speeds.
+4. The minimum size of the speed test, now at most [14 operations](SHORT.md),
+   and programs for other thresholds whose events have one order at all speeds.
 5. With horizons, Theorem 1 of [TRIPLES.md](TRIPLES.md) gives the echoes on the whole
    line and an interval for each part. What the intervals add was worked out only for
    two parts and for parts at rest.

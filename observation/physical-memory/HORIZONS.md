@@ -16,8 +16,8 @@ That condition has its own test, with three operations and a third thread.
 - **A pair cannot show a horizon.** Every outcome of two such parts is an outcome of two
   points at rest. A horizon only takes outcomes away.
 - An inertial part and a part that accelerates uniformly for all time allow a message and
-  its reply, and never a third message. One program of 12 operations is possible for two
-  parts at rest and impossible for them.
+  its reply, and never a third message. [Seven operations on two bits](SHORT.md#seven-operations-for-the-horizon-comparison)
+  suffice to tell them from two unrestricted points at rest, and six never do.
 - A part that hovers outside a black hole and a part that falls in have the outcomes of
   two parts at rest, if signals could make round trips between them at all early times.
 - Parts that move with the expansion of the universe are parts at rest that are watched
@@ -113,6 +113,10 @@ not reach each other, and let them pass $n$ messages in turn, starting with the 
 thread. This needs $2n+6$ operations and is possible exactly when $b\ge 2n-1$. With a
 second sequence of $n$ messages that starts with the second thread it needs $4n+6$
 operations and is possible exactly when $b\ge 2n$.
+
+For the first family a [shorter construction](SHORT.md#seven-operations-for-the-horizon-comparison)
+uses $n+3$ operations for even $n\ge2$ and $n+4$ for odd $n\ge3$
+with tagged writes. For three and four legs two bits suffice.
 
 **Proposition 4 (parts at rest, watched for a finite time).** Take points with delays
 $d$ as in [COMPLETE.md](COMPLETE.md), each watched for a time $T$ from a common moment.

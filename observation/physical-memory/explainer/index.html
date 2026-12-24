@@ -342,6 +342,18 @@ run : Places → Times → Program → Result
 <p><b>At rest we add delays.</b> The two sums are equal, even if the outward and return legs take different times.</p>
 <p><b>In motion we compose functions.</b> B always takes one unit. C moves back and forth, so the duration of the trip to C depends on when it starts.</p>
 <p><b>Programs see only the order.</b> A gap between returns leaves room for an event after one and before the other. Reads and writes can test for that gap.</p>
+<details id="pass-length">
+<summary>After two passes, why do 8 or 11 operations suffice?</summary>
+<p>Three bodies move at constant speeds on a line. From the middle body, watch after the others have passed at different times. If the last one recedes faster, the echoes switch order and <b>8 operations</b> suffice. Otherwise the minimum is <b>11</b>.</p>
+<div class="pass-example">
+<div class="prog three">
+<div><h4>Helper</h4><code>x := 1</code></div>
+<div><h4>U</h4><code>x → 1</code><code>x := 2</code><code>x := 2</code><code>y := 0</code><code class="hit">y → 1</code></div>
+<div><h4>V</h4><code>y := 1</code><code>x → 0</code><code>x → 2</code><code>x := 0</code><code class="hit">x → 2</code></div>
+</div>
+<p class="small">Read down the columns. Each last read (blue) sees another thread’s value after its own thread wrote 0. The other write must have landed later. Seeing landing order directly would save both reads. See <code>SHORT.md</code>.</p>
+</div>
+</details>
 </div>
 <div>
 <div class="controls">

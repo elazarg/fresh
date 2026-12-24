@@ -431,6 +431,9 @@ const init = {
         : 'B then C finishes ' + fmt(gap, 2) + ' earlier. No constant delays can explain this single flash.';
     }
     document.querySelectorAll('#echoes input').forEach(input => input.addEventListener('change', draw));
+    $('#pass-length').addEventListener('toggle', e => {
+      if (e.target.open) e.target.scrollIntoView({block: 'nearest'});
+    });
     draw();
   },
 

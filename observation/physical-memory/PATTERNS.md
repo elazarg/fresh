@@ -231,8 +231,10 @@ Their difference is linear in $s$.
 - If the speeds are equal, or all three passed at one event, it does not. In the first case
   the 20 operations above still detect the motion when the passes are at two events.
 
-So the 20-operation program is not the first of its kind. It works for all speeds, and it
-tells which pass came first.
+The 20-operation construction works for all speeds and tells which pass came first.
+For detecting motion after distinct passes, [SHORT](SHORT.md) proves that eight
+operations are optimal when the later passer is faster, and eleven otherwise,
+against stationary delays satisfying the directed triangle inequality.
 
 **No motion on a line.** Take events $A_k$ before $B_k$ on line $k=0,1,2$, with $A_k$
 reaching $B_{k+1}$ and missing $B_{k-1}$, indices modulo 3. Its program:

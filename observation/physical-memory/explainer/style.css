@@ -54,6 +54,10 @@ button:hover{border-color:var(--soft)}
 .listing{font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:300px;overflow:auto;background:var(--panel);padding:10px 14px;border-radius:6px;margin-top:8px}
 .listing b{display:block;margin-top:6px}
 summary{cursor:pointer;color:var(--soft)}
+#pass-length{scroll-margin-bottom:84px}
+#pass-length summary{margin-bottom:.6em}
+.pass-example{display:flex;gap:0 18px;flex-wrap:wrap}
+.pass-example p{flex:1 1 200px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 26px}dt{font-weight:650}dd{margin:0}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:center;padding:9px 16px}
 #parts{display:flex;gap:4px;flex-wrap:wrap}

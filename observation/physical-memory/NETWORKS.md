@@ -14,8 +14,10 @@ parts of that theory which COMPLETE.md does not use.
   mean-payoff game. It is that hard already when all threads sit at one point of a line.
 - **Moving parts.** The delays become increasing maps between clocks, and they no longer
   commute. Two parts that never meet cannot see their relative motion. Three can: a
-  program of 20 operations is impossible for parts at rest, whatever the delays, and
-  possible for three bodies in free motion on a line.
+  program of 20 operations is impossible for parts at rest with any directed
+  distances and possible for three bodies in free motion on a line.
+  For detecting motion after two distinct passes [SHORT](SHORT.md)
+  gives sharp bounds of 8 or 11 operations.
 
 ## The correspondence
 
@@ -225,7 +227,8 @@ operations on 8 bits, and one program for each order of the visits within the th
 
 1. If one of these programs is possible, then $h_2^{-1}h_1^{-1}h_2h_1(s)<s$ for some $s$.
 2. If $h_2^{-1}h_1^{-1}h_2h_1(s)<s$ for some $s$, one of these programs is possible.
-3. None of them is possible for parts at rest, for any delays, symmetric or not.
+3. None of them is possible for parts at rest, for any delays satisfying the
+   directed triangle inequality. Symmetry is unnecessary.
 
 *Proof.* (1) Along the walk the visits to $A$ satisfy $a_1\ge h_1(d_0)$,
 $a_2\ge h_2(d_1)$, $a_3>h_1^{-1}(d_2)$, $a_4>h_2^{-1}(d_3)$ with each departure $d_k$ after
@@ -256,6 +259,13 @@ thread 2:  f := 1;  a := 0;  read d;  g := 1;  read a
 Every read returns 1 in a schedule that starts at time 1, and by Theorem 5 in no schedule
 of parts at rest. Between the passes the sign is the opposite one in this example, so the
 statement is about experiments that begin after them.
+
+On a line with the three bodies in fixed spatial order, [11 operations
+on two cells](SHORT.md#one-program-for-a-route-comparison) suffice to
+compare the two orders. One cell has to be on the middle line.
+The saving comes from passing directly between the two outer bodies,
+which takes exactly as long as relaying through the middle one. For
+arbitrary geometries that direct route can be strictly faster.
 
 **On a line in general.** Use the null coordinates $u=t-x$, $v=t+x$. A world line is the
 graph $v=f(u)$ of an increasing function. Take $u$ as the clock of every part. A signal to
