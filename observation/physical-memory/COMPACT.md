@@ -23,8 +23,8 @@ For stationary parts [MINIMAL](MINIMAL.md) subsequently reduced the first
 two bounds to 17 and 19. The 17 also work for the sphere and for a
 network against all Euclidean dimensions. It also extended
 the plane lower bound through thirteen. [RING](RING.md) gives the exact
-threshold of eleven for a circle with final values. For the
-subset tests we have [exact minima](#how-many-operations-does-the-subset-argument-need)
+thresholds for a circle, eleven with final values and twelve with read
+values alone. For the subset tests we have [exact minima](#how-many-operations-does-the-subset-argument-need)
 even with extra relays. The two programs of size 35 use different
 arguments. The subset lower bound applies only to the dimension test.
 

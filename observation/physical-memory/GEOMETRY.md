@@ -17,7 +17,8 @@ but cannot have both.
 The two larger sizes are upper bounds. [COMPACT.md](COMPACT.md) lowers them to 35 for the sphere
 and to 217 for the network, or 34 and 206 if threads may move. If both sides
 must stay at rest, [MINIMAL](MINIMAL.md) gives 17 for both, and
-[RING](RING.md) settles the threshold for a circle with final values.
+[RING](RING.md) settles both thresholds for a circle at rest, 11 with final values
+and 12 with read values alone.
 All tests in this note use the
 [ladder's model](LADDER.md) with first arrival, latest possible view,
 strict local order and motion below signal speed. Every impossibility

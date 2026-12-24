@@ -113,8 +113,8 @@ separate.
 | Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
 | What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md), [ECHOES](ECHOES.md) and [PASSES](PASSES.md) | Watch intervals matter. Five events show who is between whom, so three bodies show their passes in order. Free flight on a line is recovered for all time, except through one event |
 | What do bodies show that fly apart from one event? | [FRAGMENTS](FRAGMENTS.md) | They are at rest in the hyperbolic space of velocities. Three show no speed. With $d+2$ in $d$ dimensions finitely many speeds fit. If a right angle is known, 24 operations test a speed threshold |
-| How many operations rule out a circle? | [RING](RING.md) | Exactly 11 with final values, 12–14 with reads alone. Among geodesic spaces the 11 excludes exactly intervals and circles. A circle with even a short branch passes the 17 |
-| Which of these spaces can short programs tell apart? | [SPACES](SPACES.md) | At rest, five programs separate a line, a tree, a circle, flat space, a sphere and the hyperbolic plane. On networks they ask only for a cycle, a branch, or both. The 17 are possible in every complete space of dimension two or more, except simply connected ones without positive curvature |
+| How many operations rule out a circle? | [RING](RING.md) | Exactly 11 with final values, 12 with read values alone. Among geodesic spaces the 11-operation test excludes exactly intervals and circles. The 12-operation test excludes exactly real trees and circles |
+| Which of these spaces can short programs tell apart? | [SPACES](SPACES.md) | Three binary questions suffice and are necessary to separate a line, a branching tree, a circle, Euclidean space, a sphere and hyperbolic space at rest. The 12-operation test combines the nine-write and 11-operation tests. If the nine-write outcome is impossible, every finite execution fits a tree |
 | What are the shortest tests of curvature and of loops? | [MINIMAL](MINIMAL.md) | With everything at rest, 17 operations show positive curvature and 19 a closed loop. Up to 13 operations show nothing beyond the plane |
 | How short can the programs be? | [SHORT](SHORT.md), [COMPACT](COMPACT.md) and [BEND](BEND.md) | The larger dimension and curvature bounds have specified scopes. After distinct passes, 8 or 11 operations are necessary and sufficient to rule out stationary directed distances. Seven distinguish the accelerated pair from an unrestricted pair. Fourteen test a speed threshold |
 | Does it help to see the order in which writes land? | [ORDERS](ORDERS.md) | Yes for most tests that compare landings. The hyperbolic plane takes 23 operations instead of 29, and negative curvature 45 instead of 55. The saving is never more than half |
@@ -126,7 +126,8 @@ separate.
 
 Proofs in the notes are research drafts. Named separations give upper
 bounds unless a lower bound is supplied. The minima of eight for
-directed versus symmetric delays and nine or eleven for leaving the line use
+directed versus symmetric delays, nine or eleven for leaving the line,
+and eleven or twelve for leaving the circle use
 a reduction and finite exhaustive search. A numerical replay gives a
 witness, while impossibility in all geometries needs an argument.
 The [Lean example](NETWORKS.md#the-correspondence) covers a graph

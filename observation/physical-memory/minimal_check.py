@@ -100,6 +100,29 @@ BRANCH_LOOPS = {
     'Ax Cx < Ay Cy': 'A1 A3 C1 C2',
 }
 
+TWELVE = [
+    'Rx1 Ry0 Ry2 Rz1',
+    'Rx1 Ry0 Rz1 Wy2',
+    'Wy1 Wz1 Wz2 Wx1',
+]
+TWELVE_LOOPS = {
+    'Ax By Bz Cx < Az Cy': 'A1 A2 C1 C2 B3 B4 A3 A4 C3 C4',
+    'Ay Bx By Cx < Az Cz': 'A3 A4 C3 C4 B1 B4',
+    'Ay Bx Bz Cx < Az Cy': 'A3 A4 C3 C4 B1 B2 C1 C2 B3 B4',
+}
+
+TWELVE_WRITES = [
+    'Wx2 Wy2 Wz1 Wz4 Wx3 Wy3',
+    'Wx4 Wz2 Wy1',
+    'Wy4 Wz3 Wx1',
+]
+WRITE_LOOPS = {
+    'Ax Bz < Az Bx': 'A4 A5 B1 B2',
+    'Az By < Ay Bz': 'A2 A3 B2 B3',
+    'Az Cx < Ax Cz': 'A1 A3 C2 C3',
+    'Ay Cz < Az Cy': 'A4 A6 C1 C2',
+}
+
 FIFTEEN = [
     'Wx4 Wy1 Rz1 Wz2',
     'Wy3 Wx1 Wz1',
@@ -407,6 +430,74 @@ def branch_test():
         assert replay(threads, schedule(threads, given, d, F(1, 10)), d, given)
 
 
+def exact_distance(p, q):
+    square = sum((x-y)**2 for x, y in zip(p, q))
+    assert isqrt(square)**2 == square
+    return isqrt(square)
+
+
+def twelve_test():
+    """RING.md. Prove the three strict inequalities and check both witnesses."""
+    threads = parse(TWELVE)
+    given, orders = numbered(threads), landing_orders(threads)
+    assert Counter(k for row in threads for k, _, _ in row) == {'R': 7, 'W': 5}
+    assert len(orders) == 2 and given in orders
+    check_loops(threads, TWELVE_LOOPS, orders)
+    assert sufficient(threads, given, TWELVE_LOOPS) == (8, True)
+    assert all(not ring_replay(threads, o) for o in orders)
+
+    # Move x to C and check the geometric consequences of the three inequalities.
+    d = {a+b: z3.Real(a+b) for a, b in combinations('ABCxyz', 2)}
+    solver = z3.SolverFor('QF_LRA')
+    for a, b, c in combinations('ABCxyz', 3):
+        u, v, w = d[a+b], d[a+c], d[b+c]
+        solver.add(u+v >= w, u+w >= v, v+w >= u)
+    solver.add(*(s > 0 for s in slacks(TWELVE_LOOPS, d)))
+    moved = {**d, 'Ax': d['AC'], 'Bx': d['BC'], 'Cx': 0}
+    assert solver.check() == z3.sat
+    for s in slacks(TWELVE_LOOPS, moved):
+        assert solver.check(s <= 0) == z3.unsat
+    for p, q, r in [('y', 'z', 'C'), ('C', 'y', 'z'), ('C', 'z', 'y')]:
+        assert solver.check(d['B'+p] + d['B'+q] >= d[pair(r, p)] + d[pair(r, q)]) == z3.unsat
+    for other in (d['AC']+d['yz'], d['Ay']+d['Cz']):
+        assert solver.check(d['Az']+d['Cy'] <= other) == z3.unsat
+
+    plane = [(0, 12), (13, 0), (0, 84), (0, 84), (0, 0), (35, 0)]
+    d = table(plane, exact_distance)
+    assert slacks(TWELVE_LOOPS, d) == [14, 18, 2]
+    assert replay(threads, schedule(threads, given, d, F(1, 8)), d, given)
+    base = table([2, 0, 3, 3, 1, 0], ring_distance(4))
+    for h in (0, 1, F(1, 10000)):
+        d = {e: v + (h if e[1] == 'z' else 0) for e, v in base.items()}
+        assert slacks(TWELVE_LOOPS, d) == [2, 2*h, 2]
+        if h:
+            assert replay(threads, schedule(threads, given, d, F(h, 16)), d, given)
+
+
+def twelve_writes():
+    """The second test in RING.md, observing every landing order."""
+    threads = parse(TWELVE_WRITES)
+    assert Counter(k for row in threads for k, _, _ in row) == {'W': 12}
+    given = numbered(threads)
+    check_loops(threads, WRITE_LOOPS, [given])
+    assert sufficient(threads, given, WRITE_LOOPS) == (12, True)
+    assert not ring_replay(threads, given)
+
+    def verify(d, gap):
+        ab, ac, az = d['Ay'], d['Ax'], d['Az']  # y=B and x=C
+        bc, bz, cz = d['Bx'], d['Bz'], d['Cz']
+        assert slacks(WRITE_LOOPS, d) == [az+bc-ac-bz, ab+bz-az, ac+cz-az, az+bc-ab-cz]
+        assert replay(threads, schedule(threads, given, d, gap), d, given)
+
+    # Distances in a 3,4,5 triangle and its reflection.
+    verify(table([(4, 0), (0, 0), (8, 0), (8, 0), (0, 0), (4, 3)],
+                 exact_distance), F(1, 20))
+    base = table([1, 0, 4, 4, 0, 7], ring_distance(8))
+    for h in (F(1, 10000), 1, 4):
+        d = {e: v + (h if (e[0] == 'B') != (e[1] == 'y') else 0) for e, v in base.items()}
+        verify(d, min(1, h)*F(1, 20))
+
+
 def ring_replay(threads, order):
     """Exact fallback for a miss of the placement search on the circle."""
     solver = z3.SolverFor('QF_LRA')
@@ -574,6 +665,10 @@ def main():
     print('15 operations with landing orders: 45 costs reduce to three, least regular ring has ten vertices')
     branch_test()
     print('11 operations with final values or 14 with reads: four forced inequalities and tripod replay')
+    twelve_test()
+    print('12 operations, reads alone: three inequalities, neither tree nor circle, plane and branch replays')
+    twelve_writes()
+    print('12 writes with landing orders: four inequalities, four sites, plane and branch replays')
     # Theorem 5: the lower bound.
     jobs = [(n,) for n in range(8, 11)] + [(n, '--line') for n in range(4, 10)]
     jobs += [(n, '--ring') for n in range(4, 12 if full else 11)]
@@ -590,6 +685,9 @@ def main():
                 assert numbered(threads) in orders
                 if not ring_replay(threads, numbered(threads)):
                     assert args[0] == 11 and any(ring_replay(threads, o) for o in orders)
+                    # Every metric table with two registers is realizable on a tree.
+                    assert len(registers(threads)) == 2
+                    assert any(k == 'R' for row in threads for k, _, _ in row)
                     missed += 1
             ring.append((args[0], cases, missed))
         elif '--line' not in args:
@@ -609,8 +707,8 @@ def main():
     print(f'the same search finds the first obstructions of the line at nine operations: {len(line)}')
     print('circle (size, cases, impossible with specified orders):', ring)
     if full:
-        assert ring[-1][2] > 0
-        print('all eleven-operation read outcomes replay on the circle')
+        assert ring[-1][2] == 8
+        print('all eleven-operation reads fit a circle, all specified executions fit a circle or a tree')
         assert sorted(unpruned) == sorted(line)
         print('and the same ones without the reductions: ok')
 

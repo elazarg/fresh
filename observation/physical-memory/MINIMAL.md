@@ -6,10 +6,12 @@ nineteen for a closed loop.** The proof for seventeen takes four lines. From bel
 **fourteen are necessary**: every outcome with thirteen operations or fewer that some metric space
 allows is also possible in the plane.
 
-A different threshold is now exact. [RING](RING.md) proves that **eleven operations**
-with final values are necessary and sufficient to distinguish a circle from a circle
-with a branch. The 17 below require more than a bare circle, but a branch of any positive
-length suffices.
+[RING](RING.md) settles a different threshold. To distinguish a circle from one
+with an arbitrarily short branch takes **eleven operations with final values,
+twelve with read values alone**. In geodesic spaces the twelve-operation test
+rules out exactly real trees and circles. Together with the 19 below and the
+29 in ORDERS these twelve operations
+[distinguish six spaces with three binary questions](SPACES.md).
 
 | What the program tells apart, with all parts at rest | Before | Now |
 |---|---:|---:|

@@ -1,35 +1,84 @@
-# Five programs, six spaces
+# Three programs, six spaces
 
-With all parts at rest, five short programs tell a line, a tree, a circle, flat space, a sphere
-and the hyperbolic plane apart. An entry says whether some placement and timing gives the
-specified outcome.
+**Seven returned values from twelve operations test two geometric properties at once.**
+In any geodesic space the [twelve-operation test](RING.md#twelve-operations-with-reads-alone)
+succeeds exactly when **both** the [nine writes](#nine-writes-on-a-tree) and the
+[eleven-operation test](RING.md#eleven-operations) can succeed. The two older tests use final values.
+The new one needs only the values returned during the run. With landing
+orders [twelve writes on just four sites](RING.md#twelve-writes-on-four-sites)
+give another way to ask the same question.
 
-| Program | Line | Tree with a branch | Circle | Flat, dimension 2 or more | Sphere | Hyperbolic |
+The nine writes also give a converse for **any metric space**. If the
+specified final values are impossible, every finite execution can be
+reproduced on some tree, with all distances and times preserved.
+
+| Test | Fails exactly on | Least number of operations |
+|---|---|---:|
+| Nine writes | Real trees, including intervals | 9 |
+| Eleven operations | Intervals and circles | 11 |
+| Both properties in one outcome | Real trees and circles | 12 |
+
+The last column allows even the full landing orders. Up to eight operations everything
+fits a [line at rest](MINIMAL.md#the-search), up to ten a
+[circle](RING.md#why-eleven-is-minimal), and up to eleven either a circle or a tree.
+These bounds apply to arbitrary programs. The conjunction concerns the **space**.
+The two older programs may use different placements, times and even different parts.
+With [only isolated sites](#why-geodesic-spaces-matter) the equivalence can fail.
+
+## Six spaces with three yes-or-no questions
+
+All parts are at rest. Each question asks whether *some* placement and timing
+gives the specified read values. A single run that misses them cannot give a negative
+answer. Flat Euclidean space, the round sphere and hyperbolic space have dimension
+at least two. The tree has a branch.
+
+| Program | Line | Tree | Circle | Euclidean | Sphere | Hyperbolic |
 |---|---|---|---|---|---|---|
-| [Nine writes](DIMENSION.md) | no | no | yes | yes | yes | yes |
-| [11 operations](RING.md#eleven-operations) | no | yes | no | yes | yes | yes |
+| [12 operations](RING.md#twelve-operations-with-reads-alone) | no | no | no | yes | yes | yes |
 | [19 operations](MINIMAL.md#nineteen-operations-for-a-closed-loop) | no | no | yes | no | yes | no |
-| [17 operations](MINIMAL.md#seventeen-operations-for-positive-curvature) | no | no | no | no | yes | no |
-| [55 operations](BEND.md) | no | yes | no | no | no | yes |
+| [29 operations](ORDERS.md#hyperbolic-space-with-29-or-23-operations) | no | yes | no | no | no | yes |
+| **Answers** | **000** | **001** | **010** | **100** | **110** | **101** |
 
-No two columns agree. The nine writes and the 11 operations observe final values too. The
-sphere and the hyperbolic space may have any dimension from two up.
+**Three questions are minimal.** Two binary questions give at most four answers,
+even if the second depends on the first. These three cost 60 operations in total.
+With landing orders the same table costs 51, using 12, 16 and 23. Those totals
+are upper bounds.
 
-**On finite networks the five ask only two questions.** Let the parts sit anywhere along the
-edges of a connected network.
+**At least two questions must cost 14 or more** in any fixed list of three.
+Consider just the Euclidean plane, the sphere and the hyperbolic plane.
+By the [lower bound through thirteen](MINIMAL.md#the-lower-bound), every shorter
+outcome possible anywhere fits the plane. Both curved spaces can reproduce any
+planar witness by shrinking it into a small patch, since the inequalities are
+strict. Thus shorter questions give identical answers on these three spaces.
+One more bit cannot distinguish them. In particular the sum for three fixed
+questions is at least $9+14+14=37$, since a question below nine is constant
+on all six spaces. For the exact rows displayed above the bound is
+$12+14+14=40$.
+
+The first row follows from the classification in RING. For the second, a great circle
+carries the 19 and every CAT(0) space forbids them. For the third, the 29 run on a
+tripod and in the hyperbolic plane. They fail on every complete manifold of
+nonnegative curvature, including the circle. The same proofs apply to the versions
+with specified landing orders.
+
+## On finite networks
+
+Let parts sit anywhere along the edges of a connected finite network.
 
 | Question | Programs that run exactly then |
 |---|---|
 | Is there a cycle? | nine writes, 19 |
-| Is there a point with three directions? | 11, 55 |
-| Both? | 17 |
+| Is there a point with three directions? | 11, 29, 55 |
+| Both? | 12, 17 |
 
-[RING](RING.md) has this for the 11, 17 and 19. The nine writes and the 55 are added here.
+[RING](RING.md) proves the entries for 11, 12, 17 and 19. [ORDERS](ORDERS.md)
+gives the 29. The nine writes and the 55 are proved below. Outside networks the
+answers can diverge. For example, the plane passes the 12 and fails the 17.
 
 ## Every complete space
 
-The table lists examples. For two of the programs the answer is known for every space without edges
-or missing points. The spaces may be closed or infinite, and may have any curvature.
+The 17 and 55 have a further use. Together they constrain the curvature and topology
+of a complete space. The space may be closed or infinite.
 
 **Theorem.** Let $M$ be a connected, complete Riemannian manifold without boundary.
 
@@ -114,8 +163,10 @@ C  Wz3 Wx3 Wy3
 Final x = 1, y = 2, z = 3
 ```
 
-**Claim.** This outcome is impossible at rest in every tree, also with arbitrary edge lengths
-or infinitely many branches. In a network with a cycle it is possible.
+**Claim.** In any metric space the outcome is possible exactly when four points
+violate the tree four-point condition. In a geodesic space it is impossible
+exactly on a real tree. The exclusion holds even with arbitrary edge lengths
+and infinitely many branches.
 
 [DIMENSION](DIMENSION.md#every-pair-seen-first) has the matching fact for readers. On a tree at
 most two of any number of writes can each be the last to arrive somewhere.
@@ -146,10 +197,77 @@ $$
 By the fourth, one of $X_C,Y_A,Z_B$ is positive. The program is symmetric under
 $A\to B\to C$, $x\to y\to z$, so take $X_C>0$. Then $x$ is on C's leg and $X_A=X_B=0$. The first
 inequality gives $Y_A>0$, so $Y_B=Y_C=0$. The second then gives $Z_B>0$, so $Z_A=0$. The fifth
-now says $0>0$. $\square$
+now says $0>0$.
 
-On a cycle use six equally spaced points of a shortest one, with $A,B,C$ at 0, 2, 4 and
-$x,y,z$ at the opposite points 3, 5, 1.
+**Conversely, four points suffice.** Suppose four points in any metric space
+have one strictly largest pairing sum,
+
+$$
+PQ+RS>PR+QS,\qquad PQ+RS>PS+QR.
+$$
+
+Put the threads $A,B,C$ at $P,R,S$ and the registers $x,y,z$ at $Q,S,R$.
+The five inequalities above say exactly that the diagonal is the unique
+**maximum weight matching** of threads to registers, with distance as weight.
+
+| | $x=Q$ | $y=S$ | $z=R$ |
+|---|---:|---:|---:|
+| $A=P$ | $PQ$ | $PS$ | $PR$ |
+| $B=R$ | $RQ$ | $RS$ | $0$ |
+| $C=S$ | $SQ$ | $0$ | $RS$ |
+
+Indeed, the first two swaps involving A lose by the strict pairing inequalities,
+and the remaining swap loses $2RS>0$. The three-cycles have weights $PS+SQ$
+and $PR+RQ$, each bounded above by one of the losing swaps by the triangle inequality.
+
+Why does this produce a schedule? Initially give each thread $i$ a single issue
+time $t_i$ for its three writes. To win at its own register $r_i$ it needs
+
+$$
+t_i-t_j>d(j,r_i)-d(i,r_i)\qquad(j\ne i).
+$$
+
+On every simple cycle the right sides sum to the change in weight on permuting
+just that cycle. All such changes are negative, so the strict difference constraints
+have a solution. Spread each triple slightly in program order, avoiding ties.
+Its winning margins persist. Thus the matching condition is also sufficient.
+
+**If the largest sum always ties, every finite set fits a tree.** Here
+is the usual four-point argument. Start with two sites joined by an edge.
+When adding $p$, choose two old sites $a,b$ minimizing
+$h=(pa+pb-ab)/2$. Attach $p$ by a twig of length $h$ at distance $pa-h$
+from $a$ along the path to $b$. The triangle inequalities allow this.
+For any other old site $c$, minimality and the tie give
+
+$$
+pc+ab=\max(pa+bc,pb+ac).
+$$
+
+The distance to $c$ in the enlarged tree satisfies the same identity
+by projecting $c$ onto the path from $a$ to $b$. This proves the induction.
+Thus **excluding one final outcome of nine writes guarantees that every
+finite execution can be reproduced on some tree**, preserving even its
+distances and times. Conversely that outcome cannot run on a tree.
+
+For a geodesic space this makes the space itself a real tree. Two points
+at the same parameter on shortest segments with the same endpoints must
+coincide, by embedding those four points in a tree. For a triangle, take
+on each side the point at the distance of the tripod centre from its
+endpoints. Embedding these three points and the corners in a tree shows
+that the three points coincide. $\square$
+
+## Why geodesic spaces matter
+
+The conjunction at the start can fail when only isolated sites are
+available. Take four sites $P,Q,R,S$ with $PQ=3$ and all other distances
+between distinct sites equal to 2.
+
+* The nine writes work since $3+2>2+2$.
+* For the 11 put $x=R,y=Q,A=S,B=P,C=D=R$. The two chains in
+  [RING](RING.md#eleven-operations) become $2<4<5$ and $-1<0<2$.
+* The outcome with seven reads requires [five distinct sites](RING.md#three-inequalities).
+  It fails here. The [twelve writes](RING.md#twelve-writes-on-four-sites)
+  still work. Put $A=P,z=Q,B=y=R,C=x=S$ to get $2<3<4$.
 
 ## The 55 operations on a branch
 
@@ -191,6 +309,12 @@ passes.
 
     .venv/bin/python -B observation/physical-memory/spaces_check.py
 
-It replays the 17 on three equal edges in exact arithmetic, and in a hyperbolic cusp. It derives the five loops for all landing orders, goes through the 27 ways to hang three registers
-on a tripod, and replays the nine writes on a circle and the 55 operations on twigs down to
-length $10^{-6}$ in exact arithmetic. No person has read the proofs.
+It checks the counts and distinct columns given the geometric results, derives the
+five loops for every compatible landing order, and checks the matching argument
+and the 27 ways to hang three registers on a tripod. It checks the isolated
+four-site example, including all 4,096 placements for the seven reads.
+It replays the nine writes
+on a circle, the 17 on three equal edges and in a hyperbolic cusp, and the 55
+on twigs down to length $10^{-6}$. The geometric certificates for the three rows
+are in [minimal_check.py](minimal_check.py) and [orders_check.py](orders_check.py).
+No person has read the proofs.

@@ -10,7 +10,8 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | What the program shows | Values only | With landing orders | Status |
 |---|---:|---:|---|
 | Not a line | 11 | 9 | [both minimal](GEOMETRY.md#eleven-operations-with-read-values-alone), final values suffice |
-| Not a circle | 12–14 | 11 | [11 is minimal](RING.md#why-eleven-is-minimal), final values suffice |
+| Not a circle | 12 | 11 | [both minimal](RING.md#why-eleven-is-minimal), final values suffice for 11 |
+| Neither a tree nor a circle | 12 | 12 | [both minimal](RING.md#twelve-operations-with-reads-alone) |
 | Third body no faster, after two passes | 11 | 9 | [both minimal](SHORT.md#eleven-operations-at-any-two-speeds) |
 | The round sphere, not the plane | 17 | 16 | [upper bounds](MINIMAL.md), at least 14 |
 | A closed loop | 19 | 16 | [upper bounds](MINIMAL.md), at least 14 |
@@ -19,6 +20,9 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | Speed above one third of the signal speed | 14 | **12** | upper bounds |
 | One sense of a loop faster than the other | 15 | **12** | upper bounds |
 | Three points, none between the others | 24 | **18** | upper bounds |
+
+The circle row compares the shortest tests that rule out a circle. They differ
+on a branching tree, where the 11 succeed and the 12 fail.
 
 **No saving is known** in these cases.
 

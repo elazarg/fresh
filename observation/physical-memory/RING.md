@@ -3,17 +3,23 @@
 On a circle a signal travels along the shorter arc. All parts stay at rest,
 and distances are symmetric, as in [MINIMAL](MINIMAL.md).
 
-**Eleven operations are necessary and sufficient to tell a circle from a circle
-with an arbitrarily short branch, given the reads and final values.** The same test detects every
-geodesic space except intervals and circles. With reads alone the minimum lies
-between 12 and 14.
+**A circle and a circle with an arbitrarily short branch can be told
+apart in eleven operations with final values, or twelve with reads
+alone. Both are minimal.** The tests have different meanings.
+
+| Among geodesic spaces | The test fails exactly on |
+|---|---|
+| [Eleven with final values](#eleven-operations) | Intervals and circles |
+| [Twelve with read values alone](#twelve-operations-with-reads-alone) | Real trees and circles |
+| [Twelve writes with landing orders](#twelve-writes-on-four-sites) | Real trees and circles |
 
 This separates two questions about a network. Can a signal leave a path
-in a third direction? Can it go all the way around? The 11 tests the
-first property and the 19 in MINIMAL test the second. The 17 there
-test their conjunction.
+in a third direction? Can it go all the way around? The 11-operation test detects the
+first property and the [19-operation test](MINIMAL.md#nineteen-operations-for-a-closed-loop)
+detects the second. Both the 12 and the 17 test their conjunction on networks.
+The plane passes the 12 and fails the 17.
 
-| Connected finite network, parts allowed along edges | 11 below | 17 in MINIMAL | 19 in MINIMAL |
+| Connected finite network, parts allowed along edges | 11 | 12 and 17 | 19 |
 |---|---|---|---|
 | Interval or point | no | no | no |
 | Tree with a branch | yes | no | no |
@@ -57,7 +63,8 @@ inequalities force all twelve costs to be negative. The strict difference constr
 then have a schedule. To use only reads, append `Ry3` to A and `Rx4` to each
 of B and D. Each new read must see a version later than its own thread's
 write. They force the same four loops and can all be issued late in the
-original witness.
+original witness. This 14-operation version still works on a tripod.
+The shorter test below uses a different outcome and fails on every tree.
 
 **Why a circle fails.** Put $l=xy$ and let the circumference be $L$. Every
 point on the circle satisfies at least one of
@@ -128,6 +135,228 @@ simple closed curve. Hence all triangles are degenerate. Signed distance
 from a fixed point, with opposite signs for the two possible initial
 directions, embeds the space as an interval. $\square$
 
+## Twelve operations with reads alone
+
+Three threads, three registers, seven reads and five writes. There are
+no final observations. As above `Rx1`
+requires a read returning 1, and `Wx1` writes 1.
+
+```
+A  Rx1 Ry0 Ry2 Rz1
+B  Rx1 Ry0 Rz1 Wy2
+C  Wy1 Wz1 Wz2 Wx1
+```
+
+**Theorem.** Among geodesic spaces this outcome is impossible exactly on
+real trees and circles. A real tree is a geodesic space in which shortest
+segments are unique and every geodesic triangle is a tripod, possibly
+degenerate. This includes all intervals.
+
+In particular the outcome tests the [conjunction of two older tests](SPACES.md),
+one for leaving trees and one for leaving circles.
+
+Twelve is minimal both for ruling out the circle with reads alone and
+for ruling out **every tree and the circle together**, even with all
+landing orders given. The [lower bound](#why-eleven-is-minimal) uses
+the search through eleven. Here is the upper bound and classification.
+
+### Three inequalities
+
+These loops are forced in both landing orders allowed by the local
+read constraints. They are also sufficient. With the landings in numerical order,
+[the checker](minimal_check.py) verifies that all eight distinct loop
+costs are negative by the three inequalities and the triangle inequality.
+
+| Loop | Inequality |
+|---|---|
+| A1 A2 C1 C2 B3 B4 A3 A4 C3 C4 | $Ax+By+Bz+Cx<Az+Cy$ |
+| A3 A4 C3 C4 B1 B4 | $Ay+Bx+By+Cx<Az+Cz$ |
+| A3 A4 C3 C4 B1 B2 C1 C2 B3 B4 | $Ay+Bx+Bz+Cx<Az+Cy$ |
+
+Move $x$ to C. This can only help since it minimizes $Ax+Cx$ and
+$Bx+Cx$ simultaneously. The whole question reduces to five points.
+
+$$
+\begin{aligned}
+AC+By+Bz &< Az+Cy,\\
+Ay+BC+By &< Az+Cz,\\
+Ay+BC+Bz &< Az+Cy.
+\end{aligned}
+\tag{1}
+$$
+
+**A tree fails.** The first and third inequalities imply
+$Az+Cy>AC+yz$ and $Az+Cy>Ay+Cz$. On four points of a tree the two
+largest of these three sums agree. Each edge of the spanning tree
+either contributes equally to all three, or separates two pairs.
+All edges making a two-against-two split make the same split, and
+contribute twice to each of the two crossing sums.
+
+**A circle fails.** Use $Az\le AC+Cz$ in the first inequality and
+$Az\le Ay+yz$ in the other two. For each permutation $P,Q,R$ of
+$C,y,z$ this gives
+
+$$
+BP+BQ<RP+RQ.
+$$
+
+Thus no shortest path from B to one of the three can go through another.
+For instance if $BQ=BP+PQ$, then $BQ+BR\ge PQ+PR$. On a circle two
+of the three shortest arcs from B must start in the same direction,
+and the shorter lies inside the longer. The strict inequalities also
+exclude coincidences.
+
+**Five sites are necessary for this outcome.** The strict pairing
+inequality requires four distinct points $A,C,y,z$. The three strict
+bounds at B exclude B coinciding with $C,y,z$, and $B=A$ would
+contradict the first inequality in (1) by $Cy\le AC+Ay$. Since we
+can put $x$ at C, five also suffice in every positive case.
+
+**Two witnesses.** In the plane put $y=(0,0), z=(35,0), B=(13,0)$,
+$A=(0,12)$ and $C=x=(0,84)$. The three slacks are $14,18,2$.
+On a circle of circumference four put $B,y,A,C$ at $0,1,2,3$
+respectively, with $x$ at C. Attach a branch at B and put $z$ at
+distance $h>0$ along it. The slacks are $2,2h,2$. This works for any
+positive $h$, however small, provided the distances to $z$ go through B.
+
+### A distance along a segment has only two possible shapes
+
+Suppose the test fails everywhere. Take any shortest segment
+$\gamma:[0,L]\to X$ parametrized by length and any point C. Write
+$f(t)=d(C,\gamma(t))$. The triangle inequality puts the graph between
+a V and an inverted V. **It must follow one of the two for the whole
+segment.**
+
+$$
+\begin{aligned}
+f(t)&=\max\{f(0)-t, f(L)-(L-t)\} &&\text{for all }t,\quad\text{or}\\
+f(t)&=\min\{f(0)+t, f(L)+(L-t)\} &&\text{for all }t.
+\end{aligned}
+$$
+
+To see why, put $g(t)=t+f(t)$ and $k(t)=t-f(t)$. Both are continuous
+and nondecreasing. Suppose $s<t<u$ and
+
+$$
+k(s)<k(t),\qquad g(t)<g(u).
+$$
+
+Put $y,B,z$ at $s,t,u$ and start A at $y$. The first inequality
+of (1) is an equality and the other two are strict. Moving A a
+little to the left, to $v<s$, would make the first strict if
+$g(v)<g(s)$. So $g$ must be constant just to the left of $s$.
+Reversing the segment and exchanging $y,z$ shows that $k$ must be
+constant just to the right of $u$. At an endpoint the corresponding
+one-sided assertion is vacuous.
+
+If $f$ ever falls strictly below the inverted V, take such a $t$
+with $s=0,u=L$. Both strict conditions hold, and persist for all
+small positive $s$. Thus $g$ is constant on an initial interval.
+Here we use that a continuous function locally constant to the left at
+every interior point is constant on the interval, by taking the first
+point to reach any intermediate value.
+
+Let $r>0$ be the last point with $g(r)=g(0)$. We have $r<L$. Choose a
+new $t$ strictly between 0 and $r$. Then $k(t)>k(0)$, and every $u>r$
+has $g(u)>g(t)$. The right-hand assertion makes $k$ constant from
+$r$ to $L$. Thus $f$ first falls at speed one and then rises at speed
+one, exactly the lower V.
+
+### From the two shapes to the whole space
+
+**Unique shortest segments.** Take C and a segment from $p$ to $q$.
+The inverted V in a strict triangle would give two shortest paths
+from C to its peak, one via each endpoint. They differ because a
+single shortest path through both endpoints cannot end between them.
+In a degenerate triangle one of the points lies on the segment between
+the other two, which gives the lower V directly. So the lower V always
+holds. At its minimum both triangle bounds are tight,
+and the segments from C to $p$ and $q$ pass through the minimum point.
+Every triangle is a tripod.
+
+**Two different shortest segments.** Take two from $p$ to $q$, of
+length $L$. Put C at parameter $s$ on the second where the segments
+differ. On the first the lower V would be $|t-s|$, which would give
+distance zero at $s$. So the distance is the inverted V,
+$\min(t+s,2L-t-s)$. In particular the two points at $s$ are
+$2\min(s,L-s)$ apart. The set of parameters where they differ is
+both open and closed in $(0,L)$ by this formula and continuity.
+Thus the union is an isometric circle.
+
+**Nothing can lie outside that circle.** Otherwise take an outside
+point $z$ with a nearest point B on the circle. On any arc shorter
+than half a turn with B in its interior, distance to $z$ has an
+interior minimum. Only the lower V is possible, with its minimum at B.
+Hence $d(z,P)=d(z,B)+d(B,P)$ everywhere on the circle, including the
+antipode by continuity. This gives the branch witness above, contradicting
+failure of the test.
+
+In fact the distance profiles alone exclude that last case. Scale the
+circle to circumference eight with the junction at 0. Follow a shortest
+path from the outside point to 0 and continue via 1 to 4. This is still a
+shortest path. For distance to the point at 7, the value at 1 is 2. The
+lower and upper bounds there are $0$ and $\min(2+2h,6)$ respectively,
+where $h>0$ is the distance to the junction from outside. Thus the value
+lies strictly between the bounds.
+
+So **a geodesic space is a real tree or a circle exactly when every
+distance profile follows one of the two bounds**. On a tree this follows
+from the tripod, and on a circle from the two arcs to the antipode.
+$\square$
+
+## Twelve writes on four sites
+
+Here is a second way to test the same property, this time specifying the
+landing orders. Each digit is the required rank of that write at its register.
+
+```
+A  Wx2 Wy2 Wz1 Wz4 Wx3 Wy3
+B  Wx4 Wz2 Wy1
+C  Wy4 Wz3 Wx1
+```
+
+**Theorem.** In geodesic spaces this execution again rules out exactly real
+trees and circles. Four sites suffice in every positive case. Both the
+number of operations and the number of sites are minimal. Three sites
+always fit a tree, by making a tripod with the given three distances.
+
+For $P=B,C$ put $F_P(r)=Pr-Ar$. The condition for this execution is
+
+$$
+F_B(x)>F_B(z)>F_B(y),\qquad F_C(x)<F_C(z)<F_C(y).
+$$
+
+The first chain comes from loops `A4 A5 B1 B2` and `A2 A3 B2 B3`, the
+second from `A1 A3 C2 C3` and `A4 A6 C1 C2`. The checker verifies that
+these four force all twelve loop costs to be negative.
+
+**Why trees and circles fail.** The two functions have to rank the three
+registers in opposite orders. Both functions are nonincreasing along any
+shortest segment starting at A. On a circle two such segments cover the
+space. On a tree project each register onto the tripod of A, B, C.
+Both differences stay unchanged, and the segments from A to B and from
+A to C cover the tripod. In either case two registers share a segment,
+which makes the rankings impossible.
+
+**Why four sites suffice everywhere else.** Place $x=C$ and $y=B$. The
+chains now say exactly
+
+$$
+\max(AC+Bz,AB+Cz)-BC < Az < \min(AB+Bz,AC+Cz).
+$$
+
+Take B and C as the endpoints of a shortest segment and A at distance
+$t$ along it. For distance to $z$, the two bounds are precisely the V
+and inverted V [above](#a-distance-along-a-segment-has-only-two-possible-shapes).
+Thus a value strictly between them gives the execution. For instance,
+take $B=(0,0), C=(8,0), A=(4,0), z=(4,3)$ in the plane.
+
+If there is no such value, every distance profile follows one of the
+two bounds throughout. Indeed the bounds either coincide everywhere
+or are disjoint on the whole interior, where continuity prevents a
+switch. By the [profile characterization](#from-the-two-shapes-to-the-whole-space)
+the space is then a tree or a circle. $\square$
+
 ## Why eleven is minimal
 
 The search in [minimal_search.cpp](minimal_search.cpp) with `--ring` uses
@@ -162,6 +391,17 @@ alone. Indeed, an eleven-operation read counterexample would also be a
 *smallest* counterexample with specified orders. Therefore it survives
 the reductions. Distinct write tags suffice since they can always be
 merged again after replay.
+
+**Even specifying the landing orders cannot rule out both a circle
+and every tree below twelve.** All eight exceptions use two registers and include reads,
+as checked by the full run. Any such metric table fits a tree. Join the
+registers by a segment of length $l=xy$. Attach each thread P by a
+twig of length $(Px+Py-l)/2$ at coordinate $(Px-Py+l)/2$ from $x$.
+The triangle inequalities make this possible. It reproduces every
+thread-register distance, so the entire execution replays. Thus the
+12 is also minimal for this stronger separation, with either observation
+rule. Since every exception includes reads, twelve is also the minimum
+for a write-only program excluding a circle with specified landing orders.
 
 ## The 17 need only one point off the circle
 
@@ -242,5 +482,9 @@ fail only on those that are simply connected without positive curvature, and on 
 
 From the repository root run
 `.venv/bin/python -B observation/physical-memory/minimal_check.py --full`.
-The default checks through ten operations and verifies the geometric
-certificates. The full run adds the eleven-operation enumeration.
+The default checks through ten operations, verifies the loop reductions,
+and replays both twelve-operation programs in the plane and on a circle with a branch.
+The full run adds the eleven-operation enumeration and checks all eight
+exceptions. The classification of geodesic spaces is a mathematical argument
+above. Finding the example took a search restricted to three threads and
+three registers. The lower bound has no such restriction.
