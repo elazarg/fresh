@@ -112,6 +112,7 @@ separate.
 | Can it detect curvature? | [ACCELERATION](ACCELERATION.md), [POSITIVE](POSITIVE.md), [OPTICAL](OPTICAL.md) | Stationary optical distances. For complete simply connected Riemannian spaces the 171 and 164 operation tests together single out Euclidean space |
 | Does an infinite history see more? | [DIAMOND](DIAMOND.md) | One countable history needs unbounded extent. A common causal past event permits compression |
 | What do passes, relative speeds and horizons reveal? | [TRIPLES](TRIPLES.md), [ECHOES](ECHOES.md) and [PASSES](PASSES.md) | Watch intervals matter. Five events show who is between whom, so three bodies show their passes in order. Free flight on a line is recovered for all time, except through one event |
+| What was known before? | [PRIOR](PRIOR.md) | A search, claim by claim. Not finding a statement does not make it new |
 | Which conclusions depend on physics outside the model? | [LIMITS](LIMITS.md) | No-signalling with specified input slots and deadlines. Relay frequencies need conditioning |
 
 ## Evidence and open ends

@@ -296,7 +296,10 @@ which that semigroup shows something that no table of delays has.
 - Proposition 1 is the classical cycle ratio. Only its use here is new.
 - Theorem 3 rests on known equivalences. A search found consistency testing studied for
   given sources of the reads and for NP-hardness, and found no link to mean-payoff games.
-- Proposition 4, Theorem 5 and the program are new as far as a search shows. The
+- Theorem 5 and the program are new as far as a search shows. The first half of
+  Proposition 4 is Milne's: any two observers can set their clocks so that signals take
+  the same time both ways. Echoes that commute whatever the clocks are in Walker (1959).
+  See [PRIOR](PRIOR.md). The
   description of a line by increasing functions is the radar picture and is classical.
   The statement about bodies leaving one event is the empty open universe of
   [OPTICAL.md](OPTICAL.md).

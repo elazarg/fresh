@@ -554,6 +554,16 @@ tables can be taken on a line, at half the indicated round trips.
 The count measures how delays compare under repetition. It is distinct
 from the number of null coordinates needed to describe causality.
 
+## What is new and what is not
+
+- Walker (1959) shows for particles on a line, with others arbitrarily near the
+  observer, that commuting echoes become constant delays on one clock. Theorems 2 and 3
+  are about finitely many parts, where commuting is not enough. Hölder's theorem is
+  classical.
+- Theorems 1 to 4 and the table of flashes were not found in a search. For Theorem 1 it
+  was brief. [PRIOR](PRIOR.md) lists the nearest work.
+- No person has read the proofs.
+
 ## Checks
 
 Run `.venv/bin/python -B observation/physical-memory/closure_check.py`.

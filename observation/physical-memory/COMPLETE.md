@@ -354,7 +354,8 @@ Refutations are samples. The impossibility statements rest on the proofs.
 Classical and used: difference constraints, Gromov's curvature sets, the theorems of
 Menger, Berg and Nikolaev, Lebedeva and Petrunin, and Peters. The walk lemma is from
 INVERSE.md. The five theorems as statements about register programs, and the named
-programs, are new as far as a search shows. The proofs are short and no person has read
+programs, are new as far as a search shows. That comparisons of distances fix the shape up
+to scale is known for geodesic spaces and dense sets ([PRIOR](PRIOR.md)). The proofs are short and no person has read
 them.
 
 Not settled:

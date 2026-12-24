@@ -148,7 +148,9 @@ Schroeder and Sturm). The second holds in all CAT(0) spaces.
 
 The quadrilateral inequality is classical (Berg and Nikolaev 2008, with a short proof by
 Sato 2009; it is Enflo's roundness 2). The program, the statement and the corollary about
-Euclidean space are new as far as a search shows. The impossibility proof above has been
+Euclidean space are new as far as a search shows. That a finite experiment without clocks
+can show that *spacetime* is curved is due to Nenashev and Baranovskii (2023). Theirs does
+not see the curvature of a static sphere locally ([PRIOR](PRIOR.md)). The impossibility proof above has been
 read by two sessions and by no person.
 
 [COMPLETE.md](COMPLETE.md) gives another schedule, for which one program of 164 operations

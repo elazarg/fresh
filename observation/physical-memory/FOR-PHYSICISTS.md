@@ -269,7 +269,13 @@ times, the three-part examples and the factor two; in item 13 the two inequaliti
 exact speeds from programs without clocks, and the binary sequence. The horizons
 themselves are classical, and so is the fact that they cannot be found in finite time.
 Signal functions between observers and the regraduation of clocks are Milne's and
-Whitrow's, and the echo factor is the square of Bondi's $k$.
+Whitrow's, and the echo factor is the square of Bondi's $k$. Milne also has that any two
+observers can set their clocks so that signals take the same time both ways, which is half
+of the statement that two bodies show no motion. Walker (1959) has echoes as the
+observables of one observer, and commuting echoes as constant delays in a dense system on
+a line. Nenashev and Baranovskii (2023) have a finite test without clocks for curved
+spacetime. It sees conformal curvature and not the sign of the curvature of space.
+[PRIOR.md](PRIOR.md) compares these and other works with each claim.
 
 ## What we would ask
 
@@ -292,7 +298,7 @@ Whitrow's, and the echo factor is the square of Bondi's $k$.
 4. Are the satellite figures in item 4 realistic for existing two-way time transfer?
 5. Does item 14 say anything beyond no-signalling?
 6. Is the 20-operation test of item 9, or the non-commuting of radar round trips behind
-   it, known as a test of relative motion?
+   it, known as a test of relative motion? Walker (1959) has the commuting case.
 7. Item 13: are the two inequalities on radar echoes of three observers in the
    literature of Milne, Whitrow or Walker? Is it known that three inertial world lines
    on a line are fixed up to similarity by the causal order among their events, unless

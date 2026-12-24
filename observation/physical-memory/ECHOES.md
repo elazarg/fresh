@@ -300,8 +300,9 @@ events. $\square$
 ## What is new and what is not
 
 - Arrival maps between observers and the free choice of their clocks are the signal
-  functions and the regraduation of clocks of Milne and Whitrow (1930s), and Walker
-  (1948) built axioms on them. That observers flying apart from one event can set their
+  functions and the regraduation of clocks of Milne and Whitrow (1930s). Walker (1959)
+  takes echoes as what one observer can observe, and shows that commuting echoes in a
+  dense system on a line become constant delays on one clock ([PRIOR](PRIOR.md)). That observers flying apart from one event can set their
   clocks as if at rest is Milne's kinematic equivalence. The echo factor is the square
   of the factor $k$ of Bondi's calculus. Proposition 5 of PATTERNS.md has one clock and
   the count $(N-1)^2$.

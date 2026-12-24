@@ -1,0 +1,138 @@
+# Earlier work, claim by claim
+
+A literature search in December 2026 looked for earlier statements of the results in
+these notes. This page says what each find proves, and what is left. "Not found" means
+that the search did not find it. It does not mean new.
+
+No source we read says that the possible outcomes of finite programs without clocks
+determine a space or a spacetime. Several of the ingredients are older than some of the
+notes said.
+
+## Motion and echoes
+
+**Milne, as reported by Walker (1959, p. 310).** Take two observers with any clocks. The
+clock of one can be reset so that the arrival map is the same function in both
+directions. This is the first half of [NETWORKS, Proposition 4](NETWORKS.md), that two
+parts which never meet look as if at rest. The other half turns that one function into a
+translation. It is the classical solution of Abel's equation for an increasing map
+without fixed points.
+
+**A. G. Walker, [Axioms for cosmology](https://doi.org/10.1016/S0049-237X(09)70036-9)
+(1959) and [Geometry and cosmology](https://www.numdam.org/item/ASCFM_1962__8_2_183_0.pdf)
+(1962).**
+
+- One observer has only the order of its own events and signals to and from other
+  particles. What it can observe are the chains of signal maps and their inverses. The
+  first example is the radar echo. Resetting the clock conjugates these maps.
+- For three particles on a line, an axiom weaker than Milne's equivalence says that the
+  two echoes at one of them commute. Walker notes that this does not depend on clocks.
+- If a system on a line has particles arbitrarily near the observer, one clock turns all
+  its commuting echoes into $\tau\mapsto\tau+2d_X$. The clock is unique up to an affine
+  change. So the distances are fixed up to one factor. With more axioms they make a
+  geodesic metric space.
+
+So echoes, their commuting as a condition free of clocks, and constant delays as its
+consequence in a dense system are Walker's. The proof rests on his *Commutative
+functions, I* (Quarterly Journal of Mathematics 17, 1946, 65–82).
+
+Not found: a finite number of parts, where commuting is not enough
+([CLOSURE, Theorems 2 and 3](CLOSURE.md#which-finite-families-look-stationary)); the
+Archimedean condition; failure to commute read as evidence of motion; one flash against
+two; and programs.
+
+**Milne and Whitrow, [a letter to Nature](https://www.nature.com/articles/141905a0)
+(1938).** Exactly one graduation of clocks brings a linear equivalence of moving
+observers to relative rest. We read only the abstract.
+
+**Schutz, [Foundations of Special Relativity](https://link.springer.com/book/10.1007/BFb0066796)
+(1973).** Minkowski spacetime from particles and one signal relation, with relative
+velocity as a hyperbolic distance. It uses all inertial particles and is not a finite
+experiment. We read only an abstract and a review.
+
+**Not read, and the main risk for these claims:** Walker's *Commutative functions* I and
+II (1946), Whitrow's *On equivalent observers* (Quarterly Journal of Mathematics 6, 1935,
+249–260), and the full paper of Milne and Whitrow (Zeitschrift für Astrophysik 15, 1938).
+
+## Curvature
+
+**Nenashev and Baranovskii, [How to detect the spacetime curvature without rulers and
+clocks](https://arxiv.org/abs/2302.12209) (2023), and
+[three dimensions](https://arxiv.org/abs/2312.03487).** In flat spacetime 15 light-signal
+relations among 8 events force a 16th. In a spacetime that is not conformally flat this
+can fail. So one finite experiment without clocks can show that spacetime is curved, and
+that general statement is theirs.
+
+It asks a different question from [ACCELERATION](ACCELERATION.md) and
+[POSITIVE](POSITIVE.md). Those find the *sign* of the curvature of space, for observers
+at rest. Static spherical and hyperbolic spaces are conformally flat as spacetimes, so
+the 16 relations see nothing locally. They are also exact coincidences of light signals.
+A program sees only whether a signal has arrived.
+
+Not found: the sign of the curvature of space, or rotation, from one finite program.
+
+## Dimension
+
+**[Lewis and van der Schaaf](https://arxiv.org/abs/2601.14029) (2026).** A short modal
+formula about "can signal" holds in every spacetime with one dimension of space, and
+fails in flat spacetime with more. The authors credit Shapirovsky and Shehtman with a
+similar formula. The formula speaks about all events, so it is not an experiment. It
+rests on the same fact as our [clocks](DIMENSION.md#clocks): on a line light leaves in
+only two directions.
+
+**[Stanley, Ordering events in Minkowski space](https://arxiv.org/abs/math/0501256)
+(2005), after Good and Tideman (1977).** For $k$ simultaneous flashes in general position,
+the number of orders of arrival at different places depends on the dimension of space. No
+single observer sees that number.
+
+## Distances
+
+**[Le Gouic](https://arxiv.org/abs/1506.03762) (2015).** All comparisons of pairs of
+distances fix a complete geodesic metric up to scale.
+**[Kleindessner and von Luxburg](https://proceedings.mlr.press/v35/kleindessner14.html)
+(2014).** The same for dense sets in Euclidean space, and in the limit for growing finite
+samples.
+
+A finite set of points is not fixed by such comparisons: the square root of a metric
+gives the same ones. Programs compare *sums* of delays along closed routes. That is why
+they show finite sets of points up to scale and limits
+([COMPLETE, Theorem 4](COMPLETE.md#statements)).
+
+**[Freris, Graham and Kumar](https://doi.org/10.1109/TAC.2010.2089210) (2011).** With
+unlimited time-stamped packets, one-way delays are known up to clock offsets, and the
+total around every closed route is known exactly. This is the content of
+[MOTION, What a table of delays can show](MOTION.md#what-a-table-of-delays-can-show),
+with timestamps in place of programs. It includes the difference between the two senses
+of a loop.
+
+## Finite patterns
+
+**[Braun](https://arxiv.org/abs/2507.01907) (2025).** Sprinkle points into a spacetime at
+random. The *probabilities* of the finite orders determine the spacetime up to isometry,
+including its size. **[Lewington](https://www.alphaxiv.org/abs/2612.spacetime-recognition-finite-orders)
+(21 December 2026, not reviewed)** says when a sequence of finite orders converges to a
+spacetime of four dimensions.
+
+Our data say only which patterns are *possible* ([PATTERNS](PATTERNS.md)). That is less,
+and scale is lost: a smaller copy of an apparatus has the same outcomes ([MOTION](MOTION.md)).
+
+## Memory models
+
+**[Almeida](https://arxiv.org/abs/2411.16355) (2024)** and **[Landers and
+Kramer](https://arxiv.org/abs/2605.09114) (2026)** use light cones to limit or motivate
+consistency models. Neither derives a named model from where threads and memory are
+placed. **[Nataf and Moses](https://arxiv.org/abs/2508.11415) (2025)** show that under TSO
+two events at different sites are guaranteed to be in order only if a chain of
+communication joins them. They ask what is guaranteed, and [LADDER](LADDER.md) asks what
+is possible.
+
+Not found: sequential consistency, TSO and release-acquire as placements.
+
+## Searched only briefly
+
+- Comparing worlds by limits of clock changes ([CLOSURE](CLOSURE.md#comparing-worlds)).
+  The nearest subject is actions of groups on the line up to semiconjugacy.
+- The number of legs as all that a pair shows ([HORIZONS](HORIZONS.md)). The nearest
+  subject is observational indistinguishability (Malament, Manchak).
+- Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
+
+Nothing earlier was found for these. The search was too short for that to mean much.
