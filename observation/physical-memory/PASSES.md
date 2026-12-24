@@ -118,6 +118,16 @@ reverse.
 | a pair at rest, a third that passes both | $B,C,A$ | the echo factor of the third |
 | three passes at three events | $A,B,C,A$ | both echo factors, and which part passed first |
 
+- **Between, as a program.** This is the program of $\mathrm B(f)$. Every read
+  returns 1. That is possible exactly when thread 0 can be put on a part at a moment
+  when the parts of threads 1 and 2 are on different sides of it. For parts at rest,
+  thread 0 must be on the middle one.
+
+  ```
+  thread 0: x0 := 1; x1 := 1; x2 := 1; x3 := 1
+  thread 1: x4 := 1; x0 := 0; read x3; x5 := 0; read x0; read x5
+  thread 2: x5 := 1; x1 := 0; read x2; x4 := 0; read x1; read x4
+  ```
 - **Counting passes.** Let $A$ and $B$ pass each other $n$ times while $C$ stays to the
   right of both. The part to the right of the other holds the middle place, so the
   sequence of middles has $n+1$ entries. The outcomes determine $n$. Without $C$ the

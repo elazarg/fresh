@@ -264,6 +264,29 @@ plane. This program is an example of the general construction.
 The same pattern comes out when the order with six elements and dimension three, the
 standard example of order theory, is cut down to the relations a line cannot satisfy.
 
+## In the words of programming languages
+
+- **Worlds are compared, and programs are the tests.** A world passes a test if the
+  outcome is possible. This is may-testing in the sense of De Nicola and Hennessy
+  (Testing equivalences for processes, 1984): what can happen is observed, and what
+  must happen is not.
+- **Theorem 2 is a testing characterization.** One world passes every test that
+  another passes exactly when it has every pattern of the other. For processes the
+  corresponding statement is that may-testing is inclusion of traces. Patterns play
+  the part of traces.
+- **Theorem 1 is the definability half.** Every pattern is tested by some program.
+  This needs an argument, because a read returns only the newest value and nobody says
+  where the bits are.
+- **It has the form of full abstraction, with a caveat.** With worlds as terms,
+  programs as contexts and the set of patterns as the meaning, the meaning is fully
+  abstract. But no programming language is given a meaning. The programs are
+  straight-line tests and the result compares machines. It is closer to comparing
+  memory models by the litmus tests they allow.
+- **A pattern is a candidate execution.** In an axiomatic memory model an outcome is
+  allowed if one of its candidate executions is consistent. Here the candidates are
+  the finitely many patterns of the program, and consistent means that the pattern
+  can be placed on the lines of the world.
+
 ## What is new and what is not
 
 - [GEOMETRY.md](GEOMETRY.md) already turns a finite order into a program that forces an
