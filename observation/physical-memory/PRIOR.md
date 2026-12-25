@@ -186,9 +186,14 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   by two linear orders. [ANYTIME](ANYTIME.md) and [SPREAD](SPREAD.md) use
   ordered groups to separate repetition in time from rest. No priority search
   has been made for these follow-ups.
-- That people who fill a region of flat spacetime and find flat space at rest must float in
-  parallel ([STILL](STILL.md)). It follows from Liouville's theorem on maps that preserve
-  angles. Two short searches did not find the statement.
+- Counts in intervals as estimates of elapsed proper time and reconstruction by
+  inner products are known in causal set theory. See the [references in COUNT](COUNT.md#scope).
+  The extension law there uses exact counts in deliberately enlarged experiments.
+- That people who find flat space at rest must float in parallel if they fill a region
+  ([STILL](STILL.md)). Two short searches did not find the statement.
+  [DENSE](DENSE.md) and [FLOW](FLOW.md) weaken the hypothesis to density and
+  continuity. FLOW uses the classical projective model of conformal geometry.
+  Priority for these strengthenings is unassessed.
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

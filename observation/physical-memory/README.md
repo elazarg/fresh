@@ -113,7 +113,9 @@ covered, and what is still open.
 | Can flat space be described without mentioning it? | [SHARE](SHARE.md) | With constant finite delays, Share, Halve and two tests of nearly equidistant sites recognize flat $d$-space. In three dimensions take a factor of $5/4$ |
 | Can the laws themselves capture rest? | [ANYTIME](ANYTIME.md), [SPREAD](SPREAD.md) | Any time can hide a difference between the two orders of two round trips. Adding Spread lets the recognition theorem work without assuming rest |
 | What singles out free motion on a line? | [LINE](LINE.md) | The six laws, Share events, Regroup and three tests. Listeners can hear the pairs of a path, while a triangle and a three-way branch are impossible |
-| And free motion in more dimensions? Who is standing still? | [STILL](STILL.md) | Free motion is flat space at rest in which one may forget who was at rest. People who fill a region and see flat space around them float in parallel. People who fly apart, or accelerate, find hyperbolic space in the same spacetime. So no program with free motion separates the two |
+| Can we recognize free motion without naming anyone as still? | [COUNT](COUNT.md) | In every dimension, count events in larger finite orders. One earlier chain checks the geometry. Repeated subdivision makes room for every flat experiment |
+| What changes when we name the still observers? | [STILL](STILL.md) | People who fly apart, or accelerate, find hyperbolic space in flat spacetime. No program with free motion separates the two |
+| Which observers can find flat space? | [DENSE](DENSE.md), [FLOW](FLOW.md) | Continuous paths dense in an open region suffice. With unlimited clock time and constant symmetric delays, the distances are Euclidean or hyperbolic. Euclidean delays force parallel straight motion |
 | What does a fixed table reveal? | [INVERSE](INVERSE.md) | Positive round trips and at least $2\times3$ or $3\times2$. Read tags alone suffice with three threads |
 | How many operations count places? | [PLACES](PLACES.md) | Three different places take 7 operations and four take 10. One test for $n$ places in every space takes between $n(n+1)/2-2$ and $n(n+1)/2$, since each pair of equidistant places needs an operation of its own. For $n$ points in a row $3n-2$ are enough |
 | How many operations compare two distances? | [COMPLETE](COMPLETE.md#the-price-of-a-comparison) | With three given positions and freely placed registers, testing $q AC>p AB$ for coprime positive $p,q$ takes exactly $4(p+q)$ operations with last values. For $p=q=1$ it takes exactly [ten with reads alone](PLACES.md#is-c-farther-from-a-than-b-is) |
@@ -147,8 +149,8 @@ witness, while impossibility in all geometries needs an argument.
 The [Lean example](NETWORKS.md#the-correspondence) covers a graph
 lemma. The whole development has no formal verification.
 
-The outstanding questions include which [laws about events](SHARE.md#in-motion-share-two-events)
-single out flat spacetime in two or more spatial dimensions, the positive $2\times2$ fixed
+The outstanding questions include whether [Share events](SHARE.md#in-motion-share-two-events)
+and a few fixed orders suffice with the six laws and Regroup in two or more spatial dimensions, the positive $2\times2$ fixed
 table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
 on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
 and free flight in space, where no body is between two others, in

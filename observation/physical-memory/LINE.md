@@ -165,11 +165,12 @@ the first clause of In between was needed.
 
 This answers the motion question for a line with a finite condition on
 which pairs can be heard together. Whether the triangle exclusion alone
-suffices in this setting, and what replaces the two lists in higher
-dimensions, remain open here. [STILL](STILL.md#roads-that-fork) shows that it does not
-suffice without Share events, because of roads that fork. In higher dimensions it gives laws
-that ask for some people to be still. The proof gives no bound on the size of
-programs implementing the three tests.
+suffices in this setting remains open. [STILL](STILL.md#roads-that-fork)
+shows that it does not suffice without Share events, because of roads
+that fork. In higher dimensions [COUNT](COUNT.md) replaces the two lists
+by counts in larger finite orders. A similarly small set of pair tests
+is still missing. The proof here gives no bound on the size of programs
+implementing the three tests.
 
 Run `.venv/bin/python -B observation/physical-memory/line_laws_check.py`
 for the three pair tests, recovery of the two lists on 40 orders with

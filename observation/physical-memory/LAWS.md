@@ -506,6 +506,8 @@ on the proof.
    solves that problem in one spatial dimension. [SPREAD](SPREAD.md)
    recognizes stationary flat histories without assuming physical rest. With both,
    [free motion in any dimension](STILL.md) has a description that lets some people be
-   called still. Without that it is open in two dimensions and more.
+   called still. [COUNT](COUNT.md) dispenses with this choice by counting events
+   in larger finite orders. Whether [Share events](SHARE.md#in-motion-share-two-events)
+   and a few fixed order tests suffice with Regroup remains open above the line.
 2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.

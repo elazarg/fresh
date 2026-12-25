@@ -26,8 +26,8 @@ world, chosen **after** fixing $n$.
 
 All three give differences in read and write results by [HORIZONS, Theorems 1
 and 2](HORIZONS.md#statements). In particular the last two rule out identifying
-flat space by the six laws, Zoom and any finite battery of tests. They leave open
-a characterization by finitely many further *extension laws* in general.
+flat space by the six laws, Zoom and any finite battery of tests.
+[COUNT](COUNT.md) gives an extension law for free motion using arithmetic on finite orders.
 
 ## Sparse obstructions
 
@@ -436,7 +436,8 @@ to two conditions.
 The alternating echoes show that even with Zoom, the first does not imply the
 second. This reduces the free-motion question to characterizing ordinary orders.
 [LINE](LINE.md) gives a finite answer for one spatial dimension by recording
-which pairs a listener can hear. Higher dimensions remain open.
+which pairs a listener can hear. [COUNT](COUNT.md) gives a rule in every dimension
+using counts in larger orders. A rule as simple as the one for a line is still missing.
 
 ## Checks and scope
 

@@ -220,7 +220,9 @@ its orders and Regroup. That leaves this question.
 graph (a path of two edges) and forbid two (a triangle and a branch with
 three leaves), taking all partitions into chains. The two lists of a line
 can then be reconstructed from listeners. The higher-dimensional question
-remains open.
+in this form remains open. [COUNT](COUNT.md) characterizes the orders
+in every dimension using a different law. It asks for extensions with
+specified relations between the numbers of events in intervals.
 
 At rest the matching statement is Theorem 1. The proof there needs that balls are compact.
 For orders the symmetries that keep two related events in place form a compact group in flat
