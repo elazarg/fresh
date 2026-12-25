@@ -11,10 +11,14 @@ of them have in common, and whether that is everything.
   clocks that tick, fork and join, detours, not knowing which world one is in.
 - Sequential consistency is the least world. There is exactly one next to it. The greatest
   allows every partial order.
-- What is special about *our* space is of another kind. In one, two and three dimensions
-  **no finite list of forbidden histories describes flat space**. What it forbids are shapes
-  that do not fit.
-- The laws read the same backwards in time. Only the memory cell tells past from future.
+- **No finite list of forbidden histories describes flat space in any positive finite
+  dimension.** Even the ability to shrink experiments and agreement on every order with
+  one event per chain can leave [detectable differences](FLAT.md).
+- **At rest with finite delays**, agreement with flat $d$-space on histories of at
+  most $d+2$ chains plus [one midpoint law](FLAT.md#a-positive-characterization-at-rest)
+  suffices for agreement on everything. That many chains are necessary.
+- The laws read the same backwards in time. A particular world can already distinguish
+  the two directions before we put any memory in it.
 
 ## Three separate things
 
@@ -24,13 +28,13 @@ A memory model of the kind in these notes is put together from three parts.
 |---|---|---|
 | **World** | which histories exist: finite sets of events, and who can have heard of whom | flat space, a turntable, an expanding universe |
 | **Memory** | a cell is a thing at a place, and a read returns the newest write whose news has arrived | the same in all these notes |
-| **Architecture** | where cells and threads may be | all cells on one line gives TSO, each cell with its only writer gives release-acquire ([LADDER](LADDER.md)) |
+| **Architecture** | where cells and threads may be | with free motion, one shared site gives [TSO](LADDER.md), and cells travelling with their only writers give [release-acquire](FORWARD.md) over arbitrary geodesic spaces |
 
 This note is about the first part.
 
 ## Setting
 
-A **history** has finitely many chains, each a finite sequence of events. For two events
+A **history** has a positive finite number of nonempty finite chains, up to renaming. For two events
 $e,f$ on different chains it says whether $e$ **reaches** $f$ or **misses** it. We write
 $e<f$ if $e$ reaches $f$ or comes earlier on the same chain. This is a pattern in the
 sense of [HORIZONS](HORIZONS.md#setting) in which no pair is left open. A world is a set of
@@ -50,7 +54,7 @@ A set $\mathcal H$ of histories may obey the following.
 
 1. **Order.** In every history $<$ is a partial order. News of news is news, and nobody
    hears of something before it happened.
-2. **Forget.** Leaving out events or whole chains gives a history of $\mathcal H$.
+2. **Forget.** Every nonempty part obtained by dropping events or chains belongs to $\mathcal H$.
 3. **Together.** Any two histories of $\mathcal H$ are parts, on separate chains, of one
    history of $\mathcal H$.
 4. **Company.** An event can be doubled: there is room right after $e$, on the same chain,
@@ -64,10 +68,10 @@ A set $\mathcal H$ of histories may obey the following.
 6. **No last word.** For an event $f$ and another chain, some extension has an event on
    that chain that misses $f$. Nobody hears the whole story of another.
 
-In words for programs: 2 lets you drop operations, 3 runs two tests side by side, 4 says
-that a moment and a place have room for more. Law 5 says that you can hear the first half of
-the news without the second, and that you can time a signal to arrive between two given
-events.
+Law 2 lets you forget marks. Deleting an actual write can change what a read
+returns. Law 3 runs two histories side by side, and law 4 says that a moment
+and a place have room for more. Law 5 lets you hear the first half of the news
+without the second and time a signal to arrive between two given events.
 
 ## Statements
 
@@ -79,11 +83,13 @@ Together exactly when it is a union of sets $\mathcal H(W)$. So without law 3 th
 describe what can be *supposed* about the world, such as "some flat space" or "everything is
 at rest". Law 3 says that there is one.
 
-For results of programs: let a set $M$ of results be given. Take the histories whose
-program ([HORIZONS, Theorem 1](HORIZONS.md#statements)) has its result in $M$. Then $M$
-is the set of possible results of a world exactly when these histories obey the laws and a
-result is in $M$ just when one of its executions is a history among them ([PATTERNS, Lemma
-7](PATTERNS.md#proofs)). The second condition is the memory rule.
+For a set $M$ of program results, take the histories whose test in
+[HORIZONS, Theorem 1](HORIZONS.md#statements) has its specified result in $M$.
+Then $M$ is the set of possible results of a world exactly when this family is
+nonempty, obeys the laws, and gives back $M$ under the memory rule. More explicitly,
+a result belongs to $M$ exactly when a pattern for one of its executions can be
+completed to a history in the family, using the separating marks of
+[HORIZONS, Lemma 6](HORIZONS.md#proofs).
 
 **Proposition 3 (each law is needed).** For each law there is a set that obeys the other
 five and not this one.
@@ -108,6 +114,10 @@ have been proposed for computing beyond Turing machines. The arrival axioms of H
 leave them out, and law 6 is what they break. One observer alone would not show it: the
 history needs two who can tell that the life is over.
 
+The [two halves of In between](#the-two-halves-of-in-between) are independent even
+given the five other laws. The first separates two sends at a receiver. The second fills
+a gap at the receiver by choosing a send.
+
 **Proposition 4 (least, next, greatest).**
 
 1. One point has the histories in which $<$ is a total order. This is sequential
@@ -120,9 +130,15 @@ history needs two who can tell that the life is over.
 
 Everything else about space and motion is in how much lies between 2 and 3.
 
-**Proposition 5 (no arrow).** If $\mathcal H$ obeys the laws, so does the set of its
-histories read backwards. A world has a time-reversed world. What tells past from future is
-the memory rule: a cell keeps the last value and not the next one.
+**Proposition 5 (time reversal).** If $\mathcal H$ obeys the laws, so does the set of its
+histories read backwards. Each world has a reverse. They need not have the same histories.
+
+For example, let $P$ talk to both $Q$ and $R$ with delay one, with no other signals
+between distinct lines. Put three mutually unrelated marks at time zero and a second
+mark on each receiver at time two. In the reverse history the three unrelated marks
+still force three distinct lines, but two lines must now send to the third. That is
+impossible in this world. The memory rule adds its own choice of direction by keeping
+the last write to arrive.
 
 ### What flat space forbids
 
@@ -143,10 +159,12 @@ Three tests of the earlier notes are cases of this theorem.
 | the network of five points joined in pairs | a plane | five writers, ten readers, [DIMENSION](DIMENSION.md#every-pair-seen-first) |
 | the surface of a tetrahedron | a plane | 35 operations, [COMPACT](COMPACT.md#dimension-with-35-operations) |
 
-**Theorem 7 (no finite list).** Let $d$ be 1, 2 or 3. For every $n$ there is a history
+**Theorem 7 (no finite list).** Let $d\ge 1$ be finite. For every $n$ there is a history
 that does not occur in flat space of $d$ dimensions, although all its parts with at most
 $n$ events do. So the histories of flat space are not those that avoid some finite list.
-This holds at rest and in motion.
+This holds at rest and in motion. For $d\ge2$ [the general proof](FLAT.md#sparse-obstructions)
+uses only two levels of events. Every small part even fits in a plane. There are also
+explicit constructions in low dimensions.
 
 - On a line: a ring of people, each two neighbours with a common listener who hears only
   those two. Any proper part of the ring is possible.
@@ -155,13 +173,17 @@ This holds at rest and in motion.
 - In space: the same network, with one more event far away, and at every station and
   connection both an event that has not heard of it and one that has.
 
-It does not exclude that finitely many further *laws* single out flat space. One is known.
+A law that constructs new histories can do more than a list of forbidden ones.
 
 **Proposition 8 (zoom).** Let an event be alone on its chain. In flat space it can be
 replaced by any whole history that occurs there, and all events of that history get the
 relations of the event they replace. This is the form that "[no program sees
 size](COMPLETE.md#what-follows)" takes as a law: a whole experiment fits into one moment at
-one place. In a curved space the histories of flat space can be inserted in this way.
+one place. In a smooth spacetime with free motion the histories of flat space can be inserted in this way.
+
+[How far does Zoom go?](FLAT.md) For every size bound a smaller world can obey Zoom and
+agree with flat space through that size, even at rest. With motion it can also agree on
+*all* causal orders once the partition into chains is forgotten.
 
 ### What rest adds
 
@@ -207,22 +229,27 @@ the earlier copy reaches and $e$ misses. $\square$
 
 **Theorem 1.** Let $\mathcal H$ obey the laws. There are countably many histories.
 
-*One countable history.* Build histories $U_0\subset U_1\subset\cdots$ in $\mathcal H$, each
-inside the next. List all demands of the following kinds and meet each at some step: a given
-history of $\mathcal H$ is part of some $U_n$ (law 3); an event has a double (law 4); the
-events that laws 5 and 6 and Lemma 10 promise, for given events already present, are there.
+*One countable history.* Build histories $U_0\subset U_1\subset\cdots$ in
+$\mathcal H$, each inside the next. At each stage include the next history in an
+enumeration of $\mathcal H$ by law 3. For all marks already present at the start of
+the stage, meet all applicable demands of laws 5, 6 and Lemma 10. Also give each
+such mark doubles on both sides by law 4, interchanging the copies for the earlier
+double. The demands are finite at each stage. Repeating them ensures that a double
+can preserve comparisons with any prescribed finite set of later additions.
+
 Let $U$ be the union. Its finite parts are in $\mathcal H$ by law 2, and every history of
 $\mathcal H$ is one of them. By doubling, every chain is a countable order without gaps or
 ends, so give its events the rational numbers as times.
 
-*Arrival maps.* For $e$ on chain $p$ put
+*Arrival maps.* For distinct chains $p,q$ and $e$ on $p$ put
 $A_{pq}(e)=\inf\{f\text{ on }q: e\text{ reaches }f\}$, and $\infty$ if there is none. The
 events that $e$ reaches are closed upwards by law 1.
 
 - $A_{pq}(e)>-\infty$ by Lemma 10.
 - *No ties.* If $e$ reaches $f$, it reaches an earlier double of $f$. If it misses
   $f$, it misses a later one. So $A_{pq}(e)$ is never the time of an event in $U$.
-- *Increasing.* Let $e<e'$ with $A_{pq}(e)$ finite. Choose $e''$ between them. By law 5
+- *Increasing.* Let $e<e'$ with $A_{pq}(e)$ finite. Choose $e''$ between them
+  by doubling $e$ while retaining a witness that it reaches some event on $q$. By law 5
   there are $g$ that $e$ reaches and $e''$ misses, and $g'$ that $e''$ reaches and
   $e'$ misses. Then $A(e)\le g<g'\le A(e')$.
 - *An open beginning.* If $A_{pq}(e)$ is finite, so is the value at every earlier event and
@@ -233,10 +260,14 @@ events that $e$ reaches are closed upwards by law 1.
   begins at their infimum. The infimum is not a value.
 
 So $A_{pq}$ extends to an increasing bijection $\alpha_{pq}$ from an open initial segment of
-the real clock of $p$ onto an open final segment of that of $q$. If $f$ is reached by
-$e$ and $f$ reaches $g$, then $e$ reaches $g$, or $e<g$ if they are on one chain.
-Letting $f$ decrease to $A_{pq}(e)$ gives $\alpha_{qr}\alpha_{pq}\ge\alpha_{pr}$, also for
-$r=p$. These are the axioms of a world $W$.
+the real clock of $p$ onto an open final segment of that of $q$, by taking the order
+completion of the two dense sets and excluding their endpoints. Use the identity on a
+single chain. If $f$ is reached by $e$ and $f$ reaches $g$, then $e$ reaches $g$,
+or $e<g$ if they are on one chain.
+Letting $f$ decrease to $A_{pq}(e)$ gives $\alpha_{qr}\alpha_{pq}\ge\alpha_{pr}$
+at rational sends, also for $r=p$. Infinite left sides are automatic. Continuity
+into the clocks with $+\infty$ adjoined gives the inequality everywhere.
+These are the axioms of a world $W$.
 
 *Its histories.* Those of $\mathcal H$ occur, since there are no ties. Conversely let a
 history occur in $W$. Move its events to rational times. If its chains are on different
@@ -264,6 +295,45 @@ $p$. For this to break law 6 the history has to make sure that the chain of $p$ 
 that line. It does so if $p$ reaches an event of $q$ and one of $r$ that miss each
 other, and a later event of $p$ misses both. $\square$
 
+### The two halves of In between
+
+Call the two clauses 5a and 5b in the order stated. Consider three clocks $P,Q$ on
+$\mathbb R$ and $R$ on $(-\infty,0)$. Use strict histories with the following signals
+and no others between different clocks.
+
+$$
+P\to Q:\ t\mapsto\max(0,t),\qquad
+P\to R:\ t\mapsto t\text{ for }t<0,\text{ otherwise never}.
+$$
+
+This system can deliver two signals together. Order holds because no two cross-clock
+legs compose. Forget, Together and Company hold by strictness and perturbation. For
+Together, move any marks at zero on $Q$ slightly off zero first, then avoid the
+finitely many other ties. No last word holds in both directions by taking late sends
+or early receiver marks. Clause 5b holds by continuity between two arrivals. For a
+last send that never arrives on $R$, use the upper endpoint zero instead. The open
+interval of possible sends allows us to avoid other ties.
+
+Here is a history that fails 5a.
+
+| Chain | First mark | Second mark |
+|---|---:|---:|
+| $p$ on $P$ | $-3$ | $-1$ |
+| $q$ on $Q$ | $-1/2$ | $1$ |
+| $r$ on $R$ | $-2$ | $-1/2$ |
+
+Every pair of chains has incomparable marks, so all three clocks are needed. Only
+$P$ can send to both others. The second send reaches a mark on each receiver, hence
+both sends are negative. Only $R$ can distinguish them, which the first mark of $r$
+does. Thus $q$ is on $Q$ in **every** placement, and no mark there can distinguish
+the sends.
+
+Reverse this family. Laws 1 to 4 and 6 still hold. The proof of Proposition 5 below
+uses just 5b, 6 and doubling to give 5a in reverse. But 5b fails on the reversed
+table. The later original $q$ mark now reaches both $p$ marks, the earlier one
+reaches neither, and no send on $q$ can reach just the later mark in reversed $p$
+order. This proves independence in both directions. $\square$
+
 **Proposition 4.** *1.* By laws 2, 3 and 4 a single event can be doubled and given
 companions. *2.* If some history is not a total order, it has two events that miss each
 other. Double both as often as needed. All copies of the first miss all copies of the second
@@ -278,7 +348,7 @@ event would be below $f'$, and the chosen one was the last. $\square$
 
 **Proposition 5.** Laws 1 to 4 are symmetric. Lemma 10 is law 6 reversed. For law 5
 reversed, first part: let $e'<e$ on $p$ and let $f$ on $q$ reach $e$. We need $g$
-on $q$ that reaches $e$ and misses $e'$. If $f$ misses $e'$ take $f$. Otherwise
+on $q$ that reaches $e$ and misses $e'$. If $f$ misses $e'$ double $f$ and take the copy. Otherwise
 law 6 gives $h$ on $q$ that misses $e$, and the second part of law 5 for $f<h$ and
 $e'<e$ gives $g$. Second part: let $e'<e$ on $p$ and $f'<f$ on $q$, where $f$
 reaches $e$ and $f'$ misses $e'$. We need $g$ on $p$ that $f'$ reaches and $f$
@@ -299,8 +369,9 @@ $\min_\sigma T<\min_\tau T$ and the reverse would hold at a common point. $\squa
 
 The proof uses only that futures are convex cones, so it holds for every norm.
 
-**Theorem 7.** All histories here have one event on each chain, so rest and motion allow the
-same ones.
+**Theorem 7.** For $d\ge 2$ see [the counting proof](FLAT.md#sparse-obstructions).
+Here are the line proof and the explicit low-dimensional examples. All have one event
+on each chain, so rest and motion allow the same ones.
 
 *Line.* Let $K$ be a ring of $m\ge3$ edges. Under a map to $\mathbb R$ take the leftmost
 and the rightmost corner. They cut the ring into two arcs, and one of them has a further
@@ -335,9 +406,16 @@ near it. In a smoothly curved space small copies of flat histories exist, by the
 [constant speed](PATTERNS.md#statements). $\square$
 
 **Proposition 9.** At rest move the whole occurrence in time. Conversely add the demands of
-law 7 to the construction of Theorem 1. The arrival maps between finitely many lines of
-$W$, and their inverses, generate a group. Suppose two of its elements satisfy $g<h$ at
-one moment and $g>h$ at another. By continuity $g>h$ holds between two events $e_1<e_2$. By
+law 7 and of the full-arrival assumption to the construction of Theorem 1.
+For each pair of chains, every mark on the first can reach some mark on the
+second. Also every mark $f$ on the second can be reached. Indeed take any
+reach from the first to the second and an earlier double of $f$. By law 7
+put a copy of the receiving end between that double and $f$. The copied sender
+reaches $f$. Thus the constructed arrival maps are bijections of whole clocks.
+
+On any finite set of lines use [the common clock of PATTERNS](PATTERNS.md#statements)
+so that arrival maps and their inverses generate a group on one real line.
+Suppose two of its elements satisfy $g<h$ at one moment and $g>h$ at another. By continuity $g>h$ holds between two events $e_1<e_2$. By
 [PATTERNS, Proposition 5](PATTERNS.md#statements) a history shows $g(x)<h(x)$ at its event
 $x$. A copy with $x$ between $e_1$ and $e_2$ is a contradiction. So any two elements are
 comparable. If echoes also commute, [CLOSURE, Theorem
@@ -354,10 +432,20 @@ Of what all worlds share, yes: Theorem 1 leaves nothing out that finite programs
 is a description of sets of histories, as Fraïssé described the finite parts of a countable
 structure. Laws 2 and 3 are his. What is particular to time and space is 1, 4, 5 and 6.
 
-Of flat space, not yet. A program that compares exact delays would need little: by a theorem
-of Menger, whether a set of points fits in $\mathbb R^d$ can be read off $d+3$ points at a
-time. Programs see only the order of arrivals. Then the exceptions have no bound on their
-size.
+For flat space the answer depends on what is bounded. There is no bound on the
+number of **events** one must consider. At rest with finite delays there is a
+sharp bound on **chains** once we require one new extension law.
+
+**Halve.** Pick two chains $A,B$. Add one chain $C$ so that wherever a round trip
+via $B$ fitted between marks of $A$, two trips via $C$ fit. Require the same
+from $B$ with the same $C$, keeping every old comparison.
+
+The [proof](FLAT.md#a-positive-characterization-at-rest) uses long strings of
+round trips to force the added point to be a midpoint in the limit. With Halve,
+if every history on at most four chains fits Euclidean three-space, the whole
+world has the histories of a Euclidean space of some dimension, possibly infinite.
+To specify dimension $d$, agreement through $d+2$ chains is necessary and sufficient. With free motion
+there is a separate question of [putting a traveller back together](FLAT.md#putting-a-traveller-back-together).
 
 ## What is new and what is not
 
@@ -396,15 +484,16 @@ size.
   moments, and the order of the two trips matters at all of them. Both clock changes commute
   with the echoes.
 
-The checks do not test Theorem 1 in the hard direction, and the impossible half of Theorem 7
-in the plane and in space rests on the proof.
+[flat_check.py](flat_check.py) also checks the asymmetric world in Proposition 5
+and the six-mark example separating the two clauses of law 5. The checks do not
+test Theorem 1 in the hard direction. The general impossibility in Theorem 7 rests
+on the proof.
 
 ## Not settled
 
-1. Which further laws single out flat space, or flat space with three dimensions. Is Zoom,
-   together with some statement about dimension, enough?
-2. Theorem 7 in four and more dimensions. The impossible histories exist by the same
-   argument. Their parts need a construction.
-3. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
+1. Which further laws single out flat space among general worlds? At rest with
+   finite delays [Halve](FLAT.md#a-positive-characterization-at-rest) reduces this
+   to boundedly many chains. With free motion [Regroup](FLAT.md#putting-a-traveller-back-together)
+   reduces it to recognizing the ordinary causal orders.
+2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.
-4. Whether the two parts of law 5 are independent of each other.

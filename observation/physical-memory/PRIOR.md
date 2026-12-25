@@ -172,6 +172,12 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   forbidden ones ([LAWS](LAWS.md#what-is-new-and-what-is-not)). The nearest subjects are ages
   of countable structures (Fraïssé), circle orders and minimal orders of a given dimension.
   For a line and a plane the second statement follows from known theorems.
+  [FLAT](FLAT.md#sparse-obstructions) extends it to every positive finite dimension
+  using Warren's sign bound. Its [midpoint argument](FLAT.md#a-positive-characterization-at-rest)
+  concerns the number of chains, with no bound on events. For the geometric step
+  see [Blumenthal on the four-point property](https://scispace.com/pdf/a-note-on-the-four-point-property-hokksd4lsv.pdf#page=1)
+  and the earlier work of Wilson discussed there. Priority for the formulation
+  in terms of histories is unassessed.
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

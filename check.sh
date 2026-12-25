@@ -386,6 +386,7 @@ py 60  observation/physical-memory/middle_check.py
 py 60  observation/physical-memory/loop_check.py
 py 60  observation/physical-memory/places_check.py
 py 90  observation/physical-memory/laws_check.py
+py 60  observation/physical-memory/flat_check.py
 py 60  observation/physical-memory/table_check.py
 if [ "$SLOW" = 1 ]; then
   py 300 observation/physical-memory/short_check.py --full

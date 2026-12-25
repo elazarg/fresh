@@ -56,6 +56,11 @@ Seen from far away the hyperbolic plane contains trees.
 shows [all views of $d+2$ writes](GEOMETRY.md#one-direction-gives-exactly-d2-in-euclidean-dimension-dge2) and no more. No sizes have been
 worked out from five dimensions on. The lower bound is 14 throughout.
 
+**Counting chains instead of operations.** Among worlds with constant finite delays,
+[Halve and agreement on $d+2$ chains](FLAT.md#a-positive-characterization-at-rest)
+characterize stationary flat $d$-space. The count is sharp and histories may be
+arbitrarily long. This leaves all the operation ranges above unchanged.
+
 ## One question about a space
 
 These tests have a clear meaning on a whole class of spaces. All parts are at rest.
