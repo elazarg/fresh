@@ -186,6 +186,9 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   by two linear orders. [ANYTIME](ANYTIME.md) and [SPREAD](SPREAD.md) use
   ordered groups to separate repetition in time from rest. No priority search
   has been made for these follow-ups.
+- That people who fill a region of flat spacetime and find flat space at rest must float in
+  parallel ([STILL](STILL.md)). It follows from Liouville's theorem on maps that preserve
+  angles. Two short searches did not find the statement.
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

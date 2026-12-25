@@ -504,6 +504,8 @@ on the proof.
    can be nearly equally far apart. With free motion [Regroup](FLAT.md#putting-a-traveller-back-together)
    reduces it to recognizing the ordinary causal orders. [LINE](LINE.md)
    solves that problem in one spatial dimension. [SPREAD](SPREAD.md)
-   recognizes stationary flat histories without assuming physical rest.
+   recognizes stationary flat histories without assuming physical rest. With both,
+   [free motion in any dimension](STILL.md) has a description that lets some people be
+   called still. Without that it is open in two dimensions and more.
 2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.
