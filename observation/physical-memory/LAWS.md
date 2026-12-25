@@ -509,5 +509,6 @@ on the proof.
    called still. [COUNT](COUNT.md) dispenses with this choice by counting events
    in larger finite orders. Whether [Share events](SHARE.md#in-motion-share-two-events)
    and a few fixed order tests suffice with Regroup remains open above the line.
+   [AXIOMS](AXIOMS.md) has one sentence about all events of the world that does.
 2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.

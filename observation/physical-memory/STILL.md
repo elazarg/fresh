@@ -65,6 +65,8 @@ of $\mathcal H$.
 | travel between the tips of a [bounded diamond](FLOW.md#unlimited-readings-in-a-bounded-region) on the clocks given there | hyperbolic space of dimension $d$ |
 | turn together in a ball, $d\ge2$ | loops that are faster one way |
 
+[WIND](WIND.md) has the complete list for people who are dense in an open region.
+
 *Proof.* Constant delays give Any time and Spread in all cases. It remains to see that the
 delays are constant and that every order occurs.
 
@@ -251,6 +253,7 @@ These are floating-point checks of examples, and the proofs do not depend on the
 
 1. Whether the six laws, Share events, Regroup and a few fixed order tests suffice for
    free motion in two or more dimensions. [COUNT](COUNT.md) uses unbounded finite extensions.
+   [AXIOMS](AXIOMS.md#the-question-that-is-left) says why a bound matters.
 2. Whether Share events holds for roads that fork, perhaps if forks may pass through each
    other.
 3. Parallel motion in Theorem 4 when neither the occupied events nor the inferred

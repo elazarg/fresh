@@ -194,6 +194,13 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   [DENSE](DENSE.md) and [FLOW](FLOW.md) weaken the hypothesis to density and
   continuity. FLOW uses the classical projective model of conformal geometry.
   Priority for these strengthenings is unassessed.
+- One sentence about "before" that fixes the finite experiments of flat space
+  ([AXIOMS](AXIOMS.md)). Robb (1914) and later first-order axioms have the geometry, for
+  instance [Cocco and Babic](https://arxiv.org/abs/2007.12983). That counting or new words
+  give a law to almost every world is in the spirit of Kleene, Craig and Vaught.
+- All constant delays that people in flat spacetime can find ([WIND](WIND.md)). For motions
+  that keep distances the list is Letaw's, with all dimensions by
+  [Bunney](https://arxiv.org/abs/2310.04359).
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

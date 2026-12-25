@@ -105,7 +105,9 @@ The rule has a fixed form for each dimension. The number of marks in $Q$
 has no fixed bound. This is consistent with [the absence of a finite list
 of forbidden histories](FLAT.md#sparse-obstructions). The rule does not
 answer the more restrictive question of whether just Share events and a
-few permitted and forbidden orders suffice as in LINE.
+few permitted and forbidden orders suffice as in LINE. A law with unlimited
+extensions exists for [every world whose orders can be listed](AXIOMS.md#a-law-that-may-count).
+The point here is that the counts are volumes.
 
 ## Why no extra orders fit
 

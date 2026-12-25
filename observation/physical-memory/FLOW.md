@@ -260,7 +260,7 @@ Time reversal here is a symmetry **after synchronization** of these
 constant delays. The six laws alone do not make an individual world
 time reversible. The common flow in part 1 is also available without
 synchronization. Then the reflection argument need not apply, as a
-turntable illustrates.
+turntable illustrates. [WIND](WIND.md) lists all the flows that occur.
 
 The projective model and the classification of a rotation, translation
 and boost on these planes are classical. The point of the argument is
