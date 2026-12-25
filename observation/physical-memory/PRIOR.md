@@ -168,6 +168,10 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   The nearest subject is actions of groups on the line up to semiconjugacy.
 - The number of legs as all that a pair shows ([HORIZONS](HORIZONS.md)). The nearest
   subject is observational indistinguishability (Malament, Manchak).
+- Which sets of finite histories come from a world, and that flat space has no finite list of
+  forbidden ones ([LAWS](LAWS.md#what-is-new-and-what-is-not)). The nearest subjects are ages
+  of countable structures (Fraïssé), circle orders and minimal orders of a given dimension.
+  For a line and a plane the second statement follows from known theorems.
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

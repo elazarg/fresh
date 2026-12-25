@@ -21,6 +21,7 @@ made there that every signal arrives. [HORIZONS.md](HORIZONS.md) removes the ass
 [COMPLETE.md](COMPLETE.md) is the case of parts at rest.
 [CLOSURE](CLOSURE.md) gives an equivalent test by approximating
 arrival maps, and characterizes when motion is visible.
+[LAWS](LAWS.md) says which sets of patterns come from a world at all.
 
 ## Setting
 
