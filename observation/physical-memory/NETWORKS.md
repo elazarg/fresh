@@ -66,7 +66,9 @@ form is checked by the Lean kernel, and the step from an outcome to its bounds i
 Offsets $o$ change $d(x\to y)$ by $o(y)-o(x)$, which is switching. Balance means that $a$
 sums to zero round every closed walk, and by Zaslavsky's theorem
 (`hasTrivialCycleLabels_iff_exists_switch_one`) this is the same as switching to zero. The
-15-operation program of COMPLETE.md tests whether one triangle is unbalanced.
+15-operation program of COMPLETE.md tests whether one given triangle is unbalanced.
+For finding any unbalanced triangle, [nine operations](LOOP.md) suffice. Their margin
+with free placement is a quarter of the supremum of the triangle loop differences.
 
 ## Timing
 

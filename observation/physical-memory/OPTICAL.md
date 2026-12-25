@@ -84,7 +84,7 @@ effects sit in the two parts, and each has a test.
 | curvature of the metric on space | Shapiro delay of signals passing a mass | [negative](ACCELERATION.md) and [positive](POSITIVE.md) programs, 171 and 164 operations |
 
 The eight-operation test needs two opposite route preferences.
-Nonzero circulation somewhere is detected by the [15-operation test](COMPLETE.md#what-follows)
+Nonzero circulation somewhere is detected by the [nine-operation test](LOOP.md)
 when it makes the arrival delays asymmetric up to offsets. The
 curvature programs are proved for a vanishing one-form.
 

@@ -5,8 +5,19 @@ landed at each register. **Many tests get shorter, by up to a quarter in the cas
 never by more than half.** The saving comes from reads that exist only to reveal an order. Tests
 that never compare two landings gain nothing.
 
-**The last value on each register is enough.** In every case below it saves as much as the complete
-orders ([proof](#the-last-values-are-enough)). So the second column holds for both kinds of observation.
+**The middle landing can matter.** The two examples have different placement rules.
+
+| Question | Reads | Last values too | Complete orders too |
+|---|---:|---:|---:|
+| [Is any loop faster in one direction?](LOOP.md) All parts free | 9 | 9 | 8 |
+| [Can B and C both reach some point faster than via A?](MIDDLE.md) Three given positions | 8 | 7 | 6 |
+
+All six numbers are exact. In the first row the same gap separates the directed unit triangle
+from the ordinary line. In the second row two comparisons share a write that has to land first.
+Six is the first possible saving over last values at rest.
+
+For the questions in the following table, [last values suffice](#the-last-values-are-enough)
+to match the sizes with complete orders. So the second column holds for both kinds of observation.
 [TABLE](TABLE.md) collects these sizes with all others.
 
 Everything is at rest unless stated otherwise. The rules are those of [the ladder](LADDER.md).
@@ -24,7 +35,7 @@ Everything is at rest unless stated otherwise. The rules are those of [the ladde
 | The hyperbolic plane, not Euclidean space | **29**, was 40 | **23** | new, at least 14 |
 | Some negative curvature | 55 | **45** | [least for the method of BEND](#negative-curvature-with-45-operations) |
 | Speed above one third of the signal speed | 14 | **12** | upper bounds |
-| One sense of a loop faster than the other | 15 | **12** | upper bounds |
+| One sense of a given triangle faster than the other | 12–15 | **12** | [12 minimal with last values](COMPLETE.md#the-price-of-a-comparison) |
 | Three points, none between the others | 11, was 24 | 9 | [both minimal](SPACES.md#nine-operations-for-a-triangle) |
 
 In the circle row the 11 and the [12 with one writer](RING.md#twelve-operations-with-one-writer)
@@ -74,8 +85,10 @@ With the orders given it costs $3m+6$, and the proof does not change.
 
 Give each link a register of its own, at the same place. Then the last value there says which of
 its two writes landed first. This costs nothing as long as no write belongs to two links. It settles the
-loop test with 12 operations and the 45 for negative curvature. For a comparison as in
+given triangle test with 12 operations and the 45 for negative curvature. For a comparison as in
 [COMPLETE](COMPLETE.md#statements) the cost falls from $4p+6q$ to $4p+4q$.
+The [matching lower bound](COMPLETE.md#the-price-of-a-comparison) for two round trips
+sharing a thread allows any additional threads, registers and values.
 
 The shorter programs share their operations, so they need a look one by one.
 
@@ -100,8 +113,11 @@ last values. All comparisons in the proofs hold in each of them. So the
 [six spaces](SPACES.md#six-spaces-with-three-yes-or-no-questions) can be told apart with 51 operations
 and last values.
 
-We know of no question where the complete orders save more than the last values. We have not proved that
-there is none. A write that belongs to two links could make the difference.
+In the [six-write test](MIDDLE.md#why-a-last-value-loses-one-operation) the first write
+belongs to two links. Giving each link its own register would require another write.
+The proof rules out every six-operation substitute using last values. With free placement the
+[directed triangle](LOOP.md) gives another example. A separation between two symmetric
+spaces remains open.
 
 ## Hyperbolic space with 29 or 23 operations
 

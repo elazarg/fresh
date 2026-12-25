@@ -1,5 +1,5 @@
-// Enumerate obstructions to stationary delays or two clocks. See SHORT.md and GEOMETRY.md.
-// Run from short_check.py --full. Output uses landing rank as the value.
+// Enumerate obstructions to stationary delays or two clocks. See SHORT.md, GEOMETRY.md and LOOP.md.
+// Run from short_check.py --full or loop_check.py. Output uses landing rank as the value.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -107,7 +107,7 @@ struct Search {
     bool trim=true;
     // Plane mode (COMPACT.md): one delay per thread and cell, and every
     // execution possible with some such delays must be placed in the plane.
-    bool plane=false, line=false;
+    bool plane=false, line=false, symmetric=false; // --symmetric stops at any undirected metric
     int part=0, parts=1;
     long long nontrivial=0;
     mt19937_64 random{12345};
@@ -125,7 +125,7 @@ struct Search {
         for(int j=0;j<lp.width;j++) {
             assert(lp.solution[j]>=0);
             distance[from[j]][to[j]]=lp.solution[j];
-            if(plane) distance[to[j]][from[j]]=lp.solution[j];
+            if(plane || symmetric) distance[to[j]][from[j]]=lp.solution[j];
         }
         for(int k=0;k<size;k++) for(int i=0;i<size;i++) for(int j=0;j<size;j++)
             distance[i][j]=min(distance[i][j],distance[i][k]+distance[k][j]);
@@ -145,7 +145,7 @@ struct Search {
     }
     void paths(int idx,int v,Mask seen,array<int,N>& row) {
         if(v==to[idx]) { lp.add(row,0); return; }
-        for(int j=0;j<lp.width;j++) if(j!=idx && (from[j]==v || (plane && to[j]==v))) {
+        for(int j=0;j<lp.width;j++) if(j!=idx && (from[j]==v || ((plane || symmetric) && to[j]==v))) {
             const int next=from[j]==v ? to[j]:from[j];
             if(seen&bit(next)) continue;
             row[j]=-1;
@@ -241,7 +241,7 @@ struct Search {
         cycles.clear();
         for(int a=0;a<n;a++) {
             int x=th[a],y=nt+loc[a];
-            if(!plane && !(writes&bit(a))) swap(x,y);
+            if(!plane && !symmetric && !(writes&bit(a))) swap(x,y);
             int j=0;
             while(j<lp.width && (from[j]!=x || to[j]!=y)) ++j;
             if(j==lp.width) { from[j]=x;to[j]=y;++lp.width; }
@@ -503,10 +503,11 @@ int main(int argc,char** argv) {
     }
     int hi=argc>1 ? atoi(argv[1]):N;
     assert(hi>=4 && hi<=N && argc<=3);
-    assert(argc<3 || string_view(argv[2])=="--untrimmed");
+    assert(argc<3 || string_view(argv[2])=="--untrimmed" || string_view(argv[2])=="--symmetric");
     for(int n=4;n<=hi;n++) {
         Search s;
         s.trim=argc<3;
+        s.symmetric=argc==3 && string_view(argv[2])=="--symmetric";
         s.n=n;s.run();
     }
 }

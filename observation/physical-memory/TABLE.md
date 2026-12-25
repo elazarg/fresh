@@ -9,8 +9,9 @@ outcome is possible on X, for some placement and timing, and impossible on Y for
 * `12 / 9` means twelve operations if one sees the values that reads return, and nine if one also sees the last
   value on each register. A single number holds for both.
 * A single size such as 12 is **exact**: nothing shorter works. A range `14–17` means that 17 are enough and 13 are not.
-* Seeing the complete landing orders [makes no known test shorter](ORDERS.md#the-last-values-are-enough) than
-  seeing the last values. The lower bounds for last values hold for complete orders too.
+* A third number gives the size with complete landing orders when that differs.
+  [Unequal loops](LOOP.md) take **9 / 9 / 8** with free placement.
+  [Two comparisons sharing a write](MIDDLE.md) take **8 / 7 / 6** at three given thread positions.
 * Programs may have any number of threads, registers and values.
 
 ## Two spaces, with everything at rest
@@ -59,9 +60,10 @@ worked out from five dimensions on. The lower bound is 14 throughout.
 
 These tests have a clear meaning on a whole class of spaces. All parts are at rest.
 
-| The outcome is possible exactly if | Among | Reads / last values | Status |
+| The outcome is possible exactly if | Among | Reads / last values / orders if different | Status |
 |---|---|---:|---|
 | there are two different places | metric spaces | [4](SPACES.md) | exact |
+| B and C can both reach some point faster than via A | metric spaces, given A, B, C | [8 / 7 / 6](MIDDLE.md) | exact, including complete orders |
 | some three points have none between the others | metric spaces | [11 / 9](SPACES.md#nine-operations-for-a-triangle) | exact |
 | the space does not embed in a line | metric spaces | [11 / 10](SPACES.md#ten-operations-for-leaving-the-line-even-with-isolated-sites) | exact |
 | some four points fit no tree | metric spaces | [12 / 9](SPACES.md#twelve-operations-for-the-four-point-condition) | exact |
@@ -69,7 +71,7 @@ These tests have a clear meaning on a whole class of spaces. All parts are at re
 | it is no tree and no circle | geodesic spaces | [12](RING.md#twelve-operations-with-reads-alone) | exact |
 | some sectional curvature is positive, or some loop cannot be shrunk | complete manifolds of dimension two or more | [14–17](SPACES.md#every-complete-space) | the 17 cannot lose an operation |
 | some sectional curvature is negative | complete manifolds | [14–55](BEND.md) [/ 14–45](ORDERS.md#negative-curvature-with-45-operations) | least for a method with three comparisons |
-| one round trip is more than $p/q$ times another, between given places | all delays | [$4p+6q$](COMPLETE.md#statements) [/ $4p+4q$](ORDERS.md#the-last-values-are-enough) | no lower bound |
+| one round trip exceeds $p/q$ times another with the same start, at given places | all delays, coprime $p,q>0$ | [$4(p+q)$–$4p+6q$](COMPLETE.md#the-price-of-a-comparison) / [$4(p+q)$](ORDERS.md#the-last-values-are-enough) | exact with last values |
 
 Through 11 operations read values show [only three classes](SPACES.md#why-eleven-operations-cannot-separate-a-circle-from-all-trees)
 of geodesic spaces: a point, an interval, and everything else. For whole lists of questions
@@ -77,13 +79,15 @@ of geodesic spaces: a point, an interval, and everything else. For whole lists o
 
 ## Motion and directed delays
 
-| What the test shows | Reads / last values | Status |
+| What the test shows | Reads / last values / orders if different | Status |
 |---|---:|---|
 | No fixed table of delays works, so something moves | [8](FORWARD.md#eight-operations-with-two-fixed-locations) | exact |
-| Delays at rest depend on the direction, as on a turning table | [8](MOTION.md#the-loop-test) | exact |
-| The same, with each register at its only writer | [9](FORWARD.md#nine-and-twelve-are-minimal) | exact |
+| A space with opposite route preferences against the line | [8](MOTION.md#the-loop-test) | exact |
+| A space with unequal loops but no opposite preferences against the line | [9 / 9 / 8](LOOP.md#which-spaces-need-the-ninth-operation) | exact |
+| Direction-dependent delays, with each register at its only writer | [9](FORWARD.md#nine-and-twelve-are-minimal) | exact |
 | Something moves, with each register at its only writer | [12](FORWARD.md#nine-and-twelve-are-minimal) | exact |
-| Some loop of three places is faster one way round (one test that works for every such triple) | 8–[15](COMPLETE.md#what-follows) / 8–[12](ORDERS.md) | open |
+| A specified triangle is faster in the given direction than in reverse | [12–15 / 12](COMPLETE.md#the-price-of-a-comparison) | exact with last values |
+| Some loop is faster one way round (all parts free, one test for every space) | [9 / 9 / 8](LOOP.md) | exact, also for the directed triangle against the line |
 | After two passes: the later passer is faster | [8](SHORT.md#when-the-later-passer-is-faster) | exact |
 | After two passes: the later passer is equally fast or slower | [11](SHORT.md#eleven-operations-at-any-two-speeds) / 9 | exact |
 | Three, or four, messages back and forth are possible before a horizon | [7](SHORT.md#seven-operations-for-the-horizon-comparison) | exact for read values |
@@ -92,6 +96,12 @@ of geodesic spaces: a point, an interval, and everything else. For whole lists o
 | The same for 1/3, watched for all time | [58](PASSES.md#examples) / 46 | no lower bound |
 | One body is between two others | [16](PASSES.md#examples) / 12 | no lower bound |
 | Three fragments at a right angle, faster than 0.725 | [24](FRAGMENTS.md) / 20 | no lower bound |
+
+**Why finding a triangle can cost less than measuring one.** With free placement, a
+thread and two registers can be the [three vertices](LOOP.md#the-two-programs). With
+three given threads, the measurement must remain valid wherever the registers sit.
+[Moving the registers to nearby copies](COMPLETE.md#the-price-of-a-comparison) gives
+the matching lower bound of twelve with last values.
 
 The curvature tests need parts at rest. If threads and registers may move, these remain.
 
@@ -121,6 +131,8 @@ reproduced, so the result also holds for last values.
 | [The same with directed delays](FORWARD.md#nine-and-twelve-are-minimal) | orders | 11 | all do, not at 12 |
 | [Does an outcome after two passes fit a fixed table?](SHORT.md#why-ten-cannot-work-when-the-later-passer-is-no-faster) | reads | 10 | all do, if the later passer is no faster |
 | [Does it fit before a horizon?](SHORT.md#seven-operations-for-the-horizon-comparison) | reads | 6 | all do |
+| [Does A differ from both B and C on a four-vertex square?](MIDDLE.md#why-seven-reads-and-writes-cannot-suffice-with-reads-alone) | reads | 7 | eight needed to test this |
+| [Does the directed unit triangle fit the line?](LOOP.md#why-the-sizes-are-minimal) | orders, last values | 8 | first failure at eight with orders, none yet with last values |
 
 Two lower bounds hold for a method and not for all programs. The 35, 90 and 217 are least for
 [ordering subsets with one write per register](COMPACT.md#how-many-operations-does-the-subset-argument-need),
@@ -136,9 +148,12 @@ and so are 34, 85 and 206 with motion. The 55 and 45 are least for
 3. **A third dimension, 14–35.** We have not looked for programs that write a register
    more than once. For curvature such programs were much shorter.
 4. **The hyperbolic plane, 14–29.** There is an unproved candidate with 28.
-5. **Speed and loops.** The tests for a speed threshold have no lower bound at all, and the test for loops of three places
-   only the 8.
-6. **Last values against complete orders.** Is there a question where the orders save more?
+5. **Speed and given positions.** The speed thresholds have no lower bound. With reads
+   alone the [round-trip comparison](COMPLETE.md#the-price-of-a-comparison) has a gap of
+   $2q$, and the comparison of the two directions on a specified triangle has a gap of three.
+6. **Last values against complete orders for symmetric spaces.** The [directed triangle
+   against the line](LOOP.md) settles the general question. Can orders also save more
+   between two symmetric spaces with free placement?
 
 **Not examined.** Two spaces of the same kind: a tree with three branches against one with four, two different networks, a flat torus against
 a sphere, two tori. A sphere against 3-space if the parts may move. Flat spaces with other

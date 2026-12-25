@@ -10,6 +10,8 @@ import re
 import sys
 from pathlib import Path
 
+import loop_check as loop
+import middle_check as middle
 import minimal_check as minimal
 import orders_check as orders
 from compact_check import four_subsets, lattice, witnessed
@@ -159,6 +161,12 @@ def main():
     assert count in ' '.join(note.split()), count
     assert passes() == [(16, 12), (58, 46)], passes()
     assert all(f'[{a}](PASSES.md#examples) / {b} |' in note for a, b in passes())
+    for filename, programs_by_observation in [
+        ('LOOP', (loop.NINE, loop.NINE, loop.EIGHT)),
+        ('MIDDLE', (middle.READS, middle.FINAL, middle.ORDERS)),
+    ]:
+        sizes = ' / '.join(str(size(rows)) for rows in programs_by_observation)
+        assert f'[{sizes}]({filename}.md)' in note
     print(count, 'Every pair is covered.')
 
 

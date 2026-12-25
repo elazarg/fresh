@@ -102,8 +102,9 @@ Three kinds of result below need the programs even to be stated.
    square the supremum of the minimum local gap is one sixth of the
    Sagnac difference, about 1.92 µs for an ideal 11.5 µs difference.
    Eight operations are minimal to witness directional delays, by a
-   reduction and enumeration through seven. A [15-operation test](COMPLETE.md#what-follows)
-   detects every failure of symmetry up to clock offsets.
+   reduction and enumeration through seven. [Nine operations](LOOP.md) detect every
+   failure of symmetry up to clock offsets. The supremum of the minimum local gap
+   measures a quarter of the largest difference between triangle loop times.
    [MOTION.md](MOTION.md#the-loop-test).
 
 5. **The sign of curvature of the optical geometry is visible.** One [program of 55](BEND.md)
@@ -133,8 +134,9 @@ Three kinds of result below need the programs even to be stated.
    finite configurations of points up to scale and limits. Every strict inequality with
    integer coefficients between delays around closed loops is the possibility of an
    outcome; a comparison $q\,d(A,C)>p\,d(A,B)$ is one fixed program of $4p+6q$ operations.
-   One program of 15 operations on three observers is possible exactly when no setting of
-   the clocks makes the delays symmetric. At rest with metric delays, every execution through ten
+   [Fifteen operations](COMPLETE.md#what-follows) compare a given triangle. With last
+   values [twelve are necessary and sufficient](COMPLETE.md#the-price-of-a-comparison).
+   At rest with metric delays, every execution through ten
    operations fits a [circle](RING.md), through eleven a circle or a tree, and through thirteen
    the [plane](MINIMAL.md#the-lower-bound). [Nine](SPACES.md#nine-operations-for-a-triangle) have an
    outcome possible exactly when three places form a proper triangle. With only read values,
@@ -177,7 +179,7 @@ Three kinds of result below need the programs even to be stated.
     patterns are the finite partial orders that embed in the spacetime, the finite causal
     sets it contains. One program of 15 operations is possible for bodies moving in a
     plane and for no motion on a line; at rest it tests the same condition as the
-    15-operation program of item 8. [PATTERNS.md](PATTERNS.md).
+    15-operation program of item 8 with free placement. [PATTERNS.md](PATTERNS.md).
 
 11. **A pair of parts shows how often a signal can bounce between them, and cannot show a
     horizon.** Let two parts never be at the same place, in any spacetime. Find the maximum number of legs from each starting

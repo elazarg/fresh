@@ -11,9 +11,11 @@ Three things come out on the way.
 
 - **Exact comparison.** For threads $A,B,C$ and coprime $p,q$ one fixed program of $4p+6q$
   operations compares two round trips in any space. For symmetric
-  delays it returns all ones exactly when $q\,d(A,C)>p\,d(A,B)$.
-- **Small exact tests.** One program of 15 operations on three threads runs exactly when the
-  delays are not symmetric after any setting of the clocks. One of 24 operations, later
+  delays it returns all ones exactly when $q\,d(A,C)>p\,d(A,B)$. With last values the minimum
+  is [exactly $4(p+q)$](#the-price-of-a-comparison).
+- **Small exact tests.** Fifteen operations on three threads compare the two directions on
+  a given triangle. With free placement [nine suffice and are necessary](LOOP.md) to find
+  any failure of symmetry up to clock offsets. One program of 24 operations, later
   [11](SPACES.md#nine-operations-for-a-triangle), runs exactly when three points exist with none between the other two. One of 180 operations
   runs in Euclidean space and not in the plane.
 - **Hardness.** Deciding whether a given outcome is possible in the Euclidean plane is
@@ -197,6 +199,78 @@ comparisons with a different schedule, which was shown to work near a tight case
 schedule above the four comparisons of POSITIVE.md give one program of 164 operations that
 returns all ones on **every** four points with $5AB<3AC$, $5BC<4AC$, $5CD<3BD$, $5DA<4BD$.
 
+## The price of a comparison
+
+**With last values the $4p+4q$ for two round trips sharing a thread is exact.** Even
+complete orders cannot improve it. This holds already over symmetric spaces. The lower
+bound with reads alone is the same, leaving a gap of $2q$. For a **specified** directed
+triangle the corresponding bound is twelve, again attained with last values.
+
+The general point is that a coefficient costs twice. A program must be sensitive to the
+distance it measures. It must also prevent a shift of the freely placed registers from
+imitating that distance.
+
+**Theorem.** Fix the positions of the named threads as inputs. Extra threads and all
+registers are free. Ask for a test of $c\cdot d<0$ that works in every space, even in
+spaces with additional points. Assume that $c$ has relatively prime integer coefficients
+and that the equality passes through a table with strictly positive off-diagonal entries
+and strict triangles on distinct points. Use one of these conventions.
+
+* For directed delays $c$ is a loop as in Theorem 3. Put $L=\sum_{i\ne j}|c_{ij}|$.
+* For symmetric distances count each pair once. Put $L=\sum_{i<j}|c_{ij}|$, then double
+  $L$ if some vertex has odd total incident coefficient.
+
+At least **$2L$ operations** are necessary, even with complete orders. If the support of
+$c$ is connected, this is exact for a finite family of alternative programs with last
+values, counting the longest member. Theorem 3 and the [two-write links](ORDERS.md#the-last-values-are-enough)
+give the upper bound. In the symmetric case orient the odd edges along closed trails
+when possible, as in the construction above. The round-trip and directed triangle tests
+each need just one program.
+
+**Proof.** Suppose the budget is $N<2L$. Choose a generic table $d$ on the equality
+inside the strict triangles. Of the finitely many cycle forms possible with this budget
+on the named sites, only multiples of $c$ vanish at $d$. Indeed each other nonzero form
+cuts out a proper hyperplane there. Write $s_{ij}=\operatorname{sign}(c_{ij})$, with
+$s_{ij}=s_{ji}$ in the symmetric case and zero on the diagonal.
+
+1. **Run on just the named sites.** For small $h>0$, $d-hs$ is a legal table on the yes
+   side. Fix a successful history and assignment of all parts to those sites recurring
+   along a sequence $h\downarrow0$. Its simple cycles have negative sums along this
+   sequence. At $d$ each sum is negative or zero. A zero sum has form $k c$ with
+   $k$ a positive integer, by primitivity and the sign on the sequence. In the symmetric
+   case a cycle has even total coefficient at each vertex, since modulo two its terms
+   trace a closed walk. Thus $k$ must be even when the doubling rule applies.
+2. **Count the nonzero distances.** Use the [forwarding criterion](FORWARD.md#eliminate-forwarding-choices)
+   for the fixed order and sources. Group successive register edges of a cycle into paths.
+   A path contributes the shift of its first operation minus that of its last. Intermediate
+   shifts cancel. Thread steps cost zero, so each operation of a simple cycle contributes
+   at most one signed distance. A cycle tight at $d$ therefore uses at least
+   $k\sum |c_{ij}|\ge L$ operations between different sites, counting pairs according
+   to the chosen convention.
+3. **Give the registers their own copies.** Make two copies of each site, one for
+   threads and one for registers. Use $d$ within each layer. Between layers use
+   $d_{ij}-h s_{ij}$ from label $i$ to a different label $j$, in either choice of
+   starting layer. The two copies of a single site have delay $h$ both ways.
+   These are legal delays. Triangles on three distinct labels have slack for small $h$.
+   For two labels, changing just one endpoint to its copy changes a delay by at most
+   $h$, and a trip out and back costs more than $h$.
+4. **Replay on the equality.** Put every part on its own layer at its old label.
+   A tight cycle gains $-hk\sum |c_{ij}|\le -hL$ from the terms between different
+   labels. Terms at equal labels can add at most $h(N-L)<hL$. So every tight cycle is
+   now strictly negative. The other cycles stay negative for small $h$. Coherence is
+   unchanged. The same history works even though the named threads see exactly $d$,
+   a contradiction. $\square$
+
+For the shared round trips the symmetric coefficients are $p,-q$. At least one is odd
+at an outside vertex, giving $L=2(p+q)$. An interior equality has lengths $q,p,\max(p,q)$.
+For the directed triangle use three coefficients $+1$ and three $-1$, so $L=6$. Equal
+off-diagonal delays give an interior equality.
+
+The quantifier on placement is essential. On the doubled directed table the **named**
+triangle has equal loop times, but some other triangle can still have unequal times.
+With all parts free, asking whether **anywhere** in the space a loop is faster one way
+takes [nine operations, eight with complete orders](LOOP.md).
+
 ## Proof of completeness
 
 *2 implies 1.* An outcome possible in $X$ is possible on the table of some $N$ points of
@@ -268,7 +342,9 @@ The eight-operation test needs four distinct sites. If either register
 is at either thread, its route is direct in both directions and cannot
 be strictly worse in one direction. Coincident threads or coincident
 registers also preclude opposite strict preferences. This settles the
-question for general directed tables.
+question for general directed tables. The [shortest universal tests](LOOP.md) put two
+registers at vertices of the triangle. They take nine operations with read values or
+eight with complete orders.
 
 **Dimension.** Take threads $A,B,C,D$ and six more that rank them by distance as
 
@@ -337,6 +413,9 @@ placement. So some outcomes that are possible in the plane need placements that 
   schedules for 571 tables replay with every read returning 1. Each of the programs tested
   is refuted on tables where the loop value is zero or positive, 137 times, by exact linear
   arithmetic with every bit placed freely.
+- **Lower bound.** For coprime ratios through seven and a directed triangle the checker
+  verifies the triangle inequalities on the two layers and checks that the optimal walk
+  has sum zero there. The general bound is proved above.
 - **Comparisons.** For eight ratios, with and without a shared thread, on symmetric and on
   directed tables, the program is the same on all 1002 tables where the comparison holds,
   near and far from equality, and impossible on the tables tried where it fails.
@@ -365,7 +444,9 @@ Not settled:
 
 1. Whether every single loop condition is one program. Theorem 3 gives finitely many, and
    the example in the checks needs three with this construction.
-2. The least sizes. Nothing here is claimed minimal.
+2. Whether reads alone can improve on $4p+6q$ for the shared round trips or fifteen
+   for the directed triangle. The [lower bounds](#the-price-of-a-comparison) settle both
+   with last values for given positions.
 3. Which pairs of familiar spaces have the same outcomes. Scale is lost, so all spheres of
    one dimension agree; whether two different closed manifolds can agree is not known here.
 4. Whether possibility on a line is hard for NP.

@@ -12,6 +12,8 @@ inequality and need not be symmetric.  Checked here:
   * comparisons: one fixed program of 4p + 6q operations returns all ones exactly when
     q times one round trip exceeds p times another, for every table and not only near a
     tight one;
+  * the lower bound: test the two layers of sites and the cycle attaining equality for
+    ratios and a directed triangle, in exact arithmetic;
   * other fixed programs: 24 operations fail exactly when one of three threads lies between
     the other two, 15 operations on three threads run exactly when the delays are not
     symmetric up to clock offsets, 180 operations run in space and not in the plane;
@@ -396,6 +398,50 @@ def triangle(a, b, c):
     return [[0, a, c], [a, 0, b], [c, b, 0]]             # d01, d12, d02
 
 
+def price():
+    """The price of a comparison, COMPLETE.md. Test the construction, not the general proof."""
+    h = F(1, 16)
+
+    def check(d, walk, length, symmetric):
+        coeff = chain(walk)
+        assert len(walk) == sum(map(abs, coeff.values())) == length
+        assert gain(walk, d) == 0
+        n = len(d)
+        expanded = []
+        for a in range(2*n):
+            row = []
+            for b in range(2*n):
+                i, j = a % n, b % n
+                c = coeff.get((i, j), 0)
+                change = 0 if a//n == b//n else h if i == j else -h*((c > 0) - (c < 0))
+                row.append(d[i][j] + change)
+            expanded.append(row)
+        assert closure(expanded) == expanded
+        assert [row[:n] for row in expanded[:n]] == d
+        assert all(expanded[i][j] > 0 for i, j in permutations(range(2*n), 2))
+        assert symmetric == all(expanded[i][j] == expanded[j][i] for i, j in permutations(range(2*n), 2))
+        # In the optimal construction each register is at the departing label. Its copy
+        # adds h to the departing write. The other leg of every step loses exactly h.
+        yes = [[expanded[i][j+n] if i != j else 0 for j in range(n)] for i in range(n)]
+        assert gain(walk, yes) == length*h
+        cost = 0
+        for i, j, kind in walk:
+            cell = n+i
+            cost += expanded[i][cell] + (expanded[cell][j] if kind == 'M' else -expanded[j][cell])
+        assert cost == 0
+        rows, _ = experiment([even(walk)], yes)
+        assert sum(kind == 'W' or walk[x[1]][2] == 'M' for _, _, kind, x, _ in rows) == 2*length
+
+    for p, q in product(range(1, 8), repeat=2):
+        if math.gcd(p, q) == 1:
+            walk, _ = comparison(0, 1, 0, 2, p, q)
+            assert sum(map(abs, lift({(0, 1): -p, (0, 2): q}).values())) == 2*(p+q)
+            check(triangle(q, max(p, q), p), walk, 2*(p+q), True)
+    turn = [(i, (i+1) % 3, kind) for kind in 'ML' for i in range(3)]
+    check(triangle(1, 1, 1), turn, 6, False)
+    print('two layers: the optimal cycle is tight for coprime ratios through 7 and a named directed triangle')
+
+
 def comparisons(rng):
     """One program for each comparison of two round trips, on every table."""
     total = 0
@@ -567,6 +613,7 @@ if __name__ == '__main__':
     walks_at_random(rng, 4, False, 8)
     walks_at_random(rng, 3, True, 10)
     walks_at_random(rng, 4, True, 8)
+    price()
     comparisons(rng)
     named(rng)
     ranking_programs(rng)
