@@ -351,6 +351,10 @@ one can put the new chain there too. Finite delays matter.
 Zoom puts a copy near one point. Halve constructs a point relative to **two**
 old ones while preserving the rest of the experiment.
 
+[SHARE](SHARE.md) replaces the agreement on $d+2$ chains, which refers to flat space, by one
+more law and two finite tests. Any two experiments can share two places, and $d+2$ places
+cannot be nearly equally far apart while $d+1$ can.
+
 ## Zoom in motion
 
 **Theorem 5.** There is a world of trajectories in flat $d$-space with all signals

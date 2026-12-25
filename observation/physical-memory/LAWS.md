@@ -444,7 +444,9 @@ The [proof](FLAT.md#a-positive-characterization-at-rest) uses long strings of
 round trips to force the added point to be a midpoint in the limit. With Halve,
 if every history on at most four chains fits Euclidean three-space, the whole
 world has the histories of a Euclidean space of some dimension, possibly infinite.
-To specify dimension $d$, agreement through $d+2$ chains is necessary and sufficient. With free motion
+To specify dimension $d$, agreement through $d+2$ chains is necessary and sufficient.
+[SHARE](SHARE.md) does it without comparing to flat space. The added law is that any two
+experiments can share two places. With free motion
 there is a separate question of [putting a traveller back together](FLAT.md#putting-a-traveller-back-together).
 
 ## What is new and what is not
@@ -492,8 +494,8 @@ on the proof.
 ## Not settled
 
 1. Which further laws single out flat space among general worlds? At rest with
-   finite delays [Halve](FLAT.md#a-positive-characterization-at-rest) reduces this
-   to boundedly many chains. With free motion [Regroup](FLAT.md#putting-a-traveller-back-together)
+   finite delays [Halve and Share](SHARE.md) do, with a bound on the number of places that
+   can be nearly equally far apart. With free motion [Regroup](FLAT.md#putting-a-traveller-back-together)
    reduces it to recognizing the ordinary causal orders.
 2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.

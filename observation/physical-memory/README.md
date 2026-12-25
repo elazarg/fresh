@@ -110,6 +110,7 @@ covered, and what is still open.
 | Which assumptions give SC, TSO or release-acquire? | [LADDER](LADDER.md) then [FORWARD](FORWARD.md) | Read/write fragment. The equivalences with TSO and single-writer RA allow motion |
 | What do all worlds have in common? | [LAWS](LAWS.md) | Six laws characterize the finite histories of a world. The two clauses of In between are independent. The laws admit time reversal even when a particular world has a detectable direction |
 | What singles out flat space? | [FLAT](FLAT.md) | No finite list of forbidden histories in any positive finite dimension. At rest with finite delays, the midpoint law and agreement on $d+2$ chains suffice, sharply. With motion, even all ordinary causal orders and Zoom leave a choice |
+| Can flat space be described without mentioning it? | [SHARE](SHARE.md) | At rest with finite delays: any two experiments can share two places, there is always a place half way, and $d+1$ places but not $d+2$ can be nearly equally far apart. Without the second condition there is a short list of other worlds. For motion the matching law about events is stated and open |
 | What does a fixed table reveal? | [INVERSE](INVERSE.md) | Positive round trips and at least $2\times3$ or $3\times2$. Read tags alone suffice with three threads |
 | How many operations count places? | [PLACES](PLACES.md) | Three different places take 7 operations and four take 10. One test for $n$ places in every space takes between $n(n+1)/2-2$ and $n(n+1)/2$, since each pair of equidistant places needs an operation of its own. For $n$ points in a row $3n-2$ are enough |
 | How many operations compare two distances? | [COMPLETE](COMPLETE.md#the-price-of-a-comparison) | With three given positions and freely placed registers, testing $q AC>p AB$ for coprime positive $p,q$ takes exactly $4(p+q)$ operations with last values. For $p=q=1$ it takes exactly [ten with reads alone](PLACES.md#is-c-farther-from-a-than-b-is) |
@@ -143,8 +144,8 @@ witness, while impossibility in all geometries needs an argument.
 The [Lean example](NETWORKS.md#the-correspondence) covers a graph
 lemma. The whole development has no formal verification.
 
-The outstanding questions include which further [laws](LAWS.md#not-settled) single out flat
-space, the positive $2\times2$ fixed
+The outstanding questions include which [laws about events](SHARE.md#in-motion-share-two-events)
+single out flat spacetime, the positive $2\times2$ fixed
 table in [INVERSE](INVERSE.md#where-the-converse-breaks), which orders
 on three chains fit in flat spacetime in [TRIPLES](TRIPLES.md#not-settled),
 and free flight in space, where no body is between two others, in

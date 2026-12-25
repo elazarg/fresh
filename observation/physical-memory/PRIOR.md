@@ -178,6 +178,11 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   see [Blumenthal on the four-point property](https://scispace.com/pdf/a-note-on-the-four-point-property-hokksd4lsv.pdf#page=1)
   and the earlier work of Wilson discussed there. Priority for the formulation
   in terms of histories is unassessed.
+- Flat space from the law that any two experiments can share two places ([SHARE](SHARE.md)).
+  The geometry is known: the classification of spaces where all pairs of points look alike
+  (Wang 1952, Tits 1955), with dilations by [Niemiec (2025)](https://arxiv.org/abs/2501.03382).
+  The idea goes back to Helmholtz. For events the nearest subject is Robb's
+  axioms for "after" (1914).
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.
