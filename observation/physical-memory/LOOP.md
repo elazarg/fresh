@@ -44,7 +44,7 @@ C  Wy2 Wx1
 **The triangle is formed by A and the two registers.** B and C can both stand at registers.
 The [twelve-operation lower bound](COMPLETE.md#the-price-of-a-comparison) is for comparing
 a triangle of three *given threads*, regardless of where the registers sit. That difference
-in what is specified accounts for the saving.
+in what is specified accounts for the saving. [Counting places](PLACES.md) uses the same economy.
 
 ## The measurement
 

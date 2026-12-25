@@ -47,6 +47,8 @@ ask the same question. Both succeed on every branching tree.
   No operation of the 17 [can be removed](MINIMAL.md#seventeen-operations-for-positive-curvature)
   even if the orders are seen.
 * *Third body faster, after two passes*: 8 either way, and 8 is minimal.
+* *Three or four different places*: [7 and 10](PLACES.md) either way, and both are minimal. For more places the saving
+  is at most two.
 * *A third or fourth dimension*: the programs with [35 and 90 operations](COMPACT.md#dimension-with-35-operations)
   write every register once, so there is no order to see. Their lower bounds hold for that method
   only. A different program might gain.

@@ -384,9 +384,11 @@ py 60  observation/physical-memory/orders_check.py
 py 60  observation/physical-memory/recall_check.py
 py 60  observation/physical-memory/middle_check.py
 py 60  observation/physical-memory/loop_check.py
+py 60  observation/physical-memory/places_check.py
 py 60  observation/physical-memory/table_check.py
 if [ "$SLOW" = 1 ]; then
   py 300 observation/physical-memory/short_check.py --full
+  py 300 observation/physical-memory/places_check.py --full
   py 1800 observation/physical-memory/compact_check.py --full
   py 600 observation/physical-memory/line_check.py --full
   py 900 observation/physical-memory/minimal_check.py --full

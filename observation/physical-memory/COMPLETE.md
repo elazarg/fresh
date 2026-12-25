@@ -203,7 +203,8 @@ returns all ones on **every** four points with $5AB<3AC$, $5BC<4AC$, $5CD<3BD$, 
 
 **With last values the $4p+4q$ for two round trips sharing a thread is exact.** Even
 complete orders cannot improve it. This holds already over symmetric spaces. The lower
-bound with reads alone is the same, leaving a gap of $2q$. For a **specified** directed
+bound with reads alone is the same, leaving a gap of $2q$. For $p=q=1$ a [search](PLACES.md#is-c-farther-from-a-than-b-is)
+closes it at ten. For a **specified** directed
 triangle the corresponding bound is twelve, again attained with last values.
 
 The general point is that a coefficient costs twice. A program must be sensitive to the
@@ -445,7 +446,7 @@ Not settled:
 1. Whether every single loop condition is one program. Theorem 3 gives finitely many, and
    the example in the checks needs three with this construction.
 2. Whether reads alone can improve on $4p+6q$ for the shared round trips or fifteen
-   for the directed triangle. The [lower bounds](#the-price-of-a-comparison) settle both
+   for the directed triangle. For $p=q=1$ they cannot, so [ten is exact](PLACES.md#is-c-farther-from-a-than-b-is). The [lower bounds](#the-price-of-a-comparison) settle both
    with last values for given positions.
 3. Which pairs of familiar spaces have the same outcomes. Scale is lost, so all spheres of
    one dimension agree; whether two different closed manifolds can agree is not known here.

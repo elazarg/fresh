@@ -63,6 +63,10 @@ These tests have a clear meaning on a whole class of spaces. All parts are at re
 | The outcome is possible exactly if | Among | Reads / last values / orders if different | Status |
 |---|---|---:|---|
 | there are two different places | metric spaces | [4](SPACES.md) | exact |
+| there are three different places | metric spaces | [7](PLACES.md) | exact, also with landing orders |
+| there are four different places | metric spaces | [10](PLACES.md) | exact, also with landing orders |
+| there are $n\ge5$ different places | metric spaces | [$n(n+1)/2-2$ to $n(n+1)/2$](PLACES.md) | the same bounds with landing orders |
+| C is farther from A than B is | metric spaces, given A, B, C | [10 / 8](PLACES.md#is-c-farther-from-a-than-b-is) | exact |
 | B and C can both reach some point faster than via A | metric spaces, given A, B, C | [8 / 7 / 6](MIDDLE.md) | exact, including complete orders |
 | some three points have none between the others | metric spaces | [11 / 9](SPACES.md#nine-operations-for-a-triangle) | exact |
 | the space does not embed in a line | metric spaces | [11 / 10](SPACES.md#ten-operations-for-leaving-the-line-even-with-isolated-sites) | exact |
@@ -132,6 +136,9 @@ reproduced, so the result also holds for last values.
 | [Does an outcome after two passes fit a fixed table?](SHORT.md#why-ten-cannot-work-when-the-later-passer-is-no-faster) | reads | 10 | all do, if the later passer is no faster |
 | [Does it fit before a horizon?](SHORT.md#seven-operations-for-the-horizon-comparison) | reads | 6 | all do |
 | [Does A differ from both B and C on a four-vertex square?](MIDDLE.md#why-seven-reads-and-writes-cannot-suffice-with-reads-alone) | reads | 7 | eight needed to test this |
+| [Do three equidistant points fit in two?](PLACES.md#nothing-shorter-can-work-in-every-space) | orders | 6 | first 28 exceptions at 7 |
+| [Do four equidistant points fit in three?](PLACES.md#nothing-shorter-can-work-in-every-space) | orders | 9 | first 107 exceptions at 10 |
+| [Is C farther from A than B is?](PLACES.md#is-c-farther-from-a-than-b-is) | reads | 9 | ten needed to test this |
 | [Does the directed unit triangle fit the line?](LOOP.md#why-the-sizes-are-minimal) | orders, last values | 8 | first failure at eight with orders, none yet with last values |
 
 Two lower bounds hold for a method and not for all programs. The 35, 90 and 217 are least for
@@ -150,10 +157,11 @@ and so are 34, 85 and 206 with motion. The 55 and 45 are least for
 4. **The hyperbolic plane, 14–29.** There is an unproved candidate with 28.
 5. **Speed and given positions.** The speed thresholds have no lower bound. With reads
    alone the [round-trip comparison](COMPLETE.md#the-price-of-a-comparison) has a gap of
-   $2q$, and the comparison of the two directions on a specified triangle has a gap of three.
+   $2q$, closed only [for $p=q=1$](PLACES.md#is-c-farther-from-a-than-b-is), and the comparison of the two directions on a specified triangle has a gap of three.
 6. **Last values against complete orders for symmetric spaces.** The [directed triangle
    against the line](LOOP.md) settles the general question. Can orders also save more
-   between two symmetric spaces with free placement?
+   between two symmetric spaces with free placement? They save nothing for counting up to
+   [four places](PLACES.md), and at most two operations for any number.
 
 **Not examined.** Two spaces of the same kind: a tree with three branches against one with four, two different networks, a flat torus against
 a sphere, two tori. A sphere against 3-space if the parts may move. Flat spaces with other
