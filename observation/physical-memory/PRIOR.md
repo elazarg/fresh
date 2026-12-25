@@ -182,7 +182,10 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   The geometry is known: the classification of spaces where all pairs of points look alike
   (Wang 1952, Tits 1955), with dilations by [Niemiec (2025)](https://arxiv.org/abs/2501.03382).
   The idea goes back to Helmholtz. For events the nearest subject is Robb's
-  axioms for "after" (1914).
+  axioms for "after" (1914). [LINE](LINE.md) uses the classical representation
+  by two linear orders. [ANYTIME](ANYTIME.md) and [SPREAD](SPREAD.md) use
+  ordered groups to separate repetition in time from rest. No priority search
+  has been made for these follow-ups.
 - Mean-payoff games in consistency testing ([NETWORKS](NETWORKS.md)).
 
 Nothing earlier was found for these. The search was too short for that to mean much.

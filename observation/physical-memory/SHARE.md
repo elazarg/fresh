@@ -16,6 +16,14 @@ other worlds. Share says at once that no place, no direction and no size is spec
 what Helmholtz asked of rigid bodies in 1868, asked here of experiments. No body, ruler or
 clock is needed to state it.
 
+**Follow-ups.** The distinction between places and events leads to two answers.
+
+- [Any time](ANYTIME.md) cannot replace rest even with every signal arriving.
+  [Any time plus Spread](SPREAD.md#statements) can. This gives a recognition
+  theorem stated entirely in terms of finite histories.
+- For free motion on a line, [three tests of which pairs a listener can
+  hear](LINE.md) suffice with the six laws, Share events and Regroup.
+
 ## The law
 
 Histories, chains and worlds are those of [LAWS](LAWS.md#setting). Two chains are **seen
@@ -54,7 +62,10 @@ of stationary flat $d$-space exactly when it obeys Share and Halve, some history
 $E_{d+1}(c)$ occurs, and none of $E_{d+2}(c)$ does.
 
 For $d=1$ any $c<2$ will do, and for $d=2$ any $c<\sqrt2$, because four points of a plane
-always have an angle of at least 90 degrees among them.
+always have an angle of at least 90 degrees among them. In three dimensions
+take **$c=5/4$**. The exact threshold for five sites is $\sqrt{12/7}$ by the
+[Schütte bound in ANYTIME](ANYTIME.md#what-the-crowd-sees). The comparison
+checker also exercises $4/3$, which would already admit five Euclidean sites.
 
 **Theorem 2 (without Halve).** Let a world obey Share, and let some $E_N(c)$ be entirely
 absent. Then, up to clock settings and scale, its histories are those of one of the
@@ -102,7 +113,10 @@ $$
 
 Let $\mathcal T$ be the set of all finite tables $(\rho,\beta)$ of the world, with positive
 rescalings and limits. As in FLAT, a history can pin all entries of a table within any
-error, relative to one positive distance.
+error, relative to one positive distance. For $\beta$, compare a walk around
+the triangle with its reverse, adding round trips on the reference pair to
+one side and repeating the triangle as required. Use the same connecting
+walks on both sides.
 
 **Lemma 4 (gluing).** Let $S,T\in\mathcal T$ have the same positive distance between a
 chosen pair of sites. Then a table of $\mathcal T$ contains both, with the chosen pairs
@@ -119,6 +133,9 @@ start with two points and glue on, one after the other, a dense set of the table
 $\mathcal T$ at every pair of points obtained, each scaled to that pair. Under Halve also
 add [midpoints](FLAT.md#a-positive-characterization-at-rest); that argument uses only round
 trips. Let $M$ be the completion. Every finite part of $M$ is a table of $\mathcal T$.
+Indeed, changing $x$ to $x'$ changes $\beta(x,y,z)$ by at most $4\rho(x,x')$ by the four-point
+identity below and the bound on $\beta$. Thus the extra data extend to the
+completion as well.
 
 *Closed balls of $M$ are compact.* Otherwise there are infinitely many points with
 distances between two positive bounds. Divide this range into finitely many intervals of
@@ -199,6 +216,12 @@ its orders and Regroup. That leaves this question.
 
 > Are the orders of flat spacetime those that obey the six laws, Share events, and a bound on dimension?
 
+[LINE](LINE.md) answers this for one spatial dimension. Require one pair
+graph (a path of two edges) and forbid two (a triangle and a branch with
+three leaves), taking all partitions into chains. The two lists of a line
+can then be reconstructed from listeners. The higher-dimensional question
+remains open.
+
 At rest the matching statement is Theorem 1. The proof there needs that balls are compact.
 For orders the symmetries that keep two related events in place form a compact group in flat
 spacetime, but those that keep two unrelated events do not.
@@ -222,7 +245,7 @@ spacetime, but those that keep two unrelated events do not.
 ```
 
 - The comparisons in $E_N(c)$ are possible for equal distances and impossible when the ratio
-  reaches $c$, for $N=3,4,5$, by solving the constraints exactly.
+  reaches $c$, for $N=3,4,5$ and factors $5/4,4/3$, by solving the constraints exactly.
 - Two experiments in the plane are made to share two places by an exact dilation, for 300
   random pairs, with all relations kept.
 - On 4 and 5 equidistant places with all pairs alike, the only invariant table $\beta$ is
@@ -235,10 +258,10 @@ The checks do not touch the classification or the compactness arguments.
 
 ## Not settled
 
-1. The question above for motion.
-2. Whether "at rest" can be replaced by [Any time](LAWS.md#what-rest-adds) and the arrival
-   of all signals. Does Share exclude the worlds where every moment is alike and nothing is
-   at rest?
+1. The question above for motion in two or more spatial dimensions.
+2. Whether Share, Halve and the two crowd tests already rule out changes
+   of table between meetings under [Spread](SPREAD.md#what-spread-alone-says),
+   without also requiring Any time.
 3. Which infinite-dimensional worlds obey Share and Halve. For exact symmetry of a separable
    normed space this is [Mazur's rotation problem](https://arxiv.org/abs/2012.08344), open
    since 1932.

@@ -435,7 +435,8 @@ to two conditions.
 
 The alternating echoes show that even with Zoom, the first does not imply the
 second. This reduces the free-motion question to characterizing ordinary orders.
-It says nothing about how to recognize those orders by finitely many laws.
+[LINE](LINE.md) gives a finite answer for one spatial dimension by recording
+which pairs a listener can hear. Higher dimensions remain open.
 
 ## Checks and scope
 

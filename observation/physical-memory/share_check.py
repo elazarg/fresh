@@ -29,14 +29,20 @@ def compare(D, ij, kl, p, q):
     return feasible(nodes, less)
 
 def crowd():
-    c = (4, 3)
     for N in (3, 4, 5):
         pairs = list(it.combinations(range(N), 2)); tests = [(a, b) for a in pairs for b in pairs if a != b]
         table = lambda x: [[F(0) if a == b else (x if {a, b} == {0, 1} else F(1)) for b in range(N)] for a in range(N)]
-        good = lambda D: all(compare(D, a, b, *c) for a, b in tests)
-        assert good(table(F(1))) and good(table(F(13, 10))) and good(table(F(10, 13)))
-        assert not good(table(F(4, 3))) and not good(table(F(3, 4))) and not good(table(F(3, 2)))
-        print(f'  {N} places: {len(tests)} comparisons, possible for ratios 1 and 13/10, impossible for 4/3 and 3/2')
+        for p, q in ((5, 4), (4, 3)):
+            c = F(p, q)
+            near = (1+c) / 2
+            def good(D):
+                return all(compare(D, a, b, p, q) for a, b in tests)
+            assert good(table(F(1))) and good(table(near)) and good(table(1/near))
+            assert not good(table(c)) and not good(table(1/c)) and not good(table(F(3, 2)))
+            if c == F(4, 3):
+                assert good(table(F(13, 10))) and good(table(F(10, 13)))
+            print(f'  {N} places: {len(tests)} comparisons, possible for {near}, impossible at {c}')
+
 
 # ---------------------------------------------------------------- two experiments share two places
 mul = lambda a, b: (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])

@@ -209,6 +209,12 @@ $(k,x)\mapsto(k,x+y)$ and $(k,x)\mapsto(k+1,2x)$ preserve both echoes, and toget
 carry any moment inside a unit to any other. So nothing tells one moment from another, and
 still these bodies are not at rest.
 
+Even adding Share, Halve and the crowd tests leaves a
+[counterexample in every dimension](ANYTIME.md). A stronger extension
+rule, [Spread](SPREAD.md), together with Any time characterizes unions
+of stationary families. Each history then has a stationary explanation
+that introduces no extra histories.
+
 ## Proofs
 
 **The laws hold in a world.** All conditions of an occurrence are strict and the arrival
@@ -496,6 +502,8 @@ on the proof.
 1. Which further laws single out flat space among general worlds? At rest with
    finite delays [Halve and Share](SHARE.md) do, with a bound on the number of places that
    can be nearly equally far apart. With free motion [Regroup](FLAT.md#putting-a-traveller-back-together)
-   reduces it to recognizing the ordinary causal orders.
+   reduces it to recognizing the ordinary causal orders. [LINE](LINE.md)
+   solves that problem in one spatial dimension. [SPREAD](SPREAD.md)
+   recognizes stationary flat histories without assuming physical rest.
 2. Whether every complex that fits in $\mathbb R^d$ has a subdivision whose history occurs
    there. In the plane it does.
