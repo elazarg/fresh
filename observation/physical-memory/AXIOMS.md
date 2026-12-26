@@ -103,16 +103,20 @@ Regroup and its orders are those of some world with $\sigma_d$.
 events. "On a line" is worse.
 
 **Proposition 2.** Let $S$ be a finite set of events in flat spacetime with $d\ge1$. Three
-of them on a line can be moved off any line, together with the others, so that every
+distinct events on a non-null line can be moved off any line, together with the others, so that every
 "before" and every light contact in $S$ stays as it is.
 
 *Proof.* Use the map $X\mapsto(X+bX^2)/s(X)$ with $s(X)=1+2b\cdot X+b^2X^2$. It satisfies
 $(X'-Y')^2=(X-Y)^2/(s(X)s(Y))$. For small $b$ the factor $s$ is positive on a ball
 around $S$ and the map is close to the identity there, so it keeps the direction of time.
-For almost all small $b$ it bends the given line. $\square$
+Translate one of the three events to zero first and write the others as
+$tv$ and $uv$. The two image numerators are $t(v+tbv^2)$ and
+$u(v+ubv^2)$. They are independent whenever $v^2\ne0$ and $b$ is
+independent of $v$. $\square$
 
-So no finite experiment certifies that three events are on a line, even one that could see
-exact light contact. The same goes for "still". Such words describe the world as a whole.
+So no finite experiment certifies that three events lie on a timelike or
+spacelike line, even with exact light contacts. Null lines are the exception.
+Three distinct events in pairwise light contact necessarily lie on one light ray.
 
 ## A law that may count
 
@@ -180,6 +184,9 @@ patterns, and finitely many rules that add a bounded number of events, all in te
 - The six laws with forbidden patterns do not suffice, and Zoom does not help
   ([FLAT](FLAT.md#sparse-obstructions)).
 - On a line the answer is yes with Share events ([LINE](LINE.md)).
+- If the candidate worlds are already known to be ordinary time over
+  complete connected Riemannian manifolds, [STATIC](STATIC.md#why-only-a-few-orders-are-required)
+  gives at most three forbidden orders per dimension $d\ge2$.
 - Propositions 3 and 4 do not apply, as nothing can be counted or named.
 
 ## What is new and what is not

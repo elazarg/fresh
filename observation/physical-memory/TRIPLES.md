@@ -257,7 +257,9 @@ HORIZONS.md. For a black hole both light coordinates of Kruskal increase to the 
 and the two singularities bound the region from above and from below, so it contains all
 events between two of its events.
 
-*Part 3 (sketch).* The events carry a partial order covered by $n$ chains. It is the
+*Part 3.* [UNIVERSAL](UNIVERSAL.md#from-distances-to-every-order) gives a proof
+using a closed hyperbolic surface. Here is the original sketch. The events carry
+a partial order covered by $n$ chains. It is the
 intersection of at most $n$ linear orders, one for every chain, in which that chain is
 as late as possible (Dilworth). Let $r_j(e)$ be the rank of $e$ in the $j$-th, $h(e)$ the
 sum of the ranks and $m$ a number above the number of events. Give $e$ the time
@@ -404,7 +406,9 @@ impossibility statements rest on the proofs.
    every finite order covered by three chains is a sphere order. For two chains it is,
    and for lines in one space dimension Corollary 2 says yes. Some orders of dimension
    three are not sphere orders (Felsner, Fishburn and Trotter 1999). Orders covered by
-   three chains have dimension at most three, and we found no statement about them. A
+   three chains have dimension at most three. [Trotter, section 4](https://trotter.math.gatech.edu/papers/143-Trees_and_circle_orders.pdf#page=9)
+   asks the stronger question of whether the plane suffices and reports Lin's
+   positive answer for ranked orders of width three. A
    test case is the world in which one loop takes exactly twice the other: can three
    bodies in flat spacetime keep the ratio above 1.804?
 2. Three lines on which an answer can be answered. Theorem 1 and the patterns are all we

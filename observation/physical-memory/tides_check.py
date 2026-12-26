@@ -179,7 +179,7 @@ def wave_events():
     return E
 
 
-def plane_events(phi=0.7, eta=0.4, turn=0.0, places=((0, 0), (1.3, 0), (0.5, 1.2))):
+def plane_events(phi=0.7, eta=0.4, turn=0.0, places=((0, 0), (1, 0), (0.5, np.sqrt(3)/2))):
     """three places flash at -1 and +1; the two events on all four light cones of each pair"""
     def meet(P, Q):
         m = (P + Q) / 2; d = Q - P; r = np.linalg.norm(d)
@@ -235,16 +235,26 @@ def main():
         n, related, least, after, _ = order_ok(out, WAVE, ('x4', 'y4'), gap, lambda n, m: False)
         print(f'gravitational wave of strength {e}: {n} events, {related} related pairs, last pair {"" if after else "not "}related, margin {least:.0e}')
     # 54 events in a curved spacetime of two space dimensions
-    inner = None; flat = plane_events(); rel = lambda n, m: gap_cubic(flat[n], flat[m], 0) > 0
+    inner = None
     for e in (0.05, -0.05, 0.02):
         metric = lambda p: np.array([[e * p[2] ** 3, -.5, 0], [-.5, 0, 0], [0, 0, 1.]])
         gap = lambda p, q: gap_cubic(p, q, e)
-        E, out, D = realize(flat, PLANE, ('f', '6'), gap, metric, 0.2)
-        r = order_ok(out, PLANE, ('f', '6'), gap, rel, inner); inner = inner or r[4]
-        fine = order_ok(out, PLANE, ('f', '6'), lambda p, q: gap_cubic(p, q, e, 36), rel, inner)
-        assert r[0], r
-        assert r[:2] == fine[:2] and r[3] == fine[3]
-        print(f'plane, strength {e}: {r[0]} events, {r[1]} related pairs, last pair {"" if r[3] else "not "}related, margin {r[2]:.0e}')
+        seen = set()
+        for orientation in (1, -1):
+            flat = plane_events()
+            for point in flat.values():
+                point[2] *= orientation
+            rel = lambda n, m: gap_cubic(flat[n], flat[m], 0) > 0
+            E, out, D = realize(flat, PLANE, ('f', '6'), gap, metric, 0.2)
+            r = order_ok(out, PLANE, ('f', '6'), gap, rel, inner)
+            assert r[0] == 54, r
+            inner = inner or r[4]
+            fine = order_ok(out, PLANE, ('f', '6'), lambda p, q: gap_cubic(p, q, e, 36), rel, inner)
+            assert r[:2] == fine[:2] and r[3] == fine[3]
+            assert r[4] == fine[4] == inner
+            seen.add(bool(r[3]))
+            print(f'plane, strength {e}, orientation {orientation}: {r[0]} events, {r[1]} related pairs, last pair {"" if r[3] else "not "}related, margin {r[2]:.0e}')
+        assert seen == {True, False}
     # the first-order response: zero for conformally flat changes, not zero for the others
     pairs = [(f'x{i}', f'y{j}') for i in range(1, 5) for j in range(1, 5)]; E = wave_events()
     print('response, space: x^2-y^2', round(response(E, pairs, lambda x: x[0] ** 2 - x[1] ** 2), 3),

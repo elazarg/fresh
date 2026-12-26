@@ -490,9 +490,11 @@ Not settled:
    with last values for given positions.
 3. Which pairs of open spaces have the same outcomes. For closed manifolds this is
    [settled](#closed-spaces): only spaces of the same shape agree.
-4. Whether possibility on a line is hard for NP.
-5. The same question for moving parts, where the outcomes are those of
+4. The comparison for moving parts, where the outcomes are those of
    [the ladder](LADDER.md). [PATTERNS.md](PATTERNS.md) answers it when
    every signal arrives. Moving parts do allow more: eight operations in
    [FORWARD.md](FORWARD.md) have an outcome that no parts at rest allow, and the 20
    operations of [NETWORKS.md](NETWORKS.md) show it for more motions.
+
+The decision problem on a line is now [NP-complete](HARDNESS.md#two-readers-per-triple)
+both at rest and with free motion.

@@ -55,6 +55,13 @@ II (1946), Whitrow's *On equivalent observers* (Quarterly Journal of Mathematics
 
 ## Deciding what is possible
 
+**[Opatrný, Total Ordering Problem](https://doi.org/10.1137/0208008) (1979).** Betweenness is
+NP-complete. [HARDNESS](HARDNESS.md#two-readers-per-triple) implements each restriction with
+two readers on a spatial line. For width three [Trotter, section
+4](https://trotter.math.gatech.edu/papers/143-Trees_and_circle_orders.pdf#page=9) asks whether
+every such order is a circle order. This would imply a positive answer to the
+arbitrary-dimensional question in TRIPLES.
+
 **Cardinal, [The complexity of intersection graphs of lines in space and circle
 orders](https://arxiv.org/abs/2406.17504) (2024).** Recognizing the finite orders of flat
 spacetime with two space dimensions is complete for the existential theory of the reals, even
@@ -84,16 +91,23 @@ It asks a different question from [ACCELERATION](ACCELERATION.md) and
 at rest. Static spherical and hyperbolic spaces are conformally flat as spacetimes, so
 the 16 relations see nothing locally.
 
-**Causal sets.** We searched for a finite order that fits in no conformally flat spacetime and
-found the question but no example. That is weak evidence.
+**Local and global orders.** [CYLINDER](CYLINDER.md) realizes the 43-event test globally in a
+locally flat spacetime. [UNIVERSAL](UNIVERSAL.md) uses ordinary hyperbolic pairs of pants to
+realize every finite order on one conformally flat spacetime. [STATIC](STATIC.md) compares
+complete static products with Minkowski space using the classical space-form theorem. Priority
+for these arguments has not been assessed. [CLOSED](CLOSED.md) uses Obata's theorem (1962) on
+functions with $\operatorname{Hess}u=-\omega^2uh$, and the fact that maps with small fibres
+keep the topology. A short search found nothing on finite orders over closed spaces.
 
 Not found: the sign of the curvature of space, or rotation, from one finite program.
 
-**[Jonckheere, Lohsoonthorn and Ariaei](https://ee.usc.edu/~jonckhee/pdf/IM-228_jonckheere_revised.pdf)
-(2011) and [Quraishi](https://arxiv.org/abs/2607.24096) (2026).** For four points the largest of the three sums
-of opposite distances minus the second, divided by the size, tells flat, hyperbolic and spherical space apart.
-They use it to judge networks from known distances. The [longest wait](SPACES.md#the-longest-wait-and-curvature)
-in a program of twelve operations is this difference.
+**[Jonckheere, Lohsoonthorn and
+Ariaei](https://ee.usc.edu/~jonckhee/pdf/IM-228_jonckheere_revised.pdf) (2011) and
+[Quraishi](https://arxiv.org/abs/2607.24096) (2026).** For four points the largest of the
+three sums of opposite distances minus the second, divided by the size, tells flat, hyperbolic
+and spherical space apart. They use it to judge networks from known distances. The
+[longest wait](SPACES.md#the-longest-wait-and-curvature) in a program of twelve operations is
+this difference.
 
 **Wald (1936), as reported by [Kirk](https://msp.org/pjm/1964/14-1/p17.xhtml) (1964) and
 in [Surface triangulation: the metric approach](https://arxiv.org/abs/cs/0401023),
@@ -145,9 +159,10 @@ of a loop.
 
 **[Braun](https://arxiv.org/abs/2507.01907) (2025).** Sprinkle points into a spacetime at
 random. The *probabilities* of the finite orders determine the spacetime up to isometry,
-including its size. **[Lewington](https://www.alphaxiv.org/abs/2612.spacetime-recognition-finite-orders)
-(21 December 2026, not reviewed)** says when a sequence of finite orders converges to a
-spacetime of four dimensions.
+including its size.
+**[Lewington](https://www.alphaxiv.org/abs/2612.spacetime-recognition-finite-orders) (21
+December 2026, not reviewed)** says when a sequence of finite orders converges to a spacetime
+of four dimensions.
 
 Our data say only which patterns are *possible* ([PATTERNS](PATTERNS.md)). That is less,
 and scale is lost: a smaller copy of an apparatus has the same outcomes ([MOTION](MOTION.md)).
@@ -191,12 +206,13 @@ Not found: sequential consistency, TSO and release-acquire as placements.
   forbidden ones ([LAWS](LAWS.md#what-is-new-and-what-is-not)). The nearest subjects are ages
   of countable structures (Fraïssé), circle orders and minimal orders of a given dimension.
   For a line and a plane the second statement follows from known theorems.
-  [FLAT](FLAT.md#sparse-obstructions) extends it to every positive finite dimension
-  using Warren's sign bound. Its [midpoint argument](FLAT.md#a-positive-characterization-at-rest)
-  concerns the number of chains, with no bound on events. For the geometric step
-  see [Blumenthal on the four-point property](https://scispace.com/pdf/a-note-on-the-four-point-property-hokksd4lsv.pdf#page=1)
-  and the earlier work of Wilson discussed there. Priority for the formulation
-  in terms of histories is unassessed.
+  [FLAT](FLAT.md#sparse-obstructions) extends it to every positive finite dimension using
+  Warren's sign bound. Its [midpoint argument](FLAT.md#a-positive-characterization-at-rest)
+  concerns the number of chains, with no bound on events. For the geometric step see
+  [Blumenthal on the four-point
+  property](https://scispace.com/pdf/a-note-on-the-four-point-property-hokksd4lsv.pdf#page=1)
+  and the earlier work of Wilson discussed there. Priority for the formulation in terms of
+  histories is unassessed.
 - Flat space from the law that any two experiments can share two places ([SHARE](SHARE.md)).
   The geometry is known: the classification of spaces where all pairs of points look alike
   (Wang 1952, Tits 1955), with dilations by [Niemiec (2025)](https://arxiv.org/abs/2501.03382).

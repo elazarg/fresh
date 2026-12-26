@@ -304,8 +304,12 @@ Whitrow's, and the echo factor is the square of Bondi's $k$. Milne also has that
 observers can set their clocks so that signals take the same time both ways, which is half
 of the statement that two bodies show no motion. Walker (1959) has echoes as the
 observables of one observer, and commuting echoes as constant delays in a dense system on
-a line. Nenashev and Baranovskii (2023) have a finite test without clocks for curved
-spacetime. It sees conformal curvature and not the sign of the curvature of space.
+a line. Nenashev and Baranovskii (2023) have a finite light-contact test
+for local conformal curvature. [TIDES](TIDES.md) uses strict signal comparisons.
+Locality is essential. A [flat cylinder](CYLINDER.md) admits the 43-event
+order globally. [STATIC](STATIC.md) compares complete static products with
+Minkowski space. [UNIVERSAL](UNIVERSAL.md) shows why even knowing every
+global outcome need not settle local conformal flatness.
 [PRIOR.md](PRIOR.md) compares these and other works with each claim.
 
 ## What we would ask
