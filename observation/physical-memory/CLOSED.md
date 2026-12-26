@@ -67,7 +67,7 @@ three-dimensional torus with one short loop and long other loops, a
 bent. It takes the knowledge that *every* $k$ is possible.
 
 **Proposition 3 (time without a clock).** For a finite order $\sigma$ that occurs in
-$\mathbb R\times N$ let $T_k$ be the least time in which $k$ copies of $\hat\sigma$ can run
+$\mathbb R\times N$ let $T_k$ be the infimum time in which $k$ copies of $\hat\sigma$ can run
 one after another in $\mathbb R\times N$, and $\eta(\sigma)=\lim T_k/k$. The outcomes of $N$
 determine $\eta(\sigma)/D$ for every $\sigma$. It is zero exactly for the local orders.
 
@@ -79,6 +79,9 @@ between two places at distance $D$, at intervals slightly shorter than $D$. So t
 $k/m$ that are possible for large $m$ are, up to the limit, those below $D/\eta(\sigma)$. If
 $\eta(\sigma)=0$ some copies are as short as we like, and compactness makes $\sigma$ local as
 before. Small copies of a local order at one place give $\eta(\sigma)=0$. $\square$
+
+Alternating a test with its time reverse gives the [infimum duration of a single
+marked interval](WINDINGS.md#a-duration-for-any-closed-space), in the same units.
 
 ## The pattern of a closed space
 
@@ -152,6 +155,8 @@ integral over $N$ of the derivative of a function along a Killing field is zero.
 map takes lines of rest to lines of rest and $h_N=\alpha^2h_{N'}$. $\square$
 
 At rest, [finite results are enough](COMPLETE.md#closed-spaces) for the same conclusion.
+With free motion, [one countable dense experiment](RECONSTRUCTION.md) suffices.
+Even finite results suffice if [either space has constant curvature](SPACEFORMS.md).
 
 ## What is new and what is not
 
@@ -175,8 +180,8 @@ Run `.venv/bin/python -B observation/physical-memory/closed_check.py` (about 1 s
 
 ## Not settled
 
-1. Do two closed spaces with the same finite outcomes in free motion have the same shape? By
-   Theorem 6 they do if all events may be compared at once. By Corollary 2 they agree on
-   whether the curvature is constant.
+1. Do two closed spaces of variable curvature with the same finite outcomes in free
+   motion have the same shape? [RECONSTRUCTION](RECONSTRUCTION.md) gives an equivalent
+   question about limits of finite placements.
 2. The same for closed universes that change with time. There the events unrelated to one
    event can go on for ever, and the argument fails.

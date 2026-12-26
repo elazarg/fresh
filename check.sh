@@ -400,6 +400,8 @@ py 60  observation/physical-memory/cylinder_check.py
 py 60  observation/physical-memory/static_check.py
 py 60  observation/physical-memory/universal_check.py
 py 60  observation/physical-memory/closed_check.py
+py 60  observation/physical-memory/tori_check.py
+py 60  observation/physical-memory/spaceforms_check.py
 py 60  observation/physical-memory/hardness_check.py
 py 60  observation/physical-memory/between_check.py
 py 60  observation/physical-memory/table_check.py

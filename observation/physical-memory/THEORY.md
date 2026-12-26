@@ -9,8 +9,9 @@ nothing else. For parts at rest the patterns amount to the shape of space withou
 For parts that move freely, they amount to the finite orders of events.
 It matters whether the experiment must fit in a small neighborhood or can happen
 anywhere. Two spacetimes with identical local geometry can have the least and the
-greatest sets of global outcomes. Six laws characterize which histories come from
-a world.
+greatest sets of global outcomes. For ordinary time over a closed space of constant
+curvature the finite outcomes recover the entire spatial metric up to scale, even
+with free motion. Six laws characterize which histories come from a world.
 
 This page states the main results, says which are known, and lists what is left. Proofs are in
 the notes linked. They were written and checked by programs and by AI models. No person has
@@ -63,7 +64,11 @@ allow respectively just the Minkowski orders and every finite order. So over inf
 even the complete set of global outcomes cannot decide whether the spacetime is locally
 conformally flat. Over a closed space [it does](CLOSED.md): an order fits in arbitrarily small
 regions exactly when any number of copies of it, one after another, can happen beside a single
-unrelated event.
+unrelated event. For two connected closed spaces with ordinary time, if one has
+constant curvature then equal outcomes imply [equal shape up to scale](SPACEFORMS.md).
+On flat and hyperbolic quotients the key is to identify [all loops and their lengths
+together](WINDINGS.md). On a spherical quotient even those lengths can lose information.
+There one recovers the dimensions of the sets where rotations move points the least.
 
 **6. Space comes from saying who stands still.** With free motion, flat spacetime and
 ordinary hyperbolic space with time have the same outcomes. In Minkowski space with
@@ -126,8 +131,10 @@ new.
    with no extras exactly for Euclidean space and simply connected hyperbolic space.
    [UNIVERSAL](UNIVERSAL.md) shows how far the global and local questions can diverge over
    infinite spaces. Over [closed spaces](CLOSED.md) the global outcomes determine the local
-   ones, and the order of all events determines the shape. Whether finite outcomes determine
-   the shape there is open, and so are general spacetimes.
+   ones. With ordinary time the remaining case is **two closed spaces of variable
+   curvature**. [One countable dense experiment](RECONSTRUCTION.md) would determine
+   the shape. Can the finite placements be chosen so that no open region collapses
+   to a point or a light ray in the limit? General spacetimes remain open.
 3. *Do three moving bodies in flat spacetime do everything that three bodies do in any world?*
    Two do. For bodies on a line three do as well. This asks whether every finite order covered
    by three chains is [a sphere order](TRIPLES.md#not-settled).
