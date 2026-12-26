@@ -99,4 +99,40 @@ for d in (2, 3, 4):
     k1, k2 = (np.r_[1, x / np.linalg.norm(x)] for x in rng.normal(size=(2, d)))
     eta = np.diag([-1.0] + [1.0] * d); null = np.linalg.svd(np.array([k1, k2]) @ eta)[2][2:]
     assert np.linalg.eigvalsh(null @ eta @ null.T).min() > 0            # the orthogonal space is spacelike
+
+# 6. Lemma 6 needs a common finite set connected in THREE different graphs.
+# Each observer sorts points by their first possible arrival time. A pair
+# separated both ways has opposite orders for the two nearby observers.
+def connected(graph):
+    seen = {0}
+    pending = [0]
+    while pending:
+        i = pending.pop()
+        for j in np.flatnonzero(graph[i]):
+            if j not in seen:
+                pending.append(j)
+                seen.add(j)
+    return len(seen) == len(graph)
+
+
+def graphs(points):
+    dt = np.abs(points[:, None, 0]-points[None, :, 0])
+    dx = np.linalg.norm(points[:, None, 1:]-points[None, :, 1:], axis=-1)
+    result = [dt > dx]
+    for side in (-1, 1):
+        order = []
+        for tilt in (-0.03, 0.03):
+            observer = np.array([side, tilt])
+            times = points[:, 0]+np.linalg.norm(points[:, 1:]-observer, axis=1)
+            order.append(times[:, None]-times[None, :])
+        result.append(order[0]*order[1] < 0)
+    return result
+
+
+points = np.array(list(itertools.product(range(-60, 61), (-1, 1), (-1, 1)))) * [2e-6, 7e-7, 1e-4]
+points += rng.uniform(-1e-9, 1e-9, size=points.shape)
+assert all(connected(g) for g in graphs(points))
+with_top = np.vstack((points, [0.001, 0, 0]))
+assert [connected(g) for g in graphs(with_top)] == [True, False, False]
+print('484 points connected in all three graphs, an extra last event breaks both separation graphs')
 print('ok')

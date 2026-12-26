@@ -66,11 +66,18 @@ conformally flat. Over a closed space [it does](CLOSED.md): an order fits in arb
 regions exactly when any number of copies of it, one after another, can happen beside a single
 unrelated event. More is true. **Two connected closed spaces with ordinary time and the same finite
 outcomes have [the same shape](COLLAPSE.md#only-regions-of-constant-curvature-can-be-shrunk), up to scale.** A dense enough experiment in a region of
-variable curvature cannot be copied at arbitrarily small size. Magnified around a light ray every
-spacetime looks like a plane wave, and a region at rest is not one. If the curvature is constant
+variable curvature cannot be copied at arbitrarily small size. Magnification along a light ray
+gives a plane wave. Time reflection in the static source forces that wave to be conformally
+flat. If the curvature is constant
 the experiments [recover the loops](SPACEFORMS.md) instead. On flat and hyperbolic quotients the key is to identify [all loops and their lengths
 together](WINDINGS.md). On a spherical quotient even those lengths can lose information.
 There one recovers the dimensions of the sets where rotations move points the least.
+
+The direction of comparison matters. In equal dimensions, if every outcome of a
+variable-curvature space occurs in a second closed space, their shapes already agree.
+But the [round sphere](EQUATOR.md) admits strictly fewer outcomes than some metrics
+of variable curvature. Every one of its finite experiments fits arbitrarily close
+to a single great circle.
 
 **6. Space comes from saying who stands still.** With free motion, flat spacetime and
 ordinary hyperbolic space with time have the same outcomes. In Minkowski space with

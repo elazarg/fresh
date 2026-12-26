@@ -17,7 +17,7 @@ infinite space or a restriction on the travelers is a change of problem.
 | Which tests work locally, hence whether curvature is constant | [Repeated copies](CLOSED.md#many-copies-beside-one-event) and TIDES |
 | Infimum elapsed time between marked events of any experiment, in diameter units | [Alternate with its time reverse](WINDINGS.md#a-duration-for-any-closed-space) |
 | The full metric if either space has constant curvature | [Identify all loops and their lengths together](WINDINGS.md) for flat and hyperbolic spaces, and [recover rotation multiplicities](SPACEFORMS.md) for spherical quotients |
-| The full metric if one space does not have constant curvature, from one inclusion of outcomes | [No region of variable curvature collapses](COLLAPSE.md) |
+| The full metric from inclusion of the outcomes of $X$ in those of $Y$, for equal dimensions and **variable curvature in $X$** | [No region of variable curvature collapses](COLLAPSE.md). Variable curvature in $Y$ alone [does not suffice](EQUATOR.md) |
 | The full metric given the order on all events at once | [CLOSED, Theorem 6](CLOSED.md#with-all-events-the-shape-is-determined) |
 
 The following criterion

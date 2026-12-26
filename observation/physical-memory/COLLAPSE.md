@@ -72,7 +72,9 @@ Let $A_n\ll B_n$ be events of $\mathbb R\times Y$ in a small convex region with 
 $\mu_n\to0$. Let $\delta_n$ be their spatial distance and $T_n$ the elapsed time, so
 $\mu_n=T_n-\delta_n$. Put $\nu_n=T_n+\delta_n$. Take coordinates along the shortest
 path from one place to the other: arc length $s$ and $d-1$ transverse coordinates $z$, parallel
-along the path. With $\kappa_s(z,z)$ the curvature term $R(z,\gamma',\gamma',z)$ the metric is
+along the path. Put the origin at $A_n$ and use any initial spatial
+direction if the spatial tips coincide. Pass to a subsequence with convergent base frames,
+translating target times as needed. With $\kappa_s(z,z)$ the curvature term $R(z,\gamma',\gamma',z)$ the metric is
 $$
  -dt^2+\big(1-\kappa_s(z,z)+O(|z|^3)\big)ds^2+O(|z|^2)\,ds\,dz+\big(1+O(|z|^2)\big)dz^2 .
 $$
@@ -82,32 +84,30 @@ $$
  \hat g=-d\hat u\,d\hat v+d\hat z^2-\tfrac{\nu^2}{4}\,\kappa_{\nu\hat v/2}(\hat z,\hat z)\,d\hat v^2,
  \qquad \nu=\lim\nu_n .
 $$
-This is a plane wave, and flat space if $\nu=0$. In these coordinates the diamonds
-$J(A_n,B_n)$ stay bounded. Indeed a place on a causal path between the ends has total distance
-at most $\delta_n+\mu_n$ from the two ends, which by comparison with a sphere bounds $|z|$ by a multiple of
-$\sqrt{\mu_n\nu_n}$, and then $s$ up to a multiple of $\mu_n$. They converge to the diamond from
-$(0,0,0)$ to $(1,1,0)$. The Lorentz length of $J(A_n,B_n)$, the square root of
-$\mu_n\nu_n$, is one in the new units.
+This is a plane wave, and flat space if $\nu=0$. For the general background see
+[Blau, Frank and Weiss on Fermi coordinates](https://arxiv.org/abs/hep-th/0603109).
+The diamonds $J(A_n,B_n)$ stay in a fixed box and converge to the diamond
+from $(0,0,0)$ to $(1,1,0)$. The Lorentz length of $J(A_n,B_n)$, the square root of
+$\mu_n\nu_n$, is one in the new units. [CONE_LIMITS](CONE_LIMITS.md) gives the bounds
+and checks the convergence of the causal comparisons, including for the case
+$\nu=0$. We use just a short strip of the plane wave, before any refocusing.
 
 **Events far outside.** Let $y_n$ be events of the small region and let $J_\infty$ be a limit of their pasts
 $J^-(y_n)$ on bounded sets in the new coordinates. If $y_n$ stays bounded this is $J^-(Y)$ for a
-limit $Y$. If $y_n$ is unbounded and $J_\infty$ is neither empty nor everything, then $J_\infty$ is the past side of a
+limit $Y$. If $y_n$ escapes every bounded box and $J_\infty$ is neither empty nor everything, then $J_\infty$ is the past side of a
 **null hyperplane**. In flat $\hat g$ this is $\{h_k\le c\}$. In a curved plane wave it is
 $\{\hat v\le c\}$.
 
-*Proof.* Along the null ray from $y_n$ back to a bounded boundary point $P_n$ the cone has a
-transverse second fundamental form $B$ solving a Riccati equation with the curvature of $Y$. In
-the original units, with affine parameter $t$, the ray has small length and the curvature is bounded.
-So $\frac1{2\rho}\le B\le\frac2\rho$ at parameter distance $\rho$ from $y_n$, a statement that
-does not depend on the scaling of $\rho$. In the new units $\rho\to\infty$ and $B\to0$. In flat space a null
-hypersurface with $B=0$ is a hyperplane. If $\nu>0$, a ray whose direction at $P_n$ has a
-$\hat v$ component bounded below has bounded length, as its original length is at least
-a multiple of $\nu_n\rho$. So the limiting direction is $\partial_{\hat u}$ at every boundary
-point. $\square$
+*Proof.* Use the [escaping apex estimate](CONE_LIMITS.md#escaping-apex).
+The signed squared interval divided by a positive normalization has a nonzero limiting
+gradient at the boundary. If $\nu=0$ its Hessian tends to zero. Otherwise the limit
+depends only on $\hat v$ with derivative bounded away from zero. This proves the
+two half-space descriptions. $\square$
 
-The same bound shows that if $y_n$ stays away from $P\in\partial J_\infty$, the boundary of $J^-(y_n)$ near $P$ is a hypersurface
-with bounded second derivatives. At scales $\epsilon_n\to0$ around $P$ it is a null hyperplane $\{h_k=c\}$ up to an error $O(\epsilon_n^2)$. Call $k$ the
-**direction** of $y_n$ at $P$. If $J_\infty\subset J'_\infty$ for two such sequences and
+If $y_n$ stays away from $P\in\partial J_\infty$, a [further magnification](CONE_LIMITS.md#a-second-magnification)
+about centers tending to $P$ gives an affine threshold with the limiting normal,
+possibly with infinite offset. Call the null generator direction $k$ at $P$ the
+**direction** of $y_n$ there. If $J_\infty\subset J'_\infty$ for two such sequences and
 $P$ is on both boundaries, the boundaries are tangent there. So the directions agree. In particular
 if $P<e$ and $e\in J_\infty$ then $e$ is on the ray from $P$ in direction $k$.
 
@@ -117,20 +117,46 @@ if $P<e$ and $e\in J_\infty$ then $e$ is on the ray from $P$ in direction $k$.
 first $n$ samples of its closure, including the ends, in $\mathbb R\times Y$. If the margin of
 the ends tends to zero, then $X$ has constant curvature on the places under $D$.
 
-The margin of every smaller interval tends to zero too. So it is enough to find one open set of
+The elapsed time of the images is bounded by $\operatorname{diam}Y$ plus
+the margin of the ends. The margin of every smaller interval tends to zero too. So it is enough to find one open set of
 places under $D$ where the curvature is constant. Then there are such places under every
 part of $D$. The scalar curvature has zero derivative on a dense set, so it is constant, and by
-continuity the whole curvature tensor is that of constant curvature.
+continuity the whole curvature tensor is that of constant curvature. The projection
+of $D$ is connected. Each of its places can be joined to the bottom place
+along a minimizing path while keeping the sum of distances to the two tips
+strictly below the available time.
 
 Split $D$ into finitely many successive intervals, more than the bounded target time requires. One of them has images in a small
 convex region for infinitely many $n$. So assume all images of $D$ lie in one
 small convex region $C$ of the target, and that $D$ is small enough to be nearly flat.
 
-**The slab.** Choose a ball $T$ of places under the middle of $D$, small compared to $D$, and
-$\eta$ much smaller than $T$. Let $Z$ be a finite set of samples close to $(\pm\eta,x_i)$ with
-$x_i$ filling $T$ finely, and let $O$ be the interior of the union of the diamonds between
-members of $Z$. So $O$ is a thin connected slab. Write $\bar Z$ for $Z$ and the samples in $O$.
-We may use samples of $D$ far above and below $O$.
+**The slab.** Choose a small spatial ball $T$ near the middle of $D$. Leave room in $D$
+for a cylinder extending several diameters of $T$ in space and in both time directions.
+Take $\eta$ much smaller than the radius of $T$. Use a finite maximal $\eta/10$-separated net in $T$,
+and samples within $\eta/100$ of the two events $(\pm\eta,x_i)$ at each net point.
+Call these two sets the lower and upper samples, with union $Z$. We can keep each set
+pairwise spacelike by taking the time errors small compared with the minimum separation.
+Take $O$ to be the union of the **open** diamonds from lower to upper samples, and $\bar Z$
+to consist of $Z$ and the samples in $O$.
+
+In particular $O$ consists of the intervals $L(x)<t<H(x)$ where
+$$
+ L(x)=\min_{a\text{ lower}}(t_a+d_X(x_a,x)),\qquad
+ H(x)=\max_{b\text{ upper}}(t_b-d_X(x_b,x)).
+$$
+Both functions are 1-Lipschitz. The projection $B=\{L<H\}$ contains $T$,
+and $O$ contains $(-\eta/2,\eta/2)\times T$. It is connected since
+each diamond meets a vertical fibre over $T$ near its lower tip
+(choose all sampled places in $T$), and all these fibres meet the central cylinder. In particular $B$ is connected.
+
+For any $z\in O$ the part of $O$ spacelike to $z$ is also connected. Its projection is
+$B\setminus\{x_z\}$, connected since $d\ge2$. Indeed at any such place the vertical
+interval intersects $(t_z-d_X(x_z,x),t_z+d_X(x_z,x))$ by the two Lipschitz bounds.
+The resulting intervals have continuous endpoints, so their midpoints give a continuous
+section. In any connected open region the samples are connected by finite zigzags of
+strict reaches. Locally two nearby samples have a common later sample, and a path can
+be covered by finitely many such neighborhoods. Tips in $Z$ spacelike to $z$ can join
+this graph by one step into their own diamond.
 
 **The frame.** Among diamonds $J(p,q)$ in a slightly larger convex region that contain $\Phi_n(Z)$ take one whose Lorentz length
 is within a factor $1+1/n$ of the infimum. The infimum is positive since $Z$ contains strict
@@ -140,11 +166,22 @@ construction: any frame spanned by two samples could be dominated by one of them
 
 Use the coordinates of $J(p_n,q_n)$. The images of $\bar Z$ are bounded. Let $f$ be their limit.
 Strict reaches become weak ones, and if $z\perp z'$ then $f(z),f(z')$ are not strictly related. For
-other samples $y$ of $D$ the image converges or is unbounded, and we use $J_\infty(y)$. If
+other samples $y$ of $D$ pass diagonally so their images converge or escape every
+bounded box, and their past and future cones have the limits above. Write $J_\infty(y)$
+for the limiting past, or the limiting future for a probe from the past. For a future
+probe, if
 $z\ll y$ then $f(z)\in J_\infty(y)$, and if $z\perp y$ then $f(z)$ is not in its interior.
 
-**Minimality.** $f(Z)$ is not contained in one null line. Otherwise a thin diamond of Lorentz
-length less than one half contains a neighborhood of the relevant piece of it, and eventually $\Phi_n(Z)$.
+**Minimality.** $f(Z)$ is not contained in one null line. Otherwise take the first and
+last points on the piece containing $f(Z)$, moving the first slightly to its timelike
+past and the last slightly to its timelike future. The new open diamond contains the
+finite set and its Lorentz length can be made less than one half by continuity of the
+squared interval. The same works for a singleton. These tips are admissible competitors
+for large $n$. Before displacement the extreme points are limits of samples in $C$,
+and the coordinate maps back to original units have uniformly bounded derivatives
+on this box. Thus a sufficiently small displacement fits in the reserved larger
+region (use nested causally convex regions). The strict inclusions persist and the
+length in frame units stays below, say, $3/4$. This contradicts near minimality.
 
 Say that $y$ **crosses** an open set $V$ if it lies on the future or past light cone of a member of $V$.
 
@@ -155,26 +192,46 @@ $\mathcal Y_1,\mathcal Y_2$ of events, each meeting the light cone of $z$ (futur
 their samples stay away from $P$ and have constant directions $k_1$ and $k_2$ at $P$ along different lines.
 
 *Proof.* All these samples may be taken to cross $V$ near $z$, so $P$ is on the boundary of their
-$J_\infty$. Choose a finite set $S$ of samples in a tiny closed ball around $z$ that is connected by strict reaches within $S$
-and also by the short steps used in Lemma 4, for both sets $\mathcal Y_i$. For the steps take $\epsilon$ in Lemma 4 much smaller than the ball.
-Every point of the ball has a neighborhood whose samples all differ by such steps from one other sample in the ball. Near the edge use a step
-that points slightly inwards. Take finitely many of these neighborhoods covering the ball, with these other samples and one sample in
-each overlap. Finally add one sample after all of these. Only now choose the finitely many $y$. Let
+$J_\infty$. We need **the same** finite set $S$ with three connected undirected
+graphs. The first joins strictly comparable samples. For each $i=1,2$ the other graph joins two
+samples if cones from $\mathcal Y_i$ separate them both ways as in Lemma 4.
+
+Take a tiny closed coordinate ball inside $V$ about $z$. At each point $p$ of the ball, for each of
+the three graphs choose a sample inside the ball adjacent to every sample in a relative neighborhood
+of $p$. For comparability take a short timelike step of either sign. For separation use the open
+set of step directions of Lemma 4 or its negative. At a boundary point each of these symmetric
+open sets of directions contains a strictly inward direction. Take the step short, perturb its end
+to an interior sample and shrink the neighborhood. Strictness permits using the same two
+separating cones on that neighborhood. Shrink to a common neighborhood for the three graphs.
+
+Take a finite subcover. Include in $S$ the three chosen neighbors for each member of the cover,
+one interior sample in each member, and one in each nonempty pairwise overlap. In each graph all
+members of $S$ in a given neighborhood are connected via its chosen neighbor in $S$. The overlap
+graph is connected because the ball is connected. This includes the chosen neighbors themselves,
+each of which is in the ball and hence covered. Thus all three graphs are connected. Only finitely
+many separating cones are needed. Let
 $$
  \epsilon_n=\max_{s,s'\in S}|\Phi_n(s)-\Phi_n(s')| ,
 $$
 measured in the new coordinates. It is positive and tends to zero. Magnify by $1/\epsilon_n$ around one member of $S$.
 The metric tends to a flat one, and $S$ has a limit $f_1:S\to\mathbb R^{1,d}$ that is not
-constant. The cone of each $y\in\mathcal Y_i$ becomes a half space $\{h_{k_i}\le c(y)\}$, or everything, or nothing. By Lemma 4 for the
-functions $h_{k_i}\circ f_1$ both are constant on $S$. If $s\ll s'$ in $S$ then
+constant. The second magnification uses just the metric frozen at $P$. In particular a
+causal comparison stays weakly causal, since the signed squared intervals converge
+smoothly near the diagonal with quadratic term given by that metric. For every
+separating cone take a subsequence as in the boundary estimate above.
+Up to reversing inequalities for future cones its limiting side is $\{h_{k_i}\le c(y)\}$.
+Both kinds of sample occur, so the threshold is finite. The two opposing separations on each
+edge force equality of $h_{k_i}\circ f_1$ on that edge. Thus both functions are constant on $S$. If $s\ll s'$ in $S$ then
 $f_1(s')-f_1(s)$ is zero or a future causal vector, and it is orthogonal to the null vectors $k_1,k_2$. A causal
 vector orthogonal to a null vector is a multiple of it. So the step is zero, and $f_1$ is constant.
 This is a contradiction. $\square$
 
 Directions are locally constant where they are defined. Indeed if $y$ and $y'$ are close to each other and to the future
 cone of $z$, some $y''$ slightly after both crosses $V$, and the three directions agree by the
-inclusion of pasts. Also if $y$ stays away from $P$, so does every later $y'$ crossing $V$, since
-$P\le f(y)\le f(y')$ in the bounded case.
+inclusion of pasts. Also if $y$ stays away from $P$, so does every later $y'$ crossing $V$.
+Otherwise the past of $y$ would limit to a subset of the past cone with apex $P$.
+This is impossible for a smooth boundary through $P$ with nonzero normal, since its
+tangent half-space cannot lie in a pointed cone. Reverse time for past probes.
 
 ## The slab does not go to a point anywhere
 
@@ -186,25 +243,31 @@ of $z$. So by Lemma 6 all such $y$, on either side, have directions along one nu
 
 *Claim: if $w\in\bar Z$ and $w\perp z$ then $f(w)\in\ell$.* If there is no such $y$ that stays away from $P$, then
 $f(w)=P$, and we put $\ell=\{P\}$. Take a sample $y\gg w$ just outside the future cone of $z$ and a sample $x\ll w$ just outside
-its past cone. They exist since $w\perp z$. So $f(w)$ is in the limiting past of $y$ and in the
+its past cone. For instance use place $x_w$ and times just inside
+the interval $t_z\pm d_X(x_z,x_w)$, then perturb to samples. The room left around
+the slab keeps these probes in $D$, and they can be made to cross $V$ as close to $z$
+as necessary. So $f(w)$ is in the limiting past of $y$ and in the
 limiting future of $x$. Each of $y,x$ tends to $P$, or to another point of $\ell$, or is
 unbounded with a null hyperplane through $P$ containing $\ell$. In the first cases $f(w)$ lies on $\ell$, since it is between two events one of
 which is on $\ell$ and the other on $\ell$ or infinitely far along it. If both are
-unbounded, $f(w)$ lies on the hyperplane $H\supset\ell$, which is the same for both. Now join $w$ to samples near $z$ unrelated to $z$ by a
-chain of successive strict reaches among members of $\bar Z$ unrelated to $z$. This is possible
-since a thin slab without the past and future of one event is connected for $d\ge2$. Each
-strict reach goes to a weak reach within $H$, hence along a null line of $H$. The chain starts at
-$P$, so all of it is on $\ell$.
+unbounded, $f(w)$ lies on the hyperplane $H\supset\ell$, which is the same for both. For **each** member of $\bar Z$ spacelike to $z$ the same two-probe argument
+has given membership in $\ell$ or in this same $H$. Join $w$ to a sample near $z$
+spacelike to $z$ by a zigzag in that set, using the slab argument above. All images
+lie in $H$. A weak reach within $H$ stays on one generator. Starting at $P$, the
+entire zigzag therefore stays on $\ell$.
 
 By minimality some $w\in Z$ has $f(w)\notin\ell$. Then $w$ is strictly related to $z$, since samples are in
-general position. Say $z\ll w$, the other case being the same. Let $R$ be the part of $O$ that is outside the past and future of $z$ and
-outside the past of $w$, or rather its component that contains all of $O$ over places farther than $10\eta$ from $z$.
+general position. Say $z\ll w$, the other case being the same. Choose a small ball $T'$ of radius $20\eta$ inside $T$ at distance
+greater than $20\eta$ from both places $x_z,x_w$. This is possible by our choice
+of scale. Put $R=(-\eta/2,\eta/2)\times T'$. Every point of $R$ is spacelike to
+both $z$ and $w$.
 We know $f(R)\subset\ell$. If $\ell=\{P\}$ put $P'=P$ and skip the next step. Take samples $y\gg w$ crossing $R$. Let $\ell\cap J_\infty(y)$ end at the parameter $c(y)$ of $\ell$. The
 points of $\ell$ before it are interior points of $J_\infty(y)$. Otherwise $\ell$ would be a generator of the boundary, with no
 interior point of $J_\infty(y)$ on it before $c(y)$. But there is a sample $v\ll w$ in $O$ with
 $v\perp z$, close to $z$. Here $f(v)\in\ell$ and $f(v)\le f(w)\notin\ell$, so the points of $\ell$ before $f(v)$ are strictly
 before $f(w)\in J_\infty(y)$. So Lemma 4 applies to the parameter of $\ell$ on $R$. Every event of $R$ is on the
-past cone of some $y\gg w$, as it is not in the past of $w$. Hence $f$ is a constant $P'\in\ell$ on $R$.
+past cone of some $y\gg w$. For $p\in R$ take $y$ at place $x_w$ and
+time $t_p+d_X(x_p,x_w)$. This is inside the larger cylinder in $D$. Hence $f$ is a constant $P'\in\ell$ on $R$.
 
 Now choose $z',z''\in R$ far from each other, from $z$ and from $w$ compared to $\eta$. Apply the claim to
 each. It gives null lines $\ell',\ell''$ through $P'$ containing the images of all members of $\bar Z$ unrelated to
@@ -219,17 +282,31 @@ $z''$. So $f(Z)\subset\ell'$, against minimality. $\square$
 $f(y)\notin\ell$. For samples $y'\gg y$ close to $y$ let $\ell\cap J_\infty(y')$ end at $c(y')$. As before the points of $\ell$ before $c(y')$ are interior in
 $J_\infty(y')$, since some $v\ll y$ in $V$ has $f(v)\le f(y)\notin\ell$. So Lemma 4 makes $f$ constant
 near some event of $V$, against Lemma 7. Hence $f(y)\in\ell$ for **all** $y\in\bar Z$ that cross $V$. Those in $O$ fill an open set
-containing $V$. Repeat with this set. Broken light paths inside $O$ reach all of $O$ and then all of
-$Z$ in finitely many steps. So $f(Z)\subset\ell$, against minimality. $\square$
+containing $V$. Repeat with this set. Broken light paths inside $O$ reach all of $O$.
+Indeed, in the product one can make small vertical steps by going out and back along
+a short spatial geodesic at light speed. One can also make small spatial steps at
+fixed time by going forward in time for half the distance and backward for the rest.
+Thus the equivalence classes are open and $O$ is connected. Each tip in $Z$ also
+has a light contact in $O$. From a lower tip take the future contact over a neighboring
+net point at distance between $\eta/5$ and $\eta/2$, and reverse time for an upper tip.
+Such a point exists by the net property, and the contact lies in the neighboring
+pair's open diamond even with the sample errors. So $f(Z)\subset\ell$, against minimality. $\square$
 
 ## What remains is a plane wave
 
 *End of the proof of Theorem 5.* For samples $a\ll b$ in $O$ close to each other the limits satisfy $f(a)\ll f(b)$. Otherwise all
 samples between them would go to one null segment. The arguments of
 [RECONSTRUCTION](RECONSTRUCTION.md#from-finite-placements-to-strict-comparisons-everywhere) are local and
-apply in $O$: strict misses stay strict, there are no jumps, and $f$ extends to a continuous injective map
+apply in $O$. For the one-sided limits, $\hat u+\hat v$ is a time coordinate on the fixed
+frame box with spatial speeds bounded in these coordinates, since the original region
+was chosen small. One may also bracket all chains inside the limiting frame diamond.
+Thus monotone times give converging causal chains as before. Strict misses stay strict,
+there are no jumps, and $f$ extends to a continuous injective map
 $F$ of $O$ into the plane wave $\hat g$ that keeps and reflects $\ll$. It is open by invariance of domain. So
-it is a conformal map onto an open set (Hawking, King and McCarthy 1976, Malament 1977).
+locally it is conformal (Hawking, King and McCarthy 1976, Malament 1977). To use
+the chronology theorem on open regions take a small causally convex target
+neighborhood inside the image of a causally convex source neighborhood. Its preimage
+there is causally convex too, by preservation of chronology for intermediate points.
 
 So $O$, a piece of the static spacetime $\mathbb R\times X$, is conformal to a piece of a
 plane wave.
@@ -259,8 +336,11 @@ injective open map $F$ into $\mathbb R\times Y$ that keeps $\ll$ and $\perp$.
 
 Suppose an interval over $G$ has limiting margin zero. Pass to a part $V$ of it whose images take less time than the injectivity radius of $Y$. Then
 $f(V)$ lies in one null segment $\ell$. Every $z\in V$ is on the past cone of events $y=(t,x)$ with $x\in U$, at time
-$t=t_z+d(x_z,x)$. Leave out those $y$ for which $F(y)$ is on the extension of $\ell$. They lie on a curve, since $F$ is injective, and others near the same cone
-remain. Indeed the preimage of the extended ray under $F$ is closed, and has no interior since $F$ is open. For the others the points of $\ell$ in the past of $F(y)$ form an initial segment whose earlier points are strictly before
+$t=t_z+d(x_z,x)$. Leave out those $y$ for which $F(y)$ is on the extension of $\ell$. There are still such $y$ off the ray. Indeed, work on a patch
+of the cone with $x$ off the cut locus of $x_z$. It is a $d$-manifold and $F$ is a
+homeomorphism onto an open set. A whole patch cannot map into a curve for $d\ge2$
+(for example a small circle in the patch cannot embed in a line). The extended ray
+is closed and embedded since its time coordinate is the ray parameter. For the others the points of $\ell$ in the past of $F(y)$ form an initial segment whose earlier points are strictly before
 $F(y)$. Take $x$ off the cut locus of $x_z$. As $x$ and $t$ vary, the past cones near $z$ have all directions
 near a given one. So Lemma 4 applies, and $f$ is a constant $P$ on an open part of $V$. Now all $y$ in some open subset of $\mathbb R\times U$ cross this
 part. So $F(y)$ lies on the boundary of the future of $P$, which is the graph $t=t_P+d_Y(y_P,\cdot)$. This set has
@@ -276,13 +356,36 @@ apply Theorem 1. For Corollary 3 the theorem gives equal shapes from one inclusi
 
 ## Which regions can be shrunk
 
-Theorem 5 used that the source is static only at the end. For any smooth spacetime region that can be shrunk the
-proof gives a piece conformal to a plane wave in every open part. Conversely a plane wave shrinks onto the light ray $u=z=0$
+The final obstruction uses static time reflection. The preceding local argument also
+works for a smooth source in a sufficiently small causally convex coordinate neighborhood,
+keeping the same target and hypothesis of shrinking margins. For clarity, three local
+replacements for product coordinates are needed.
+
+- Use a timelike coordinate flow and spacelike time slices. On shrinking the chart
+  the cones are uniformly as close to flat as desired. Arrival times on nearby
+  verticals are continuous graphs, smooth away from the apex. Use these graphs
+  in place of $t_a\pm d(x_a,x)$ for the slab and its probes. The strict numerical
+  slack in the net and tip construction allows these perturbations.
+- The punctured projection argument uses transitivity. A lower tip strictly
+  before $z$ reaches each point of its future cone strictly, and an upper tip
+  strictly after $z$ is strictly after its past cone. Thus each vertical interval
+  over the projection away from $x_z$ still meets the spacelike part.
+- Broken light paths still have open accessibility classes. Flow for small
+  signed parameters along $d+1$ smooth local null vector fields spanning the
+  tangent space. Choose geodesic fields by transporting initial null directions
+  along the null geodesics from a transverse slice. The inverse function theorem
+  applies to the successive flows. The countability argument for jumps likewise
+  uses the local arrival graphs, with independent differentials obtained by
+  choosing affinely independent null directions.
+
+This gives a piece conformal to a plane wave in every open part in this setting.
+Conversely a plane wave shrinks onto the light ray $u=z=0$
 by $(u,v,z)\mapsto(\lambda^2u,v,\lambda z)$, which multiplies its metric by $\lambda^2$.
 
 This is about a region with all its experiments at once. A single finite experiment can fit at every size in a region
 that is not a plane wave. The 43 events of [TIDES](TIDES.md) do, wherever there are tides. Denser and denser
-experiments in such a region cannot all be shrunk.
+experiments cannot all be shrunk if some open part has no open piece conformal to
+a plane wave.
 
 ## What is new and what is not
 
@@ -294,14 +397,17 @@ experiments in such a region cannot all be shrunk.
   obstacle is collapse.
 - We believe new: Theorem 5 for finite experiments, the smallest diamond as a frame, and Theorem 1.
 
-This is a research proof. A second AI model tried to refute it and found gaps that are now filled. No person has refereed it. Run
+This is a research proof. Review led to revisions of the cone estimates,
+the finite construction in Lemma 6 and the slab argument. No person has refereed it. Run
 `.venv/bin/python -B observation/physical-memory/collapse_check.py`. It checks the limit
-metric, the curvature statements, and Lemma 4 on explicit cones. The limits of finite placements are proofs on paper.
+metric, the curvature statements, Lemma 4 on explicit cones and the three graphs
+of Lemma 6 on a common finite example. The limits of finite placements are proofs on paper.
 
 ## Not settled
 
 1. How large must an experiment be that separates two given closed spaces? The proof gives no bound.
-2. Closed universes whose shape changes with time. The proof of Theorem 5 then still gives a piece of a plane wave, but
-   without the symmetry in time this is no contradiction. The bounds on elapsed time are missing too.
-3. Can a closed space of constant curvature have strictly fewer outcomes than another closed space of the same
-   dimension?
+2. Closed universes whose shape changes with time. A plane wave gives no contradiction
+   without the symmetry in time, and the target estimates here assume a static product.
+
+The former third question has a [positive answer](EQUATOR.md). The round sphere can have
+strictly fewer outcomes than a variable-curvature metric of the same dimension.
