@@ -53,20 +53,39 @@ experiment. We read only an abstract and a review.
 II (1946), Whitrow's *On equivalent observers* (Quarterly Journal of Mathematics 6, 1935,
 249–260), and the full paper of Milne and Whitrow (Zeitschrift für Astrophysik 15, 1938).
 
+## Deciding what is possible
+
+**Cardinal, [The complexity of intersection graphs of lines in space and circle
+orders](https://arxiv.org/abs/2406.17504) (2024).** Recognizing the finite orders of flat
+spacetime with two space dimensions is complete for the existential theory of the reals, even
+for two layers. The paper defines the orders for more dimensions and says nothing about their
+difficulty. The [compendium](https://arxiv.org/abs/2407.18006) of such problems by Schaefer,
+Cardinal and Miltzow (2024) lists only the plane case, and the problem on points and
+half-spaces that [HARDNESS](HARDNESS.md) starts from.
+
+Not found: the same for three or more space dimensions.
+
 ## Curvature
 
 **Nenashev and Baranovskii, [How to detect the spacetime curvature without rulers and
 clocks](https://arxiv.org/abs/2302.12209) (2023), and
 [three dimensions](https://arxiv.org/abs/2312.03487).** In flat spacetime 15 light-signal
-relations among 8 events force a 16th. In a spacetime that is not conformally flat this
-can fail. So one finite experiment without clocks can show that spacetime is curved, and
-that general statement is theirs.
+relations among 8 events force a 16th. With two space dimensions 23 relations among 12
+events force a 24th. In every spacetime that is not conformally flat this fails for some
+events. So finitely many light signals without clocks can show that spacetime is curved,
+and that statement is theirs. They also suggest counting such failures in a causal set.
+
+Their relations are exact coincidences of light signals. A program sees only whether a
+signal has arrived. [TIDES](TIDES.md) replaces the coincidences by strict before and after,
+with one finite order for all curved spacetimes, and covers more than three space dimensions.
 
 It asks a different question from [ACCELERATION](ACCELERATION.md) and
 [POSITIVE](POSITIVE.md). Those find the *sign* of the curvature of space, for observers
 at rest. Static spherical and hyperbolic spaces are conformally flat as spacetimes, so
-the 16 relations see nothing locally. They are also exact coincidences of light signals.
-A program sees only whether a signal has arrived.
+the 16 relations see nothing locally.
+
+**Causal sets.** We searched for a finite order that fits in no conformally flat spacetime and
+found the question but no example. That is weak evidence.
 
 Not found: the sign of the curvature of space, or rotation, from one finite program.
 

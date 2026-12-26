@@ -97,9 +97,9 @@ speed, they allow there too. Take a pattern that occurs at constant speed. Its c
 are strict, and so is the condition that every event of a chain is inside the cone of the
 one before. Shrink the events towards one point, by the same factor in space and time. The
 margins of the conditions shrink in proportion to the copy, and the errors from the changing
-speed shrink with its square, so the conditions hold for a small enough copy. By Theorem 2 the outcomes carry over. This
-says nothing about the converse: a varying speed may allow more, and an outcome may show
-that the speed is not constant.
+speed shrink with its square, so the conditions hold for a small enough copy. By Theorem 2 the outcomes carry over. The
+converse fails. In two or more dimensions an outcome can show that the speed is
+[not constant](TIDES.md#what-follows), apart from special profiles.
 
 **Proposition 5 (one clock).** Let a world have $N$ lines. Choose the clocks so that
 signals from line 0 arrive at equal readings. The other arrival maps are then $(N-1)^2$
@@ -267,6 +267,24 @@ plane. This program is an example of the general construction.
 The same pattern comes out when the order with six elements and dimension three, the
 standard example of order theory, is cut down to the relations a line cannot satisfy.
 
+## Straight motion allows less
+
+**Proposition 8.** Let $A$, $B$ and $C$ be bodies without forces in flat spacetime of any
+dimension. Then $A$ cannot find $B$ nearer, then $C$ nearer, then $B$, then $C$, in four
+questions one after the other. Free bodies can do this even on a line.
+
+A question here is a flash of $A$ that both others answer at once. The nearer one is the one
+whose answer comes back first.
+
+*Proof.* Let $A$ rest at the origin. A flash that $B$ answers at time $\tau$ left at
+$\tau-|B(\tau)|$. So if $B$ is nearer, then $|C(\tau)|>|B(\tau)|$ at the moment $\tau$ when
+$B$ answers, and if $C$ is nearer, then $|C|<|B|$ when $C$ answers. The four moments come in
+order. So $|C(\tau)|^2-|B(\tau)|^2$ changes sign three times. For straight motion it is a
+quadratic polynomial in $\tau$. $\square$
+
+This needs threads that act more than once. If every thread acts at one event only, bodies at
+rest already allow everything that free motion allows.
+
 ## In the words of programming languages
 
 - **Worlds are compared, and programs are the tests.** A world passes a test if the
@@ -357,5 +375,5 @@ The impossibility statements rest on the proofs.
 3. Whether three operations for a pair that misses can be two.
 4. Whether one fixed program detects that two round trips do not commute. A pattern fixes
    the order of the events on every line, and the two signs give different orders.
-5. Whether every outcome possible for free parts in the plane is possible for bodies in
-   free motion without forces, that is, on straight world lines.
+5. Whether every outcome possible for free parts in the plane is possible for bodies on straight
+   world lines. Settled: no, already on a line. See [below](#straight-motion-allows-less).

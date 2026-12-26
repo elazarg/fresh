@@ -395,6 +395,8 @@ py 60  observation/physical-memory/count_check.py
 py 60  observation/physical-memory/flow_check.py
 py 60  observation/physical-memory/wind_check.py
 py 60  observation/physical-memory/axioms_check.py
+py 60  observation/physical-memory/tides_check.py
+py 60  observation/physical-memory/hardness_check.py
 py 60  observation/physical-memory/table_check.py
 if [ "$SLOW" = 1 ]; then
   py 300 observation/physical-memory/short_check.py --full

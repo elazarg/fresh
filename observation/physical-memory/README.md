@@ -13,6 +13,9 @@ where the bits are stored. This gives the same language to the forward
 question about allowed executions and the inverse question about
 reconstructing physics.
 
+**[The theory in one place](THEORY.md)** states the main results on one page, with what is known,
+what is new and what is left.
+
 Start with the [illustrated introduction](explainer/index.html) or the
 [summary for physicists](FOR-PHYSICISTS.md). For the main mathematical
 argument read [patterns](PATTERNS.md#statements), the
@@ -118,6 +121,8 @@ covered, and what is still open.
 | What changes when we name the still observers? | [STILL](STILL.md) | People who fly apart, or accelerate, find hyperbolic space in flat spacetime. No program with free motion separates the two |
 | Which observers can find flat space? | [DENSE](DENSE.md), [FLOW](FLOW.md) | Continuous paths dense in an open region suffice. With unlimited clock time and constant symmetric delays, the distances are Euclidean or hyperbolic. Euclidean delays force parallel straight motion |
 | And if loops may be faster one way? | [WIND](WIND.md) | Four kinds of still people: flat space that turns, hyperbolic space with a wind, and two special motions |
+| Does free motion hide everything about spacetime? | [TIDES](TIDES.md) | No. One order of 43 events fits in no flat spacetime with three space dimensions and in every one that is not conformally flat. Two orders of 54 events do this for two dimensions |
+| How hard is it to decide what is possible? | [HARDNESS](HARDNESS.md) | As hard as solving polynomial inequalities, in the plane and beyond, at rest and in motion. On a line it is in NP |
 | What does a fixed table reveal? | [INVERSE](INVERSE.md) | Positive round trips and at least $2\times3$ or $3\times2$. Read tags alone suffice with three threads |
 | How many operations count places? | [PLACES](PLACES.md) | Three different places take 7 operations and four take 10. One test for $n$ places in every space takes between $n(n+1)/2-2$ and $n(n+1)/2$, since each pair of equidistant places needs an operation of its own. For $n$ points in a row $3n-2$ are enough |
 | How many operations compare two distances? | [COMPLETE](COMPLETE.md#the-price-of-a-comparison) | With three given positions and freely placed registers, testing $q AC>p AB$ for coprime positive $p,q$ takes exactly $4(p+q)$ operations with last values. For $p=q=1$ it takes exactly [ten with reads alone](PLACES.md#is-c-farther-from-a-than-b-is) |

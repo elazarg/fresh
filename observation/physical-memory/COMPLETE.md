@@ -20,6 +20,8 @@ Three things come out on the way.
   runs in Euclidean space and not in the plane.
 - **Hardness.** Deciding whether a given outcome is possible in the Euclidean plane is
   complete for the existential theory of the reals.
+- **Closed spaces.** Two closed manifolds have the same outcomes only if one is a
+  [rescaling of the other](#closed-spaces).
 
 ## Setting
 
@@ -389,6 +391,44 @@ of a linear program. $\square$
 Peters also shows that some Euclidean rankings need exponentially many digits in every
 placement. So some outcomes that are possible in the plane need placements that precise.
 
+## Closed spaces
+
+**Theorem 6.** Let $X$ and $Y$ be connected closed Riemannian manifolds of positive dimension,
+with all parts at rest.
+
+1. Every outcome possible in $X$ is possible in $Y$ exactly when some rescaling of $Y$
+   contains a copy of $X$ with the same distances.
+2. $X$ and $Y$ have the same outcomes exactly when one is a rescaling of the other.
+
+So programs at rest learn the whole shape of a closed space, and only its size stays hidden.
+For example a round 2-sphere allows less than a round 3-sphere, and two flat tori of different
+proportions always differ.
+
+*Proof.* 1. One direction is Theorem 4. For the other take finer and finer finite nets $F_n$
+of $X$. By Theorem 4 there are $\lambda_n>0$ and maps $f_n:F_n\to Y$ that change distances,
+measured in $\lambda_nY$, by at most $1/n$. Comparing diameters, $\lambda_n$ stays away from
+zero.
+
+*If $\lambda_n$ has a bounded subsequence,* pass to a limit $\lambda$. Since $Y$ is compact,
+the maps converge along a subsequence on a countable dense set, and the limit extends to a map
+$X\to\lambda Y$ that preserves distances.
+
+*Otherwise $\lambda_n\to\infty$.* The images lie in balls of $\lambda_nY$ of bounded size, and
+these approach balls of $\mathbb R^m$. The limit is a map $X\to\mathbb R^m$ that preserves
+distances. Any two points of $X$ are joined by a shortest path, whose image is a straight
+segment. So the image is convex. Take two of its points as far apart as possible. The shortest
+path of $X$ between them can be continued a little as a geodesic, and near its end its image
+is still straight. This gives a point farther away, a contradiction.
+
+2. Suppose both directions hold, with $X\to\lambda Y$ and $Y\to\mu X$. Together they give
+   $X\to\kappa X$ with $\kappa=\lambda\mu$, and diameters show $\kappa\ge1$. If $\kappa>1$,
+   repeating the map gives $X\to\kappa^nX$ for every $n$, which the second case above
+   excludes. So $\kappa=1$. A map of a compact space to itself that preserves distances is
+   onto. Hence $\lambda Y\to X$ is onto as well, and preserves distances. $\square$
+
+Boundaries matter. A flat disk and a flat square contain small copies of each other, so they
+have the same outcomes, those of the whole plane.
+
 ## Relation to the other notes
 
 - [INVERSE.md](INVERSE.md) fixes one apparatus, observes landing orders, and decides the
@@ -448,8 +488,8 @@ Not settled:
 2. Whether reads alone can improve on $4p+6q$ for the shared round trips or fifteen
    for the directed triangle. For $p=q=1$ they cannot, so [ten is exact](PLACES.md#is-c-farther-from-a-than-b-is). The [lower bounds](#the-price-of-a-comparison) settle both
    with last values for given positions.
-3. Which pairs of familiar spaces have the same outcomes. Scale is lost, so all spheres of
-   one dimension agree; whether two different closed manifolds can agree is not known here.
+3. Which pairs of open spaces have the same outcomes. For closed manifolds this is
+   [settled](#closed-spaces): only spaces of the same shape agree.
 4. Whether possibility on a line is hard for NP.
 5. The same question for moving parts, where the outcomes are those of
    [the ladder](LADDER.md). [PATTERNS.md](PATTERNS.md) answers it when
