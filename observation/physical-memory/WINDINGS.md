@@ -444,5 +444,5 @@ measure the shortest loop in a class. For variable curvature the cover
 itself can admit the curvature tests. For a spherical quotient the group
 is finite, so lengths of large powers divided by the exponent go to zero.
 [SPACEFORMS](SPACEFORMS.md) resolves the spherical case by recovering
-rotation multiplicities. [RECONSTRUCTION](RECONSTRUCTION.md) gives a
-criterion for the remaining case of two spaces of variable curvature.
+rotation multiplicities. [COLLAPSE](COLLAPSE.md) treats variable curvature by
+another method, using the criterion of [RECONSTRUCTION](RECONSTRUCTION.md).

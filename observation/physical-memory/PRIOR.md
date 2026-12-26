@@ -99,6 +99,16 @@ for these arguments has not been assessed. [CLOSED](CLOSED.md) uses Obata's theo
 functions with $\operatorname{Hess}u=-\omega^2uh$, and the fact that maps with small fibres
 keep the topology. A short search found nothing on finite orders over closed spaces.
 
+**Shrinking and plane waves.** [COLLAPSE](COLLAPSE.md) shows that a region whose experiments can all be copied
+at arbitrarily small size contains pieces of plane waves everywhere. For *symmetries* a related fact is known.
+A locally conformally homogeneous Lorentzian manifold whose conformal symmetries cannot all be made
+isometries of one metric is conformally flat or locally conformal to a homogeneous plane wave
+([Conformally homogeneous Lorentzian spaces](https://arxiv.org/abs/2407.03095) and
+[Locally conformally homogeneous Lorentzian spaces](https://arxiv.org/abs/2602.02723)). The second relates the
+wave to a Penrose limit. In Riemannian geometry a noncompact group of conformal maps of a closed manifold
+forces the round sphere (Obata, Ferrand). COLLAPSE has no symmetry, only placements of finite sets of
+events. We read only summaries of the two papers.
+
 Not found: the sign of the curvature of space, or rotation, from one finite program.
 
 **[Jonckheere, Lohsoonthorn and

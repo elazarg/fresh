@@ -5,10 +5,10 @@ spaces with ordinary time**, freely moving parts and the strict finite
 outcomes of [CLOSED](CLOSED.md#setting). Scale each diameter to one. Does
 equality of the outcomes imply isometry?
 
-There are two ways to finish this question. Prove the implication for the
-whole class, or exhibit two nonisometric normalized spaces with both
-inclusions of finite outcomes. In the second case a classification of all
-such pairs would be a further question. A time-dependent universe, an
+**It does.** This note reduces the question to whether finite placements can
+collapse an open region in the limit. [COLLAPSE](COLLAPSE.md) shows that they
+cannot, unless the curvature is constant, and that case is settled in
+[SPACEFORMS](SPACEFORMS.md). A time-dependent universe, an
 infinite space or a restriction on the travelers is a change of problem.
 
 | What we can recover in this class | Argument |
@@ -17,9 +17,10 @@ infinite space or a restriction on the travelers is a change of problem.
 | Which tests work locally, hence whether curvature is constant | [Repeated copies](CLOSED.md#many-copies-beside-one-event) and TIDES |
 | Infimum elapsed time between marked events of any experiment, in diameter units | [Alternate with its time reverse](WINDINGS.md#a-duration-for-any-closed-space) |
 | The full metric if either space has constant curvature | [Identify all loops and their lengths together](WINDINGS.md) for flat and hyperbolic spaces, and [recover rotation multiplicities](SPACEFORMS.md) for spherical quotients |
+| The full metric if one space does not have constant curvature, from one inclusion of outcomes | [No region of variable curvature collapses](COLLAPSE.md) |
 | The full metric given the order on all events at once | [CLOSED, Theorem 6](CLOSED.md#with-all-events-the-shape-is-determined) |
 
-Only pairs of **variable** curvature remain. The following criterion
+The following criterion
 isolates the difference between success on every finite set and success on a
 single countable set. In particular **surjectivity, continuity and smooth
 geometry do not need separate reconstruction arguments** once the
@@ -139,7 +140,8 @@ This proves 1. $\square$
 
 ## A precise failure mode
 
-Suppose a nonsimilar pair has identical finite results. In **every**
+A nonsimilar pair with identical finite results would have to collapse as
+follows. In **every**
 subsequential limit of normalized finite placements along an exhaustion
 of $E$, some open source diamond must collapse onto a point or a single
 null geodesic segment. Indeed, if all chosen pairs kept positive limiting
@@ -154,9 +156,7 @@ endpoints using a proper subinterval ending there. A proper subsegment
 of a shortest route is unique, by the corner argument. This gives the
 assertion on samples, and then on both envelopes in the open subdiamond.
 
-Thus the remaining question is whether equal finite results always allow
+Thus the question is whether equal finite results always allow
 **one sequence avoiding that collapse on every open region at once**.
-A bad limit by itself proves nothing. Nor is it enough to protect a
-different region in each sequence. No uniform estimate in terms of
-program size, reconstruction of a preferred family of observers, or
-list of smaller test programs is required to settle this question.
+[COLLAPSE](COLLAPSE.md) shows that for a space without constant curvature
+**no** sequence has a limit with such a collapse.

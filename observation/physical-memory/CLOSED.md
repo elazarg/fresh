@@ -156,7 +156,7 @@ map takes lines of rest to lines of rest and $h_N=\alpha^2h_{N'}$. $\square$
 
 At rest, [finite results are enough](COMPLETE.md#closed-spaces) for the same conclusion.
 With free motion, [one countable dense experiment](RECONSTRUCTION.md) suffices.
-Even finite results suffice if [either space has constant curvature](SPACEFORMS.md).
+[Finite results are enough](COLLAPSE.md) there too.
 
 ## What is new and what is not
 
@@ -180,8 +180,6 @@ Run `.venv/bin/python -B observation/physical-memory/closed_check.py` (about 1 s
 
 ## Not settled
 
-1. Do two closed spaces of variable curvature with the same finite outcomes in free
-   motion have the same shape? [RECONSTRUCTION](RECONSTRUCTION.md) gives an equivalent
-   question about limits of finite placements.
-2. The same for closed universes that change with time. There the events unrelated to one
-   event can go on for ever, and the argument fails.
+Do two closed universes that change with time and have the same finite outcomes agree up to
+clocks? There the events unrelated to one event can go on for ever, and the arguments fail.
+For ordinary time [the answer is yes](COLLAPSE.md).

@@ -9,8 +9,8 @@ nothing else. For parts at rest the patterns amount to the shape of space withou
 For parts that move freely, they amount to the finite orders of events.
 It matters whether the experiment must fit in a small neighborhood or can happen
 anywhere. Two spacetimes with identical local geometry can have the least and the
-greatest sets of global outcomes. For ordinary time over a closed space of constant
-curvature the finite outcomes recover the entire spatial metric up to scale, even
+greatest sets of global outcomes. For ordinary time over a closed space
+the finite outcomes recover the entire spatial metric up to scale, even
 with free motion. Six laws characterize which histories come from a world.
 
 This page states the main results, says which are known, and lists what is left. Proofs are in
@@ -64,9 +64,11 @@ allow respectively just the Minkowski orders and every finite order. So over inf
 even the complete set of global outcomes cannot decide whether the spacetime is locally
 conformally flat. Over a closed space [it does](CLOSED.md): an order fits in arbitrarily small
 regions exactly when any number of copies of it, one after another, can happen beside a single
-unrelated event. For two connected closed spaces with ordinary time, if one has
-constant curvature then equal outcomes imply [equal shape up to scale](SPACEFORMS.md).
-On flat and hyperbolic quotients the key is to identify [all loops and their lengths
+unrelated event. More is true. **Two connected closed spaces with ordinary time and the same finite
+outcomes have [the same shape](COLLAPSE.md#only-regions-of-constant-curvature-can-be-shrunk), up to scale.** A dense enough experiment in a region of
+variable curvature cannot be copied at arbitrarily small size. Magnified around a light ray every
+spacetime looks like a plane wave, and a region at rest is not one. If the curvature is constant
+the experiments [recover the loops](SPACEFORMS.md) instead. On flat and hyperbolic quotients the key is to identify [all loops and their lengths
 together](WINDINGS.md). On a spherical quotient even those lengths can lose information.
 There one recovers the dimensions of the sets where rotations move points the least.
 
@@ -131,10 +133,8 @@ new.
    with no extras exactly for Euclidean space and simply connected hyperbolic space.
    [UNIVERSAL](UNIVERSAL.md) shows how far the global and local questions can diverge over
    infinite spaces. Over [closed spaces](CLOSED.md) the global outcomes determine the local
-   ones. With ordinary time the remaining case is **two closed spaces of variable
-   curvature**. [One countable dense experiment](RECONSTRUCTION.md) would determine
-   the shape. Can the finite placements be chosen so that no open region collapses
-   to a point or a light ray in the limit? General spacetimes remain open.
+   ones, and with ordinary time [the whole shape](COLLAPSE.md). What remains is closed universes
+   that change with time, and general spacetimes.
 3. *Do three moving bodies in flat spacetime do everything that three bodies do in any world?*
    Two do. For bodies on a line three do as well. This asks whether every finite order covered
    by three chains is [a sphere order](TRIPLES.md#not-settled).
