@@ -235,5 +235,14 @@ def example(k=5):
 
 
 if __name__ == '__main__':
-    example(5)
-    example(6)
+    from classify import Shores, solve_orders
+
+    for k in (5, 6):
+        graph, partner, maps = example(k)
+        # Only a subfamily is needed for a negative order certificate.
+        shores = Shores(graph)
+        covers = [shores.minimize(f) for f in maps]
+        assert all(shores.live(a) and shores.minimize(a) == a for a in covers)
+        test = solve_orders(shores, k-1, covers)
+        assert not test.passed and len(test.covers) == len(partner)
+        print(f'Order obstruction confirmed on {len(test.covers)} minimal covers.')

@@ -488,6 +488,7 @@ py 60  algebra/cubic-coincidence-tripods/check.py
 py 60  algebra/graph-masked-minors/rank_r_cliques_check.py
 py 60  algebra/graph-masked-minors/rank_r_paired_minors_check.py
 py 60  algebra/hedetniemi/check.py
+py 60  algebra/hedetniemi/test_classification.py
 py 60  algebra/hamming-composition/check.py
 py 60  algebra/lattice-root-rigidity/check.py
 py 60  algebra/looped-numerals/referee/check2b.py

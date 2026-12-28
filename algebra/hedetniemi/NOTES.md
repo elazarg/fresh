@@ -1,5 +1,10 @@
 # Which graphs satisfy Hedetniemi's formula with every partner?
 
+For the **structural classification** see [CLASSIFICATION.md](CLASSIFICATION.md).
+It gives an exact tree construction and an order test on neighborhood
+covers, proves why bounded tests fail, and treats the induced subgraphs
+of $KG(m,2)$ retaining its chromatic number.
+
 All graphs here are finite, simple and undirected. Write $A\to B$ for a
 graph homomorphism. In $G\times H$ two vertices are adjacent exactly when
 their two coordinates are both adjacent in the respective factors.
@@ -647,6 +652,6 @@ of those bounds. No minimality claim is made.
   the more general partner-dependent result in [Matsoha's thesis, Theorem
   30](https://repository.up.ac.za/server/api/core/bitstreams/29458006-fbbb-4fc0-a3d6-e124a7872498/content).
 
-The finite characterization is exhaustive. The shorter structural
-criteria are one-sided. In particular failure of a sufficient test is
-not evidence by itself of incompatibility.
+The individual sufficient tests in these notes are one-sided. For
+necessary and sufficient structural tests, see the [tree and order
+theorems](CLASSIFICATION.md).

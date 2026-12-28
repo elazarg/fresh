@@ -135,7 +135,7 @@ does; links between subjects are normal.
 | `cubic-coincidence-tripods/` | Pairwise crystal alignments determine the joint index in three dimensions |
 | `ordered-cube-zero/` | Multiplication-compatible orders on cube-zero real algebras |
 | `graph-masked-minors/` | When one singular direction detects a maximum clique |
-| [`hedetniemi/`](algebra/hedetniemi/NOTES.md) | Which graphs satisfy Hedetniemi's formula with every partner, with structural tests and two checked counterexamples |
+| [`hedetniemi/`](algebra/hedetniemi/CLASSIFICATION.md) | Which graphs satisfy Hedetniemi's formula with every partner. Tree construction, neighborhood covers, limits of bounded tests and [two checked counterexamples](algebra/hedetniemi/NOTES.md#8-concrete-counterexamples-and-verification) |
 | `hamming-composition/` | Hamming distance composition loses associativity when only the best intermediate distance is kept |
 | [`hidden-subgroup-marks/`](algebra/hidden-subgroup-marks/NOTES.md) | A minimum cut finds the smallest reference action hiding one changed subgroup fixed-point count |
 | [`cycle-walk-cancellation/`](algebra/cycle-walk-cancellation/NOTES.md) | The cycle length controls the number of successive limits in modular walk-score losses |
